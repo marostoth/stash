@@ -18,10 +18,11 @@ import {
   TAG_POP_SPRING,
 } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
-import type {
-  CollectionViewMode,
-  LinkItem,
-  MotionMode,
+import {
+  type CollectionViewMode,
+  isNoteItem,
+  type LinkItem,
+  type MotionMode,
 } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { spawnSlamForElement } from '@/lib/vfx/engine';
@@ -465,7 +466,7 @@ export function showDeletedLinkToast(
   },
 ): void {
   let undone = false;
-  toast('Link removed', {
+  toast(isNoteItem(snapshot) ? 'Note removed' : 'Link removed', {
     duration: 5000,
     className: 'stash-undo-toast',
     action: {

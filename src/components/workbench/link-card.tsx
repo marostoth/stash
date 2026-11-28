@@ -18,6 +18,7 @@ import {
   useNeighborJolt,
 } from '@/components/workbench/card-effects';
 import { LinkCardMotionShell } from '@/components/workbench/card-foil-wrapper';
+import { CardNotePopover } from '@/components/workbench/card-note-popover';
 import { DropSparks } from '@/components/workbench/drop-sparks';
 import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
 import {
@@ -100,6 +101,8 @@ export const LinkCard = memo(function LinkCard({
   const { toggleSelect, selectRangeTo } = useSelectionStore.getState();
 
   const [vaporizing, setVaporizing] = useState(false);
+  const [cardHovered, setCardHovered] = useState(false);
+  const [notePopoverOpen, setNotePopoverOpen] = useState(false);
   const cardMeasureRef = useRef<HTMLDivElement | null>(null);
 
   // Track previously rendered tags so only newly arriving AI tags pop in
@@ -116,7 +119,7 @@ export const LinkCard = memo(function LinkCard({
     accept: ['link', 'open-tab'],
     group: link.collectionId,
     index,
-    disabled: dragDisabled,
+    disabled: dragDisabled || notePopoverOpen,
     data: {
       kind: 'link',
       link,
@@ -329,8 +332,14 @@ export const LinkCard = memo(function LinkCard({
             whileHover={tactile && !vaporizing ? { y: -2 } : undefined}
             whileTap={tactile && !vaporizing ? { scale: 0.98 } : undefined}
             transition={cardTransition}
-            onCardPointerMove={drawerHover.handleCardPointerMove}
-            onCardPointerLeave={drawerHover.handleCardPointerLeave}
+            onCardPointerMove={(e) => {
+              if (!cardHovered) setCardHovered(true);
+              drawerHover.handleCardPointerMove(e);
+            }}
+            onCardPointerLeave={() => {
+              setCardHovered(false);
+              drawerHover.handleCardPointerLeave();
+            }}
             className={cn(
               'group relative z-[1] h-full rounded-card border border-hairline bg-card transition-[background-color,border-color,opacity,box-shadow] hover:border-border/90 hover:bg-card-hover',
               isSelected &&
@@ -468,6 +477,17 @@ export const LinkCard = memo(function LinkCard({
               onToggleStar={() => void handleToggleStar()}
               onEdit={() => openEditLink(link)}
               onDelete={() => void handleQuickDelete()}
+            />
+
+            <CardNotePopover
+              link={link}
+              cardHovered={cardHovered && !isDragging}
+              soundEffects={soundEffects}
+              motionMode={motionMode}
+              onPopoverOpenChange={(open) => {
+                setNotePopoverOpen(open);
+                if (open) dismissPreview();
+              }}
             />
           </LinkCardMotionShell>
         </div>

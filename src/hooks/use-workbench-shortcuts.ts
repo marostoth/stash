@@ -1,7 +1,7 @@
 import type * as React from 'react';
 import { useEffect } from 'react';
 import { stashRepo } from '@/lib/storage/repo';
-import type { LinkItem, Space } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem, type Space } from '@/lib/types/stash';
 import { toSafeHref } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
@@ -18,7 +18,11 @@ function isEditableElement(target: EventTarget | null): boolean {
 
 export function isAnyModalOpen(): boolean {
   const ui = useUiStore.getState();
+  const hasOpenPopover =
+    typeof document !== 'undefined' &&
+    document.querySelector('[data-stash-popover-open="true"]') !== null;
   return (
+    hasOpenPopover ||
     ui.collectionModal !== null ||
     ui.linkModal !== null ||
     ui.settingsOpen ||
@@ -227,9 +231,13 @@ export function useWorkbenchShortcuts({
           );
           if (targetLink) {
             event.preventDefault();
+            ui.dismissPreview();
+            if (isNoteItem(targetLink)) {
+              ui.openEditLink(targetLink);
+              return;
+            }
             const safeUrl = toSafeHref(targetLink.url);
             if (!safeUrl) return;
-            ui.dismissPreview();
             void stashRepo.markLinkOpened(targetLink.id);
             if (openLinkInNewTab) {
               window.open(safeUrl, '_blank', 'noopener,noreferrer');

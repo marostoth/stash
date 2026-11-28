@@ -13,7 +13,7 @@ import type {
   LanguageModelSession,
 } from '@/lib/categorizer/types';
 import { stashRepo } from '@/lib/storage/repo';
-import type { LinkItem } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 import { extractDomain } from '@/lib/utils/url';
 
 export const AUTO_TAG_SINGLE_TIMEOUT_MS = 12_000;
@@ -56,7 +56,7 @@ export interface BatchAutoTagOptions extends AutoTagLifecycleHooks {
 }
 
 export function isEligibleForAutoTag(link: LinkItem): boolean {
-  return link.tags.length === 0 && !link.tagsLocked;
+  return !isNoteItem(link) && link.tags.length === 0 && !link.tagsLocked;
 }
 
 export function filterEligibleLinks(

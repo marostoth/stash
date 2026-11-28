@@ -4,6 +4,7 @@ import {
   type Collection,
   DEFAULT_SPACE_ID,
   type LinkItem,
+  type LinkItemKind,
 } from '@/lib/types/stash';
 import type { SmartFilter } from '@/lib/utils/search';
 
@@ -42,7 +43,7 @@ export type SettingsTab =
   | 'backup';
 
 export type LinkModalState =
-  | { mode: 'create'; defaultCollectionId: string }
+  | { mode: 'create'; defaultCollectionId: string; initialKind?: LinkItemKind }
   | { mode: 'edit'; link: LinkItem; expandProduct?: boolean }
   | null;
 
@@ -107,7 +108,7 @@ interface UiStoreState {
   openCreateCollection: () => void;
   openEditCollection: (collection: Collection) => void;
   closeCollectionModal: () => void;
-  openCreateLink: (collectionId: string) => void;
+  openCreateLink: (collectionId: string, initialKind?: LinkItemKind) => void;
   openEditLink: (link: LinkItem, options?: { expandProduct?: boolean }) => void;
   closeLinkModal: () => void;
   openSettings: (tab?: SettingsTab) => void;
@@ -231,10 +232,14 @@ export const useUiStore = create<UiStoreState>((set) => ({
   },
   closeCollectionModal: () => set({ collectionModal: null }),
 
-  openCreateLink: (collectionId) => {
+  openCreateLink: (collectionId, initialKind) => {
     clearPreviewTimer();
     set({
-      linkModal: { mode: 'create', defaultCollectionId: collectionId },
+      linkModal: {
+        mode: 'create',
+        defaultCollectionId: collectionId,
+        ...(initialKind ? { initialKind } : {}),
+      },
       hoveredPreviewCandidate: null,
       activePreview: null,
     });

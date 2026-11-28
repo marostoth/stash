@@ -1,5 +1,5 @@
 import { isValidCatalogIcon } from '@/lib/icons/catalog';
-import type { LinkItem } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 import { extractDomain } from '@/lib/utils/url';
 
 export const UNCATEGORIZED_CATEGORY_NAME = 'Uncategorized';
@@ -57,7 +57,8 @@ export function buildLibraryDigest(
   const maxDomains = Math.max(5, options.maxDomains ?? DEFAULT_MAX_DOMAINS);
   const maxSamples = Math.max(5, options.maxSamples ?? DEFAULT_MAX_SAMPLES);
 
-  if (links.length === 0) {
+  const realLinks = links.filter((l) => !isNoteItem(l));
+  if (realLinks.length === 0) {
     return {
       text: 'Total links: 0\nTop domains: none\nSamples:\n',
       totalLinks: 0,
@@ -67,7 +68,7 @@ export function buildLibraryDigest(
   }
 
   const domainBuckets = new Map<string, LinkItem[]>();
-  for (const link of links) {
+  for (const link of realLinks) {
     const domain = extractDomain(link.url).toLowerCase() || 'unknown';
     const bucket = domainBuckets.get(domain);
     if (bucket) {
@@ -87,7 +88,7 @@ export function buildLibraryDigest(
     .join(', ');
 
   const headerLines = [
-    `Total links: ${links.length} across ${sortedDomains.length} domains`,
+    `Total links: ${realLinks.length} across ${sortedDomains.length} domains`,
     `Top domains: ${topDomainSummary}`,
     'Sample items:',
   ];
@@ -97,7 +98,7 @@ export function buildLibraryDigest(
     output = `${output.slice(0, maxChars - 3)}...`;
     return {
       text: output,
-      totalLinks: links.length,
+      totalLinks: realLinks.length,
       uniqueDomains: sortedDomains.length,
       sampleCount: 0,
     };
@@ -139,7 +140,7 @@ export function buildLibraryDigest(
 
   return {
     text: output.trimEnd(),
-    totalLinks: links.length,
+    totalLinks: realLinks.length,
     uniqueDomains: sortedDomains.length,
     sampleCount: sampleLines.length,
   };

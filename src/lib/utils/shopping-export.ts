@@ -1,4 +1,4 @@
-import type { LinkItem } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 import {
   formatCurrencySummaries,
   formatPrice,
@@ -57,9 +57,10 @@ export function formatShoppingListMarkdown(options: {
   const allVisibleLinks: LinkItem[] = [];
 
   for (const group of groups) {
+    const linkItems = group.links.filter((l) => !isNoteItem(l));
     const items = includeChecked
-      ? group.links
-      : group.links.filter((l) => l.checked !== true);
+      ? linkItems
+      : linkItems.filter((l) => l.checked !== true);
     if (items.length === 0) continue;
 
     allVisibleLinks.push(...items);

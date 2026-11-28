@@ -1,6 +1,7 @@
 import {
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   type Space,
 } from '@/lib/types/stash';
@@ -44,6 +45,7 @@ export function findCrossSpaceDuplicates(
   const buckets = new Map<string, LinkItem[]>();
 
   for (const link of links) {
+    if (isNoteItem(link)) continue;
     const key = normalizeUrlForComparison(link.url);
     if (!key) continue;
     const list = buckets.get(key);

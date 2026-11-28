@@ -1,4 +1,4 @@
-import { GripVertical } from 'lucide-react';
+import { GripVertical, StickyNote } from 'lucide-react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import type { DragItemData } from '@/lib/dnd/types';
@@ -14,7 +14,12 @@ import {
   TACTILE_SPRING,
   TILT_SPRING_CONFIG,
 } from '@/lib/motion/physics';
-import { type MotionMode, TAB_GROUP_COLOR_SWATCH } from '@/lib/types/stash';
+import {
+  isNoteItem,
+  type MotionMode,
+  TAB_GROUP_COLOR_SWATCH,
+} from '@/lib/types/stash';
+import { extractNotePreviewText } from '@/lib/utils/mini-markdown';
 import {
   extractDomain,
   getMonogram,
@@ -156,13 +161,22 @@ export function DragGhost({
     );
   }
 
-  const title = data.kind === 'link' ? data.link.title : data.tab.title;
+  const isNote = data.kind === 'link' && isNoteItem(data.link);
+  const title = isNote
+    ? data.link.title.trim() || 'Note'
+    : data.kind === 'link'
+      ? data.link.title
+      : data.tab.title;
   const url = data.kind === 'link' ? data.link.url : data.tab.url;
-  const faviconUrl = sanitizeFaviconUrl(
-    data.kind === 'link' ? data.link.faviconUrl : data.tab.favIconUrl,
-  );
+  const faviconUrl = isNote
+    ? undefined
+    : sanitizeFaviconUrl(
+        data.kind === 'link' ? data.link.faviconUrl : data.tab.favIconUrl,
+      );
   const tags = data.kind === 'link' ? data.link.tags.slice(0, 3) : [];
-  const domain = extractDomain(url);
+  const subtitle = isNote
+    ? extractNotePreviewText(data.link.note) || 'Markdown note'
+    : extractDomain(url);
   const monogram = getMonogram(title, url);
 
   return (
@@ -187,29 +201,47 @@ export function DragGhost({
           ...glowStyle,
           rotate: tiltActive ? smoothTilt : 0,
         }}
-        className="relative z-[2] flex min-h-[88px] w-[280px] flex-col justify-between gap-2.5 rounded-card border border-border bg-card p-3.5 will-change-transform"
+        className="relative z-[2] flex min-h-[88px] w-[280px] flex-col justify-between gap-2.5 overflow-hidden rounded-card border border-border bg-card p-3.5 will-change-transform"
       >
+        {isNote && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-2 left-0 w-[2.5px] rounded-r-full bg-accent/80"
+          />
+        )}
         <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-panel font-mono text-xs font-semibold text-accent">
-            {faviconUrl ? (
-              <img
-                src={faviconUrl}
-                alt=""
-                width={16}
-                height={16}
-                draggable={false}
-                className="h-4 w-4 object-contain"
-              />
-            ) : (
-              <span>{monogram}</span>
-            )}
-          </div>
+          {isNote ? (
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-accent/35 bg-accent/10 text-accent">
+              <StickyNote className="h-3.5 w-3.5" />
+            </div>
+          ) : (
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-panel font-mono text-xs font-semibold text-accent">
+              {faviconUrl ? (
+                <img
+                  src={faviconUrl}
+                  alt=""
+                  width={16}
+                  height={16}
+                  draggable={false}
+                  className="h-4 w-4 object-contain"
+                />
+              ) : (
+                <span>{monogram}</span>
+              )}
+            </div>
+          )}
           <div className="min-w-0 flex-1">
             <div className="line-clamp-2 text-sm font-medium leading-snug text-fg">
               {title}
             </div>
-            <div className="mt-1 truncate font-mono text-[11px] text-fg-muted">
-              {domain}
+            <div
+              className={
+                isNote
+                  ? 'mt-1 line-clamp-1 text-[11px] text-fg-muted'
+                  : 'mt-1 truncate font-mono text-[11px] text-fg-muted'
+              }
+            >
+              {subtitle}
             </div>
           </div>
         </div>

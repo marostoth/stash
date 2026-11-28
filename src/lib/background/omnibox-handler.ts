@@ -2,6 +2,7 @@ import { stashRepo } from '@/lib/storage/repo';
 import {
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   type Space,
 } from '@/lib/types/stash';
@@ -148,7 +149,7 @@ export function rankAndBuildOmniboxSuggestions(
   }> = [];
 
   for (const link of links) {
-    if (!isSafeHttpUrl(link.url)) continue;
+    if (isNoteItem(link) || !isSafeHttpUrl(link.url)) continue;
     const col = colById.get(link.collectionId);
     const collectionName = col?.name ?? '';
     const spaceName = includeSpaceName

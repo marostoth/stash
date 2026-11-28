@@ -14,12 +14,14 @@ import { Button } from '@/components/ui/button';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
 import { CollectionSortMenu } from '@/components/workbench/collection-sort-menu';
 import { CopyListButton } from '@/components/workbench/details-inline-cells';
+import { DetailsNoteRow } from '@/components/workbench/details-note-row';
 import { DetailsRow } from '@/components/workbench/details-row';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import { stashRepo } from '@/lib/storage/repo';
 import { getCuratedCollectionIcon } from '@/lib/themes/collection-icons';
 import {
   type Collection,
+  isNoteItem,
   type LinkItem,
   type MotionMode,
   type Space,
@@ -277,21 +279,32 @@ export function DetailsCollectionSection({
                 {renderTableHeader()}
                 {visibleRows.length > 0 ? (
                   <div>
-                    {visibleRows.map((link, idx) => (
-                      <DetailsRow
-                        key={link.id}
-                        link={link}
-                        index={idx}
-                        dragMode={rowDragMode}
-                        showPriceColumn={showPriceColumn}
-                        defaultCurrency={defaultCurrency}
-                        openInNewTab={openInNewTab}
-                        motionMode={motionMode}
-                        soundEffects={soundEffects}
-                        hoverPreviews={hoverPreviews}
-                        gridTemplateClass={gridTemplateClass}
-                      />
-                    ))}
+                    {visibleRows.map((link, idx) =>
+                      isNoteItem(link) ? (
+                        <DetailsNoteRow
+                          key={link.id}
+                          link={link}
+                          index={idx}
+                          dragMode={rowDragMode}
+                          motionMode={motionMode}
+                          soundEffects={soundEffects}
+                        />
+                      ) : (
+                        <DetailsRow
+                          key={link.id}
+                          link={link}
+                          index={idx}
+                          dragMode={rowDragMode}
+                          showPriceColumn={showPriceColumn}
+                          defaultCurrency={defaultCurrency}
+                          openInNewTab={openInNewTab}
+                          motionMode={motionMode}
+                          soundEffects={soundEffects}
+                          hoverPreviews={hoverPreviews}
+                          gridTemplateClass={gridTemplateClass}
+                        />
+                      ),
+                    )}
                   </div>
                 ) : (
                   <div className="px-3 py-3 text-center font-mono text-[11px] text-fg-muted">

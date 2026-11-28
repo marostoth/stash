@@ -6,6 +6,7 @@ import type {
   CollectionSortMode,
   CollectionViewMode,
   LinkItem,
+  LinkItemKind,
   ProductMeta,
   Space,
   SpaceGroupBy,
@@ -67,9 +68,11 @@ export interface UpdateCollectionInput {
 
 export interface AddLinkInput {
   collectionId: string;
+  kind?: LinkItemKind;
   url: string;
   title?: string;
   note?: string;
+  cardNote?: string;
   tags?: string[];
   tagsLocked?: boolean;
   starred?: boolean;
@@ -81,9 +84,11 @@ export interface AddLinkInput {
 
 export interface UpdateLinkInput {
   collectionId?: string;
+  kind?: LinkItemKind;
   url?: string;
   title?: string;
   note?: string;
+  cardNote?: string;
   tags?: string[];
   tagsLocked?: boolean;
   starred?: boolean;

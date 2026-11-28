@@ -19,6 +19,7 @@ import {
   type CategorizationRule,
   type Collection,
   DEFAULT_SETTINGS,
+  isNoteItem,
   type LinkItem,
   type Space,
   type StashExportBundle,
@@ -268,9 +269,12 @@ export function mergeBundleIntoSnapshot(
   const countByCollection = new Map<string, number>();
 
   for (const link of current.links) {
-    const urlSet = urlsByCollection.get(link.collectionId) ?? new Set<string>();
-    urlSet.add(normalizeUrlForComparison(link.url));
-    urlsByCollection.set(link.collectionId, urlSet);
+    if (!isNoteItem(link)) {
+      const urlSet =
+        urlsByCollection.get(link.collectionId) ?? new Set<string>();
+      urlSet.add(normalizeUrlForComparison(link.url));
+      urlsByCollection.set(link.collectionId, urlSet);
+    }
     countByCollection.set(
       link.collectionId,
       (countByCollection.get(link.collectionId) ?? 0) + 1,
@@ -286,14 +290,17 @@ export function mergeBundleIntoSnapshot(
       skippedLinks += 1;
       continue;
     }
-    const urlSet = urlsByCollection.get(link.collectionId) ?? new Set<string>();
-    const normalized = normalizeUrlForComparison(link.url);
-    if (urlSet.has(normalized)) {
-      skippedLinks += 1;
-      continue;
+    if (!isNoteItem(link)) {
+      const urlSet =
+        urlsByCollection.get(link.collectionId) ?? new Set<string>();
+      const normalized = normalizeUrlForComparison(link.url);
+      if (urlSet.has(normalized)) {
+        skippedLinks += 1;
+        continue;
+      }
+      urlSet.add(normalized);
+      urlsByCollection.set(link.collectionId, urlSet);
     }
-    urlSet.add(normalized);
-    urlsByCollection.set(link.collectionId, urlSet);
     linkIds.add(link.id);
 
     const nextOrder = countByCollection.get(link.collectionId) ?? 0;

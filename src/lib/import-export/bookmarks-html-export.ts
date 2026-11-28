@@ -1,6 +1,7 @@
 import {
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   type Space,
 } from '@/lib/types/stash';
@@ -42,6 +43,7 @@ export function buildNetscapeBookmarksHtml(
 ): string {
   const linksByCol = new Map<string, LinkItem[]>();
   for (const link of links) {
+    if (isNoteItem(link)) continue;
     const bucket = linksByCol.get(link.collectionId);
     if (bucket) bucket.push(link);
     else linksByCol.set(link.collectionId, [link]);

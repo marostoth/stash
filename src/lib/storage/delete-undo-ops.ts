@@ -13,6 +13,7 @@ import {
 import {
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   type TrashEntry,
 } from '@/lib/types/stash';
@@ -177,7 +178,9 @@ export async function restoreLinkInStorage(
   const duplicate = existingLinks.find(
     (item) =>
       item.id === link.id ||
-      (item.collectionId === link.collectionId &&
+      (!isNoteItem(link) &&
+        !isNoteItem(item) &&
+        item.collectionId === link.collectionId &&
         normalizeUrlForComparison(item.url) === normalized),
   );
   if (duplicate) return null;
@@ -306,7 +309,9 @@ export async function restoreLinksInStorage(
     const duplicate = working.find(
       (item) =>
         item.id === link.id ||
-        (item.collectionId === link.collectionId &&
+        (!isNoteItem(link) &&
+          !isNoteItem(item) &&
+          item.collectionId === link.collectionId &&
           normalizeUrlForComparison(item.url) === normalized),
     );
     if (duplicate) continue;

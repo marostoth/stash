@@ -9,7 +9,12 @@ import {
   type OpenTabInfo,
   type RawTabLike,
 } from '@/lib/tabs/session-filter';
-import type { Collection, LinkItem, TabGroupColor } from '@/lib/types/stash';
+import {
+  type Collection,
+  isNoteItem,
+  type LinkItem,
+  type TabGroupColor,
+} from '@/lib/types/stash';
 
 export async function getRawCurrentWindowTabs(): Promise<RawTabLike[]> {
   if (typeof browser === 'undefined' || !browser.tabs?.query) {
@@ -155,7 +160,7 @@ export async function openLinksInNamedTabGroup(
 
   const createdIds: number[] = [];
   for (const link of links) {
-    if (!isStashableUrl(link.url)) continue;
+    if (isNoteItem(link) || !isStashableUrl(link.url)) continue;
     try {
       const created = await browser.tabs.create({
         url: link.url.trim(),
@@ -202,6 +207,7 @@ export async function wakeUpCollectionInNewWindow(
   if (typeof browser === 'undefined' || !browser.windows?.create) return 0;
 
   const urls = links
+    .filter((link) => !isNoteItem(link))
     .map((link) => link.url.trim())
     .filter((url) => isStashableUrl(url));
   if (urls.length === 0) return 0;

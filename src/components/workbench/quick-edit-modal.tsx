@@ -1,4 +1,4 @@
-import { Check, Pin, Star, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -15,19 +15,26 @@ import {
   parseSpaceInboxValue,
   SpaceGroupedCollectionOptions,
 } from '@/components/ui/space-grouped-collection-options';
-import { Switch } from '@/components/ui/switch';
 import {
   buildProductMetaFromDraft,
   createProductFormDraft,
   ProductFieldsSection,
   type ProductFormDraft,
 } from '@/components/workbench/product-fields-section';
+import {
+  CardKindToggle,
+  QuickEditFlags,
+} from '@/components/workbench/quick-edit-toggles';
 import { getPreferredScrollBehavior } from '@/hooks/use-workbench-shortcuts';
 import { playDrop, playError } from '@/lib/audio/foley';
 import { stashRepo } from '@/lib/storage/repo';
 import { triggerAutoTagSingleLink } from '@/lib/tagging/trigger-auto-tag';
-import type { Collection, Space } from '@/lib/types/stash';
-import { cn } from '@/lib/utils/cn';
+import {
+  type Collection,
+  isNoteItem,
+  type LinkItemKind,
+  type Space,
+} from '@/lib/types/stash';
 import { normalizeInputUrl, parseTagsInput } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
@@ -47,6 +54,7 @@ export function QuickEditModal({
   const pulseLink = useUiStore((s) => s.pulseLink);
   const settleLink = useUiStore((s) => s.settleLink);
 
+  const [kind, setKind] = useState<LinkItemKind>('link');
   const [url, setUrl] = useState('');
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
@@ -63,12 +71,14 @@ export function QuickEditModal({
   const [urlError, setUrlError] = useState<string | null>(null);
 
   const isEdit = modal?.mode === 'edit';
+  const isNote = kind === 'note';
 
   useEffect(() => {
     if (!modal) return;
     setUrlError(null);
     setTagsTouched(false);
     if (modal.mode === 'edit') {
+      setKind(isNoteItem(modal.link) ? 'note' : 'link');
       setUrl(modal.link.url);
       setTitle(modal.link.title);
       setNote(modal.link.note);
@@ -84,6 +94,7 @@ export function QuickEditModal({
         Boolean(modal.link.product) || Boolean(modal.expandProduct),
       );
     } else {
+      setKind(modal.initialKind === 'note' ? 'note' : 'link');
       setUrl('');
       setTitle('');
       setNote('');
@@ -121,9 +132,15 @@ export function QuickEditModal({
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    const normalizedUrl = normalizeInputUrl(url);
-    if (!normalizedUrl) {
-      setUrlError('Enter a valid http:// or https:// URL.');
+    let normalizedUrl = '';
+    if (!isNote) {
+      const parsed = normalizeInputUrl(url);
+      if (!parsed) {
+        setUrlError('Enter a valid http:// or https:// URL.');
+        return;
+      }
+      normalizedUrl = parsed;
+    } else if (!title.trim() && !note.trim()) {
       return;
     }
     if (!collectionId) return;
@@ -139,16 +156,19 @@ export function QuickEditModal({
         parsedTags.length !== modal.link.tags.length ||
         parsedTags.some((tag, idx) => tag !== modal.link.tags[idx]);
 
-      const nextProduct = buildProductMetaFromDraft(productDraft);
+      const nextProduct = isNote
+        ? undefined
+        : buildProductMetaFromDraft(productDraft);
       const result = await stashRepo.updateLink(modal.link.id, {
         collectionId: resolvedCollectionId,
+        kind: isNote ? 'note' : 'link',
         url: normalizedUrl,
         title,
         note,
         tags: parsedTags,
         starred,
         checked,
-        pinnedToDock,
+        pinnedToDock: isNote ? false : pinnedToDock,
         product: nextProduct ?? null,
         ...(tagsChanged ? { tagsLocked: true } : {}),
       });
@@ -161,26 +181,29 @@ export function QuickEditModal({
           );
           return;
         }
-        toast.error('Could not update link');
+        toast.error(isNote ? 'Could not update note' : 'Could not update link');
         return;
       }
 
-      toast.success('Link updated');
+      toast.success(isNote ? 'Note updated' : 'Link updated');
       closeLinkModal();
       return;
     }
 
-    const nextProduct = buildProductMetaFromDraft(productDraft);
+    const nextProduct = isNote
+      ? undefined
+      : buildProductMetaFromDraft(productDraft);
     const hasManualTags = parsedTags.length > 0;
     const result = await stashRepo.addLink({
       collectionId: resolvedCollectionId,
+      ...(isNote ? { kind: 'note' as const } : {}),
       url: normalizedUrl,
       title,
       note,
       tags: parsedTags,
       ...(starred ? { starred: true } : {}),
       ...(checked ? { checked: true } : {}),
-      ...(pinnedToDock ? { pinnedToDock: true } : {}),
+      ...(!isNote && pinnedToDock ? { pinnedToDock: true } : {}),
       ...(nextProduct ? { product: nextProduct } : {}),
       ...(hasManualTags ? { tagsLocked: true } : {}),
     });
@@ -196,9 +219,9 @@ export function QuickEditModal({
 
     playDrop();
     settleLink(result.link.id);
-    toast.success('Link stashed');
+    toast.success(isNote ? 'Note added' : 'Link stashed');
     closeLinkModal();
-    if (!hasManualTags) {
+    if (!isNote && !hasManualTags) {
       void triggerAutoTagSingleLink(result.link.id);
     }
   };
@@ -206,9 +229,13 @@ export function QuickEditModal({
   const handleDelete = async () => {
     if (modal?.mode !== 'edit') return;
     await stashRepo.deleteLink(modal.link.id);
-    toast.success('Link removed');
+    toast.success(isNote ? 'Note removed' : 'Link removed');
     closeLinkModal();
   };
+
+  const canSubmit = isNote
+    ? Boolean((title.trim() || note.trim()) && collectionId)
+    : Boolean(url.trim() && collectionId);
 
   return (
     <Dialog
@@ -219,36 +246,50 @@ export function QuickEditModal({
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{isEdit ? 'Quick Edit Link' : 'Add Link'}</DialogTitle>
-          <DialogDescription>
+          <DialogTitle>
             {isEdit
-              ? 'Update title, note, tags, or move this link to another collection.'
-              : 'Save a URL with optional context so you remember why it mattered.'}
+              ? isNote
+                ? 'Edit Note'
+                : 'Quick Edit Link'
+              : isNote
+                ? 'Add Note'
+                : 'Add Link'}
+          </DialogTitle>
+          <DialogDescription>
+            {isNote
+              ? 'Write a standalone Markdown note card with checklists, bold, code, or links.'
+              : isEdit
+                ? 'Update title, note, tags, or move this link to another collection.'
+                : 'Save a URL with optional context so you remember why it mattered.'}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-3.5">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="link-url"
-              className="block text-xs font-medium text-fg"
-            >
-              URL
-            </label>
-            <Input
-              id="link-url"
-              value={url}
-              onChange={(e) => {
-                setUrl(e.target.value);
-                if (urlError) setUrlError(null);
-              }}
-              placeholder="https://example.com/article"
-              required
-              autoFocus={!isEdit}
-              className="font-mono text-xs"
-            />
-            {urlError && <p className="text-xs text-danger">{urlError}</p>}
-          </div>
+          {!isEdit && <CardKindToggle kind={kind} onChangeKind={setKind} />}
+
+          {!isNote && (
+            <div className="space-y-1.5">
+              <label
+                htmlFor="link-url"
+                className="block text-xs font-medium text-fg"
+              >
+                URL
+              </label>
+              <Input
+                id="link-url"
+                value={url}
+                onChange={(e) => {
+                  setUrl(e.target.value);
+                  if (urlError) setUrlError(null);
+                }}
+                placeholder="https://example.com/article"
+                required
+                autoFocus={!isEdit}
+                className="font-mono text-xs"
+              />
+              {urlError && <p className="text-xs text-danger">{urlError}</p>}
+            </div>
+          )}
 
           <div className="space-y-1.5">
             <label
@@ -257,15 +298,17 @@ export function QuickEditModal({
             >
               Title{' '}
               <span className="font-normal text-fg-muted">
-                (optional — defaults to domain)
+                {isNote ? '(optional)' : '(optional — defaults to domain)'}
               </span>
             </label>
             <Input
               id="link-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Readable title for this card"
-              autoFocus={isEdit}
+              placeholder={
+                isNote ? 'Note heading...' : 'Readable title for this card'
+              }
+              autoFocus={isEdit || isNote}
             />
           </div>
 
@@ -274,14 +317,19 @@ export function QuickEditModal({
               htmlFor="link-note"
               className="block text-xs font-medium text-fg"
             >
-              Why I saved this
+              {isNote ? 'Note (Markdown supported)' : 'Why I saved this'}
             </label>
             <Textarea
               id="link-note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Quick note or reminder..."
-              rows={2}
+              placeholder={
+                isNote
+                  ? '# Ideas\n- [ ] First task\n- **Bold** or `code`'
+                  : 'Quick note or reminder...'
+              }
+              rows={isNote ? 5 : 2}
+              className={isNote ? 'font-mono text-xs' : undefined}
             />
           </div>
 
@@ -339,74 +387,24 @@ export function QuickEditModal({
             </Select>
           </div>
 
-          <div className="divide-y divide-border/70 rounded-control border border-border bg-panel/60 px-3">
-            <div className="flex items-center justify-between gap-3 py-2">
-              <label
-                htmlFor="link-starred"
-                className="flex items-center gap-2 text-xs text-fg select-none cursor-pointer"
-              >
-                <Star
-                  className={cn(
-                    'h-3.5 w-3.5',
-                    starred ? 'fill-accent text-accent' : 'text-fg-muted',
-                  )}
-                />
-                <span>Starred / Highlighted</span>
-              </label>
-              <Switch
-                id="link-starred"
-                checked={starred}
-                onCheckedChange={setStarred}
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 py-2">
-              <label
-                htmlFor="link-pinned-dock"
-                className="flex items-center gap-2 text-xs text-fg select-none cursor-pointer"
-              >
-                <Pin
-                  className={cn(
-                    'h-3.5 w-3.5',
-                    pinnedToDock ? 'text-accent' : 'text-fg-muted',
-                  )}
-                />
-                <span>Pin to Quick Launch</span>
-              </label>
-              <Switch
-                id="link-pinned-dock"
-                checked={pinnedToDock}
-                onCheckedChange={setPinnedToDock}
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 py-2">
-              <label
-                htmlFor="link-checked"
-                className="flex items-center gap-2 text-xs text-fg select-none cursor-pointer"
-              >
-                <Check
-                  className={cn(
-                    'h-3.5 w-3.5',
-                    checked ? 'text-accent' : 'text-fg-muted',
-                  )}
-                />
-                <span>Marked Done / Bought</span>
-              </label>
-              <Switch
-                id="link-checked"
-                checked={checked}
-                onCheckedChange={setChecked}
-              />
-            </div>
-          </div>
-
-          <ProductFieldsSection
-            expanded={productOpen}
-            onToggleExpanded={() => setProductOpen((prev) => !prev)}
-            draft={productDraft}
-            onChange={setProductDraft}
+          <QuickEditFlags
+            isNote={isNote}
+            starred={starred}
+            onChangeStarred={setStarred}
+            pinnedToDock={pinnedToDock}
+            onChangePinnedToDock={setPinnedToDock}
+            checked={checked}
+            onChangeChecked={setChecked}
           />
+
+          {!isNote && (
+            <ProductFieldsSection
+              expanded={productOpen}
+              onToggleExpanded={() => setProductOpen((prev) => !prev)}
+              draft={productDraft}
+              onChange={setProductDraft}
+            />
+          )}
 
           <DialogFooter className="justify-between">
             {isEdit ? (
@@ -430,9 +428,9 @@ export function QuickEditModal({
                 type="submit"
                 variant="primary"
                 size="sm"
-                disabled={!url.trim() || !collectionId}
+                disabled={!canSubmit}
               >
-                {isEdit ? 'Save Changes' : 'Add Link'}
+                {isEdit ? 'Save Changes' : isNote ? 'Add Note' : 'Add Link'}
               </Button>
             </div>
           </DialogFooter>

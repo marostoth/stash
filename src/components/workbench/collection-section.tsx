@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   Plus,
   Sparkles,
+  StickyNote,
   Tag,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -18,6 +19,7 @@ import { CollectionAppearancePopover } from '@/components/CollectionAppearancePo
 import { InlineProgressPill } from '@/components/ui/ai-activity-panel';
 import { Button } from '@/components/ui/button';
 import { CollectionActionsMenu } from '@/components/workbench/collection-actions-menu';
+import { CollectionGridItem } from '@/components/workbench/collection-grid-item';
 import {
   CollectionHeaderBadges,
   DropSlotPlaceholder,
@@ -26,7 +28,6 @@ import {
 } from '@/components/workbench/collection-header-badges';
 import { CollectionSortMenu } from '@/components/workbench/collection-sort-menu';
 import { deleteCollectionWithUndo } from '@/components/workbench/delete-collection-toast';
-import { LinkCard } from '@/components/workbench/link-card';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import { useAutoTagSweep } from '@/hooks/use-auto-tag-sweep';
 import { playSessionFreeze } from '@/lib/audio/foley';
@@ -42,6 +43,7 @@ import {
   type CardDensity,
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   type MotionMode,
   type Space,
@@ -363,7 +365,7 @@ export const CollectionSection = memo(function CollectionSection({
                 </Button>
               )}
 
-              {links.length > 0 && (
+              {links.some((l) => !isNoteItem(l)) && (
                 <Button
                   variant="secondary"
                   size="sm"
@@ -379,7 +381,7 @@ export const CollectionSection = memo(function CollectionSection({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => openCreateLink(collection.id)}
+                onClick={() => openCreateLink(collection.id, 'link')}
                 className="h-7 gap-1 px-2 text-xs text-fg/85 hover:text-fg"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -389,12 +391,19 @@ export const CollectionSection = memo(function CollectionSection({
               <Button
                 variant="ghost"
                 size="icon"
+                onClick={() => openCreateLink(collection.id, 'note')}
+                aria-label={`Add note to ${collection.name}`}
+                title="Add standalone Markdown note"
+                className="h-7 w-7 text-fg-muted hover:text-accent"
+              >
+                <StickyNote className="h-3.5 w-3.5" />
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="icon"
                 onClick={handleToggleViewMode}
-                aria-label={
-                  viewMode === 'cover'
-                    ? `Switch ${collection.name} to compact view`
-                    : `Switch ${collection.name} to visual cover view`
-                }
+                aria-label={`Switch ${collection.name} to ${viewMode === 'cover' ? 'compact' : 'visual cover'} view`}
                 title={
                   viewMode === 'cover'
                     ? 'Cover view active (click for Compact)'
@@ -447,7 +456,7 @@ export const CollectionSection = memo(function CollectionSection({
                   )}
                 >
                   {links.map((link, cardIndex) => (
-                    <LinkCard
+                    <CollectionGridItem
                       key={link.id}
                       link={link}
                       index={cardIndex}

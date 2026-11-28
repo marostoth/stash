@@ -1,5 +1,6 @@
 import { linksStorage } from '@/lib/storage/items';
 import { pruneEmptyAutoInboxesInStorage } from '@/lib/storage/spaces-ops';
+import { isNoteItem } from '@/lib/types/stash';
 import { normalizeTags, normalizeUrlForComparison } from '@/lib/utils/url';
 
 function nowIso(): string {
@@ -83,7 +84,7 @@ export async function moveLinksToCollectionInStorage(
 
   const existingUrlsInTarget = new Set(
     existing
-      .filter((l) => l.collectionId === targetCollectionId)
+      .filter((l) => l.collectionId === targetCollectionId && !isNoteItem(l))
       .map((l) => normalizeUrlForComparison(l.url)),
   );
   let nextOrder = existing
@@ -98,12 +99,14 @@ export async function moveLinksToCollectionInStorage(
     if (!idSet.has(item.id) || item.collectionId === targetCollectionId) {
       return item;
     }
-    const normUrl = normalizeUrlForComparison(item.url);
-    if (existingUrlsInTarget.has(normUrl)) {
-      skippedDuplicates += 1;
-      return item;
+    if (!isNoteItem(item)) {
+      const normUrl = normalizeUrlForComparison(item.url);
+      if (existingUrlsInTarget.has(normUrl)) {
+        skippedDuplicates += 1;
+        return item;
+      }
+      existingUrlsInTarget.add(normUrl);
     }
-    existingUrlsInTarget.add(normUrl);
     sourceCollections.add(item.collectionId);
     nextOrder += 1;
     movedCount += 1;

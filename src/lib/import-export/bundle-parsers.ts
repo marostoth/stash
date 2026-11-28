@@ -194,31 +194,44 @@ export function parseLink(
   if (typeof obj.collectionId !== 'string' || !obj.collectionId.trim()) {
     return null;
   }
-  if (typeof obj.url !== 'string' || !isStashableUrl(obj.url)) return null;
 
-  const trimmedUrl = obj.url.trim();
+  const isNote = obj.kind === 'note';
+  if (!isNote && (typeof obj.url !== 'string' || !isStashableUrl(obj.url))) {
+    return null;
+  }
+
+  const trimmedUrl = isNote ? '' : (obj.url as string).trim();
   const now = new Date().toISOString();
   const rawTags = Array.isArray(obj.tags)
     ? obj.tags.filter((t): t is string => typeof t === 'string')
     : [];
+  const cardNote =
+    !isNote && typeof obj.cardNote === 'string' && obj.cardNote.trim()
+      ? obj.cardNote.trim()
+      : undefined;
 
   return {
     id: obj.id.trim(),
     collectionId: obj.collectionId.trim(),
+    ...(isNote ? { kind: 'note' as const } : {}),
     url: trimmedUrl,
-    title:
-      typeof obj.title === 'string' && obj.title.trim()
+    title: isNote
+      ? typeof obj.title === 'string'
+        ? obj.title.trim()
+        : ''
+      : typeof obj.title === 'string' && obj.title.trim()
         ? obj.title.trim()
         : trimmedUrl,
     note: typeof obj.note === 'string' ? obj.note : '',
+    ...(cardNote !== undefined ? { cardNote } : {}),
     tags: normalizeTags(rawTags),
     tagsLocked: obj.tagsLocked === true ? true : undefined,
     starred: obj.starred === true ? true : undefined,
     checked: obj.checked === true ? true : undefined,
-    pinnedToDock: obj.pinnedToDock === true ? true : undefined,
-    product: parseProductMeta(obj.product),
+    pinnedToDock: !isNote && obj.pinnedToDock === true ? true : undefined,
+    product: isNote ? undefined : parseProductMeta(obj.product),
     faviconUrl:
-      typeof obj.faviconUrl === 'string'
+      !isNote && typeof obj.faviconUrl === 'string'
         ? sanitizeFaviconUrl(obj.faviconUrl)
         : undefined,
     order: typeof obj.order === 'number' ? obj.order : fallbackOrder,

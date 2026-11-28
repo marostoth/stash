@@ -1,4 +1,4 @@
-import type { LinkItem } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 import { normalizeUrlForComparison } from '@/lib/utils/url';
 
 export type ClutterKind = 'duplicate' | 'local' | 'search';
@@ -96,7 +96,9 @@ export function isSearchResultUrl(rawUrl: string): boolean {
 export function detectClutter(links: readonly LinkItem[]): ClutterFinding[] {
   const byNormalizedUrl = new Map<string, LinkItem[]>();
   for (const link of links) {
+    if (isNoteItem(link)) continue;
     const key = normalizeUrlForComparison(link.url);
+    if (!key) continue;
     const bucket = byNormalizedUrl.get(key);
     if (bucket) {
       bucket.push(link);

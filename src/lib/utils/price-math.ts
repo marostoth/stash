@@ -1,4 +1,4 @@
-import type { LinkItem } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 
 export interface CurrencySummary {
   currency: string;
@@ -58,6 +58,7 @@ export function summarizePrices(
   const buckets = new Map<string, CurrencySummary>();
 
   for (const link of links) {
+    if (isNoteItem(link)) continue;
     const product = link.product;
     if (
       !product ||

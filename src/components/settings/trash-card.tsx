@@ -1,11 +1,11 @@
-import { Folder, Link2, RotateCcw, Trash2, X } from 'lucide-react';
+import { Folder, Link2, RotateCcw, StickyNote, Trash2, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { SettingsSectionCard } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
 import { stashRepo } from '@/lib/storage/repo';
 import { TRASH_RETENTION_DAYS } from '@/lib/storage/trash-ops';
-import type { TrashEntry } from '@/lib/types/stash';
+import { isNoteItem, type TrashEntry } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { extractDomain } from '@/lib/utils/url';
 
@@ -183,14 +183,19 @@ export function TrashCard() {
       ) : (
         <div className="max-h-64 divide-y divide-border/60 overflow-y-auto rounded-control border border-border/80 bg-panel/45">
           {entries.map((entry) => {
+            const isNote = entry.kind === 'link' && isNoteItem(entry.link);
             const title =
               entry.kind === 'collection'
                 ? entry.collection.name
-                : entry.link.title;
+                : isNote
+                  ? entry.link.title.trim() || 'Note'
+                  : entry.link.title;
             const subtitle =
               entry.kind === 'collection'
                 ? `Collection · ${entry.links.length} link${entry.links.length === 1 ? '' : 's'}`
-                : `${extractDomain(entry.link.url)}${entry.collectionName ? ` · from ${entry.collectionName}` : ''}`;
+                : isNote
+                  ? `Note${entry.collectionName ? ` · from ${entry.collectionName}` : ''}`
+                  : `${extractDomain(entry.link.url)}${entry.collectionName ? ` · from ${entry.collectionName}` : ''}`;
 
             return (
               <div
@@ -201,6 +206,8 @@ export function TrashCard() {
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border bg-panel text-fg-muted">
                     {entry.kind === 'collection' ? (
                       <Folder className="h-3.5 w-3.5 text-accent" />
+                    ) : isNote ? (
+                      <StickyNote className="h-3.5 w-3.5 text-accent" />
                     ) : (
                       <Link2 className="h-3.5 w-3.5" />
                     )}

@@ -92,6 +92,7 @@ export function matchesSearchQuery(
     link.title,
     link.url,
     link.note,
+    link.cardNote ?? '',
     link.tags.join(' '),
     collectionName,
   ]

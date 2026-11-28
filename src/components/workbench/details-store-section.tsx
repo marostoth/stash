@@ -12,10 +12,11 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
 import { CopyListButton } from '@/components/workbench/details-inline-cells';
+import { DetailsNoteRow } from '@/components/workbench/details-note-row';
 import { DetailsRow } from '@/components/workbench/details-row';
 import { isTactileMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
-import type { LinkItem, MotionMode } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem, type MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import {
   formatCurrencySummaries,
@@ -318,24 +319,38 @@ export function DetailsStoreSection({
           {renderTableHeader()}
           {visibleItems.length > 0 ? (
             <div>
-              {visibleItems.map((link, idx) => (
-                <DetailsRow
-                  key={link.id}
-                  link={link}
-                  index={idx}
-                  dragMode={dragDisabled ? 'none' : 'cross-only'}
-                  contextLabel={
-                    collectionNameById.get(link.collectionId) ?? '—'
-                  }
-                  showPriceColumn={showPriceColumn}
-                  defaultCurrency={defaultCurrency}
-                  openInNewTab={openInNewTab}
-                  motionMode={motionMode}
-                  soundEffects={soundEffects}
-                  hoverPreviews={hoverPreviews}
-                  gridTemplateClass={gridTemplateClass}
-                />
-              ))}
+              {visibleItems.map((link, idx) =>
+                isNoteItem(link) ? (
+                  <DetailsNoteRow
+                    key={link.id}
+                    link={link}
+                    index={idx}
+                    dragMode={dragDisabled ? 'none' : 'cross-only'}
+                    contextLabel={
+                      collectionNameById.get(link.collectionId) ?? '—'
+                    }
+                    motionMode={motionMode}
+                    soundEffects={soundEffects}
+                  />
+                ) : (
+                  <DetailsRow
+                    key={link.id}
+                    link={link}
+                    index={idx}
+                    dragMode={dragDisabled ? 'none' : 'cross-only'}
+                    contextLabel={
+                      collectionNameById.get(link.collectionId) ?? '—'
+                    }
+                    showPriceColumn={showPriceColumn}
+                    defaultCurrency={defaultCurrency}
+                    openInNewTab={openInNewTab}
+                    motionMode={motionMode}
+                    soundEffects={soundEffects}
+                    hoverPreviews={hoverPreviews}
+                    gridTemplateClass={gridTemplateClass}
+                  />
+                ),
+              )}
             </div>
           ) : (
             <div className="px-3 py-3 text-center font-mono text-[11px] text-fg-muted">

@@ -19,7 +19,7 @@ import {
   sanitizeProposedCategories,
   UNCATEGORIZED_CATEGORY_NAME,
 } from '@/lib/reorganize/digest';
-import type { LinkItem } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 import { extractDomain } from '@/lib/utils/url';
 
 const PROPOSE_CATEGORIES_SCHEMA: Record<string, unknown> = {
@@ -294,17 +294,18 @@ export async function sortLinksIntoCategories(
       ],
     });
 
-    for (let i = 0; i < links.length; i++) {
+    const sortableLinks = links.filter((link) => !isNoteItem(link));
+    for (let i = 0; i < sortableLinks.length; i++) {
       if (options.signal?.aborted) {
         return { status: 'canceled', assignments };
       }
 
-      const link = links[i];
+      const link = sortableLinks[i];
       if (!link) continue;
 
       options.onProgress?.({
         completed: i,
-        total: links.length,
+        total: sortableLinks.length,
         currentTitle: link.title,
       });
 
@@ -358,7 +359,7 @@ export async function sortLinksIntoCategories(
 
       options.onProgress?.({
         completed: i + 1,
-        total: links.length,
+        total: sortableLinks.length,
         currentTitle: link.title,
       });
     }

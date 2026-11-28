@@ -36,7 +36,7 @@ import {
 } from '@/lib/import-export/bundle';
 import { triggerFileDownload } from '@/lib/import-export/chrome-bookmarks';
 import { stashRepo } from '@/lib/storage/repo';
-import type { Collection, LinkItem } from '@/lib/types/stash';
+import { type Collection, isNoteItem, type LinkItem } from '@/lib/types/stash';
 import { normalizeUrlForComparison } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
@@ -83,6 +83,7 @@ export function HealthCheckModal({
     const deadIds = new Set<string>();
 
     for (const link of links) {
+      if (isNoteItem(link)) continue;
       const normalized = normalizeUrlForComparison(link.url);
       const scanItem = urlResults[normalized];
       if (!scanItem) continue;

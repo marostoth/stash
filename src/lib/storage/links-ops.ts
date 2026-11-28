@@ -8,7 +8,7 @@ import type {
 } from '@/lib/storage/repo-types';
 import { pruneEmptyAutoInboxesInStorage } from '@/lib/storage/spaces-ops';
 import { isStashableUrl } from '@/lib/tabs/session-filter';
-import type { LinkItem, ProductMeta } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem, type ProductMeta } from '@/lib/types/stash';
 import {
   insertLinkAtIndexInList,
   type MoveLinkListResult,
@@ -39,8 +39,10 @@ export function findDuplicateLinkInList(
   excludeLinkId?: string,
 ): LinkItem | undefined {
   const normalized = normalizeUrlForComparison(url);
+  if (!normalized) return undefined;
   return links.find(
     (item) =>
+      !isNoteItem(item) &&
       item.collectionId === collectionId &&
       item.id !== excludeLinkId &&
       normalizeUrlForComparison(item.url) === normalized,
@@ -133,36 +135,44 @@ export async function addLinkInStorage(
   input: AddLinkInput,
   targetIndex?: number,
 ): Promise<AddLinkResult> {
-  const trimmedUrl = input.url.trim();
-  if (!isStashableUrl(trimmedUrl)) {
+  const isNote = input.kind === 'note';
+  const trimmedUrl = isNote ? '' : input.url.trim();
+  if (!isNote && !isStashableUrl(trimmedUrl)) {
     return { ok: false, reason: 'invalid_url' };
   }
 
   const existing = await linksStorage.getValue();
-  const duplicate = findDuplicateLinkInList(
-    existing,
-    input.collectionId,
-    trimmedUrl,
-  );
-  if (duplicate) {
-    return { ok: false, reason: 'duplicate', existingLink: duplicate };
+  if (!isNote) {
+    const duplicate = findDuplicateLinkInList(
+      existing,
+      input.collectionId,
+      trimmedUrl,
+    );
+    if (duplicate) {
+      return { ok: false, reason: 'duplicate', existingLink: duplicate };
+    }
   }
 
   const timestamp = nowIso();
-  const product = normalizeProductMeta(input.product);
+  const product = isNote ? undefined : normalizeProductMeta(input.product);
+  const trimmedCardNote = !isNote ? input.cardNote?.trim() : undefined;
   const created: LinkItem = {
     id: crypto.randomUUID(),
     collectionId: input.collectionId,
+    ...(isNote ? { kind: 'note' as const } : {}),
     url: trimmedUrl,
-    title: input.title?.trim() || extractDomain(trimmedUrl),
+    title: isNote
+      ? (input.title?.trim() ?? '')
+      : input.title?.trim() || extractDomain(trimmedUrl),
     note: input.note?.trim() ?? '',
+    ...(trimmedCardNote ? { cardNote: trimmedCardNote } : {}),
     tags: normalizeTags(input.tags ?? []),
     ...(input.tagsLocked === true ? { tagsLocked: true } : {}),
     ...(input.starred === true ? { starred: true } : {}),
     ...(input.checked === true ? { checked: true } : {}),
-    ...(input.pinnedToDock === true ? { pinnedToDock: true } : {}),
+    ...(!isNote && input.pinnedToDock === true ? { pinnedToDock: true } : {}),
     ...(product ? { product } : {}),
-    faviconUrl: sanitizeFaviconUrl(input.faviconUrl),
+    faviconUrl: isNote ? undefined : sanitizeFaviconUrl(input.faviconUrl),
     order: 0,
     createdAt: timestamp,
     updatedAt: timestamp,
@@ -183,19 +193,27 @@ export async function updateLinkInStorage(
   if (!current) return { ok: false, reason: 'not_found' };
 
   const targetCollectionId = patch.collectionId ?? current.collectionId;
-  const targetUrl = patch.url !== undefined ? patch.url.trim() : current.url;
-  if (patch.url !== undefined && !isStashableUrl(targetUrl)) {
+  const nextKind = patch.kind ?? current.kind;
+  const isNote = nextKind === 'note';
+  const targetUrl = isNote
+    ? ''
+    : patch.url !== undefined
+      ? patch.url.trim()
+      : current.url;
+  if (!isNote && patch.url !== undefined && !isStashableUrl(targetUrl)) {
     return { ok: false, reason: 'invalid_url' };
   }
 
-  const duplicate = findDuplicateLinkInList(
-    existing,
-    targetCollectionId,
-    targetUrl,
-    id,
-  );
-  if (duplicate) {
-    return { ok: false, reason: 'duplicate', existingLink: duplicate };
+  if (!isNote) {
+    const duplicate = findDuplicateLinkInList(
+      existing,
+      targetCollectionId,
+      targetUrl,
+      id,
+    );
+    if (duplicate) {
+      return { ok: false, reason: 'duplicate', existingLink: duplicate };
+    }
   }
 
   let nextOrder = patch.order ?? current.order;
@@ -243,23 +261,34 @@ export async function updateLinkInStorage(
       ? normalizeProductMeta(patch.product, current.product)
       : current.product;
 
+  const nextCardNote = isNote
+    ? undefined
+    : patch.cardNote !== undefined
+      ? patch.cardNote.trim() || undefined
+      : current.cardNote;
+
   const updated: LinkItem = {
     ...current,
+    ...(isNote ? { kind: 'note' as const } : { kind: undefined }),
     collectionId: targetCollectionId,
     url: targetUrl,
     title:
       patch.title !== undefined
-        ? patch.title.trim() || extractDomain(targetUrl)
+        ? isNote
+          ? patch.title.trim()
+          : patch.title.trim() || extractDomain(targetUrl)
         : current.title,
     note: patch.note !== undefined ? patch.note.trim() : current.note,
+    cardNote: nextCardNote,
     tags: patch.tags !== undefined ? normalizeTags(patch.tags) : current.tags,
     tagsLocked: nextTagsLocked,
     starred: nextStarred,
     checked: nextChecked,
-    pinnedToDock: nextPinnedToDock,
-    product: nextProduct,
-    faviconUrl:
-      patch.faviconUrl !== undefined
+    pinnedToDock: isNote ? undefined : nextPinnedToDock,
+    product: isNote ? undefined : nextProduct,
+    faviconUrl: isNote
+      ? undefined
+      : patch.faviconUrl !== undefined
         ? sanitizeFaviconUrl(patch.faviconUrl)
         : current.faviconUrl,
     order: nextOrder,

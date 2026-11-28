@@ -21,6 +21,7 @@ import {
 import {
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   type MotionMode,
   type Space,
@@ -175,7 +176,9 @@ export function DetailsView({
     if (groupBy !== 'store') return [];
     const map = new Map<string, LinkItem[]>();
     for (const link of allLinks) {
-      const store = normalizeStoreName(link.url, link.product?.store);
+      const store = isNoteItem(link)
+        ? 'Notes'
+        : normalizeStoreName(link.url, link.product?.store);
       const bucket = map.get(store);
       if (bucket) bucket.push(link);
       else map.set(store, [link]);
@@ -199,6 +202,8 @@ export function DetailsView({
         };
       })
       .sort((a, b) => {
+        if (a.storeName === 'Notes' && b.storeName !== 'Notes') return 1;
+        if (b.storeName === 'Notes' && a.storeName !== 'Notes') return -1;
         const aHasStar = a.starredItems.length > 0 ? 1 : 0;
         const bHasStar = b.starredItems.length > 0 ? 1 : 0;
         if (aHasStar !== bHasStar) return bHasStar - aHasStar;
@@ -230,7 +235,8 @@ export function DetailsView({
     summarizePrices(starredAll, defaultCurrency),
   );
   const pricedCount = spaceTotals.reduce((acc, s) => acc + s.pricedCount, 0);
-  const unpricedCount = Math.max(0, allLinks.length - pricedCount);
+  const nonNoteCount = allLinks.filter((l) => !isNoteItem(l)).length;
+  const unpricedCount = Math.max(0, nonNoteCount - pricedCount);
 
   const handleUncheckAll = async () => {
     const ids = checkedAll.map((l) => l.id);

@@ -103,12 +103,23 @@ export interface Collection {
   updatedAt: string;
 }
 
+export type LinkItemKind = 'link' | 'note';
+
+export function isNoteItem(item: { kind?: LinkItemKind }): boolean {
+  return item.kind === 'note';
+}
+
 export interface LinkItem {
   id: string;
   collectionId: string;
+  /** Defaults to `'link'` when omitted; standalone Markdown cards use `'note'` with `url: ''`. */
+  kind?: LinkItemKind;
   url: string;
   title: string;
+  /** Short "Why I saved this" subtitle on link cards, or full Markdown body on standalone `kind: 'note'` cards. */
   note: string;
+  /** Optional dedicated full-fledged Markdown note attached to a link card via the inline Card Note popover. */
+  cardNote?: string;
   tags: string[];
   tagsLocked?: boolean;
   starred?: boolean;

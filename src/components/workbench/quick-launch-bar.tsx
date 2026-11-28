@@ -2,7 +2,7 @@ import { Check, Pin, Plus, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { stashRepo } from '@/lib/storage/repo';
-import type { LinkItem } from '@/lib/types/stash';
+import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { extractDomain, toSafeHref } from '@/lib/utils/url';
 
@@ -29,22 +29,23 @@ export function QuickLaunchBar({
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const pickerInputRef = useRef<HTMLInputElement | null>(null);
 
+  const realLinks = useMemo(() => links.filter((l) => !isNoteItem(l)), [links]);
   const pinnedLinks = useMemo(
-    () => links.filter((l) => l.pinnedToDock === true),
-    [links],
+    () => realLinks.filter((l) => l.pinnedToDock === true),
+    [realLinks],
   );
   const fallbackStarred = useMemo(
     () =>
       pinnedLinks.length > 0
         ? []
-        : links
+        : realLinks
             .filter(
               (l) =>
                 l.starred === true &&
                 activeSpaceCollectionIds.has(l.collectionId),
             )
             .slice(0, 8),
-    [activeSpaceCollectionIds, links, pinnedLinks.length],
+    [activeSpaceCollectionIds, pinnedLinks.length, realLinks],
   );
 
   const usingCustomPins = pinnedLinks.length > 0;
@@ -80,19 +81,19 @@ export function QuickLaunchBar({
   const pickerCandidates = useMemo(() => {
     const q = pickerQuery.trim().toLowerCase();
     const filtered = q
-      ? links.filter(
+      ? realLinks.filter(
           (l) =>
             l.title.toLowerCase().includes(q) ||
             l.url.toLowerCase().includes(q),
         )
-      : links;
+      : realLinks;
     return [...filtered]
       .sort(
         (a, b) =>
           Number(Boolean(b.pinnedToDock)) - Number(Boolean(a.pinnedToDock)),
       )
       .slice(0, 14);
-  }, [links, pickerQuery]);
+  }, [pickerQuery, realLinks]);
 
   if (dockLinks.length === 0 && !pickerOpen) {
     return null;

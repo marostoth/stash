@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { SidePanelLinkRow } from '@/components/sidepanel/side-panel-link-row';
+import { SidePanelNoteRow } from '@/components/sidepanel/side-panel-note-row';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import {
   playDelete,
@@ -14,6 +15,7 @@ import { wakeUpCollectionInTabGroup } from '@/lib/tabs/tab-actions';
 import { getCuratedCollectionIcon } from '@/lib/themes/collection-icons';
 import {
   type Collection,
+  isNoteItem,
   type LinkItem,
   type MotionMode,
   TAB_GROUP_COLOR_SWATCH,
@@ -247,7 +249,7 @@ export function SidePanelCollectionList({
               </button>
 
               <div className="flex shrink-0 items-center gap-1">
-                {colLinks.length > 0 && (
+                {colLinks.some((l) => !isNoteItem(l)) && (
                   <button
                     type="button"
                     onClick={(e) => void handleWakeUp(e, collection, colLinks)}
@@ -279,21 +281,33 @@ export function SidePanelCollectionList({
               motionMode={motionMode}
             >
               <div className="min-w-0 space-y-1.5 overflow-hidden border-t border-hairline bg-canvas/30 p-2">
-                {colLinks.map((link) => (
-                  <SidePanelLinkRow
-                    key={link.id}
-                    link={link}
-                    searchQuery={searchQuery}
-                    defaultCurrency={defaultCurrency}
-                    motionMode={motionMode}
-                    onToggleChecked={(e, item) =>
-                      void handleToggleChecked(e, item)
-                    }
-                    onToggleStar={(e, item) => void handleToggleStar(e, item)}
-                    onCopyUrl={(e, url) => void handleCopyUrl(e, url)}
-                    onDelete={(e, item) => void handleDelete(e, item)}
-                  />
-                ))}
+                {colLinks.map((link) =>
+                  isNoteItem(link) ? (
+                    <SidePanelNoteRow
+                      key={link.id}
+                      link={link}
+                      searchQuery={searchQuery}
+                      soundEffects={soundEffects}
+                      motionMode={motionMode}
+                      onToggleStar={(e, item) => void handleToggleStar(e, item)}
+                      onDelete={(e, item) => void handleDelete(e, item)}
+                    />
+                  ) : (
+                    <SidePanelLinkRow
+                      key={link.id}
+                      link={link}
+                      searchQuery={searchQuery}
+                      defaultCurrency={defaultCurrency}
+                      motionMode={motionMode}
+                      onToggleChecked={(e, item) =>
+                        void handleToggleChecked(e, item)
+                      }
+                      onToggleStar={(e, item) => void handleToggleStar(e, item)}
+                      onCopyUrl={(e, url) => void handleCopyUrl(e, url)}
+                      onDelete={(e, item) => void handleDelete(e, item)}
+                    />
+                  ),
+                )}
               </div>
             </SmoothCollapse>
           </section>

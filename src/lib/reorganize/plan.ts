@@ -6,6 +6,7 @@ import {
 import {
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   TAB_GROUP_COLORS,
 } from '@/lib/types/stash';
@@ -81,7 +82,7 @@ export function buildReorganizationPlan(
   const untouchedLinks: LinkItem[] = [];
 
   for (const link of sortByOrder(currentState.links)) {
-    if (scopeCollectionIds.has(link.collectionId)) {
+    if (scopeCollectionIds.has(link.collectionId) && !isNoteItem(link)) {
       inScopeLinks.push(link);
     } else {
       untouchedLinks.push(link);
@@ -163,10 +164,14 @@ export function buildReorganizationPlan(
   const linksByCollectionId = new Map<string, LinkItem[]>();
 
   for (const link of untouchedLinks) {
-    const normalized = normalizeUrlForComparison(link.url);
-    const urlSet = urlsByCollectionId.get(link.collectionId) ?? new Set();
-    urlSet.add(normalized);
-    urlsByCollectionId.set(link.collectionId, urlSet);
+    if (!isNoteItem(link)) {
+      const normalized = normalizeUrlForComparison(link.url);
+      if (normalized) {
+        const urlSet = urlsByCollectionId.get(link.collectionId) ?? new Set();
+        urlSet.add(normalized);
+        urlsByCollectionId.set(link.collectionId, urlSet);
+      }
+    }
 
     const bucket = linksByCollectionId.get(link.collectionId) ?? [];
     bucket.push({ ...link });
