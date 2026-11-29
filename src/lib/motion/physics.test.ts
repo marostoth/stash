@@ -145,8 +145,8 @@ describe('motion physics & settings backfill', () => {
     });
     expect(validated.ok).toBe(true);
     if (validated.ok) {
-      expect(validated.bundle.settings.motionMode).toBe('tactile');
-      expect(validated.bundle.settings.soundEffects).toBe(true);
+      expect(validated.bundle.settings.motionMode).toBe('off');
+      expect(validated.bundle.settings.soundEffects).toBe(false);
       expect(validated.bundle.settings.autoTagOnSave).toBe(true);
     }
   });

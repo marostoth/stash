@@ -1,5 +1,5 @@
 import { Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input, Select, Textarea } from '@/components/ui/input';
+import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
 import {
   parseSpaceInboxValue,
   SpaceGroupedCollectionOptions,
@@ -35,6 +36,7 @@ import {
   type LinkItemKind,
   type Space,
 } from '@/lib/types/stash';
+import { handleMarkdownTextareaKeyDown } from '@/lib/utils/markdown-editor';
 import { normalizeInputUrl, parseTagsInput } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
@@ -58,6 +60,7 @@ export function QuickEditModal({
   const [url, setUrl] = useState('');
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
+  const noteTextareaRef = useRef<HTMLTextAreaElement | null>(null);
   const [tagsRaw, setTagsRaw] = useState('');
   const [tagsTouched, setTagsTouched] = useState(false);
   const [collectionId, setCollectionId] = useState('');
@@ -319,16 +322,29 @@ export function QuickEditModal({
             >
               {isNote ? 'Note (Markdown supported)' : 'Why I saved this'}
             </label>
+            {isNote && (
+              <MiniMarkdownToolbar
+                textareaRef={noteTextareaRef}
+                value={note}
+                onChange={setNote}
+              />
+            )}
             <Textarea
+              ref={noteTextareaRef}
               id="link-note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
+              onKeyDown={(e) => {
+                if (isNote) {
+                  handleMarkdownTextareaKeyDown(e, note, setNote);
+                }
+              }}
               placeholder={
                 isNote
                   ? '# Ideas\n- [ ] First task\n- **Bold** or `code`'
                   : 'Quick note or reminder...'
               }
-              rows={isNote ? 5 : 2}
+              rows={isNote ? 6 : 2}
               className={isNote ? 'font-mono text-xs' : undefined}
             />
           </div>

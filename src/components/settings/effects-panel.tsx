@@ -50,7 +50,9 @@ const MOTION_OPTIONS: ReadonlyArray<{
   {
     id: 'off',
     label: 'Off',
-    description: 'Instant snaps with animations disabled.',
+    badge: 'Default',
+    description:
+      'Instant, silent workspace — animations and sound effects disabled.',
   },
 ];
 

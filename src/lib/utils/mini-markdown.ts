@@ -4,6 +4,7 @@ export type InlineToken =
   | { type: 'text'; value: string }
   | { type: 'bold'; value: string }
   | { type: 'italic'; value: string }
+  | { type: 'strike'; value: string }
   | { type: 'code'; value: string }
   | { type: 'link'; label: string; href: string };
 
@@ -18,20 +19,34 @@ export interface ListItem {
   lineIndex: number;
 }
 
+export interface OrderedListItem {
+  number: number;
+  text: string;
+  lineIndex: number;
+}
+
 export type MarkdownBlock =
   | { type: 'heading'; level: 1 | 2 | 3; text: string; lineIndex: number }
   | { type: 'checklist'; items: ChecklistItem[] }
   | { type: 'list'; items: ListItem[] }
+  | { type: 'ordered-list'; items: OrderedListItem[] }
+  | { type: 'blockquote'; lines: ListItem[] }
+  | { type: 'code-block'; code: string; language?: string; lineIndex: number }
+  | { type: 'divider'; lineIndex: number }
   | { type: 'paragraph'; lines: ListItem[] };
 
 const CHECKBOX_LINE_RE = /^(\s*[-*]\s+\[)([ xX])(\]\s+)(.*)$/;
 const BULLET_LINE_RE = /^\s*[-*]\s+(.*)$/;
+const ORDERED_LINE_RE = /^\s*(\d+)\.\s+(.*)$/;
 const HEADING_LINE_RE = /^(#{1,3})\s+(.*)$/;
+const BLOCKQUOTE_LINE_RE = /^\s*>\s?(.*)$/;
+const DIVIDER_LINE_RE = /^(?:---+|\*\*\*+|___+)$/;
+const FENCE_LINE_RE = /^```([a-zA-Z0-9_-]*)\s*$/;
 
 /**
  * Pure left-to-right inline Markdown scanner supporting `` `code` ``,
- * `[label](https://...)`, bare `http(s)://...`, `**bold**`, and `*italic*`.
- * Rejects non-http(s) URLs so unsafe schemes render strictly as plain text.
+ * `[label](https://...)`, bare `http(s)://...`, `**bold**`, `~~strike~~`,
+ * and `*italic*`. Rejects non-http(s) URLs so unsafe schemes render as plain text.
  */
 export function parseInlineMarkdown(raw: string): InlineToken[] {
   const tokens: InlineToken[] = [];
@@ -87,7 +102,6 @@ export function parseInlineMarkdown(raw: string): InlineToken[] {
       while (end < raw.length && !/[\s<>()[\]"']/.test(raw[end] ?? '')) {
         end += 1;
       }
-      // Trim common trailing sentence punctuation
       while (end > cursor && /[.,;:!?]/.test(raw[end - 1] ?? '')) {
         end -= 1;
       }
@@ -100,7 +114,18 @@ export function parseInlineMarkdown(raw: string): InlineToken[] {
       }
     }
 
-    // 4. Bold: **...**
+    // 4. Strikethrough: ~~...~~
+    if (ch === '~' && raw[cursor + 1] === '~') {
+      const end = raw.indexOf('~~', cursor + 2);
+      if (end > cursor + 2) {
+        flushText();
+        tokens.push({ type: 'strike', value: raw.slice(cursor + 2, end) });
+        cursor = end + 2;
+        continue;
+      }
+    }
+
+    // 5. Bold: **...**
     if (ch === '*' && raw[cursor + 1] === '*') {
       const end = raw.indexOf('**', cursor + 2);
       if (end > cursor + 2) {
@@ -111,7 +136,7 @@ export function parseInlineMarkdown(raw: string): InlineToken[] {
       }
     }
 
-    // 5. Italic: *...*
+    // 6. Italic: *...*
     if (ch === '*' && raw[cursor + 1] !== '*') {
       const end = raw.indexOf('*', cursor + 1);
       if (end > cursor + 1 && raw[cursor + 1] !== ' ') {
@@ -147,6 +172,37 @@ export function parseMarkdownBlocks(raw: string): MarkdownBlock[] {
       continue;
     }
 
+    // Fenced code block: ```lang ... ```
+    const fenceMatch = FENCE_LINE_RE.exec(trimmed);
+    if (fenceMatch) {
+      const startLine = i;
+      const language = fenceMatch[1]?.trim() || undefined;
+      const codeLines: string[] = [];
+      let j = i + 1;
+      for (; j < rawLines.length; j++) {
+        const candidate = rawLines[j] ?? '';
+        if (candidate.trim().startsWith('```')) {
+          break;
+        }
+        codeLines.push(candidate);
+      }
+      blocks.push({
+        type: 'code-block',
+        code: codeLines.join('\n'),
+        language,
+        lineIndex: startLine,
+      });
+      i = j;
+      continue;
+    }
+
+    // Horizontal divider: ---, ***, ___
+    if (DIVIDER_LINE_RE.test(trimmed)) {
+      blocks.push({ type: 'divider', lineIndex: i });
+      continue;
+    }
+
+    // Headings: #, ##, ###
     const headingMatch = HEADING_LINE_RE.exec(trimmed);
     if (headingMatch) {
       const hashes = headingMatch[1] ?? '#';
@@ -156,6 +212,23 @@ export function parseMarkdownBlocks(raw: string): MarkdownBlock[] {
       continue;
     }
 
+    // Blockquote: > ...
+    const quoteMatch = BLOCKQUOTE_LINE_RE.exec(line);
+    if (quoteMatch) {
+      const text = (quoteMatch[1] ?? '').trim();
+      const last = blocks[blocks.length - 1];
+      if (last?.type === 'blockquote') {
+        last.lines.push({ text, lineIndex: i });
+      } else {
+        blocks.push({
+          type: 'blockquote',
+          lines: [{ text, lineIndex: i }],
+        });
+      }
+      continue;
+    }
+
+    // Checklist: - [ ] / - [x]
     const checkboxMatch = CHECKBOX_LINE_RE.exec(line);
     if (checkboxMatch) {
       const checked = (checkboxMatch[2] ?? '').toLowerCase() === 'x';
@@ -172,6 +245,24 @@ export function parseMarkdownBlocks(raw: string): MarkdownBlock[] {
       continue;
     }
 
+    // Ordered list: 1. ...
+    const orderedMatch = ORDERED_LINE_RE.exec(line);
+    if (orderedMatch) {
+      const number = Number.parseInt(orderedMatch[1] ?? '1', 10) || 1;
+      const text = orderedMatch[2] ?? '';
+      const last = blocks[blocks.length - 1];
+      if (last?.type === 'ordered-list') {
+        last.items.push({ number, text, lineIndex: i });
+      } else {
+        blocks.push({
+          type: 'ordered-list',
+          items: [{ number, text, lineIndex: i }],
+        });
+      }
+      continue;
+    }
+
+    // Unordered bullet list: - ... / * ...
     const bulletMatch = BULLET_LINE_RE.exec(line);
     if (bulletMatch) {
       const text = bulletMatch[1] ?? '';
@@ -231,12 +322,16 @@ export function extractNotePreviewText(markdown: string): string {
   return markdown
     .replace(/\r\n?/g, '\n')
     .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => !FENCE_LINE_RE.test(line) && !DIVIDER_LINE_RE.test(line))
     .map((line) =>
       line
-        .trim()
         .replace(/^#{1,3}\s+/, '')
+        .replace(/^>\s?/, '')
         .replace(/^[-*]\s+\[[ xX]\]\s+/, '☐ ')
+        .replace(/^\d+\.\s+/, '• ')
         .replace(/^[-*]\s+/, '• ')
+        .replace(/~~(.+?)~~/g, '$1')
         .replace(/\*\*(.+?)\*\*/g, '$1')
         .replace(/\*(.+?)\*/g, '$1')
         .replace(/`([^`]+)`/g, '$1')

@@ -95,4 +95,27 @@ describe('mini-markdown parser & helpers', () => {
     );
     expect(preview).toBe('Plan · ☐ Review PR with vitest · Link');
   });
+
+  it('parses strikethrough, ordered lists, blockquotes, dividers, and fenced code blocks', () => {
+    const inline = parseInlineMarkdown('~~old~~ **new**');
+    expect(inline).toEqual([
+      { type: 'strike', value: 'old' },
+      { type: 'text', value: ' ' },
+      { type: 'bold', value: 'new' },
+    ]);
+
+    const blocks = parseMarkdownBlocks(
+      '1. Step one\n2. Step two\n\n> Remember this\n\n---\n\n```ts\nconst x = 1;\n```',
+    );
+    expect(blocks.map((b) => b.type)).toEqual([
+      'ordered-list',
+      'blockquote',
+      'divider',
+      'code-block',
+    ]);
+    const codeBlock = blocks[3];
+    expect(codeBlock?.type === 'code-block' && codeBlock.code).toBe(
+      'const x = 1;',
+    );
+  });
 });

@@ -32,6 +32,9 @@ KEY FEATURES
 • Tab Session Manager & Pocket Side Panel
   Keep open browser tabs in a dockable right-hand rail. Drag any tab straight into a collection, click Save Session or Save & Close to declutter your window, and click Wake Up to reopen a collection into a named Chrome Tab Group. Open the Side Panel (Alt+Shift+S) from any website to search your library and switch Spaces, or press Alt+Shift+D to quick-stash the active tab instantly.
 
+• Card Notes & Standalone Markdown Note Cards
+  Attach rich Markdown notes and interactive checklists directly to any link card, or drop standalone Note Cards right into your collections. Hover any note card to unfold it cleanly downward, check off tasks live, and edit inline with a compact formatting toolbar (headings, bold/italic/strikethrough, bullet/numbered/checklist lists, quotes, code blocks, dividers, and links).
+
 • Shopping Lists & Price Tracking
   Check off bought/done items, toggle "Hide done", edit specs, quantities, and unit prices inline, watch live Remaining vs. Total subtotals, see automatic price-drop/increase badges, and copy clean Markdown lists in one click.
 

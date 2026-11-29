@@ -203,15 +203,9 @@ export function DragGhost({
         }}
         className="relative z-[2] flex min-h-[88px] w-[280px] flex-col justify-between gap-2.5 overflow-hidden rounded-card border border-border bg-card p-3.5 will-change-transform"
       >
-        {isNote && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-2 left-0 w-[2.5px] rounded-r-full bg-accent/80"
-          />
-        )}
         <div className="flex items-start gap-2.5">
           {isNote ? (
-            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-accent/35 bg-accent/10 text-accent">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-hairline bg-panel text-fg-muted">
               <StickyNote className="h-3.5 w-3.5" />
             </div>
           ) : (

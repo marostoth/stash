@@ -29,8 +29,8 @@ import type { MotionMode, SoundPack } from '@/lib/types/stash';
 
 export { setCustomSfxClips, setCustomSoundsEnabled };
 
-let globalSoundEnabled = true;
-let globalMotionMode: MotionMode = 'tactile';
+let globalSoundEnabled = false;
+let globalMotionMode: MotionMode = 'off';
 let globalSoundPack: SoundPack = 'studio-desk';
 
 const comboTracker = createComboTracker();
@@ -64,7 +64,8 @@ export function resetFoleyContextForTests(): void {
   voiceLimiter.reset();
 }
 
-function shouldPlay(enabled?: boolean): boolean {
+function shouldPlay(enabled?: boolean, mode?: MotionMode): boolean {
+  if (resolveMode(mode) === 'off') return false;
   return (enabled ?? globalSoundEnabled) && getMasterVolume() > 0;
 }
 
@@ -140,7 +141,7 @@ function schedulePeakComboShimmer(bus: ReadyAudioBus, pitch: number): void {
 }
 
 export function playDrop(enabled?: boolean, mode?: MotionMode): void {
-  if (!shouldPlay(enabled)) return;
+  if (!shouldPlay(enabled, mode)) return;
   const rawBus = getReadyAudioBus();
   if (!rawBus) return;
   const resolved = resolveMode(mode);
@@ -175,7 +176,7 @@ export function playDrop(enabled?: boolean, mode?: MotionMode): void {
 }
 
 export function playSessionFreeze(enabled?: boolean, mode?: MotionMode): void {
-  if (!shouldPlay(enabled)) return;
+  if (!shouldPlay(enabled, mode)) return;
   const rawBus = getReadyAudioBus();
   if (!rawBus) return;
   const resolved = resolveMode(mode);
@@ -199,9 +200,8 @@ export function playSessionFreeze(enabled?: boolean, mode?: MotionMode): void {
 }
 
 export function playTagPop(enabled?: boolean, mode?: MotionMode): void {
-  if (!shouldPlay(enabled)) return;
+  if (!shouldPlay(enabled, mode)) return;
   const resolved = resolveMode(mode);
-  if (resolved === 'off') return;
   const bus = getReadyAudioBus();
   if (!bus) return;
   const arcade = resolved === 'arcade';
@@ -259,7 +259,7 @@ export function playHoverRiffle(
   mode?: MotionMode,
   nowMs?: number,
 ): boolean {
-  if (!shouldPlay(enabled) || !isArcade(mode)) return false;
+  if (!shouldPlay(enabled, mode) || !isArcade(mode)) return false;
   if (!hoverRiffleGate.tryAcquire(nowMs)) return false;
 
   const bus = getReadyAudioBus();

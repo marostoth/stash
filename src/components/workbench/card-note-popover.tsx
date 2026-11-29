@@ -8,10 +8,12 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
+import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
 import { playTagPop, playUncheck } from '@/lib/audio/foley';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
+import { handleMarkdownTextareaKeyDown } from '@/lib/utils/markdown-editor';
 import {
   extractNotePreviewText,
   toggleMarkdownCheckboxLine,
@@ -275,10 +277,10 @@ export function CardNotePopover({
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={(e) => e.stopPropagation()}
-            className="fixed z-50 overflow-hidden rounded-card border border-border bg-[var(--stash-panel)] shadow-2xl"
+            className="fixed z-50 rounded-card border border-border bg-[var(--stash-panel)] shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-2 border-b border-hairline bg-canvas/55 px-3 py-2">
+            <div className="flex items-center justify-between gap-2 rounded-t-card border-b border-hairline bg-canvas/55 px-3 py-2">
               <div className="flex min-w-0 items-center gap-1.5">
                 <StickyNote className="h-3.5 w-3.5 shrink-0 text-accent" />
                 <span className="truncate font-mono text-[10px] font-medium uppercase tracking-wider text-fg-muted">
@@ -331,6 +333,15 @@ export function CardNotePopover({
                 </div>
               ) : (
                 <div className="space-y-1.5">
+                  <MiniMarkdownToolbar
+                    textareaRef={textareaRef}
+                    value={draft}
+                    onChange={(next) => {
+                      setDraft(next);
+                      resizeTextarea();
+                    }}
+                    onAfterFormat={resizeTextarea}
+                  />
                   <textarea
                     ref={textareaRef}
                     value={draft}
@@ -342,7 +353,14 @@ export function CardNotePopover({
                       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
                         e.preventDefault();
                         void persistAndClose(draftRef.current);
+                        return;
                       }
+                      handleMarkdownTextareaKeyDown(
+                        e,
+                        draftRef.current,
+                        setDraft,
+                        resizeTextarea,
+                      );
                     }}
                     placeholder="Write detailed notes, snippets, or - [ ] checklists..."
                     aria-label="Card note Markdown text"
@@ -356,7 +374,7 @@ export function CardNotePopover({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between gap-2 border-t border-hairline bg-canvas/45 px-3 py-1.5">
+            <div className="flex items-center justify-between gap-2 rounded-b-card border-t border-hairline bg-canvas/45 px-3 py-1.5">
               <div className="flex items-center gap-1.5">
                 {hasCardNote && (
                   <button

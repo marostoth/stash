@@ -65,12 +65,10 @@ export const NoteCard = memo(function NoteCard({
   dragDisabled,
   motionMode,
   fxDeskJolt = true,
-  fxHoverSheen = true,
   fxAmbientWaves = true,
   soundEffects,
   cascadeActive,
   viewMode = 'compact',
-  collectionTint,
 }: NoteCardProps) {
   const { openEditLink, dismissPreview } = useUiStore.getState();
   const isKeyboardFocused = useUiStore(
@@ -87,6 +85,7 @@ export const NoteCard = memo(function NoteCard({
   const { toggleSelect, selectRangeTo } = useSelectionStore.getState();
 
   const [vaporizing, setVaporizing] = useState(false);
+  const [inlineEditing, setInlineEditing] = useState(false);
   const outerElRef = useRef<HTMLDivElement | null>(null);
   const cardMeasureRef = useRef<HTMLDivElement | null>(null);
   const seenTagsRef = useRef<Set<string>>(new Set(link.tags));
@@ -123,7 +122,7 @@ export const NoteCard = memo(function NoteCard({
     isDragging,
     selectionMode,
     vaporizing,
-    allowSettlePulse: tactile && !isOff && !isReduced,
+    lockedOpen: inlineEditing,
   });
 
   // Keep @dnd-kit's active handleRef on the persistent outer grid slot whenever
@@ -149,7 +148,6 @@ export const NoteCard = memo(function NoteCard({
   const isCompact = density === 'compact';
   const visibleTags = link.tags.slice(0, 3);
   const hiddenTagCount = Math.max(0, link.tags.length - visibleTags.length);
-  const accentColor = collectionTint ?? 'var(--stash-accent)';
 
   const neighborJolt = useNeighborJolt(
     cardMeasureRef,
@@ -222,7 +220,19 @@ export const NoteCard = memo(function NoteCard({
     });
   };
 
-  const { animate: resolvedAnimate, transition: resolvedTransition } =
+  const handleSaveInlineEdit = async (nextTitle: string, nextBody: string) => {
+    setInlineEditing(false);
+    const trimmedTitle = nextTitle.trim();
+    const trimmedBody = nextBody.trim();
+    if (trimmedTitle !== link.title || trimmedBody !== link.note) {
+      await stashRepo.updateLink(link.id, {
+        title: trimmedTitle,
+        note: trimmedBody,
+      });
+    }
+  };
+
+  const { animate: cardAnimate, transition: cardTransition } =
     resolveLinkCardMotion({
       vaporizing,
       isHighlighted: false,
@@ -234,18 +244,6 @@ export const NoteCard = memo(function NoteCard({
       index,
       neighborJolt,
     });
-
-  const cardAnimate = hover.overlayPresent
-    ? { opacity: 0, scale: 1, x: 0, y: 0, rotate: 0 }
-    : hover.contractPulse
-      ? { opacity: 1, scale: [0.985, 1], x: 0, y: 0, rotate: 0 }
-      : resolvedAnimate;
-
-  const cardTransition = hover.overlayPresent
-    ? { duration: 0 }
-    : hover.contractPulse
-      ? { duration: 0.12, ease: [0.22, 1, 0.36, 1] as const }
-      : resolvedTransition;
 
   const displayTitle = link.title.trim() || 'Note';
   const hasBody = link.note.trim().length > 0;
@@ -305,7 +303,7 @@ export const NoteCard = memo(function NoteCard({
             />
           )}
 
-          {/* Resting Grid Card (hidden at opacity-0 while portal sits directly above it) */}
+          {/* Resting Grid Card — stays visibly painted behind the opaque portal so exit never blinks */}
           <motion.div
             initial={
               isSettling && arcade
@@ -325,7 +323,7 @@ export const NoteCard = memo(function NoteCard({
               openEditLink(link);
             }}
             className={cn(
-              'group relative z-[1] flex h-full select-none flex-col overflow-hidden rounded-card border border-hairline bg-[color-mix(in_srgb,var(--stash-card)_94%,var(--stash-accent)_4%)] transition-[background-color,border-color] hover:border-border',
+              'group relative z-[1] flex h-full select-none flex-col overflow-hidden rounded-card border border-hairline bg-card transition-[background-color,border-color] hover:border-border',
               cardPadding,
               !dragDisabled && 'cursor-grab active:cursor-grabbing',
               isSelected &&
@@ -340,23 +338,15 @@ export const NoteCard = memo(function NoteCard({
             )}
           >
             <div className="flex h-full flex-col">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-2 left-0 w-[2.5px] rounded-r-full opacity-75"
-                style={{
-                  backgroundColor: `color-mix(in srgb, ${accentColor} 65%, transparent)`,
-                }}
-              />
-
               {isStarred && <StarredCardAccents viewMode={viewMode} />}
               <StarShimmerOverlay
                 active={isStarFlashing && tactile && fxAmbientWaves}
                 arcade={arcade}
               />
 
-              <div className="flex items-center gap-1.5 pl-1">
+              <div className="flex items-center gap-1.5">
                 <StickyNote
-                  className="h-3.5 w-3.5 shrink-0 text-accent/80"
+                  className="h-3.5 w-3.5 shrink-0 text-fg-muted"
                   aria-hidden="true"
                 />
                 <span
@@ -372,7 +362,7 @@ export const NoteCard = memo(function NoteCard({
               {hasBody && (
                 <div
                   className={cn(
-                    'relative mt-1.5 flex-1 overflow-hidden pl-1',
+                    'relative mt-1.5 flex-1 overflow-hidden',
                     isMicro
                       ? 'max-h-[2.4rem]'
                       : isCompact
@@ -387,13 +377,13 @@ export const NoteCard = memo(function NoteCard({
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[color-mix(in_srgb,var(--stash-card)_94%,var(--stash-accent)_4%)] to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[var(--stash-card)] to-transparent"
                   />
                 </div>
               )}
 
               {!isMicro && visibleTags.length > 0 && (
-                <div className="mt-1.5 pl-1">
+                <div className="mt-1.5">
                   <CardTagsRow
                     visibleTags={visibleTags}
                     hiddenTagCount={hiddenTagCount}
@@ -409,10 +399,11 @@ export const NoteCard = memo(function NoteCard({
         </div>
       )}
 
-      {/* Portaled Warframe Mod Overlay stays mounted during active drag so handleRef never drops */}
+      {/* Portaled downward-expanding overlay stays mounted during active drag so handleRef never drops */}
       <NoteCardOverlay
         open={hover.isOverlayOpen}
         hiddenForDrag={hover.isDragGhostHidden}
+        editing={inlineEditing}
         anchorRect={hover.anchorRect}
         dragHandleRef={handleRef}
         dragDisabled={dragDisabled}
@@ -420,27 +411,38 @@ export const NoteCard = memo(function NoteCard({
         link={link}
         displayTitle={displayTitle}
         searchQuery={searchQuery}
-        accentColor={accentColor}
         isStarred={isStarred}
         hasBody={hasBody}
-        arcade={arcade}
-        fxHoverSheen={fxHoverSheen}
         isOff={isOff}
         isReduced={isReduced}
         motionMode={motionMode}
         soundEffects={soundEffects}
         onOverlayPointerEnter={hover.handleOverlayPointerEnter}
         onOverlayPointerLeave={hover.handleOverlayPointerLeave}
-        onDismissImmediate={hover.dismissImmediate}
-        onDismissWithSettle={hover.dismissWithSettle}
+        onDismissImmediate={() => {
+          setInlineEditing(false);
+          hover.dismissImmediate();
+        }}
+        onDismissWithSettle={() => {
+          setInlineEditing(false);
+          hover.dismissWithSettle();
+        }}
         onExitComplete={hover.handleOverlayExitComplete}
-        onEdit={(e) => {
-          e.stopPropagation();
+        onStartInlineEdit={() => setInlineEditing(true)}
+        onSaveInlineEdit={(nextTitle, nextBody) =>
+          void handleSaveInlineEdit(nextTitle, nextBody)
+        }
+        onCancelInlineEdit={() => setInlineEditing(false)}
+        onOpenFullModal={() => {
+          setInlineEditing(false);
           hover.dismissImmediate();
           openEditLink(link);
         }}
         onToggleStar={(e) => void handleToggleStar(e)}
-        onDelete={(e) => void handleQuickDelete(e)}
+        onDelete={(e) => {
+          setInlineEditing(false);
+          void handleQuickDelete(e);
+        }}
         onToggleChecklist={handleToggleChecklist}
       />
     </div>

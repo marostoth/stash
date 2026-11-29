@@ -17,14 +17,14 @@ interface UseNoteCardHoverOptions {
   isDragging: boolean;
   selectionMode: boolean;
   vaporizing: boolean;
-  allowSettlePulse: boolean;
+  /** Locks the expanded overlay open (e.g. during inline Markdown editing). */
+  lockedOpen?: boolean;
 }
 
 /**
- * Manages Warframe Mod-style hover-intent expansion (`~180ms`), zero-flicker
- * resting-card <-> portal grace timer (`~70ms`), `overlayPresent` lifecycle
- * (preventing double-text ghosting while snapping shut), seat-in contraction
- * rebound on exit complete, and mid-drag portal preservation for `@dnd-kit`.
+ * Manages hover-intent downward expansion (`~180ms`), zero-flicker resting-card
+ * <-> portal grace timer (`~70ms`), `overlayPresent` lifecycle, inline-edit lock,
+ * and mid-drag portal preservation.
  */
 export function useNoteCardHover({
   linkId,
@@ -32,24 +32,23 @@ export function useNoteCardHover({
   isDragging,
   selectionMode,
   vaporizing,
-  allowSettlePulse,
+  lockedOpen = false,
 }: UseNoteCardHoverOptions) {
   const manager = useDragDropManager();
   const [expanded, setExpanded] = useState(false);
   const [overlayPresent, setOverlayPresent] = useState(false);
   const [keepMountedForDrag, setKeepMountedForDrag] = useState(false);
   const [anchorRect, setAnchorRect] = useState<NoteAnchorRect | null>(null);
-  const [contractPulse, setContractPulse] = useState(false);
   const [otherDragActive, setOtherDragActive] = useState(false);
 
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const contractTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerInCardRef = useRef(false);
   const pointerInOverlayRef = useRef(false);
   const expandedRef = useRef(false);
   expandedRef.current = expanded;
-  const shouldSettleOnExitRef = useRef(false);
+  const lockedOpenRef = useRef(lockedOpen);
+  lockedOpenRef.current = lockedOpen;
 
   const clearTimers = useCallback(() => {
     if (hoverTimerRef.current) {
@@ -62,21 +61,10 @@ export function useNoteCardHover({
     }
   }, []);
 
-  const triggerSettlePulse = useCallback(() => {
-    if (!allowSettlePulse) return;
-    setContractPulse(true);
-    if (contractTimerRef.current) clearTimeout(contractTimerRef.current);
-    contractTimerRef.current = setTimeout(() => {
-      setContractPulse(false);
-      contractTimerRef.current = null;
-    }, 130);
-  }, [allowSettlePulse]);
-
   const dismissImmediate = useCallback(() => {
     clearTimers();
     pointerInCardRef.current = false;
     pointerInOverlayRef.current = false;
-    shouldSettleOnExitRef.current = false;
     setKeepMountedForDrag(false);
     if (expandedRef.current) {
       setExpanded(false);
@@ -89,33 +77,43 @@ export function useNoteCardHover({
     pointerInCardRef.current = false;
     pointerInOverlayRef.current = false;
     if (expandedRef.current) {
-      shouldSettleOnExitRef.current = true;
       setExpanded(false);
     }
   }, [clearTimers]);
 
   const scheduleClose = useCallback(() => {
+    if (lockedOpenRef.current) return;
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     closeTimerRef.current = setTimeout(() => {
       closeTimerRef.current = null;
       if (
+        !lockedOpenRef.current &&
         !pointerInCardRef.current &&
         !pointerInOverlayRef.current &&
         expandedRef.current
       ) {
-        shouldSettleOnExitRef.current = true;
         setExpanded(false);
       }
     }, CLOSE_GRACE_MS);
   }, []);
 
+  // When inline editing finishes and the pointer is outside, close cleanly
+  useEffect(() => {
+    if (
+      !lockedOpen &&
+      expandedRef.current &&
+      !pointerInCardRef.current &&
+      !pointerInOverlayRef.current &&
+      !isDragging &&
+      !keepMountedForDrag
+    ) {
+      scheduleClose();
+    }
+  }, [isDragging, keepMountedForDrag, lockedOpen, scheduleClose]);
+
   const handleOverlayExitComplete = useCallback(() => {
     setOverlayPresent(false);
-    if (shouldSettleOnExitRef.current) {
-      shouldSettleOnExitRef.current = false;
-      triggerSettlePulse();
-    }
-  }, [triggerSettlePulse]);
+  }, []);
 
   // Keep this card's overlay mounted (hidden) when dragging IT so @dnd-kit's
   // active handleRef isn't torn down mid-gesture; dismiss cleanly for other drags.
@@ -140,7 +138,6 @@ export function useNoteCardHover({
       setOtherDragActive(false);
       setKeepMountedForDrag(false);
       if (expandedRef.current) {
-        shouldSettleOnExitRef.current = false;
         setExpanded(false);
         setOverlayPresent(false);
       }
@@ -156,7 +153,6 @@ export function useNoteCardHover({
   useEffect(() => {
     return () => {
       clearTimers();
-      if (contractTimerRef.current) clearTimeout(contractTimerRef.current);
     };
   }, [clearTimers]);
 
@@ -183,7 +179,6 @@ export function useNoteCardHover({
         width: Math.round(rect.width),
         height: Math.round(rect.height),
       });
-      shouldSettleOnExitRef.current = false;
       setOverlayPresent(true);
       setExpanded(true);
     }, HOVER_EXPAND_DELAY_MS);
@@ -231,7 +226,6 @@ export function useNoteCardHover({
     isDragGhostHidden,
     overlayPresent: overlayPresent || isOverlayOpen,
     anchorRect,
-    contractPulse,
     dismissImmediate,
     dismissWithSettle,
     handleOverlayExitComplete,

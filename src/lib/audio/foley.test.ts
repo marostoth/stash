@@ -10,11 +10,12 @@ import {
   playTagPop,
   playUncheck,
   resetFoleyContextForTests,
+  setFoleyMotionMode,
   setSoundEffectsEnabled,
   setSoundPack,
   setSoundVolume,
 } from '@/lib/audio/foley';
-import type { SoundPack } from '@/lib/types/stash';
+import { DEFAULT_SETTINGS, type SoundPack } from '@/lib/types/stash';
 
 const globalWithAudio = globalThis as {
   AudioContext?: unknown;
@@ -258,6 +259,33 @@ describe('Web Audio layered mechanical foley', () => {
     setSoundEffectsEnabled(true);
     setSoundVolume(0);
     playDrop(true, 'arcade');
+
+    expect(ctorSpy).not.toHaveBeenCalled();
+    expect(oscStartMock).not.toHaveBeenCalled();
+    expect(noiseStartMock).not.toHaveBeenCalled();
+  });
+
+  it('defaults to silent Off preset and hard-mutes all foley whenever motionMode is off', () => {
+    expect(DEFAULT_SETTINGS.motionMode).toBe('off');
+    expect(DEFAULT_SETTINGS.soundEffects).toBe(false);
+
+    const { MockAudioContext, ctorSpy, oscStartMock, noiseStartMock } =
+      createMockAudioContextClass();
+    globalWithAudio.AudioContext = MockAudioContext;
+
+    setFoleyMotionMode('off');
+    setSoundEffectsEnabled(true);
+    setSoundVolume(90);
+
+    playPickup(true);
+    playDrop(true, 'off');
+    playDrop(true);
+    playSessionFreeze(true, 'off');
+    playTagPop(true, 'off');
+    playUncheck(true);
+    expect(playHoverRiffle(true, 'off', 1000)).toBe(false);
+    playDelete(true);
+    playError(true);
 
     expect(ctorSpy).not.toHaveBeenCalled();
     expect(oscStartMock).not.toHaveBeenCalled();

@@ -37,6 +37,15 @@ function renderInlineTokens(
             {token.value}
           </em>
         );
+      case 'strike':
+        return (
+          <del
+            key={key}
+            className="text-fg-muted line-through decoration-fg-muted/70"
+          >
+            {token.value}
+          </del>
+        );
       case 'code':
         return (
           <code
@@ -73,8 +82,9 @@ function renderInlineTokens(
 
 /**
  * Pure-React lightweight Markdown renderer (zero `dangerouslySetInnerHTML`).
- * Supports headings (#..###), paragraphs, bullet lists, interactive checklists,
- * bold, italic, inline code, and sanitized `http(s)://` links.
+ * Supports headings (H1–H3), paragraphs, bullet & numbered lists, interactive
+ * checklists, blockquotes, horizontal dividers, fenced code blocks, bold,
+ * italic, strikethrough, inline code, and sanitized `http(s)://` links.
  */
 export function MiniMarkdown({
   content,
@@ -92,7 +102,7 @@ export function MiniMarkdown({
       className={cn(
         'text-fg/90 break-words',
         compact
-          ? 'space-y-1 text-[11px] leading-snug'
+          ? 'space-y-1.5 text-[11.5px] leading-snug'
           : 'space-y-2 text-xs leading-relaxed',
         className,
       )}
@@ -102,18 +112,57 @@ export function MiniMarkdown({
           const headingClass =
             block.level === 1
               ? compact
-                ? 'text-xs font-semibold text-fg'
-                : 'text-[13px] font-semibold tracking-tight text-fg'
+                ? 'text-[14px] font-bold tracking-tight text-fg'
+                : 'text-[15px] font-bold tracking-tight text-fg'
               : block.level === 2
                 ? compact
-                  ? 'text-[11px] font-semibold text-fg'
-                  : 'text-xs font-semibold text-fg'
-                : 'font-mono text-[11px] font-semibold uppercase tracking-wide text-fg-muted';
+                  ? 'text-[12.5px] font-semibold text-fg'
+                  : 'text-[13.5px] font-semibold text-fg'
+                : 'font-mono text-[10.5px] font-semibold uppercase tracking-wider text-fg-muted';
 
           return (
             <div key={`h-${block.lineIndex}`} className={headingClass}>
               {renderInlineTokens(parseInlineMarkdown(block.text), interactive)}
             </div>
+          );
+        }
+
+        if (block.type === 'divider') {
+          return (
+            <hr
+              key={`hr-${block.lineIndex}`}
+              className="my-1 border-hairline"
+            />
+          );
+        }
+
+        if (block.type === 'code-block') {
+          return (
+            <pre
+              key={`cb-${block.lineIndex}`}
+              className="overflow-x-auto rounded-control border border-hairline bg-canvas/85 px-2.5 py-1.5 font-mono text-[10.5px] leading-relaxed text-fg"
+            >
+              <code>{block.code}</code>
+            </pre>
+          );
+        }
+
+        if (block.type === 'blockquote') {
+          return (
+            <blockquote
+              key={`bq-${block.lines[0]?.lineIndex ?? 0}`}
+              className="border-l-2 border-border pl-2.5 italic text-fg-muted"
+            >
+              {block.lines.map((line, lineIdx) => (
+                <Fragment key={`bql-${line.lineIndex}`}>
+                  {lineIdx > 0 && <br />}
+                  {renderInlineTokens(
+                    parseInlineMarkdown(line.text),
+                    interactive,
+                  )}
+                </Fragment>
+              ))}
+            </blockquote>
           );
         }
 
@@ -179,6 +228,28 @@ export function MiniMarkdown({
                 );
               })}
             </ul>
+          );
+        }
+
+        if (block.type === 'ordered-list') {
+          return (
+            <ol
+              key={`ol-${block.items[0]?.lineIndex ?? 0}`}
+              start={block.items[0]?.number ?? 1}
+              className={cn(
+                'list-decimal pl-4 marker:font-mono marker:text-[10px] marker:text-fg-muted/80',
+                compact ? 'space-y-0.5' : 'space-y-1',
+              )}
+            >
+              {block.items.map((item) => (
+                <li key={`oli-${item.lineIndex}`}>
+                  {renderInlineTokens(
+                    parseInlineMarkdown(item.text),
+                    interactive,
+                  )}
+                </li>
+              ))}
+            </ol>
           );
         }
 

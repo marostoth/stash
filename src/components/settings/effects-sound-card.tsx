@@ -161,12 +161,14 @@ export function EffectsSoundCard({
     }
   };
 
-  const disabledAudio = !settings.soundEffects || volumeDraft === 0;
+  const isMotionOff = settings.motionMode === 'off';
+  const disabledAudio =
+    isMotionOff || !settings.soundEffects || volumeDraft === 0;
 
   return (
     <SettingsSectionCard
       icon={
-        settings.soundEffects && volumeDraft > 0 ? (
+        !isMotionOff && settings.soundEffects && volumeDraft > 0 ? (
           <Volume2 className="h-4 w-4" />
         ) : (
           <VolumeX className="h-4 w-4" />
@@ -174,10 +176,15 @@ export function EffectsSoundCard({
       }
       title="Mechanical Foley & Sound Packs"
       badge={{
-        label: settings.soundEffects
-          ? `${modeLabel} · ${volumeDraft}%`
-          : 'Muted',
-        tone: settings.soundEffects && volumeDraft > 0 ? 'accent' : 'neutral',
+        label: isMotionOff
+          ? 'Unavailable (FX Off)'
+          : settings.soundEffects
+            ? `${modeLabel} · ${volumeDraft}%`
+            : 'Muted',
+        tone:
+          !isMotionOff && settings.soundEffects && volumeDraft > 0
+            ? 'accent'
+            : 'neutral',
       }}
     >
       <div className="space-y-5">
