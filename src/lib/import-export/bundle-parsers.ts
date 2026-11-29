@@ -11,6 +11,8 @@ import {
   type LinkItem,
   type ProductMeta,
   type ProductMetaSource,
+  type SoundEventId,
+  type SoundEventVolumes,
   type Space,
   type StashSettings,
   TAB_GROUP_COLORS,
@@ -19,6 +21,33 @@ import {
 import { normalizeTags, sanitizeFaviconUrl } from '@/lib/utils/url';
 
 const VALID_COLORS = new Set<string>(TAB_GROUP_COLORS);
+const VALID_SOUND_EVENT_IDS = new Set<SoundEventId>([
+  'pickup',
+  'drop',
+  'hoverRiffle',
+  'tagPop',
+  'uncheck',
+  'sessionFreeze',
+  'delete',
+  'error',
+]);
+
+function parseSoundEventVolumes(raw: unknown): SoundEventVolumes | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const obj = raw as Record<string, unknown>;
+  const cleaned: SoundEventVolumes = {};
+  let hasEntries = false;
+  for (const [key, val] of Object.entries(obj)) {
+    if (!VALID_SOUND_EVENT_IDS.has(key as SoundEventId)) continue;
+    if (typeof val !== 'number' || !Number.isFinite(val)) continue;
+    const clamped = Math.max(0, Math.min(100, Math.round(val)));
+    if (clamped < 100) {
+      cleaned[key as SoundEventId] = clamped;
+      hasEntries = true;
+    }
+  }
+  return hasEntries ? cleaned : undefined;
+}
 
 function parseDensity(raw: unknown): CardDensity | undefined {
   if (raw === 'micro' || raw === 'compact' || raw === 'comfortable') {
@@ -403,6 +432,9 @@ export function parseSettings(raw: unknown): StashSettings {
       obj.soundPack === 'glass-ceramic'
         ? obj.soundPack
         : DEFAULT_SETTINGS.soundPack,
+    ...(parseSoundEventVolumes(obj.soundEventVolumes)
+      ? { soundEventVolumes: parseSoundEventVolumes(obj.soundEventVolumes) }
+      : {}),
     customSoundsEnabled:
       typeof obj.customSoundsEnabled === 'boolean'
         ? obj.customSoundsEnabled

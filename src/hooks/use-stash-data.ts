@@ -5,6 +5,7 @@ import {
   setCustomSoundsEnabled,
   setFoleyMotionMode,
   setSoundEffectsEnabled,
+  setSoundEventVolumes,
   setSoundPack,
   setSoundVolume,
 } from '@/lib/audio/foley';
@@ -167,6 +168,7 @@ export function useStashData(): StashDataState {
     setSoundEffectsEnabled(settings.soundEffects);
     setSoundVolume(settings.soundVolume);
     setSoundPack(settings.soundPack ?? 'studio-desk');
+    setSoundEventVolumes(settings.soundEventVolumes);
     setCustomSoundsEnabled(settings.customSoundsEnabled !== false);
     setFoleyMotionMode(settings.motionMode);
     if (typeof document !== 'undefined') {
@@ -176,6 +178,7 @@ export function useStashData(): StashDataState {
     settings.soundEffects,
     settings.soundVolume,
     settings.soundPack,
+    settings.soundEventVolumes,
     settings.customSoundsEnabled,
     settings.motionMode,
   ]);

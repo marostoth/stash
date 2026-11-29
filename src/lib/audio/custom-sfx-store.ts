@@ -1,14 +1,7 @@
 import { storage } from '#imports';
+import type { SoundEventId } from '@/lib/types/stash';
 
-export type SoundEventId =
-  | 'pickup'
-  | 'drop'
-  | 'hoverRiffle'
-  | 'tagPop'
-  | 'uncheck'
-  | 'sessionFreeze'
-  | 'delete'
-  | 'error';
+export type { SoundEventId };
 
 export type SoundEventCategory = 'drag' | 'progress' | 'alerts';
 export type SoundModeScope = 'all' | 'arcade-boost' | 'arcade-only';

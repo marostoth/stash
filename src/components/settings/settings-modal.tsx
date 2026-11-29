@@ -199,7 +199,7 @@ export function SettingsModal({
         if (!nextOpen) closeSettings();
       }}
     >
-      <DialogContent className="flex h-[min(88vh,820px)] w-[min(94vw,1120px)] flex-col overflow-hidden p-0 md:flex-row">
+      <DialogContent className="flex h-[min(92vh,920px)] w-[min(94vw,1120px)] flex-col overflow-hidden p-0 md:flex-row">
         {/* Left Navigation Rail (collapses to horizontal strip on < md) */}
         <aside className="flex shrink-0 flex-col border-b border-border bg-canvas/60 md:w-[232px] md:border-b-0 md:border-r">
           <div className="flex h-[68px] shrink-0 items-center border-b border-border/80 px-5 pr-12 md:pr-5">

@@ -12,9 +12,11 @@ import {
   resetFoleyContextForTests,
   setFoleyMotionMode,
   setSoundEffectsEnabled,
+  setSoundEventVolumes,
   setSoundPack,
   setSoundVolume,
 } from '@/lib/audio/foley';
+import { parseSettings } from '@/lib/import-export/bundle-parsers';
 import { DEFAULT_SETTINGS, type SoundPack } from '@/lib/types/stash';
 
 const globalWithAudio = globalThis as {
@@ -290,6 +292,42 @@ describe('Web Audio layered mechanical foley', () => {
     expect(ctorSpy).not.toHaveBeenCalled();
     expect(oscStartMock).not.toHaveBeenCalled();
     expect(noiseStartMock).not.toHaveBeenCalled();
+  });
+
+  it('applies per-event volume overrides, mutes 0% slots individually, and round-trips through parseSettings', () => {
+    const { MockAudioContext, oscStartMock, noiseStartMock, gainSetValues } =
+      createMockAudioContextClass();
+    globalWithAudio.AudioContext = MockAudioContext;
+
+    setSoundVolume(100);
+    setSoundEventVolumes({ hoverRiffle: 0, pickup: 50 });
+
+    // Muted slot (0%) does not schedule any nodes
+    expect(playHoverRiffle(true, 'arcade', 1000)).toBe(false);
+    expect(noiseStartMock).not.toHaveBeenCalled();
+
+    // Non-muted slot at 50% scales through perceptual squared curve (0.25 gain)
+    playPickup(true);
+    expect(gainSetValues).toContain(0.25);
+    expect(
+      oscStartMock.mock.calls.length + noiseStartMock.mock.calls.length,
+    ).toBeGreaterThan(0);
+
+    // Backup parser clamps and strips default 100% entries
+    const parsed = parseSettings({
+      ...DEFAULT_SETTINGS,
+      soundEventVolumes: {
+        hoverRiffle: 0,
+        drop: 60,
+        pickup: 100,
+        delete: 140,
+        invalidKey: 50,
+      },
+    });
+    expect(parsed.soundEventVolumes).toEqual({
+      hoverRiffle: 0,
+      drop: 60,
+    });
   });
 
   it('routes through 35Hz highpass -> soft-limiter -> squared masterGain -> destination', () => {

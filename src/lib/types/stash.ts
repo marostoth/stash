@@ -157,6 +157,16 @@ export type SoundPack =
   | 'mechanical-thock'
   | 'retro-synth'
   | 'glass-ceramic';
+export type SoundEventId =
+  | 'pickup'
+  | 'drop'
+  | 'hoverRiffle'
+  | 'tagPop'
+  | 'uncheck'
+  | 'sessionFreeze'
+  | 'delete'
+  | 'error';
+export type SoundEventVolumes = Partial<Record<SoundEventId, number>>;
 export type CardDensity = 'micro' | 'compact' | 'comfortable';
 export type BoardWidthMode = 'standard' | 'wide';
 export type CardRadiusPreset = 'sharp' | 'standard' | 'rounded';
@@ -200,6 +210,8 @@ export interface StashSettings {
   soundEffects: boolean;
   soundVolume: number;
   soundPack: SoundPack;
+  /** Optional per-event volume overrides (0-100; omitted events default to 100%). */
+  soundEventVolumes?: SoundEventVolumes;
   customSoundsEnabled: boolean;
   hoverPreviews: boolean;
   visualPreviewsEnabled: boolean;

@@ -4,13 +4,8 @@ import {
   SettingsSectionCard,
   SettingsToggleRow,
 } from '@/components/settings/settings-section-card';
-import { Button } from '@/components/ui/button';
-import {
-  SOUND_EVENT_GROUPS,
-  SOUND_EVENT_META,
-  type SoundEventId,
-  type SoundModeScope,
-} from '@/lib/audio/custom-sfx-store';
+import { SoundMixerGrid } from '@/components/settings/sound-mixer-grid';
+import type { SoundEventId } from '@/lib/audio/custom-sfx-store';
 import {
   playDelete,
   playDrop,
@@ -80,22 +75,6 @@ const SOUND_PACK_OPTIONS: ReadonlyArray<{
 ];
 
 const VOLUME_DEBOUNCE_MS = 150;
-
-function ModeScopeTag({ scope }: { scope: SoundModeScope }) {
-  if (scope === 'all') return null;
-  return (
-    <span
-      className={cn(
-        'rounded-pill border px-1.5 py-0.25 font-mono text-[9px]',
-        scope === 'arcade-only'
-          ? 'border-accent/45 bg-accent/10 text-accent'
-          : 'border-hairline bg-panel text-fg-muted',
-      )}
-    >
-      {scope === 'arcade-only' ? 'Arcade only' : 'Arcade+'}
-    </span>
-  );
-}
 
 export function EffectsSoundCard({
   settings,
@@ -297,53 +276,13 @@ export function EffectsSoundCard({
           />
         </label>
 
-        {/* Grouped Foley Soundboard (All 8 Sounds) */}
-        <div className="space-y-3 border-t border-hairline pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-fg-muted">
-              Audition Active Pack (8 Sounds)
-            </div>
-            <div className="flex items-center gap-2 font-mono text-[10px] text-fg-muted">
-              <span>Previewing in {modeLabel}</span>
-              <span>·</span>
-              <span>Arcade+ = boosted in Arcade</span>
-            </div>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-3">
-            {SOUND_EVENT_GROUPS.map((group) => {
-              const items = SOUND_EVENT_META.filter(
-                (item) => item.category === group.id,
-              );
-              return (
-                <div
-                  key={group.id}
-                  className="space-y-2 rounded-control border border-hairline bg-panel/45 p-2.5"
-                >
-                  <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-fg-muted">
-                    {group.title}
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    {items.map((slot) => (
-                      <Button
-                        key={slot.id}
-                        variant="secondary"
-                        size="sm"
-                        disabled={disabledAudio}
-                        onClick={() => auditionSound(slot.id)}
-                        title={slot.hint}
-                        className="h-7 w-full justify-between px-2.5 text-[11px]"
-                      >
-                        <span className="truncate">{slot.label}</span>
-                        <ModeScopeTag scope={slot.modeScope} />
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        {/* Grouped Foley Soundboard & Inline Per-Sound Volume Mixer (All 8 Sounds) */}
+        <SoundMixerGrid
+          modeLabel={modeLabel}
+          disabledAudio={disabledAudio}
+          eventVolumes={settings.soundEventVolumes}
+          onAudition={auditionSound}
+        />
       </div>
     </SettingsSectionCard>
   );

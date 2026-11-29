@@ -12,6 +12,7 @@ import {
   createVoiceLimiter,
   getTailScale,
   VOICE_POOL_POLICIES,
+  volumePercentToGain,
 } from '@/lib/audio/audio-math';
 import {
   createComboTracker,
@@ -25,13 +26,19 @@ import {
   tryPlayCustomSfx,
 } from '@/lib/audio/custom-sfx-player';
 import { SOUND_PACK_RECIPES } from '@/lib/audio/sound-packs';
-import type { MotionMode, SoundPack } from '@/lib/types/stash';
+import type {
+  MotionMode,
+  SoundEventId,
+  SoundEventVolumes,
+  SoundPack,
+} from '@/lib/types/stash';
 
 export { setCustomSfxClips, setCustomSoundsEnabled };
 
 let globalSoundEnabled = false;
 let globalMotionMode: MotionMode = 'off';
 let globalSoundPack: SoundPack = 'studio-desk';
+let globalEventVolumes: SoundEventVolumes = {};
 
 const comboTracker = createComboTracker();
 const hoverRiffleGate = createCooldownGate(HOVER_RIFFLE_COOLDOWN_MS);
@@ -43,6 +50,10 @@ export function setSoundEffectsEnabled(enabled: boolean): void {
 
 export function setSoundVolume(percent: number): void {
   setMasterVolumePercent(percent);
+}
+
+export function setSoundEventVolumes(volumes?: SoundEventVolumes): void {
+  globalEventVolumes = volumes ? { ...volumes } : {};
 }
 
 export function setFoleyMotionMode(mode: MotionMode): void {
@@ -59,14 +70,31 @@ export function resetFoleyContextForTests(): void {
   globalSoundEnabled = true;
   globalMotionMode = 'tactile';
   globalSoundPack = 'studio-desk';
+  globalEventVolumes = {};
   comboTracker.reset();
   hoverRiffleGate.reset();
   voiceLimiter.reset();
 }
 
-function shouldPlay(enabled?: boolean, mode?: MotionMode): boolean {
+function getEventGain(eventId: SoundEventId): number {
+  const raw = globalEventVolumes[eventId];
+  if (raw === undefined) return 1;
+  return volumePercentToGain(raw);
+}
+
+function shouldPlay(
+  eventId: SoundEventId,
+  enabled?: boolean,
+  mode?: MotionMode,
+): boolean {
   if (resolveMode(mode) === 'off') return false;
+  if (getEventGain(eventId) <= 0) return false;
   return (enabled ?? globalSoundEnabled) && getMasterVolume() > 0;
+}
+
+function withEventGain(bus: ReadyAudioBus, eventGain: number): ReadyAudioBus {
+  if (eventGain >= 0.999) return bus;
+  return createChokableVoiceBus(bus, eventGain, 0.7).bus;
 }
 
 function resolveMode(mode?: MotionMode): MotionMode {
@@ -97,9 +125,10 @@ function acquireChokedBus(
 }
 
 export function playPickup(enabled?: boolean): void {
-  if (!shouldPlay(enabled)) return;
-  const bus = getReadyAudioBus();
-  if (!bus) return;
+  if (!shouldPlay('pickup', enabled)) return;
+  const rawBus = getReadyAudioBus();
+  if (!rawBus) return;
+  const bus = withEventGain(rawBus, getEventGain('pickup'));
   if (tryPlayCustomSfx(bus, 'pickup', { gain: 0.9 })) return;
   const mode = resolveMode();
   try {
@@ -141,14 +170,18 @@ function schedulePeakComboShimmer(bus: ReadyAudioBus, pitch: number): void {
 }
 
 export function playDrop(enabled?: boolean, mode?: MotionMode): void {
-  if (!shouldPlay(enabled, mode)) return;
+  if (!shouldPlay('drop', enabled, mode)) return;
   const rawBus = getReadyAudioBus();
   if (!rawBus) return;
   const resolved = resolveMode(mode);
   const arcade = resolved === 'arcade';
   const combo = arcade ? comboTracker.next() : null;
   const pitch = combo ? combo.multiplier : 1;
-  const bus = acquireChokedBus(rawBus, 'drop', DROP_SLAM_GAIN_TRIM);
+  const bus = acquireChokedBus(
+    rawBus,
+    'drop',
+    DROP_SLAM_GAIN_TRIM * getEventGain('drop'),
+  );
   if (
     tryPlayCustomSfx(bus, 'drop', {
       pitchMultiplier: arcade ? 0.95 + (pitch - 1) * 0.25 : 1,
@@ -176,13 +209,17 @@ export function playDrop(enabled?: boolean, mode?: MotionMode): void {
 }
 
 export function playSessionFreeze(enabled?: boolean, mode?: MotionMode): void {
-  if (!shouldPlay(enabled, mode)) return;
+  if (!shouldPlay('sessionFreeze', enabled, mode)) return;
   const rawBus = getReadyAudioBus();
   if (!rawBus) return;
   const resolved = resolveMode(mode);
   const arcade = resolved === 'arcade';
   const pitch = arcade ? comboTracker.next().multiplier : 1;
-  const bus = acquireChokedBus(rawBus, 'sessionFreeze');
+  const bus = acquireChokedBus(
+    rawBus,
+    'sessionFreeze',
+    getEventGain('sessionFreeze'),
+  );
   if (tryPlayCustomSfx(bus, 'sessionFreeze', { gain: 1.0 })) return;
   try {
     getActiveRecipe().sessionFreeze({
@@ -200,10 +237,11 @@ export function playSessionFreeze(enabled?: boolean, mode?: MotionMode): void {
 }
 
 export function playTagPop(enabled?: boolean, mode?: MotionMode): void {
-  if (!shouldPlay(enabled, mode)) return;
+  if (!shouldPlay('tagPop', enabled, mode)) return;
   const resolved = resolveMode(mode);
-  const bus = getReadyAudioBus();
-  if (!bus) return;
+  const rawBus = getReadyAudioBus();
+  if (!rawBus) return;
+  const bus = withEventGain(rawBus, getEventGain('tagPop'));
   const arcade = resolved === 'arcade';
   const combo = comboTracker.next();
   const pitch = combo.multiplier;
@@ -234,9 +272,10 @@ export function playTagPop(enabled?: boolean, mode?: MotionMode): void {
 }
 
 export function playUncheck(enabled?: boolean): void {
-  if (!shouldPlay(enabled)) return;
-  const bus = getReadyAudioBus();
-  if (!bus) return;
+  if (!shouldPlay('uncheck', enabled)) return;
+  const rawBus = getReadyAudioBus();
+  if (!rawBus) return;
+  const bus = withEventGain(rawBus, getEventGain('uncheck'));
   if (tryPlayCustomSfx(bus, 'uncheck', { gain: 0.85 })) return;
   const mode = resolveMode();
   try {
@@ -259,11 +298,14 @@ export function playHoverRiffle(
   mode?: MotionMode,
   nowMs?: number,
 ): boolean {
-  if (!shouldPlay(enabled, mode) || !isArcade(mode)) return false;
+  if (!shouldPlay('hoverRiffle', enabled, mode) || !isArcade(mode)) {
+    return false;
+  }
   if (!hoverRiffleGate.tryAcquire(nowMs)) return false;
 
-  const bus = getReadyAudioBus();
-  if (!bus) return false;
+  const rawBus = getReadyAudioBus();
+  if (!rawBus) return false;
+  const bus = withEventGain(rawBus, getEventGain('hoverRiffle'));
   if (
     tryPlayCustomSfx(bus, 'hoverRiffle', { gain: 0.78, jitterAmount: 0.05 })
   ) {
@@ -286,10 +328,10 @@ export function playHoverRiffle(
 }
 
 export function playDelete(enabled?: boolean): void {
-  if (!shouldPlay(enabled)) return;
+  if (!shouldPlay('delete', enabled)) return;
   const rawBus = getReadyAudioBus();
   if (!rawBus) return;
-  const bus = acquireChokedBus(rawBus, 'delete');
+  const bus = acquireChokedBus(rawBus, 'delete', getEventGain('delete'));
   if (tryPlayCustomSfx(bus, 'delete', { gain: 0.95 })) return;
   const mode = resolveMode();
   try {
@@ -308,9 +350,10 @@ export function playDelete(enabled?: boolean): void {
 }
 
 export function playError(enabled?: boolean): void {
-  if (!shouldPlay(enabled)) return;
-  const bus = getReadyAudioBus();
-  if (!bus) return;
+  if (!shouldPlay('error', enabled)) return;
+  const rawBus = getReadyAudioBus();
+  if (!rawBus) return;
+  const bus = withEventGain(rawBus, getEventGain('error'));
   if (tryPlayCustomSfx(bus, 'error', { gain: 0.95 })) return;
   const mode = resolveMode();
   try {

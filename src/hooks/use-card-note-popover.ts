@@ -1,0 +1,347 @@
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { playTagPop, playUncheck } from '@/lib/audio/foley';
+import { stashRepo } from '@/lib/storage/repo';
+import type { LinkItem, MotionMode } from '@/lib/types/stash';
+import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
+
+export const CARD_NOTE_POPOVER_WIDTH_PX = 320;
+const HOVER_REVEAL_DELAY_MS = 270;
+const HOVER_OPEN_DELAY_MS = 110;
+const HOVER_CLOSE_GRACE_MS = 140;
+const POPOVER_ESTIMATED_HEIGHT_PX = 256;
+const VIEWPORT_MARGIN_PX = 12;
+
+export interface PopoverCoords {
+  top: number;
+  left: number;
+  placement: 'below' | 'above';
+}
+
+interface UseCardNotePopoverOptions {
+  link: LinkItem;
+  cardHovered: boolean;
+  soundEffects: boolean;
+  motionMode: MotionMode;
+  onPopoverOpenChange?: (open: boolean) => void;
+}
+
+/**
+ * Manages the hover-to-preview, click-to-pin/edit, viewport positioning,
+ * click-away auto-save, and checklist persistence lifecycle for CardNotePopover.
+ */
+export function useCardNotePopover({
+  link,
+  cardHovered,
+  soundEffects,
+  motionMode,
+  onPopoverOpenChange,
+}: UseCardNotePopoverOptions) {
+  const cardNoteText = link.cardNote ?? '';
+  const hasCardNote = cardNoteText.trim().length > 0;
+  const [hoverRevealed, setHoverRevealed] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [pinnedOpen, setPinnedOpen] = useState(false);
+  const [tab, setTab] = useState<'edit' | 'preview'>('edit');
+  const [draft, setDraft] = useState(cardNoteText);
+  const [coords, setCoords] = useState<PopoverCoords | null>(null);
+
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const popoverRef = useRef<HTMLDivElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const hoverOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pointerInTriggerRef = useRef(false);
+  const pointerInPopoverRef = useRef(false);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const pinnedOpenRef = useRef(pinnedOpen);
+  pinnedOpenRef.current = pinnedOpen;
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
+
+  const clearHoverTimers = useCallback(() => {
+    if (hoverOpenTimerRef.current) {
+      clearTimeout(hoverOpenTimerRef.current);
+      hoverOpenTimerRef.current = null;
+    }
+    if (hoverCloseTimerRef.current) {
+      clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearHoverTimers, [clearHoverTimers]);
+
+  // Delay-reveal empty note icon only after hovering the card for ~270ms
+  useEffect(() => {
+    if (hasCardNote || open) {
+      setHoverRevealed(true);
+      return;
+    }
+    if (!cardHovered) {
+      setHoverRevealed(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      setHoverRevealed(true);
+    }, HOVER_REVEAL_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [cardHovered, hasCardNote, open]);
+
+  // Keep draft synced when popover is closed
+  useEffect(() => {
+    if (!open) {
+      setDraft(cardNoteText);
+    }
+  }, [cardNoteText, open]);
+
+  const computeCoords = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    const rawLeft = rect.right - CARD_NOTE_POPOVER_WIDTH_PX;
+    const left = Math.round(
+      Math.max(
+        VIEWPORT_MARGIN_PX,
+        Math.min(rawLeft, vw - CARD_NOTE_POPOVER_WIDTH_PX - VIEWPORT_MARGIN_PX),
+      ),
+    );
+    const openAbove =
+      vh - rect.bottom < POPOVER_ESTIMATED_HEIGHT_PX + VIEWPORT_MARGIN_PX &&
+      rect.top > POPOVER_ESTIMATED_HEIGHT_PX;
+    const top = Math.round(
+      openAbove
+        ? Math.max(
+            VIEWPORT_MARGIN_PX,
+            rect.top - POPOVER_ESTIMATED_HEIGHT_PX - 6,
+          )
+        : Math.min(rect.bottom + 6, vh - POPOVER_ESTIMATED_HEIGHT_PX),
+    );
+
+    setCoords({ top, left, placement: openAbove ? 'above' : 'below' });
+  }, []);
+
+  const persistAndClose = useCallback(
+    async (valueToSave: string) => {
+      clearHoverTimers();
+      pointerInTriggerRef.current = false;
+      pointerInPopoverRef.current = false;
+      setPinnedOpen(false);
+      setOpen(false);
+      onPopoverOpenChange?.(false);
+      const trimmed = valueToSave.trim();
+      if (trimmed !== cardNoteText.trim()) {
+        await stashRepo.updateLink(link.id, { cardNote: trimmed });
+      }
+    },
+    [cardNoteText, clearHoverTimers, link.id, onPopoverOpenChange],
+  );
+
+  const scheduleHoverClose = useCallback(() => {
+    if (hoverCloseTimerRef.current) clearTimeout(hoverCloseTimerRef.current);
+    hoverCloseTimerRef.current = setTimeout(() => {
+      hoverCloseTimerRef.current = null;
+      if (
+        !pointerInTriggerRef.current &&
+        !pointerInPopoverRef.current &&
+        !pinnedOpenRef.current &&
+        tabRef.current === 'preview' &&
+        openRef.current
+      ) {
+        setOpen(false);
+        onPopoverOpenChange?.(false);
+      }
+    }, HOVER_CLOSE_GRACE_MS);
+  }, [onPopoverOpenChange]);
+
+  const handleTriggerPointerEnter = () => {
+    pointerInTriggerRef.current = true;
+    if (hoverCloseTimerRef.current) {
+      clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+    if (!hasCardNote || openRef.current) return;
+    if (hoverOpenTimerRef.current) clearTimeout(hoverOpenTimerRef.current);
+    hoverOpenTimerRef.current = setTimeout(() => {
+      hoverOpenTimerRef.current = null;
+      if (!pointerInTriggerRef.current || openRef.current) return;
+      computeCoords();
+      setDraft(cardNoteText);
+      setTab('preview');
+      setPinnedOpen(false);
+      setOpen(true);
+      onPopoverOpenChange?.(true);
+    }, HOVER_OPEN_DELAY_MS);
+  };
+
+  const handleTriggerPointerLeave = () => {
+    pointerInTriggerRef.current = false;
+    if (hoverOpenTimerRef.current) {
+      clearTimeout(hoverOpenTimerRef.current);
+      hoverOpenTimerRef.current = null;
+    }
+    if (openRef.current && !pinnedOpenRef.current) {
+      scheduleHoverClose();
+    }
+  };
+
+  const handlePopoverPointerEnter = () => {
+    pointerInPopoverRef.current = true;
+    if (hoverCloseTimerRef.current) {
+      clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
+  const handlePopoverPointerLeave = () => {
+    pointerInPopoverRef.current = false;
+    if (openRef.current && !pinnedOpenRef.current) {
+      scheduleHoverClose();
+    }
+  };
+
+  const resizeTextarea = useCallback(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(240, Math.max(96, el.scrollHeight))}px`;
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    computeCoords();
+    if (tab === 'edit') {
+      requestAnimationFrame(() => {
+        resizeTextarea();
+        const el = textareaRef.current;
+        if (el) {
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
+        }
+      });
+    }
+  }, [computeCoords, open, resizeTextarea, tab]);
+
+  // Click-away auto-save, capture-phase Escape, and viewport reposition
+  useEffect(() => {
+    if (!open) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (
+        popoverRef.current?.contains(target) ||
+        triggerRef.current?.contains(target)
+      ) {
+        return;
+      }
+      void persistAndClose(draftRef.current);
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        void persistAndClose(draftRef.current);
+      }
+    };
+
+    const onViewportChange = () => computeCoords();
+
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('scroll', onViewportChange, true);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('resize', onViewportChange);
+      window.removeEventListener('scroll', onViewportChange, true);
+    };
+  }, [computeCoords, open, persistAndClose]);
+
+  const handleToggleOpen = (event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    clearHoverTimers();
+    if (open) {
+      if (!pinnedOpen && hasCardNote && tab === 'preview') {
+        setPinnedOpen(true);
+        setTab('edit');
+        return;
+      }
+      void persistAndClose(draftRef.current);
+      return;
+    }
+    computeCoords();
+    setDraft(cardNoteText);
+    setTab(hasCardNote ? 'preview' : 'edit');
+    setPinnedOpen(true);
+    setOpen(true);
+    onPopoverOpenChange?.(true);
+  };
+
+  const handleToggleTab = () => {
+    setTab((prev) => {
+      const next = prev === 'edit' ? 'preview' : 'edit';
+      if (next === 'edit') setPinnedOpen(true);
+      return next;
+    });
+  };
+
+  const handleToggleChecklist = (lineIndex: number, nextChecked: boolean) => {
+    const updated = toggleMarkdownCheckboxLine(draftRef.current, lineIndex);
+    setDraft(updated);
+    if (nextChecked) {
+      playTagPop(soundEffects, motionMode);
+    } else {
+      playUncheck(soundEffects);
+    }
+    void stashRepo.updateLink(link.id, { cardNote: updated });
+  };
+
+  const handleClear = async () => {
+    clearHoverTimers();
+    setDraft('');
+    setPinnedOpen(false);
+    setOpen(false);
+    onPopoverOpenChange?.(false);
+    if (hasCardNote) {
+      await stashRepo.updateLink(link.id, { cardNote: '' });
+    }
+  };
+
+  return {
+    hasCardNote,
+    visible: hasCardNote || hoverRevealed || open,
+    open,
+    tab,
+    draft,
+    setDraft,
+    draftRef,
+    coords,
+    triggerRef,
+    popoverRef,
+    textareaRef,
+    resizeTextarea,
+    persistAndClose,
+    handleTriggerPointerEnter,
+    handleTriggerPointerLeave,
+    handlePopoverPointerEnter,
+    handlePopoverPointerLeave,
+    handleToggleOpen,
+    handleToggleTab,
+    handleToggleChecklist,
+    handleClear,
+  };
+}
