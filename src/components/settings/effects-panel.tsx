@@ -273,7 +273,7 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
               : { x: 0, y: 0 }
           }
           transition={{
-            duration: 0.135,
+            duration: 0.13,
             times: [0, 0.24, 0.58, 0.82, 1],
             ease: 'easeOut',
           }}
@@ -289,6 +289,7 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
                 key={slamKey}
                 active={settings.motionMode !== 'off' && slamActive}
                 arcade={arcade}
+                motionMode={settings.motionMode}
               />
               <motion.div
                 animate={

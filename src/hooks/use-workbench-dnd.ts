@@ -135,12 +135,10 @@ export function useWorkbenchDnd({
         return;
       }
 
-      // Existing card reorder/move: wait 2 frames so @dnd-kit flips isDragging -> false
-      // and LinkCard mounts its resting DOM before isSettling transitions true.
+      // Existing card reorder/move: Resting card stays mounted during drag, so fire
+      // on the very next paint frame as @dnd-kit flips isDragging -> false.
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          fireAll(document.querySelector(selector));
-        });
+        fireAll(document.querySelector(selector));
       });
     },
     [

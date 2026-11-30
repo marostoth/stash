@@ -1,6 +1,6 @@
 export const PENTATONIC_SEMITONES = [0, 2, 4, 7, 9, 12, 14, 16] as const;
 export const COMBO_RESET_MS = 2500;
-export const HOVER_RIFFLE_COOLDOWN_MS = 45;
+export const HOVER_RIFFLE_COOLDOWN_MS = 50;
 
 export type ComboTier = 1 | 2 | 3;
 
@@ -83,7 +83,7 @@ export function createComboTracker(
 }
 
 /**
- * Enforces a minimum cooldown (default 45ms) between rapid hover-riffle ticks.
+ * Enforces a minimum cooldown (default 50ms) between rapid hover-riffle ticks.
  */
 export function createCooldownGate(
   cooldownMs = HOVER_RIFFLE_COOLDOWN_MS,

@@ -12,7 +12,12 @@ import {
   InlineSpecCell,
 } from '@/components/workbench/details-inline-cells';
 import { DropSparks } from '@/components/workbench/drop-sparks';
-import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
+import {
+  playDelete,
+  playHoverRiffle,
+  playTagPop,
+  playUncheck,
+} from '@/lib/audio/foley';
 import { isArcadeMotion, isTactileMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode, ProductMeta } from '@/lib/types/stash';
@@ -76,6 +81,7 @@ function DetailsRowView({
   const isKeyboardFocused = useUiStore(
     (s) => s.keyboardFocusedLinkId === link.id,
   );
+  const isHighlighted = useUiStore((s) => s.highlightedLinkId === link.id);
   const settledBurstKey = useUiStore((s) =>
     s.settledLinkId === link.id ? s.settledSeq : 0,
   );
@@ -225,6 +231,11 @@ function DetailsRowView({
       ref={rowRef}
       data-link-id={link.id}
       data-vfx-occluder="true"
+      onPointerEnter={(event) => {
+        if (!isDragging && event.pointerType !== 'touch') {
+          playHoverRiffle(soundEffects, motionMode);
+        }
+      }}
       className={cn(
         'group relative grid min-h-[42px] items-center gap-3.5 border-b border-hairline px-3.5 py-1.5 text-xs transition-colors last:border-b-0 hover:bg-card-hover/80',
         gridTemplateClass,
@@ -233,11 +244,13 @@ function DetailsRowView({
         isDragging && 'opacity-40',
         isDropTarget && 'bg-elevated ring-1 ring-inset ring-accent/45',
         isKeyboardFocused && 'bg-elevated ring-1 ring-inset ring-accent/55',
+        isHighlighted && 'bg-accent/[0.12] ring-2 ring-inset ring-accent/80',
       )}
     >
       <DropSparks
-        active={tactile && isSettling}
+        active={motionMode !== 'off' && isSettling}
         arcade={arcade}
+        motionMode={motionMode}
         burstKey={settledBurstKey}
         compact
       />

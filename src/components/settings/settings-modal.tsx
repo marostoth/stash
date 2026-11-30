@@ -8,6 +8,7 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { type ComponentType, useEffect, useState } from 'react';
 import { AiRulesPanel } from '@/components/settings/ai-rules-panel';
 import { AppearancePanel } from '@/components/settings/appearance-panel';
@@ -25,6 +26,7 @@ import {
 } from '@/components/ui/dialog';
 import { checkNanoAvailability } from '@/lib/categorizer/nano-engine';
 import type { NanoAvailabilityStatus } from '@/lib/categorizer/types';
+import { resolveSettingsTabMotion } from '@/lib/motion/presets';
 import type {
   CategorizationRule,
   Collection,
@@ -239,7 +241,7 @@ export function SettingsModal({
                         onClick={() => setActiveTab(id)}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'relative flex shrink-0 items-center justify-between gap-2 rounded-control px-2.5 py-2 text-left text-[13px] font-medium transition-colors cursor-pointer md:w-full',
+                          'stash-pressable relative flex shrink-0 items-center justify-between gap-2 rounded-control px-2.5 py-2 text-left text-[13px] font-medium cursor-pointer md:w-full',
                           active
                             ? 'bg-elevated text-fg'
                             : 'text-fg-muted hover:bg-card/70 hover:text-fg',
@@ -333,45 +335,50 @@ export function SettingsModal({
             />
 
             <div className="h-full overflow-y-auto px-7 py-6 sm:px-8 sm:py-7">
-              {activeTab === 'general' ? (
-                <GeneralPanel settings={settings} settingsOpen={open} />
-              ) : activeTab === 'appearance' ? (
-                <AppearancePanel
-                  allThemes={allThemes}
-                  activeTheme={activeTheme}
-                  settings={settings}
-                />
-              ) : activeTab === 'effects' ? (
-                <EffectsPanel settings={settings} />
-              ) : activeTab === 'sounds' ? (
-                <SoundsPanel settings={settings} />
-              ) : activeTab === 'ai-rules' ? (
-                <AiRulesPanel
-                  collections={collections}
-                  rules={rules}
-                  settings={settings}
-                  nanoStatus={nanoStatus}
-                  onNanoStatusChange={setNanoStatus}
-                />
-              ) : activeTab === 'library-tools' ? (
-                <LibraryToolsPanel
-                  spaces={spaces}
-                  collections={collections}
-                  links={links}
-                  nanoStatus={nanoStatus}
-                  onOpenHealthCheck={openHealthCheck}
-                  onOpenReorganize={openReorganize}
-                />
-              ) : activeTab === 'shortcuts' ? (
-                <ShortcutsPanel settingsOpen={open} />
-              ) : (
-                <BackupImportPanel
-                  settings={settings}
-                  spaces={spaces}
-                  linkCount={links.length}
-                  collectionCount={collections.length}
-                />
-              )}
+              <motion.div
+                key={activeTab}
+                {...resolveSettingsTabMotion(settings.motionMode)}
+              >
+                {activeTab === 'general' ? (
+                  <GeneralPanel settings={settings} settingsOpen={open} />
+                ) : activeTab === 'appearance' ? (
+                  <AppearancePanel
+                    allThemes={allThemes}
+                    activeTheme={activeTheme}
+                    settings={settings}
+                  />
+                ) : activeTab === 'effects' ? (
+                  <EffectsPanel settings={settings} />
+                ) : activeTab === 'sounds' ? (
+                  <SoundsPanel settings={settings} />
+                ) : activeTab === 'ai-rules' ? (
+                  <AiRulesPanel
+                    collections={collections}
+                    rules={rules}
+                    settings={settings}
+                    nanoStatus={nanoStatus}
+                    onNanoStatusChange={setNanoStatus}
+                  />
+                ) : activeTab === 'library-tools' ? (
+                  <LibraryToolsPanel
+                    spaces={spaces}
+                    collections={collections}
+                    links={links}
+                    nanoStatus={nanoStatus}
+                    onOpenHealthCheck={openHealthCheck}
+                    onOpenReorganize={openReorganize}
+                  />
+                ) : activeTab === 'shortcuts' ? (
+                  <ShortcutsPanel settingsOpen={open} />
+                ) : (
+                  <BackupImportPanel
+                    settings={settings}
+                    spaces={spaces}
+                    linkCount={links.length}
+                    collectionCount={collections.length}
+                  />
+                )}
+              </motion.div>
             </div>
           </div>
         </div>

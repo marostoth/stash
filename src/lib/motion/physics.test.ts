@@ -2,16 +2,46 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { validateExportBundle } from '@/lib/import-export/bundle';
 import {
+  ARCADE_CONTAINER_PUNCH_TRANSITION,
+  ARCADE_NEIGHBOR_JOLT_TRANSITION,
+  ARCADE_SQUASH_KEYFRAMES,
+  ARCADE_SQUASH_TRANSITION,
   CASCADE_MAX_STAGGER_INDEX,
   CASCADE_STAGGER_STEP_SEC,
+  COLLECTION_UNFOLD_TRANSITION,
   computeCascadeDelay,
   computeDragTilt,
   computeFoilTilt,
+  DEFAULT_HOVER_SCAN_COOLDOWN_MS,
+  EASE_IN,
+  EASE_OUT,
   FOIL_MAX_TILT_DEGREES,
   isArcadeMotion,
   isTactileMotion,
   MAX_DRAG_TILT_DEGREES,
+  markOverlayClosed,
+  NOTE_SCRIM_ENTER_TRANSITION,
+  NOTE_SCRIM_EXIT_TRANSITION,
+  NOTE_UNFOLD_ENTER_TRANSITION,
+  NOTE_UNFOLD_EXIT_TRANSITION,
+  POPOVER_ENTER_TRANSITION,
+  POPOVER_EXIT_TRANSITION,
+  resetHoverScanCooldown,
+  resolveCardDealInTransition,
+  resolveCardFoilEnabled,
+  resolveCardInitialPose,
+  resolveCollectionUnfoldMotion,
+  resolveNoteOverlayMotion,
+  resolveNoteScrimMotion,
   resolveReducedMotionPolicy,
+  resolveSettingsTabMotion,
+  resolveTextPopoverMotion,
+  resolveViewSwitchMotion,
+  SETTINGS_TAB_TRANSITION,
+  shouldSkipHoverDelay,
+  TACTILE_SETTLE_KEYFRAMES,
+  TACTILE_SETTLE_TRANSITION,
+  VIEW_SWITCH_TRANSITION,
 } from '@/lib/motion/physics';
 import { settingsStorage } from '@/lib/storage/items';
 import { stashRepo } from '@/lib/storage/repo';
@@ -149,5 +179,176 @@ describe('motion physics & settings backfill', () => {
       expect(validated.bundle.settings.soundEffects).toBe(false);
       expect(validated.bundle.settings.autoTagOnSave).toBe(true);
     }
+  });
+
+  it('keeps 3D foil strictly Arcade-only and resolves Tactile vs Reduced vs Off chrome presets', () => {
+    expect(resolveCardFoilEnabled('arcade', true)).toBe(true);
+    expect(resolveCardFoilEnabled('arcade', false)).toBe(false);
+    expect(resolveCardFoilEnabled('tactile', true)).toBe(false);
+    expect(resolveCardFoilEnabled('reduced', true)).toBe(false);
+    expect(resolveCardFoilEnabled('off', true)).toBe(false);
+
+    // Tactile & Arcade share the exact same crisp UI chrome curves (visible from frame 1)
+    const tactileView = resolveViewSwitchMotion('tactile');
+    const arcadeView = resolveViewSwitchMotion('arcade');
+    expect(tactileView).toEqual(arcadeView);
+    expect(tactileView.initial).toEqual({ y: 3, opacity: 0.45 });
+    expect(tactileView.transition).toEqual(VIEW_SWITCH_TRANSITION);
+    expect(tactileView.transition).toEqual({ duration: 0.11, ease: EASE_OUT });
+
+    const reducedView = resolveViewSwitchMotion('reduced');
+    expect(reducedView.initial).toEqual({ opacity: 0.7 });
+    expect(reducedView.transition).toEqual({ duration: 0.08, ease: 'easeOut' });
+    expect(resolveViewSwitchMotion('off').initial).toBe(false);
+
+    const tabMotion = resolveSettingsTabMotion('tactile');
+    expect(tabMotion.initial).toEqual({ y: 3, opacity: 0.45 });
+    expect(tabMotion.transition).toEqual(SETTINGS_TAB_TRANSITION);
+    expect(resolveSettingsTabMotion('reduced').initial).toEqual({
+      opacity: 0.7,
+    });
+    expect(resolveSettingsTabMotion('off').initial).toBe(false);
+
+    // Zero-scale text popover motion (pure translateY + opacity)
+    const popoverMotion = resolveTextPopoverMotion('arcade', -3, false);
+    expect(popoverMotion.initial).toEqual({ y: -3, opacity: 0 });
+    expect(popoverMotion.transition).toEqual(POPOVER_ENTER_TRANSITION);
+    expect(popoverMotion.exit).toEqual({
+      y: -3,
+      opacity: 0,
+      transition: POPOVER_EXIT_TRANSITION,
+    });
+    expect(popoverMotion.exit.transition).toEqual({
+      duration: 0.1,
+      ease: EASE_IN,
+    });
+    expect(resolveTextPopoverMotion('tactile', 3, true).initial).toBe(false);
+
+    // Note overlay crisp unfold/collapse (170ms EASE_OUT / 130ms EASE_IN)
+    const noteMotion = resolveNoteOverlayMotion({
+      mode: 'tactile',
+      restHeight: 100,
+      targetHeight: 260,
+      targetDeltaY: 0,
+      elevatedShadow: '0 22px 48px rgba(0,0,0,0.5)',
+      flatShadow: '0 0 0 0 rgba(0,0,0,0)',
+      editing: false,
+      hiddenForDrag: false,
+    });
+    expect(noteMotion.transition).toEqual(NOTE_UNFOLD_ENTER_TRANSITION);
+    expect(noteMotion.exit.transition).toEqual(NOTE_UNFOLD_EXIT_TRANSITION);
+  });
+
+  it('tracks the 240ms hover-scan cooldown cleanly across adjacent overlays', () => {
+    resetHoverScanCooldown();
+    expect(shouldSkipHoverDelay(DEFAULT_HOVER_SCAN_COOLDOWN_MS, 1000)).toBe(
+      false,
+    );
+
+    markOverlayClosed(1000);
+    expect(shouldSkipHoverDelay(240, 1000)).toBe(true);
+    expect(shouldSkipHoverDelay(240, 1180)).toBe(true);
+    expect(shouldSkipHoverDelay(240, 1240)).toBe(true);
+    expect(shouldSkipHoverDelay(240, 1241)).toBe(false);
+    // Negative clock delta should never falsely trigger
+    expect(shouldSkipHoverDelay(240, 999)).toBe(false);
+
+    resetHoverScanCooldown();
+    expect(shouldSkipHoverDelay(240, 1100)).toBe(false);
+  });
+
+  it('tightens drop settle/squash/punch timings and caps Save Session deal-in at 8 cards', () => {
+    expect(TACTILE_SETTLE_KEYFRAMES).toEqual({
+      scale: [1.015, 0.995, 1],
+      y: [-2, 0.5, 0],
+    });
+    expect(TACTILE_SETTLE_TRANSITION.duration).toBe(0.18);
+    expect(TACTILE_SETTLE_TRANSITION.ease).toEqual(EASE_OUT);
+
+    expect(ARCADE_SQUASH_KEYFRAMES).toEqual({
+      scale: [1.055, 0.955, 1],
+      y: [-3, 2, 0],
+    });
+    expect(ARCADE_SQUASH_TRANSITION.duration).toBe(0.16);
+    expect(ARCADE_CONTAINER_PUNCH_TRANSITION.duration).toBe(0.13);
+    expect(ARCADE_NEIGHBOR_JOLT_TRANSITION.duration).toBe(0.22);
+
+    // Collection unfold only runs when freshly created, never on page load / Space switch
+    expect(resolveCollectionUnfoldMotion('tactile', false).initial).toBe(false);
+    expect(resolveCollectionUnfoldMotion('arcade', false).initial).toBe(false);
+    expect(resolveCollectionUnfoldMotion('off', true).initial).toBe(false);
+    expect(resolveCollectionUnfoldMotion('reduced', true).initial).toEqual({
+      opacity: 0.7,
+    });
+    const freshUnfold = resolveCollectionUnfoldMotion('tactile', true);
+    expect(freshUnfold.initial).toEqual({ y: -6, opacity: 0.45 });
+    expect(freshUnfold.transition).toEqual(COLLECTION_UNFOLD_TRANSITION);
+
+    // Row-staggered deal-in capped at first 8 cards (index 0..7)
+    expect(resolveCardDealInTransition('tactile', 0)).toEqual({
+      duration: 0.16,
+      ease: EASE_OUT,
+      delay: 0,
+    });
+    expect(resolveCardDealInTransition('tactile', 3)).toEqual({
+      duration: 0.16,
+      ease: EASE_OUT,
+      delay: 0.084,
+    });
+    expect(resolveCardDealInTransition('tactile', 7).delay).toBeCloseTo(
+      0.196,
+      5,
+    );
+    expect(resolveCardDealInTransition('tactile', 20).delay).toBeCloseTo(
+      0.196,
+      5,
+    );
+
+    expect(resolveCardDealInTransition('arcade', 2)).toEqual({
+      duration: 0.2,
+      ease: EASE_OUT,
+      delay: 0.076,
+    });
+    expect(resolveCardDealInTransition('arcade', 15).delay).toBeCloseTo(
+      0.266,
+      5,
+    );
+    expect(resolveCardDealInTransition('reduced', 4)).toEqual({
+      duration: 0.1,
+      ease: 'easeOut',
+      delay: 0,
+    });
+    expect(resolveCardDealInTransition('off', 2)).toEqual({
+      duration: 0,
+      delay: 0,
+    });
+
+    // Tactile deal-in stays flat (zero scale blur); Arcade adds subtle 0.96 scale
+    expect(
+      resolveCardInitialPose({
+        isSettling: false,
+        arcade: false,
+        tactile: true,
+        cascadeActive: true,
+      }),
+    ).toEqual({ opacity: 0.4, y: 4 });
+    expect(
+      resolveCardInitialPose({
+        isSettling: false,
+        arcade: true,
+        tactile: true,
+        cascadeActive: true,
+      }),
+    ).toEqual({ opacity: 0.4, y: 6, scale: 0.96 });
+
+    // Portaled NoteCard backdrop scrim fade across motion modes
+    const scrimTactile = resolveNoteScrimMotion('tactile');
+    expect(scrimTactile.transition).toEqual(NOTE_SCRIM_ENTER_TRANSITION);
+    expect(scrimTactile.exit.transition).toEqual(NOTE_SCRIM_EXIT_TRANSITION);
+    expect(resolveNoteScrimMotion('reduced').transition).toEqual({
+      duration: 0.08,
+      ease: 'easeOut',
+    });
+    expect(resolveNoteScrimMotion('off').initial).toBe(false);
   });
 });

@@ -1,6 +1,6 @@
 import { Layers, Plus, Star } from 'lucide-react';
-import { OdometerCounter } from '@/components/ui/odometer-counter';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
+import { RollingNumber } from '@/components/ui/rolling-number';
 import type {
   CardDensity,
   Collection,
@@ -58,7 +58,7 @@ export function CollectionHeaderBadges({
   return (
     <>
       <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-[10px] text-fg-muted">
-        <OdometerCounter value={linkCount} motionMode={motionMode} />
+        <RollingNumber value={linkCount} motionMode={motionMode} />
       </span>
       {collection.isSession && (
         <span className="hidden shrink-0 rounded-pill border border-accent/55 bg-accent/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-accent sm:inline-block">

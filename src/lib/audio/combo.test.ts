@@ -8,7 +8,11 @@ import {
   resolveComboTier,
   semitonesToMultiplier,
 } from '@/lib/audio/combo';
-import { playHoverRiffle, resetFoleyContextForTests } from '@/lib/audio/foley';
+import {
+  playHoverRiffle,
+  resetFoleyContextForTests,
+  setSoundEventVolumes,
+} from '@/lib/audio/foley';
 
 const globalWithAudio = globalThis as {
   AudioContext?: unknown;
@@ -80,15 +84,16 @@ describe('combo pitch tracker & hover-riffle cooldown', () => {
     expect(fifth.tier).toBe(3);
   });
 
-  it('enforces the 45ms hover-riffle cooldown throttle', () => {
+  it('enforces the 50ms hover-riffle cooldown throttle', () => {
     const gate = createCooldownGate(HOVER_RIFFLE_COOLDOWN_MS);
 
+    expect(HOVER_RIFFLE_COOLDOWN_MS).toBe(50);
     expect(gate.tryAcquire(100)).toBe(true);
     expect(gate.tryAcquire(110)).toBe(false);
-    expect(gate.tryAcquire(144)).toBe(false);
-    expect(gate.tryAcquire(145)).toBe(true);
-    expect(gate.tryAcquire(180)).toBe(false);
-    expect(gate.tryAcquire(190)).toBe(true);
+    expect(gate.tryAcquire(149)).toBe(false);
+    expect(gate.tryAcquire(150)).toBe(true);
+    expect(gate.tryAcquire(185)).toBe(false);
+    expect(gate.tryAcquire(200)).toBe(true);
   });
 
   it('strictly gates playHoverRiffle to Arcade mode with soundEffects enabled', () => {
@@ -132,10 +137,15 @@ describe('combo pitch tracker & hover-riffle cooldown', () => {
     expect(playHoverRiffle(false, 'arcade', 400)).toBe(false);
     expect(ctorSpy).not.toHaveBeenCalled();
 
-    // Plays in Arcade + enabled, then respects 45ms cooldown
+    // Plays in Arcade + enabled, then respects 50ms cooldown across rapid sweeps
     expect(playHoverRiffle(true, 'arcade', 500)).toBe(true);
-    expect(playHoverRiffle(true, 'arcade', 520)).toBe(false);
+    expect(playHoverRiffle(true, 'arcade', 525)).toBe(false);
+    expect(playHoverRiffle(true, 'arcade', 549)).toBe(false);
     expect(playHoverRiffle(true, 'arcade', 550)).toBe(true);
     expect(ctorSpy).toHaveBeenCalledTimes(1);
+
+    // Respects per-sound volume mixer mute (0%)
+    setSoundEventVolumes({ hoverRiffle: 0 });
+    expect(playHoverRiffle(true, 'arcade', 700)).toBe(false);
   });
 });

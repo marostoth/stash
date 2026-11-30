@@ -12,6 +12,7 @@ import {
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
+import { RollingNumber } from '@/components/ui/rolling-number';
 import { CollectionSortMenu } from '@/components/workbench/collection-sort-menu';
 import { CopyListButton } from '@/components/workbench/details-inline-cells';
 import { DetailsNoteRow } from '@/components/workbench/details-note-row';
@@ -195,7 +196,11 @@ export function DetailsCollectionSection({
                 {collection.name}
               </span>
               <span className="font-mono text-[10px] text-fg-muted">
-                ({sortedLinks.length})
+                <RollingNumber
+                  value={sortedLinks.length}
+                  format={(n) => `(${n})`}
+                  motionMode={motionMode}
+                />
               </span>
             </button>
 
@@ -208,8 +213,13 @@ export function DetailsCollectionSection({
               </span>
             )}
             {isCollapsed && totalText && (
-              <span className="rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg">
-                Total {totalText}
+              <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg">
+                <span>Total</span>
+                <RollingCurrency
+                  value={totalText}
+                  motionMode={motionMode}
+                  enabled={fxAmbientWaves}
+                />
               </span>
             )}
             {totalText && colStarred.length > 0 && (

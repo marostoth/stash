@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { isTactileMotion, MODAL_SPRING } from '@/lib/motion/presets';
+import { resolveTextPopoverMotion } from '@/lib/motion/presets';
 import type { PreviewCacheEntry } from '@/lib/previews/cache';
 import { loadVisualPreview } from '@/lib/previews/preview-client';
 import type { MotionMode } from '@/lib/types/stash';
@@ -68,6 +68,7 @@ export function LinkPreviewPopover({
   motionMode,
 }: LinkPreviewPopoverProps) {
   const activePreview = useUiStore((s) => s.activePreview);
+  const previewSkipEnterAnim = useUiStore((s) => s.previewSkipEnterAnim);
   const popoverRef = useRef<HTMLDivElement | null>(null);
 
   const [entry, setEntry] = useState<PreviewCacheEntry | null>(null);
@@ -136,10 +137,14 @@ export function LinkPreviewPopover({
     return null;
   }
 
-  const tactile = isTactileMotion(motionMode);
   const coords = activePreview
     ? computePopoverCoords(activePreview, measuredHeight)
     : { left: 0, top: 0 };
+  const popoverMotion = resolveTextPopoverMotion(
+    motionMode,
+    activePreview?.preferredSide === 'left' ? 0 : 3,
+    previewSkipEnterAnim,
+  );
 
   const showScreenshot = Boolean(screenshotUrl);
   const showOgImage =
@@ -151,16 +156,16 @@ export function LinkPreviewPopover({
         <motion.div
           key={activePreview.id}
           ref={popoverRef}
-          initial={tactile ? { opacity: 0, scale: 0.96, y: 4 } : { opacity: 0 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={tactile ? { opacity: 0, scale: 0.97 } : { opacity: 0 }}
-          transition={tactile ? MODAL_SPRING : { duration: 0.08 }}
+          initial={popoverMotion.initial}
+          animate={popoverMotion.animate}
+          exit={popoverMotion.exit}
+          transition={popoverMotion.transition}
           style={{
             left: coords.left,
             top: coords.top,
             width: POPOVER_WIDTH,
           }}
-          className="pointer-events-none fixed z-50 overflow-hidden rounded-card border border-border bg-panel text-fg shadow-2xl"
+          className="stash-surface-bevel pointer-events-none fixed z-50 overflow-hidden rounded-card border border-border bg-panel text-fg"
         >
           {/* Visual Media Banner: Screenshot priority -> OG image fallback */}
           {showScreenshot && screenshotUrl && (

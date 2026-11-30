@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
+import { NoteBackdropScrim } from '@/components/workbench/note-backdrop-scrim';
 import {
   CARD_NOTE_POPOVER_WIDTH_PX,
   useCardNotePopover,
 } from '@/hooks/use-card-note-popover';
-import { isTactileMotion } from '@/lib/motion/physics';
+import { resolveTextPopoverMotion } from '@/lib/motion/presets';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { handleMarkdownTextareaKeyDown } from '@/lib/utils/markdown-editor';
@@ -40,6 +41,7 @@ export function CardNotePopover({
     hasCardNote,
     visible,
     open,
+    skipEnterAnim,
     tab,
     draft,
     setDraft,
@@ -67,10 +69,11 @@ export function CardNotePopover({
   });
 
   const isAbove = coords?.placement === 'above';
-  const offsetY = isAbove ? 6 : -6;
-  const enterTransition = isTactileMotion(motionMode)
-    ? { type: 'spring' as const, stiffness: 500, damping: 32, mass: 0.72 }
-    : { duration: 0.14, ease: [0.16, 1, 0.3, 1] as const };
+  const popoverMotion = resolveTextPopoverMotion(
+    motionMode,
+    isAbove ? 3 : -3,
+    skipEnterAnim,
+  );
 
   return (
     <>
@@ -104,6 +107,12 @@ export function CardNotePopover({
         <StickyNote className="h-3 w-3" />
       </button>
 
+      <NoteBackdropScrim
+        open={Boolean(open && coords)}
+        motionMode={motionMode}
+        skipEnterAnim={skipEnterAnim}
+      />
+
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -114,23 +123,14 @@ export function CardNotePopover({
                 data-stash-popover-open="true"
                 role="dialog"
                 aria-label={`Card note for ${link.title}`}
-                initial={{ opacity: 0, scale: 0.94, y: offsetY }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{
-                  opacity: 0,
-                  scale: 0.96,
-                  y: offsetY,
-                  transition: {
-                    duration: 0.12,
-                    ease: [0.4, 0, 1, 1] as const,
-                  },
-                }}
-                transition={enterTransition}
+                initial={popoverMotion.initial}
+                animate={popoverMotion.animate}
+                exit={popoverMotion.exit}
+                transition={popoverMotion.transition}
                 style={{
                   top: coords.top,
                   left: coords.left,
                   width: CARD_NOTE_POPOVER_WIDTH_PX,
-                  transformOrigin: isAbove ? 'bottom right' : 'top right',
                 }}
                 onPointerEnter={handlePopoverPointerEnter}
                 onPointerLeave={handlePopoverPointerLeave}
@@ -138,7 +138,7 @@ export function CardNotePopover({
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.stopPropagation()}
-                className="fixed z-50 rounded-card border border-border bg-[var(--stash-panel)] shadow-2xl"
+                className="stash-surface-bevel fixed z-50 rounded-card border border-border bg-[var(--stash-panel)]"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between gap-2 rounded-t-card border-b border-hairline bg-canvas/55 px-3 py-2">

@@ -1,5 +1,10 @@
 import { useAnimate } from 'motion/react';
 import { useEffect } from 'react';
+import {
+  ARCADE_CONTAINER_PUNCH_HEAVY,
+  ARCADE_CONTAINER_PUNCH_LIGHT,
+  ARCADE_CONTAINER_PUNCH_TRANSITION,
+} from '@/lib/motion/presets';
 import { useFxStore } from '@/store/fx-store';
 
 /**
@@ -23,10 +28,8 @@ export function useContainerShake(enabled: boolean) {
     const isHeavy = containerShake.intensity === 'heavy';
     void animate(
       scope.current,
-      isHeavy
-        ? { y: [0, 5.5, -2, 0.6, 0], x: [0, 0.45, -0.3, 0, 0] }
-        : { y: [0, 4, -1.8, 0.6, 0], x: [0, 0.35, -0.25, 0, 0] },
-      { duration: 0.135, times: [0, 0.24, 0.58, 0.82, 1], ease: 'easeOut' },
+      isHeavy ? ARCADE_CONTAINER_PUNCH_HEAVY : ARCADE_CONTAINER_PUNCH_LIGHT,
+      ARCADE_CONTAINER_PUNCH_TRANSITION,
     );
   }, [animate, containerShake, enabled, scope]);
 

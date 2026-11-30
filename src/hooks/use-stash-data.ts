@@ -9,6 +9,7 @@ import {
   setSoundPack,
   setSoundVolume,
 } from '@/lib/audio/foley';
+import { isVirtualNotesSpace } from '@/lib/notes/notes-space';
 import { stashRepo } from '@/lib/storage/repo';
 import {
   applyThemeToDocument,
@@ -78,6 +79,7 @@ export function useStashData(): StashDataState {
       setSpaces(nextSpaces);
       const currentActive = useUiStore.getState().activeSpaceId;
       if (
+        !isVirtualNotesSpace(currentActive) &&
         nextSpaces.length > 0 &&
         !nextSpaces.some((s) => s.id === currentActive)
       ) {
@@ -130,12 +132,12 @@ export function useStashData(): StashDataState {
       activeTheme,
       document.documentElement,
       settings.backdropOverride,
-      { animate },
+      { animate, motionMode: settings.motionMode },
     );
     if (!loading) {
       hasAppliedHydratedThemeRef.current = true;
     }
-  }, [activeTheme, loading, settings.backdropOverride]);
+  }, [activeTheme, loading, settings.backdropOverride, settings.motionMode]);
 
   useEffect(() => {
     if (!storagePersistRequested) {

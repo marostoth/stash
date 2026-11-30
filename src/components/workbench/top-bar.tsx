@@ -23,7 +23,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { OdometerCounter } from '@/components/ui/odometer-counter';
+import { RollingNumber } from '@/components/ui/rolling-number';
 import { stashRepo } from '@/lib/storage/repo';
 import { applyThemeToDocument } from '@/lib/themes/theme-engine';
 import type { StashSettings, ThemeDefinition } from '@/lib/types/stash';
@@ -48,6 +48,7 @@ interface TopBarProps {
   starredCount: number;
   starredSubtotal?: string;
   spacesCount: number;
+  hideCreateCollection?: boolean;
 }
 
 export function TopBar({
@@ -59,6 +60,7 @@ export function TopBar({
   starredCount,
   starredSubtotal,
   spacesCount,
+  hideCreateCollection = false,
 }: TopBarProps) {
   const openTabsCount = useOpenTabsStore((s) => s.tabs.length);
   const searchQuery = useUiStore((s) => s.searchQuery);
@@ -80,6 +82,7 @@ export function TopBar({
       theme,
       document.documentElement,
       settings.backdropOverride,
+      { animate: false, motionMode: settings.motionMode },
     );
   };
 
@@ -90,6 +93,7 @@ export function TopBar({
       activeTheme,
       document.documentElement,
       settings.backdropOverride,
+      { animate: false, motionMode: settings.motionMode },
     );
   };
 
@@ -100,6 +104,7 @@ export function TopBar({
       theme,
       document.documentElement,
       settings.backdropOverride,
+      { animate: true, motionMode: settings.motionMode },
     );
     void stashRepo.updateSettings({ activeThemeId: theme.id });
   };
@@ -139,7 +144,7 @@ export function TopBar({
           </span>
           {totalLinks > 0 && (
             <span className="hidden rounded-pill border border-border bg-canvas px-2 py-0.5 font-mono text-[10px] text-fg-muted md:inline-block">
-              <OdometerCounter
+              <RollingNumber
                 value={totalLinks}
                 motionMode={settings.motionMode}
               />
@@ -292,15 +297,17 @@ export function TopBar({
 
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-1.5">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={openCreateCollection}
-            className="gap-1 border-accent/45 text-accent hover:bg-accent/10"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Collection</span>
-          </Button>
+          {!hideCreateCollection && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={openCreateCollection}
+              className="gap-1 border-accent/45 text-accent hover:bg-accent/10"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Collection</span>
+            </Button>
+          )}
 
           {/* Theme Quick-Switcher (with live hover/keyboard preview) */}
           <DropdownMenu

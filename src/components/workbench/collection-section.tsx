@@ -12,7 +12,6 @@ import {
   StickyNote,
   Tag,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { type CSSProperties, memo } from 'react';
 import { toast } from 'sonner';
 import { CollectionAppearancePopover } from '@/components/CollectionAppearancePopover';
@@ -26,6 +25,7 @@ import {
   EmptyCollectionDropButton,
   resolveCollectionGridClass,
 } from '@/components/workbench/collection-header-badges';
+import { CollectionMotionShell } from '@/components/workbench/collection-motion-shell';
 import { CollectionSortMenu } from '@/components/workbench/collection-sort-menu';
 import { deleteCollectionWithUndo } from '@/components/workbench/delete-collection-toast';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
@@ -111,7 +111,6 @@ export const CollectionSection = memo(function CollectionSection({
     s.cascadingCollectionIds.includes(collection.id),
   );
   const isWaking = useFxStore((s) => s.wakingCollectionId === collection.id);
-  const isSlammed = useFxStore((s) => s.slammedCollectionId === collection.id);
   const dragInsertIndex = useFxStore((s) =>
     s.dragInsertTarget?.collectionId === collection.id
       ? s.dragInsertTarget.index
@@ -235,21 +234,12 @@ export const CollectionSection = memo(function CollectionSection({
       )}
     >
       <div ref={dropRef}>
-        <motion.div
-          style={tintStyle}
-          animate={
-            isSlammed && tactile
-              ? { scale: [1.03, 0.985, 1.004, 1], y: [-10, 2, 0, 0] }
-              : { scale: 1, y: 0 }
-          }
-          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          className={cn(
-            'space-y-4 rounded-card transition-colors',
-            collection.tintColor
-              ? 'stash-collection-tinted p-4'
-              : 'p-1.5 -m-1.5',
-            isDropTarget && 'bg-panel/45 ring-1 ring-accent/35',
-          )}
+        <CollectionMotionShell
+          collectionId={collection.id}
+          motionMode={motionMode}
+          tintStyle={tintStyle}
+          hasTint={Boolean(collection.tintColor)}
+          isDropTarget={isDropTarget}
         >
           {/* Collection Header */}
           <div
@@ -491,7 +481,7 @@ export const CollectionSection = memo(function CollectionSection({
               )}
             </div>
           </SmoothCollapse>
-        </motion.div>
+        </CollectionMotionShell>
       </div>
     </section>
   );

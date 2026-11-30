@@ -6,15 +6,16 @@ import { playDrop } from '@/lib/audio/foley';
 import {
   ARCADE_HEADSHAKE_KEYFRAMES,
   ARCADE_HEADSHAKE_TRANSITION,
+  ARCADE_NEIGHBOR_JOLT_TRANSITION,
   ARCADE_SQUASH_KEYFRAMES,
   ARCADE_SQUASH_TRANSITION,
   ARCADE_TAG_POP_SPRING,
-  computeCascadeDelay,
+  CARD_HOVER_TRANSITION,
   computeNeighborJolt,
   type NeighborJoltVector,
+  resolveCardDealInTransition,
   TACTILE_SETTLE_KEYFRAMES,
   TACTILE_SETTLE_TRANSITION,
-  TACTILE_SPRING,
   TAG_POP_SPRING,
 } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
@@ -90,7 +91,7 @@ export function resolveLinkCardMotion(params: {
         }
       : isSettling && arcade
         ? { ...ARCADE_SQUASH_KEYFRAMES, opacity: 1, x: 0, rotate: 0 }
-        : isSettling
+        : isSettling && tactile
           ? { ...TACTILE_SETTLE_KEYFRAMES, opacity: 1, x: 0, rotate: 0 }
           : neighborJolt
             ? {
@@ -107,10 +108,18 @@ export function resolveLinkCardMotion(params: {
                   Number((-neighborJolt.dy * 0.18).toFixed(2)),
                   0,
                 ],
-                scale: [1, 0.98, 1.006, 1],
+                scale: [1, 0.985, 1.004, 1],
                 rotate: 0,
               }
             : { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 };
+
+  const dealMode: MotionMode = arcade
+    ? 'arcade'
+    : tactile
+      ? 'tactile'
+      : reduced
+        ? 'reduced'
+        : 'off';
 
   const transition = vaporizing
     ? reduced
@@ -120,21 +129,16 @@ export function resolveLinkCardMotion(params: {
       ? ARCADE_HEADSHAKE_TRANSITION
       : isSettling && arcade
         ? ARCADE_SQUASH_TRANSITION
-        : isSettling
+        : isSettling && tactile
           ? TACTILE_SETTLE_TRANSITION
           : neighborJolt
             ? {
-                duration: 0.24,
+                ...ARCADE_NEIGHBOR_JOLT_TRANSITION,
                 delay: neighborJolt.delaySec,
-                times: [0, 0.3, 0.7, 1],
-                ease: [0.22, 0.85, 0.34, 1] as const,
               }
-            : tactile && cascadeActive
-              ? {
-                  ...TACTILE_SPRING,
-                  delay: computeCascadeDelay(index, arcade ? 0.055 : 0.038),
-                }
-              : TACTILE_SPRING;
+            : cascadeActive
+              ? resolveCardDealInTransition(dealMode, index)
+              : CARD_HOVER_TRANSITION;
 
   return { animate, transition };
 }
@@ -191,7 +195,7 @@ export function useNeighborJolt(
     setJolt({ ...vec, seq: settledImpact.seq });
     const clearTimer = setTimeout(() => {
       setJolt((prev) => (prev?.seq === settledImpact.seq ? null : prev));
-    }, 620);
+    }, 340);
     return () => clearTimeout(clearTimer);
   }, [cardRef, collectionId, enabled, linkId, settledImpact]);
 
@@ -296,72 +300,6 @@ export function DeleteVaporPuff({
         />
       )}
     </AnimatePresence>
-  );
-}
-
-interface LinkCardDragPlaceholderProps {
-  title: string;
-  domain: string;
-  note: string;
-  visibleTags: readonly string[];
-  isMicro: boolean;
-  showNote: boolean;
-  showTags: boolean;
-  cardPadding: string;
-}
-
-export function LinkCardDragPlaceholder({
-  title,
-  domain,
-  note,
-  visibleTags,
-  isMicro,
-  showNote,
-  showTags,
-  cardPadding,
-}: LinkCardDragPlaceholderProps) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        'flex h-full flex-col rounded-card border border-dashed border-accent/55 bg-panel/35',
-        cardPadding,
-      )}
-    >
-      <div className="invisible flex items-start gap-2.5 pr-6">
-        <div
-          className={cn('mt-0.5 shrink-0', isMicro ? 'h-6 w-6' : 'h-7 w-7')}
-        />
-        <div className="min-w-0 flex-1">
-          <div
-            className={cn(
-              'font-medium leading-snug',
-              isMicro ? 'truncate text-[13px]' : 'line-clamp-2 text-sm',
-            )}
-          >
-            {title}
-          </div>
-          <div
-            className={cn(
-              'mt-0.5 truncate font-mono',
-              isMicro ? 'text-[10px]' : 'text-[11px]',
-            )}
-          >
-            {domain}
-          </div>
-        </div>
-      </div>
-      {showNote && <p className="invisible line-clamp-1 text-xs">{note}</p>}
-      {showTags && (
-        <div className="invisible mt-auto flex flex-wrap items-center gap-1 pt-0.5">
-          {visibleTags.map((tag) => (
-            <span key={tag} className="px-2 py-0.5 font-mono text-[10px]">
-              #{tag}
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
   );
 }
 

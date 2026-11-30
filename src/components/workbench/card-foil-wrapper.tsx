@@ -104,7 +104,7 @@ export function LinkCardMotionShell({
   onCardPointerLeave,
   children,
 }: LinkCardMotionShellProps) {
-  if (hoverTiltActive) {
+  if (hoverTiltActive && arcade) {
     return (
       <FoilEnabledCardShell
         arcade={arcade}

@@ -39,6 +39,7 @@ export function OpenTabsSidebar({
   const triggerCollectionCascade = useUiStore(
     (s) => s.triggerCollectionCascade,
   );
+  const markCollectionFresh = useUiStore((s) => s.markCollectionFresh);
   const dismissPreview = useUiStore((s) => s.dismissPreview);
   const sessionSweeping = useFxStore((s) => s.sessionSweeping);
   const setSessionSweeping = useFxStore((s) => s.setSessionSweeping);
@@ -75,8 +76,9 @@ export function OpenTabsSidebar({
         return;
       }
 
+      markCollectionFresh(saved.collection.id);
       triggerCollectionCascade(saved.collection.id);
-      if (sweepEnabled) {
+      if (arcade && sweepEnabled) {
         triggerCollectionSlam(saved.collection.id);
       }
       if (arcade && settings.fxDeskJolt !== false) {

@@ -219,14 +219,72 @@
   animation-play-state: paused;
 }
 
-/* Temporary silky color cross-fade armed only during active theme switches */
-html[data-theme-transition="true"] *,
-html[data-theme-transition="true"] *::before,
-html[data-theme-transition="true"] *::after {
+/* Freeze component transition-colors during atomic theme swaps (prevents inverted half-tweened cards) */
+html[data-theme-switching="true"] *,
+html[data-theme-switching="true"] *::before,
+html[data-theme-switching="true"] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: Must freeze Tailwind transition-colors synchronously during theme token flush */
+  transition: none !important;
+}
+
+/* Native View Transition cross-fade for zero-jank committed theme switches */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+
+/* Machined 80ms tactile press-give on interactive buttons, pills, tabs, and nav items */
+.stash-pressable {
   transition-property:
-    background-color, border-color, color, box-shadow, fill, stroke;
-  transition-duration: 280ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 120ms, 120ms, 120ms, 120ms, 120ms, 80ms;
+  transition-timing-function:
+    ease, ease, ease, ease, ease, cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stash-pressable:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Crisp 140ms card hover surface & machined top specular bevel (theme-aware) */
+.stash-card-lift {
+  transition-property: background-color, border-color, opacity, box-shadow;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.stash-card-lift:hover {
+  border-color: color-mix(in srgb, var(--stash-text) 20%, var(--stash-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stash-text) 14%, transparent),
+    0 10px 22px -8px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme-mode="light"] .stash-card-lift:hover {
+  border-color: color-mix(in srgb, var(--stash-text) 18%, var(--stash-border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 18px -8px rgba(15, 23, 42, 0.14);
+}
+
+/* Machined rim & specular top bevel for floating popovers and expanded notes */
+.stash-surface-bevel {
+  border-color: color-mix(in srgb, var(--stash-text) 14%, var(--stash-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stash-text) 16%, transparent),
+    0 18px 42px -12px rgba(0, 0, 0, 0.68);
+}
+
+html[data-theme-mode="light"] .stash-surface-bevel {
+  border-color: color-mix(in srgb, var(--stash-text) 14%, var(--stash-border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 16px 36px -12px rgba(15, 23, 42, 0.18);
 }
 
 html[data-motion="off"] *,
@@ -236,6 +294,10 @@ html[data-motion="off"] *::after {
   animation: none !important;
   /* biome-ignore lint/complexity/noImportantStyles: Global Motion: Off lock must override all utility transitions/animations */
   transition-duration: 0ms !important;
+}
+
+html[data-motion="off"] .stash-pressable:active:not(:disabled) {
+  transform: none;
 }
 
 html:is([data-motion="reduced"], [data-motion="off"])
@@ -258,10 +320,12 @@ html:is([data-motion="reduced"], [data-motion="off"])
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme-transition="true"] *,
-  html[data-theme-transition="true"] *::before,
-  html[data-theme-transition="true"] *::after {
-    transition-duration: 0ms;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms;
+  }
+  .stash-pressable:active:not(:disabled) {
+    transform: none;
   }
   .stash-indeterminate-bar,
   .stash-skeleton-row,

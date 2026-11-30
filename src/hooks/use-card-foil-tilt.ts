@@ -8,14 +8,13 @@ import {
   FOIL_SPRING_CONFIG,
 } from '@/lib/motion/presets';
 
-const TACTILE_MICRO_TILT_DEGREES = 2.4;
 const SETTLE_EPSILON_DEG = 0.02;
 
 /**
- * 3D micro-tilt + cursor-following specular sheen MotionValues with zero React
- * re-renders during pointer movement. Caches the card DOMRect on `pointerenter`
- * and drops the 3D transform layer (`isTilting = false`) once settled at `0°`
- * so idle text always renders at native pixel sharpness.
+ * Arcade-only 3D micro-tilt (±7°) + cursor-following specular sheen MotionValues
+ * with zero React re-renders during pointer movement. Caches the card DOMRect on
+ * `pointerenter` and drops the 3D transform layer (`isTilting = false`) once
+ * settled at `0°` so idle text always renders at native pixel sharpness.
  */
 export function useCardFoilTilt(
   enabled: boolean,
@@ -23,6 +22,7 @@ export function useCardFoilTilt(
   isDragging: boolean,
   settleOnIdleMs?: number,
 ) {
+  const active = enabled && arcade;
   const rectRef = useRef<DOMRect | null>(null);
   const hoveringRef = useRef(false);
   const idleSettlingRef = useRef(false);
@@ -38,11 +38,7 @@ export function useCardFoilTilt(
 
   const rotateX = useSpring(rawRotateX, FOIL_SPRING_CONFIG);
   const rotateY = useSpring(rawRotateY, FOIL_SPRING_CONFIG);
-  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, color-mix(in srgb, ${
-    arcade ? 'var(--stash-accent)' : 'var(--stash-text)'
-  } ${arcade ? '22%' : '11%'}, transparent) 0%, color-mix(in srgb, ${
-    arcade ? 'var(--stash-accent)' : 'var(--stash-text)'
-  } ${arcade ? '7%' : '4%'}, transparent) 38%, transparent 68%)`;
+  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, color-mix(in srgb, var(--stash-accent) 22%, transparent) 0%, color-mix(in srgb, var(--stash-accent) 7%, transparent) 38%, transparent 68%)`;
 
   const clearIdleTimer = useCallback(() => {
     if (idleTimerRef.current) {
@@ -81,7 +77,7 @@ export function useCardFoilTilt(
   }, [checkSettled, rotateX, rotateY]);
 
   useEffect(() => {
-    if (!enabled || isDragging) {
+    if (!active || isDragging) {
       clearIdleTimer();
       rectRef.current = null;
       hoveringRef.current = false;
@@ -92,9 +88,9 @@ export function useCardFoilTilt(
       deactivateTilt();
     }
   }, [
+    active,
     clearIdleTimer,
     deactivateTilt,
-    enabled,
     glareOpacity,
     isDragging,
     rawRotateX,
@@ -104,18 +100,16 @@ export function useCardFoilTilt(
   useEffect(() => clearIdleTimer, [clearIdleTimer]);
 
   const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!enabled || isDragging) return;
+    if (!active || isDragging) return;
     hoveringRef.current = true;
     idleSettlingRef.current = false;
     rectRef.current = event.currentTarget.getBoundingClientRect();
     glareOpacity.set(1);
-    if (arcade) {
-      playHoverRiffle();
-    }
+    playHoverRiffle();
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!enabled || isDragging) return;
+    if (!active || isDragging) return;
     hoveringRef.current = true;
     idleSettlingRef.current = false;
     const rect = rectRef.current ?? event.currentTarget.getBoundingClientRect();
@@ -123,8 +117,7 @@ export function useCardFoilTilt(
     if (rect.width <= 0 || rect.height <= 0) return;
     const relX = (event.clientX - rect.left) / rect.width;
     const relY = (event.clientY - rect.top) / rect.height;
-    const maxDeg = arcade ? FOIL_MAX_TILT_DEGREES : TACTILE_MICRO_TILT_DEGREES;
-    const tilt = computeFoilTilt(relX, relY, maxDeg);
+    const tilt = computeFoilTilt(relX, relY, FOIL_MAX_TILT_DEGREES);
     if (!isTiltingRef.current) {
       isTiltingRef.current = true;
       setIsTilting(true);
@@ -153,7 +146,7 @@ export function useCardFoilTilt(
     rectRef.current = null;
     hoveringRef.current = false;
     idleSettlingRef.current = false;
-    if (!enabled) return;
+    if (!active) return;
     rawRotateX.set(0);
     rawRotateY.set(0);
     glareOpacity.set(0);

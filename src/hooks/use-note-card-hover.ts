@@ -7,8 +7,9 @@ import {
   useState,
 } from 'react';
 import type { NoteAnchorRect } from '@/components/workbench/note-card-overlay';
+import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
 
-const HOVER_EXPAND_DELAY_MS = 180;
+const HOVER_EXPAND_DELAY_MS = 130;
 const CLOSE_GRACE_MS = 70;
 
 interface UseNoteCardHoverOptions {
@@ -37,6 +38,7 @@ export function useNoteCardHover({
   const manager = useDragDropManager();
   const [expanded, setExpanded] = useState(false);
   const [overlayPresent, setOverlayPresent] = useState(false);
+  const [skipEnterAnim, setSkipEnterAnim] = useState(false);
   const [keepMountedForDrag, setKeepMountedForDrag] = useState(false);
   const [anchorRect, setAnchorRect] = useState<NoteAnchorRect | null>(null);
   const [otherDragActive, setOtherDragActive] = useState(false);
@@ -67,6 +69,7 @@ export function useNoteCardHover({
     pointerInOverlayRef.current = false;
     setKeepMountedForDrag(false);
     if (expandedRef.current) {
+      markOverlayClosed();
       setExpanded(false);
     }
     setOverlayPresent(false);
@@ -77,6 +80,7 @@ export function useNoteCardHover({
     pointerInCardRef.current = false;
     pointerInOverlayRef.current = false;
     if (expandedRef.current) {
+      markOverlayClosed();
       setExpanded(false);
     }
   }, [clearTimers]);
@@ -92,6 +96,7 @@ export function useNoteCardHover({
         !pointerInOverlayRef.current &&
         expandedRef.current
       ) {
+        markOverlayClosed();
         setExpanded(false);
       }
     }, CLOSE_GRACE_MS);
@@ -166,8 +171,8 @@ export function useNoteCardHover({
     if (isDragging || otherDragActive || selectionMode || vaporizing) return;
 
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-    hoverTimerRef.current = setTimeout(() => {
-      hoverTimerRef.current = null;
+
+    const openExpanded = (instant: boolean) => {
       if (!pointerInCardRef.current || manager?.dragOperation.status.dragging) {
         return;
       }
@@ -179,8 +184,19 @@ export function useNoteCardHover({
         width: Math.round(rect.width),
         height: Math.round(rect.height),
       });
+      setSkipEnterAnim(instant);
       setOverlayPresent(true);
       setExpanded(true);
+    };
+
+    if (shouldSkipHoverDelay()) {
+      openExpanded(true);
+      return;
+    }
+
+    hoverTimerRef.current = setTimeout(() => {
+      hoverTimerRef.current = null;
+      openExpanded(false);
     }, HOVER_EXPAND_DELAY_MS);
   }, [
     cardRef,
@@ -225,6 +241,7 @@ export function useNoteCardHover({
     isOverlayOpen,
     isDragGhostHidden,
     overlayPresent: overlayPresent || isOverlayOpen,
+    skipEnterAnim,
     anchorRect,
     dismissImmediate,
     dismissWithSettle,

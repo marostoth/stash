@@ -1,10 +1,13 @@
 import { create } from 'zustand';
+import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
+import { isVirtualNotesSpace } from '@/lib/notes/notes-space';
 import { stashRepo } from '@/lib/storage/repo';
 import {
   type Collection,
   DEFAULT_SPACE_ID,
   type LinkItem,
   type LinkItemKind,
+  type SpaceViewMode,
 } from '@/lib/types/stash';
 import type { SmartFilter } from '@/lib/utils/search';
 
@@ -74,6 +77,7 @@ export interface PreviewTarget {
 
 interface UiStoreState {
   activeSpaceId: string;
+  notesViewMode: SpaceViewMode;
   searchQuery: string;
   starredOnly: boolean;
   smartFilter: SmartFilter;
@@ -93,9 +97,12 @@ interface UiStoreState {
   settledSeq: number;
   taggingLinkIds: string[];
   cascadingCollectionIds: string[];
+  freshCollectionIds: string[];
   hoveredPreviewCandidate: PreviewTarget | null;
   activePreview: PreviewTarget | null;
+  previewSkipEnterAnim: boolean;
   setActiveSpaceId: (spaceId: string, persist?: boolean) => void;
+  setNotesViewMode: (mode: SpaceViewMode) => void;
   setSearchQuery: (query: string) => void;
   setStarredOnly: (starredOnly: boolean) => void;
   toggleStarredOnly: () => void;
@@ -127,6 +134,7 @@ interface UiStoreState {
   addTaggingLink: (linkId: string) => void;
   removeTaggingLink: (linkId: string) => void;
   triggerCollectionCascade: (collectionId: string) => void;
+  markCollectionFresh: (collectionId: string) => void;
   schedulePreview: (target: PreviewTarget) => void;
   openPreviewImmediate: (target: PreviewTarget) => void;
   dismissPreview: () => void;
@@ -138,6 +146,7 @@ let pulseTimer: ReturnType<typeof setTimeout> | null = null;
 let settleTimer: ReturnType<typeof setTimeout> | null = null;
 let previewTimer: ReturnType<typeof setTimeout> | null = null;
 const cascadeTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const freshCollectionTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
 function clearPreviewTimer(): void {
   if (previewTimer) {
@@ -146,8 +155,9 @@ function clearPreviewTimer(): void {
   }
 }
 
-export const useUiStore = create<UiStoreState>((set) => ({
+export const useUiStore = create<UiStoreState>((set, get) => ({
   activeSpaceId: readInitialActiveSpaceId(),
+  notesViewMode: 'grid',
   searchQuery: '',
   starredOnly: false,
   smartFilter: 'all',
@@ -167,14 +177,18 @@ export const useUiStore = create<UiStoreState>((set) => ({
   settledSeq: 0,
   taggingLinkIds: [],
   cascadingCollectionIds: [],
+  freshCollectionIds: [],
   hoveredPreviewCandidate: null,
   activePreview: null,
+  previewSkipEnterAnim: false,
 
   setActiveSpaceId: (spaceId, persist = true) => {
     const trimmed = spaceId.trim() || DEFAULT_SPACE_ID;
-    writeLocalActiveSpaceId(trimmed);
-    if (persist) {
-      void stashRepo.setActiveSpaceId(trimmed).catch(() => undefined);
+    if (!isVirtualNotesSpace(trimmed)) {
+      writeLocalActiveSpaceId(trimmed);
+      if (persist) {
+        void stashRepo.setActiveSpaceId(trimmed).catch(() => undefined);
+      }
     }
     set({
       activeSpaceId: trimmed,
@@ -182,6 +196,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
       keyboardFocusedLinkId: null,
     });
   },
+  setNotesViewMode: (notesViewMode) => set({ notesViewMode }),
   setSearchQuery: (query) =>
     set({ searchQuery: query, keyboardFocusedLinkId: null }),
   setStarredOnly: (starredOnly) =>
@@ -387,14 +402,46 @@ export const useUiStore = create<UiStoreState>((set) => ({
     cascadeTimers.set(collectionId, timer);
   },
 
+  markCollectionFresh: (collectionId) => {
+    const existing = freshCollectionTimers.get(collectionId);
+    if (existing) clearTimeout(existing);
+
+    set((state) =>
+      state.freshCollectionIds.includes(collectionId)
+        ? state
+        : {
+            freshCollectionIds: [...state.freshCollectionIds, collectionId],
+          },
+    );
+
+    const timer = setTimeout(() => {
+      freshCollectionTimers.delete(collectionId);
+      set((state) => ({
+        freshCollectionIds: state.freshCollectionIds.filter(
+          (id) => id !== collectionId,
+        ),
+      }));
+    }, 900);
+    freshCollectionTimers.set(collectionId, timer);
+  },
+
   schedulePreview: (target) => {
     clearPreviewTimer();
-    set({ hoveredPreviewCandidate: target });
+    const skipDelay = get().activePreview !== null || shouldSkipHoverDelay();
+    if (skipDelay) {
+      set({
+        hoveredPreviewCandidate: target,
+        activePreview: target,
+        previewSkipEnterAnim: true,
+      });
+      return;
+    }
+    set({ hoveredPreviewCandidate: target, previewSkipEnterAnim: false });
     previewTimer = setTimeout(() => {
       previewTimer = null;
       set((state) =>
         state.hoveredPreviewCandidate?.id === target.id
-          ? { activePreview: target }
+          ? { activePreview: target, previewSkipEnterAnim: false }
           : state,
       );
     }, HOVER_PREVIEW_DELAY_MS);
@@ -402,15 +449,26 @@ export const useUiStore = create<UiStoreState>((set) => ({
 
   openPreviewImmediate: (target) => {
     clearPreviewTimer();
-    set({ hoveredPreviewCandidate: target, activePreview: target });
+    set({
+      hoveredPreviewCandidate: target,
+      activePreview: target,
+      previewSkipEnterAnim: shouldSkipHoverDelay(),
+    });
   },
 
   dismissPreview: () => {
     clearPreviewTimer();
+    if (get().activePreview !== null) {
+      markOverlayClosed();
+    }
     set((state) =>
       state.activePreview === null && state.hoveredPreviewCandidate === null
         ? state
-        : { hoveredPreviewCandidate: null, activePreview: null },
+        : {
+            hoveredPreviewCandidate: null,
+            activePreview: null,
+            previewSkipEnterAnim: false,
+          },
     );
   },
 }));

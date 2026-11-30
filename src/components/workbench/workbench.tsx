@@ -1,30 +1,22 @@
 import { DragDropProvider, DragOverlay } from '@dnd-kit/react';
-import { MotionConfig, motion } from 'motion/react';
+import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Toaster } from 'sonner';
 import { VfxCanvas } from '@/components/vfx-canvas';
 import { BackgroundJobsTray } from '@/components/workbench/background-jobs-tray';
 import { BulkActionBar } from '@/components/workbench/bulk-action-bar';
-import { CollectionSection } from '@/components/workbench/collection-section';
-import { DetailsView } from '@/components/workbench/details-view';
 import { DndBlurGuard } from '@/components/workbench/dnd-blur-guard';
 import { DragGhost } from '@/components/workbench/drag-ghost';
-import { EmptyState } from '@/components/workbench/empty-state';
 import { OpenTabsBridge } from '@/components/workbench/open-tabs-bridge';
 import { OpenTabsSidebar } from '@/components/workbench/open-tabs-sidebar';
-import { QuickLaunchBar } from '@/components/workbench/quick-launch-bar';
 import { SpaceBar } from '@/components/workbench/space-bar';
-import { TagFilterBar } from '@/components/workbench/tag-filter-bar';
 import { TopBar } from '@/components/workbench/top-bar';
 import { WallpaperLayer } from '@/components/workbench/wallpaper-layer';
-import {
-  EmptySpaceNotice,
-  NoFilterMatchesNotice,
-  WORKBENCH_TOASTER_STYLE,
-} from '@/components/workbench/workbench-empty-states';
+import { WorkbenchBoard } from '@/components/workbench/workbench-board';
+import { WORKBENCH_TOASTER_STYLE } from '@/components/workbench/workbench-empty-states';
 import { WorkbenchModals } from '@/components/workbench/workbench-modals';
-import { WorkbenchSkeleton } from '@/components/workbench/workbench-skeleton';
 import { useContainerShake } from '@/hooks/use-container-shake';
+import { useNotesSpaceController } from '@/hooks/use-notes-space-controller';
 import { useStashData } from '@/hooks/use-stash-data';
 import { useWorkbenchDnd, WORKBENCH_SENSORS } from '@/hooks/use-workbench-dnd';
 import {
@@ -37,6 +29,7 @@ import {
   isTactileMotion,
   resolveReducedMotionPolicy,
 } from '@/lib/motion/presets';
+import { isVirtualNotesSpace, NOTES_SPACE_ID } from '@/lib/notes/notes-space';
 import { DEFAULT_SPACE_ID } from '@/lib/types/stash';
 import {
   formatCurrencySummaries,
@@ -62,6 +55,7 @@ export function Workbench() {
     setOptimisticLinks,
   } = useStashData();
   const activeSpaceId = useUiStore((s) => s.activeSpaceId);
+  const notesViewMode = useUiStore((s) => s.notesViewMode);
   const searchQuery = useUiStore((s) => s.searchQuery);
   const starredOnly = useUiStore((s) => s.starredOnly);
   const smartFilter = useUiStore((s) => s.smartFilter);
@@ -81,16 +75,34 @@ export function Workbench() {
 
   const handleSelectSpace = useCallback(
     (nextSpaceId: string) => {
+      const currentId = isVirtualNotesSpace(activeSpaceId)
+        ? NOTES_SPACE_ID
+        : resolvedSpaceId;
       const dir = computeSpaceSlideDirection(
-        spaces.map((s) => s.id),
-        resolvedSpaceId,
+        [...spaces.map((s) => s.id), NOTES_SPACE_ID],
+        currentId,
         nextSpaceId,
       );
       setSpaceSlideDirection(dir);
       uiActions.setActiveSpaceId(nextSpaceId);
     },
-    [resolvedSpaceId, setSpaceSlideDirection, spaces, uiActions],
+    [activeSpaceId, resolvedSpaceId, setSpaceSlideDirection, spaces, uiActions],
   );
+
+  const notesCtrl = useNotesSpaceController({
+    spaces,
+    collections,
+    links,
+    activeSpaceId,
+    searchQuery,
+    starredOnly,
+    loading,
+    motionMode: settings.motionMode,
+    onSelectSpace: handleSelectSpace,
+  });
+  const effectiveSpaceId = notesCtrl.isNotesSpaceActive
+    ? NOTES_SPACE_ID
+    : resolvedSpaceId;
 
   const {
     handleQuickStashTab,
@@ -264,6 +276,7 @@ export function Workbench() {
               starredCount={starredCount}
               starredSubtotal={starredSubtotal || undefined}
               spacesCount={spaces.length}
+              hideCreateCollection={notesCtrl.isNotesSpaceActive}
             />
 
             <div className="flex min-h-0 flex-1 overflow-hidden">
@@ -274,153 +287,56 @@ export function Workbench() {
                 <SpaceBar
                   spaces={spaces}
                   collections={collections}
-                  activeSpaceId={resolvedSpaceId}
+                  activeSpaceId={effectiveSpaceId}
                   checkedCountInSpace={checkedCountInSpace}
+                  notesCount={notesCtrl.snapshot.totalNoteCount}
+                  notesGroupCount={notesCtrl.snapshot.groups.length}
+                  notesViewMode={notesViewMode}
+                  notesAllCollapsed={notesCtrl.allCollapsed}
                   wideBoard={wideBoard}
                   motionMode={settings.motionMode}
                   fxAmbientWaves={fxAmbientWaves}
                   onSelectSpace={handleSelectSpace}
+                  onSetNotesViewMode={uiActions.setNotesViewMode}
+                  onToggleNotesAllCollapsed={notesCtrl.toggleAllCollapsed}
                 />
 
-                <div className="px-5 py-7 sm:px-8 sm:py-8">
-                  <div
-                    className={
-                      wideBoard
-                        ? 'mx-auto max-w-[1720px]'
-                        : 'mx-auto max-w-[1320px]'
-                    }
-                  >
-                    {(settings.quickLaunchVisible === true ||
-                      settings.tagBarVisible === true) && (
-                      <div className="mb-7 space-y-2.5 empty:mb-0">
-                        {settings.quickLaunchVisible === true && (
-                          <QuickLaunchBar
-                            links={links}
-                            activeSpaceCollectionIds={activeSpaceCollectionIds}
-                            openInNewTab={settings.openLinkInNewTab}
-                            wideBoard={wideBoard}
-                          />
-                        )}
-
-                        {settings.tagBarVisible === true && (
-                          <TagFilterBar
-                            links={links}
-                            activeSpaceCollectionIds={activeSpaceCollectionIds}
-                            searchAllSpaces={searchAllSpaces}
-                            wideBoard={wideBoard}
-                          />
-                        )}
-                      </div>
-                    )}
-
-                    <motion.div
-                      key={`${resolvedSpaceId}:${activeViewMode}:${activeSpace?.groupBy ?? 'collection'}`}
-                      initial={
-                        settings.motionMode === 'off'
-                          ? false
-                          : spaceSlideActive
-                            ? { x: spaceSlideDirection * 24, opacity: 0 }
-                            : { opacity: 0 }
-                      }
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={
-                        settings.motionMode === 'off'
-                          ? { duration: 0 }
-                          : { duration: 0.14, ease: [0.22, 1, 0.36, 1] }
-                      }
-                    >
-                      {loading ? (
-                        <WorkbenchSkeleton
-                          density={effectiveDensity}
-                          wideBoard={wideBoard}
-                        />
-                      ) : collections.length === 0 ? (
-                        <EmptyState />
-                      ) : !isFiltering &&
-                        activeSpaceCollections.length === 0 ? (
-                        <EmptySpaceNotice
-                          spaceName={activeSpace?.name ?? 'this Space'}
-                          onCreateCollection={uiActions.openCreateCollection}
-                        />
-                      ) : groups.length === 0 ? (
-                        <NoFilterMatchesNotice
-                          starredOnly={starredOnly}
-                          searchQuery={searchQuery}
-                          searchAllSpaces={searchAllSpaces}
-                          spacesCount={spaces.length}
-                          onClear={handleClearFilters}
-                        />
-                      ) : activeViewMode === 'details' ? (
-                        <DetailsView
-                          activeSpace={activeSpace}
-                          groups={groups}
-                          spaces={spaces}
-                          isFiltering={isFiltering}
-                          hideChecked={hideCheckedInSpace}
-                          searchAllSpaces={searchAllSpaces}
-                          openInNewTab={settings.openLinkInNewTab}
-                          defaultCurrency={defaultCurrency}
-                          motionMode={settings.motionMode}
-                          fxAmbientWaves={fxAmbientWaves}
-                          soundEffects={settings.soundEffects}
-                          hoverPreviews={settings.hoverPreviews}
-                          onSwitchSpace={handleSelectSpace}
-                        />
-                      ) : (
-                        <div className="space-y-10">
-                          {groups.map(
-                            (
-                              { collection, links: collectionLinks },
-                              colIndex,
-                            ) => {
-                              const colSpaceId =
-                                collection.spaceId ?? DEFAULT_SPACE_ID;
-                              const outsideActiveSpace =
-                                isFiltering &&
-                                searchAllSpaces &&
-                                colSpaceId !== resolvedSpaceId
-                                  ? spaceById.get(colSpaceId)
-                                  : undefined;
-                              const displayedLinks = hideCheckedInSpace
-                                ? collectionLinks.filter(
-                                    (l) => l.checked !== true,
-                                  )
-                                : collectionLinks;
-                              return (
-                                <CollectionSection
-                                  key={collection.id}
-                                  collection={collection}
-                                  index={colIndex}
-                                  links={displayedLinks}
-                                  spaces={spaces}
-                                  spaceBadge={outsideActiveSpace}
-                                  onSwitchSpace={handleSelectSpace}
-                                  openInNewTab={settings.openLinkInNewTab}
-                                  defaultCurrency={defaultCurrency}
-                                  density={effectiveDensity}
-                                  wideBoard={wideBoard}
-                                  forceExpanded={isFiltering}
-                                  dragDisabled={isFiltering}
-                                  hasHiddenChecked={
-                                    hideCheckedInSpace &&
-                                    displayedLinks.length <
-                                      collectionLinks.length
-                                  }
-                                  motionMode={settings.motionMode}
-                                  fxDeskJolt={fxDeskJolt}
-                                  fxHoverSheen={fxHoverSheen}
-                                  fxAmbientWaves={fxAmbientWaves}
-                                  soundEffects={settings.soundEffects}
-                                  hoverPreviews={settings.hoverPreviews}
-                                />
-                              );
-                            },
-                          )}
-                        </div>
-                      )}
-                    </motion.div>
-                  </div>
-                </div>
+                <WorkbenchBoard
+                  loading={loading}
+                  spaces={spaces}
+                  spaceById={spaceById}
+                  collections={collections}
+                  activeSpaceCollections={activeSpaceCollections}
+                  activeSpaceCollectionIds={activeSpaceCollectionIds}
+                  links={links}
+                  groups={groups}
+                  activeSpace={activeSpace}
+                  resolvedSpaceId={resolvedSpaceId}
+                  effectiveSpaceId={effectiveSpaceId}
+                  activeViewMode={activeViewMode}
+                  notesViewMode={notesViewMode}
+                  effectiveDensity={effectiveDensity}
+                  wideBoard={wideBoard}
+                  defaultCurrency={defaultCurrency}
+                  settings={settings}
+                  searchQuery={searchQuery}
+                  starredOnly={starredOnly}
+                  searchAllSpaces={searchAllSpaces}
+                  isFiltering={isFiltering}
+                  hideCheckedInSpace={hideCheckedInSpace}
+                  spaceSlideX={spaceSlideActive ? spaceSlideDirection * 24 : 0}
+                  fxDeskJolt={fxDeskJolt}
+                  fxHoverSheen={fxHoverSheen}
+                  fxAmbientWaves={fxAmbientWaves}
+                  isNotesSpaceActive={notesCtrl.isNotesSpaceActive}
+                  notesSnapshot={notesCtrl.snapshot}
+                  notesCollapsedGroupIds={notesCtrl.collapsedGroupIds}
+                  onToggleNotesGroupCollapse={notesCtrl.toggleGroupCollapse}
+                  onLocateLink={notesCtrl.handleLocateLink}
+                  onSelectSpace={handleSelectSpace}
+                  onCreateCollection={uiActions.openCreateCollection}
+                  onClearFilters={handleClearFilters}
+                />
               </main>
 
               {settings.openTabsSidebarVisible && (

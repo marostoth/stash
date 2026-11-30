@@ -53,6 +53,7 @@ interface SpaceBarControlsProps {
   checkedCountInSpace: number;
   collectionCount: number;
   allCollapsed: boolean;
+  hideGroupByToggle?: boolean;
   onSetViewMode: (mode: SpaceViewMode) => void;
   onSetGroupBy: (groupBy: SpaceGroupBy) => void;
   onToggleHideChecked: () => void;
@@ -71,6 +72,7 @@ export function SpaceBarControls({
   checkedCountInSpace,
   collectionCount,
   allCollapsed,
+  hideGroupByToggle = false,
   onSetViewMode,
   onSetGroupBy,
   onToggleHideChecked,
@@ -99,7 +101,7 @@ export function SpaceBarControls({
               : `Hide ${checkedCountInSpace} done item${checkedCountInSpace === 1 ? '' : 's'}`
           }
           className={cn(
-            'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
+            'stash-pressable inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-[11px] font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
             hideChecked
               ? 'border-accent/55 bg-accent/12 text-accent'
               : 'border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg',
@@ -117,7 +119,7 @@ export function SpaceBarControls({
       )}
 
       {/* Contextual Group-By Segmented Switch (Details mode only) */}
-      {state.showGroupByToggle && (
+      {state.showGroupByToggle && !hideGroupByToggle && (
         <fieldset
           aria-label="Group Details rows by"
           className="inline-flex h-7 shrink-0 items-center gap-0.5 rounded-control border border-hairline bg-canvas/85 p-0.5"
@@ -128,7 +130,7 @@ export function SpaceBarControls({
             onClick={() => onSetGroupBy('collection')}
             title="Group rows by Collection"
             className={cn(
-              'inline-flex h-full items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium transition-colors cursor-pointer',
+              'stash-pressable inline-flex h-full items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium cursor-pointer',
               activeGroupBy === 'collection'
                 ? 'bg-elevated text-fg shadow-xs'
                 : 'text-fg-muted hover:text-fg',
@@ -142,7 +144,7 @@ export function SpaceBarControls({
             onClick={() => onSetGroupBy('store')}
             title="Group rows by Retailer"
             className={cn(
-              'inline-flex h-full items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium transition-colors cursor-pointer',
+              'stash-pressable inline-flex h-full items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium cursor-pointer',
               activeGroupBy === 'store'
                 ? 'bg-elevated text-fg shadow-xs'
                 : 'text-fg-muted hover:text-fg',
@@ -165,7 +167,7 @@ export function SpaceBarControls({
           aria-label="Grid layout"
           title="Grid view"
           className={cn(
-            'inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium transition-colors cursor-pointer',
+            'stash-pressable inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium cursor-pointer',
             activeViewMode === 'grid'
               ? 'bg-elevated text-fg shadow-xs'
               : 'text-fg-muted hover:text-fg',
@@ -181,7 +183,7 @@ export function SpaceBarControls({
           aria-label="Details layout"
           title="Details table view"
           className={cn(
-            'inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium transition-colors cursor-pointer',
+            'stash-pressable inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-[11px] font-medium cursor-pointer',
             activeViewMode === 'details'
               ? 'bg-elevated text-fg shadow-xs'
               : 'text-fg-muted hover:text-fg',
@@ -199,7 +201,7 @@ export function SpaceBarControls({
           onClick={onToggleAllCollapsed}
           aria-label={`${state.collapseActionLabel} collections`}
           title={`${state.collapseActionLabel} collections (${collectionCount})`}
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-hairline bg-card/70 text-fg-muted transition-colors hover:border-border hover:bg-card hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          className="stash-pressable inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
         >
           {allCollapsed ? (
             <ChevronsUpDown className="h-3.5 w-3.5 text-accent" />

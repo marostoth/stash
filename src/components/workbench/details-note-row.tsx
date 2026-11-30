@@ -14,7 +14,12 @@ import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { showDeletedLinkToast } from '@/components/workbench/card-effects';
 import type { DetailsRowDragMode } from '@/components/workbench/details-row';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
-import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
+import {
+  playDelete,
+  playHoverRiffle,
+  playTagPop,
+  playUncheck,
+} from '@/lib/audio/foley';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -90,6 +95,11 @@ function DetailsNoteRowView({
       ref={rowRef}
       data-link-id={link.id}
       data-vfx-occluder="true"
+      onPointerEnter={(event) => {
+        if (!isDragging && event.pointerType !== 'touch') {
+          playHoverRiffle(soundEffects, motionMode);
+        }
+      }}
       className={cn(
         'group/row relative border-t border-hairline bg-[color-mix(in_srgb,var(--stash-card)_94%,var(--stash-accent)_4%)] transition-colors hover:bg-card-hover/85',
         isDragging && 'opacity-40',

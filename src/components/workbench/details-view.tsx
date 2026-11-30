@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, Check, RotateCcw, Star } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ import {
   sortDetailsLinks,
 } from '@/components/workbench/details-store-section';
 import { playSessionFreeze } from '@/lib/audio/foley';
+import { resolveViewSwitchMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import {
   openLinksInNamedTabGroup,
@@ -293,84 +295,88 @@ export function DetailsView({
     }
   };
 
+  const groupSwitchMotion = resolveViewSwitchMotion(motionMode);
+
   return (
     <div className="space-y-5">
-      {groupBy === 'store'
-        ? storeGroups.map((group) => {
-            const collapsed = Boolean(collapsedStores[group.storeName]);
-            return (
-              <DetailsStoreSection
-                key={group.storeName}
-                group={group}
-                activeSpaceId={activeSpaceId}
-                activeSpaceName={activeSpaceName}
-                collectionNameById={collectionNameById}
-                dragDisabled={isFiltering}
-                hideChecked={hideChecked}
-                collapsed={collapsed}
-                onToggleCollapse={() =>
-                  setCollapsedStores((prev) => ({
-                    ...prev,
-                    [group.storeName]: !collapsed,
-                  }))
-                }
-                onOpenStoreStarred={() =>
-                  void handleOpenStoreStarred(
-                    group.storeName,
-                    group.starredItems,
-                  )
-                }
-                renderTableHeader={renderTableHeader}
-                showPriceColumn={showPriceColumn}
-                defaultCurrency={defaultCurrency}
-                openInNewTab={openInNewTab}
-                motionMode={motionMode}
-                fxAmbientWaves={fxAmbientWaves}
-                soundEffects={soundEffects}
-                hoverPreviews={hoverPreviews}
-                gridTemplateClass={gridTemplateClass}
-              />
-            );
-          })
-        : groups.map(({ collection, links: colLinks }, colIndex) => {
-            const isCollapsed = collection.collapsed && !isFiltering;
-            const sortedLinks = sortDetailsLinks(colLinks, sort, {
-              contextMode: 'store',
-            });
-            const colSpaceId = collection.spaceId ?? DEFAULT_SPACE_ID;
-            const outsideSpace =
-              isFiltering && searchAllSpaces && colSpaceId !== activeSpaceId
-                ? spaceById.get(colSpaceId)
-                : undefined;
+      <motion.div key={groupBy} {...groupSwitchMotion} className="space-y-5">
+        {groupBy === 'store'
+          ? storeGroups.map((group) => {
+              const collapsed = Boolean(collapsedStores[group.storeName]);
+              return (
+                <DetailsStoreSection
+                  key={group.storeName}
+                  group={group}
+                  activeSpaceId={activeSpaceId}
+                  activeSpaceName={activeSpaceName}
+                  collectionNameById={collectionNameById}
+                  dragDisabled={isFiltering}
+                  hideChecked={hideChecked}
+                  collapsed={collapsed}
+                  onToggleCollapse={() =>
+                    setCollapsedStores((prev) => ({
+                      ...prev,
+                      [group.storeName]: !collapsed,
+                    }))
+                  }
+                  onOpenStoreStarred={() =>
+                    void handleOpenStoreStarred(
+                      group.storeName,
+                      group.starredItems,
+                    )
+                  }
+                  renderTableHeader={renderTableHeader}
+                  showPriceColumn={showPriceColumn}
+                  defaultCurrency={defaultCurrency}
+                  openInNewTab={openInNewTab}
+                  motionMode={motionMode}
+                  fxAmbientWaves={fxAmbientWaves}
+                  soundEffects={soundEffects}
+                  hoverPreviews={hoverPreviews}
+                  gridTemplateClass={gridTemplateClass}
+                />
+              );
+            })
+          : groups.map(({ collection, links: colLinks }, colIndex) => {
+              const isCollapsed = collection.collapsed && !isFiltering;
+              const sortedLinks = sortDetailsLinks(colLinks, sort, {
+                contextMode: 'store',
+              });
+              const colSpaceId = collection.spaceId ?? DEFAULT_SPACE_ID;
+              const outsideSpace =
+                isFiltering && searchAllSpaces && colSpaceId !== activeSpaceId
+                  ? spaceById.get(colSpaceId)
+                  : undefined;
 
-            return (
-              <DetailsCollectionSection
-                key={collection.id}
-                collection={collection}
-                colIndex={colIndex}
-                sortedLinks={sortedLinks}
-                isCollapsed={isCollapsed}
-                outsideSpace={outsideSpace}
-                dragDisabled={isFiltering}
-                hideChecked={hideChecked}
-                sortActive={sort !== null}
-                showPriceColumn={showPriceColumn}
-                defaultCurrency={defaultCurrency}
-                openInNewTab={openInNewTab}
-                motionMode={motionMode}
-                fxAmbientWaves={fxAmbientWaves}
-                soundEffects={soundEffects}
-                hoverPreviews={hoverPreviews}
-                gridTemplateClass={gridTemplateClass}
-                renderTableHeader={renderTableHeader}
-                onSwitchSpace={onSwitchSpace}
-                onWakeCollection={(col, items) =>
-                  void handleWakeCollection(col, items)
-                }
-                onAddLink={openCreateLink}
-              />
-            );
-          })}
+              return (
+                <DetailsCollectionSection
+                  key={collection.id}
+                  collection={collection}
+                  colIndex={colIndex}
+                  sortedLinks={sortedLinks}
+                  isCollapsed={isCollapsed}
+                  outsideSpace={outsideSpace}
+                  dragDisabled={isFiltering}
+                  hideChecked={hideChecked}
+                  sortActive={sort !== null}
+                  showPriceColumn={showPriceColumn}
+                  defaultCurrency={defaultCurrency}
+                  openInNewTab={openInNewTab}
+                  motionMode={motionMode}
+                  fxAmbientWaves={fxAmbientWaves}
+                  soundEffects={soundEffects}
+                  hoverPreviews={hoverPreviews}
+                  gridTemplateClass={gridTemplateClass}
+                  renderTableHeader={renderTableHeader}
+                  onSwitchSpace={onSwitchSpace}
+                  onWakeCollection={(col, items) =>
+                    void handleWakeCollection(col, items)
+                  }
+                  onAddLink={openCreateLink}
+                />
+              );
+            })}
+      </motion.div>
 
       {/* Details Space Summary Footer (aligned directly under the Price column) */}
       {(showPriceColumn && spaceTotalText) || allLinks.length > 0 ? (

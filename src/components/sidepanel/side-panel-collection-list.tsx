@@ -2,6 +2,10 @@ import { ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { SidePanelLinkRow } from '@/components/sidepanel/side-panel-link-row';
 import { SidePanelNoteRow } from '@/components/sidepanel/side-panel-note-row';
+import {
+  parseRollingNumericValue,
+  RollingNumber,
+} from '@/components/ui/rolling-number';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import {
   playDelete,
@@ -266,11 +270,18 @@ export function SidePanelCollectionList({
                     title={`Collection subtotal: ${subtotalText}`}
                     className="max-w-[92px] truncate rounded-pill border border-hairline bg-canvas/75 px-1.5 py-0.25 font-mono text-[10px] text-fg-muted tabular-nums"
                   >
-                    {subtotalText}
+                    <RollingNumber
+                      value={parseRollingNumericValue(subtotalText)}
+                      display={subtotalText}
+                      motionMode={motionMode}
+                    />
                   </span>
                 )}
                 <span className="rounded-pill border border-hairline bg-canvas/75 px-1.5 py-0.25 font-mono text-[10px] text-fg-muted tabular-nums">
-                  {colLinks.length}
+                  <RollingNumber
+                    value={colLinks.length}
+                    motionMode={motionMode}
+                  />
                 </span>
               </div>
             </div>

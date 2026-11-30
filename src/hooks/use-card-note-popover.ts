@@ -6,13 +6,14 @@ import {
   useState,
 } from 'react';
 import { playTagPop, playUncheck } from '@/lib/audio/foley';
+import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
 
 export const CARD_NOTE_POPOVER_WIDTH_PX = 320;
-const HOVER_REVEAL_DELAY_MS = 270;
-const HOVER_OPEN_DELAY_MS = 110;
+const HOVER_REVEAL_DELAY_MS = 120;
+const HOVER_OPEN_DELAY_MS = 60;
 const HOVER_CLOSE_GRACE_MS = 140;
 const POPOVER_ESTIMATED_HEIGHT_PX = 256;
 const VIEWPORT_MARGIN_PX = 12;
@@ -47,6 +48,7 @@ export function useCardNotePopover({
   const [hoverRevealed, setHoverRevealed] = useState(false);
   const [open, setOpen] = useState(false);
   const [pinnedOpen, setPinnedOpen] = useState(false);
+  const [skipEnterAnim, setSkipEnterAnim] = useState(false);
   const [tab, setTab] = useState<'edit' | 'preview'>('edit');
   const [draft, setDraft] = useState(cardNoteText);
   const [coords, setCoords] = useState<PopoverCoords | null>(null);
@@ -137,6 +139,7 @@ export function useCardNotePopover({
       clearHoverTimers();
       pointerInTriggerRef.current = false;
       pointerInPopoverRef.current = false;
+      if (openRef.current) markOverlayClosed();
       setPinnedOpen(false);
       setOpen(false);
       onPopoverOpenChange?.(false);
@@ -159,6 +162,7 @@ export function useCardNotePopover({
         tabRef.current === 'preview' &&
         openRef.current
       ) {
+        markOverlayClosed();
         setOpen(false);
         onPopoverOpenChange?.(false);
       }
@@ -173,15 +177,26 @@ export function useCardNotePopover({
     }
     if (!hasCardNote || openRef.current) return;
     if (hoverOpenTimerRef.current) clearTimeout(hoverOpenTimerRef.current);
-    hoverOpenTimerRef.current = setTimeout(() => {
-      hoverOpenTimerRef.current = null;
-      if (!pointerInTriggerRef.current || openRef.current) return;
+
+    const openHoverPreview = (instant: boolean) => {
       computeCoords();
+      setSkipEnterAnim(instant);
       setDraft(cardNoteText);
       setTab('preview');
       setPinnedOpen(false);
       setOpen(true);
       onPopoverOpenChange?.(true);
+    };
+
+    if (shouldSkipHoverDelay()) {
+      openHoverPreview(true);
+      return;
+    }
+
+    hoverOpenTimerRef.current = setTimeout(() => {
+      hoverOpenTimerRef.current = null;
+      if (!pointerInTriggerRef.current || openRef.current) return;
+      openHoverPreview(false);
     }, HOVER_OPEN_DELAY_MS);
   };
 
@@ -284,6 +299,7 @@ export function useCardNotePopover({
       return;
     }
     computeCoords();
+    setSkipEnterAnim(false);
     setDraft(cardNoteText);
     setTab(hasCardNote ? 'preview' : 'edit');
     setPinnedOpen(true);
@@ -312,6 +328,7 @@ export function useCardNotePopover({
 
   const handleClear = async () => {
     clearHoverTimers();
+    if (openRef.current) markOverlayClosed();
     setDraft('');
     setPinnedOpen(false);
     setOpen(false);
@@ -325,6 +342,7 @@ export function useCardNotePopover({
     hasCardNote,
     visible: hasCardNote || hoverRevealed || open,
     open,
+    skipEnterAnim,
     tab,
     draft,
     setDraft,

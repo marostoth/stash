@@ -11,6 +11,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
+import { RollingNumber } from '@/components/ui/rolling-number';
 import { CopyListButton } from '@/components/workbench/details-inline-cells';
 import { DetailsNoteRow } from '@/components/workbench/details-note-row';
 import { DetailsRow } from '@/components/workbench/details-row';
@@ -264,12 +265,19 @@ export function DetailsStoreSection({
           <span className="text-xs font-semibold text-fg">
             {group.storeName}
           </span>
-          <span className="font-mono text-[10px] text-fg-muted">
-            · {group.items.length} item{group.items.length === 1 ? '' : 's'}
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-fg-muted">
+            <span>·</span>
+            <RollingNumber value={group.items.length} motionMode={motionMode} />
+            <span>item{group.items.length === 1 ? '' : 's'}</span>
           </span>
           {collapsed && group.totalText && (
-            <span className="rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg">
-              Total {group.totalText}
+            <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg">
+              <span>Total</span>
+              <RollingCurrency
+                value={group.totalText}
+                motionMode={motionMode}
+                enabled={fxAmbientWaves}
+              />
             </span>
           )}
           {group.starredItems.length > 0 && (

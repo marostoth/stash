@@ -9,9 +9,11 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { toast } from 'sonner';
+import { NoteBackdropScrim } from '@/components/workbench/note-backdrop-scrim';
 import { NoteCardInlineEditor } from '@/components/workbench/note-card-inline-editor';
 import { NoteCardOverlayReader } from '@/components/workbench/note-card-overlay-reader';
 import { playTagPop } from '@/lib/audio/foley';
+import { resolveNoteOverlayMotion } from '@/lib/motion/presets';
 import type { CardDensity, LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 
@@ -25,6 +27,7 @@ export interface NoteAnchorRect {
 interface NoteCardOverlayProps {
   open: boolean;
   hiddenForDrag: boolean;
+  skipEnterAnim?: boolean;
   editing: boolean;
   anchorRect: NoteAnchorRect | null;
   dragHandleRef: (element: Element | null) => void;
@@ -65,6 +68,7 @@ const SAFE_BOTTOM_MARGIN_PX = 16;
 function computeExpansionMetrics(
   anchor: NoteAnchorRect,
   naturalContentHeight: number,
+  lockedDeltaY: number | null = null,
 ): ExpansionMetrics {
   const vh = window.innerHeight;
   const restTop = Math.round(anchor.top);
@@ -77,14 +81,16 @@ function computeExpansionMetrics(
   );
   const needsScroll = totalNaturalHeight > maxAllowedHeight;
 
-  // Top-anchored downward expansion: keeps header & action buttons stationary.
-  // Only shifts upward by the exact overflow if the bottom edge would clip.
+  // Preserve the open overlay's top anchor when switching to inline Edit;
+  // only clamp further upward if the editor needs extra bottom clearance.
+  const baseTop =
+    lockedDeltaY !== null ? Math.round(restTop + lockedDeltaY) : restTop;
   const overflowBottom =
-    restTop + expandedHeight - (vh - SAFE_BOTTOM_MARGIN_PX);
+    baseTop + expandedHeight - (vh - SAFE_BOTTOM_MARGIN_PX);
   const targetTop =
     overflowBottom > 0
-      ? Math.round(Math.max(SAFE_TOP_PX, restTop - overflowBottom))
-      : restTop;
+      ? Math.round(Math.max(SAFE_TOP_PX, baseTop - overflowBottom))
+      : baseTop;
   const deltaY = Math.round(targetTop - restTop);
 
   return { expandedHeight, deltaY, needsScroll };
@@ -99,6 +105,7 @@ function computeExpansionMetrics(
 export function NoteCardOverlay({
   open,
   hiddenForDrag,
+  skipEnterAnim = false,
   editing,
   anchorRect,
   dragHandleRef,
@@ -137,6 +144,20 @@ export function NoteCardOverlay({
   draftTitleRef.current = draftTitle;
   draftBodyRef.current = draftBody;
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lockedEditDeltaYRef = useRef<number | null>(null);
+  const metricsDeltaYRef = useRef(0);
+  metricsDeltaYRef.current = metrics?.deltaY ?? 0;
+
+  // Capture active vertical offset right as Edit starts so the card stays anchored in place
+  useLayoutEffect(() => {
+    if (editing) {
+      if (lockedEditDeltaYRef.current === null) {
+        lockedEditDeltaYRef.current = metricsDeltaYRef.current;
+      }
+    } else {
+      lockedEditDeltaYRef.current = null;
+    }
+  }, [editing]);
 
   const setPortalBoxRef = useCallback(
     (el: HTMLDivElement | null) => {
@@ -166,8 +187,14 @@ export function NoteCardOverlay({
     const naturalHeight = el
       ? Math.max(el.offsetHeight, el.scrollHeight)
       : anchorRect.height;
-    setMetrics(computeExpansionMetrics(anchorRect, naturalHeight));
-  }, [anchorRect, open]);
+    setMetrics(
+      computeExpansionMetrics(
+        anchorRect,
+        naturalHeight,
+        editing ? lockedEditDeltaYRef.current : null,
+      ),
+    );
+  }, [anchorRect, editing, open]);
 
   // Measure unconstrained inner content height synchronously before paint and on resize
   useLayoutEffect(() => {
@@ -282,144 +309,126 @@ export function NoteCardOverlay({
     targetHeight - (link.tags.length > 0 ? 96 : 60),
   );
 
-  const elevatedShadow = '0 22px 48px -12px rgba(0, 0, 0, 0.62)';
+  const isLightTheme =
+    typeof document !== 'undefined' &&
+    document.documentElement.dataset.themeMode === 'light';
+  const elevatedShadow = isLightTheme
+    ? 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px -12px rgba(15, 23, 42, 0.2)'
+    : 'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px -12px rgba(0, 0, 0, 0.62)';
   const flatShadow = '0 0 0 0 rgba(0, 0, 0, 0)';
 
-  const openTransition = isOff
-    ? { duration: 0 }
-    : isReduced
-      ? { duration: 0.1 }
-      : { type: 'spring' as const, stiffness: 420, damping: 32, mass: 0.78 };
+  const overlayMotion = resolveNoteOverlayMotion({
+    mode: motionMode,
+    restHeight,
+    targetHeight,
+    targetDeltaY,
+    elevatedShadow,
+    flatShadow,
+    editing,
+    hiddenForDrag,
+    skipEnterAnim,
+  });
 
-  const exitState = hiddenForDrag
-    ? { opacity: 0, transition: { duration: 0 } }
-    : isOff
-      ? {
-          y: 0,
-          height: restHeight,
-          boxShadow: flatShadow,
-          transition: { duration: 0 },
-        }
-      : isReduced
-        ? {
-            opacity: 0,
-            transition: { duration: 0.08 },
-          }
-        : {
-            y: 0,
-            height: restHeight,
-            boxShadow: flatShadow,
-            opacity: 1,
-            transition: { duration: 0.15, ease: [0.4, 0, 0.2, 1] as const },
-          };
-
-  return createPortal(
-    <AnimatePresence onExitComplete={handlePresenceExitComplete}>
-      {open && anchorRect && (
-        <div
-          key="note-overlay-portal"
-          ref={setPortalBoxRef}
-          data-dnd-card-surface="true"
-          data-dnd-no-drag={editing ? 'true' : undefined}
-          data-stash-popover-open={editing ? 'true' : undefined}
-          onPointerEnter={onOverlayPointerEnter}
-          onPointerLeave={onOverlayPointerLeave}
-          style={{
-            position: 'fixed',
-            top: Math.round(anchorRect.top),
-            left: Math.round(anchorRect.left),
-            width: Math.round(anchorRect.width),
-            opacity: hiddenForDrag ? 0 : 1,
-            pointerEvents: hiddenForDrag ? 'none' : 'auto',
-          }}
-          className={cn(
-            'z-50',
-            editing ? 'select-text' : 'select-none',
-            !dragDisabled && !editing && 'cursor-grab active:cursor-grabbing',
-          )}
-        >
-          <motion.div
-            style={{ transformOrigin: 'top center' }}
-            initial={
-              isOff
-                ? false
-                : isReduced
-                  ? {
-                      y: targetDeltaY,
-                      height: targetHeight,
-                      boxShadow: elevatedShadow,
-                      opacity: 0,
-                    }
-                  : {
-                      y: 0,
-                      height: restHeight,
-                      boxShadow: flatShadow,
-                      opacity: 1,
-                    }
-            }
-            animate={
-              metrics
-                ? {
-                    y: targetDeltaY,
-                    height: targetHeight,
-                    boxShadow: elevatedShadow,
-                    opacity: 1,
-                  }
-                : {
-                    y: 0,
-                    height: restHeight,
-                    boxShadow: flatShadow,
-                    opacity: isReduced ? 0 : 1,
-                  }
-            }
-            exit={exitState}
-            transition={
-              editing ? { duration: 0.08, ease: 'easeOut' } : openTransition
-            }
-            className={cn(
-              'relative rounded-card border border-border bg-[var(--stash-card)]',
-              editing ? 'overflow-visible' : 'overflow-hidden',
-            )}
-          >
-            {/* Unconstrained natural-height wrapper (never h-full / flex-1 / max-h) */}
+  return (
+    <>
+      <NoteBackdropScrim
+        open={Boolean(open && anchorRect && !hiddenForDrag)}
+        motionMode={motionMode}
+        skipEnterAnim={skipEnterAnim}
+      />
+      {createPortal(
+        <AnimatePresence onExitComplete={handlePresenceExitComplete}>
+          {open && anchorRect && (
             <div
-              ref={contentMeasureRef}
-              className={cn('relative z-10', cardPadding)}
-            >
-              {editing ? (
-                <NoteCardInlineEditor
-                  title={draftTitle}
-                  body={draftBody}
-                  onChangeTitle={setDraftTitle}
-                  onChangeBody={setDraftBody}
-                  onSave={commitInlineEdit}
-                  onCancel={onCancelInlineEdit}
-                  onOpenFullModal={onOpenFullModal}
-                />
-              ) : (
-                <NoteCardOverlayReader
-                  link={link}
-                  displayTitle={displayTitle}
-                  searchQuery={searchQuery}
-                  isMicro={isMicro}
-                  isStarred={isStarred}
-                  hasBody={hasBody}
-                  isOff={isOff}
-                  copied={copied}
-                  needsScroll={needsScroll}
-                  bodyScrollMaxHeight={bodyScrollMaxHeight}
-                  onCopy={(e) => void handleCopyNote(e)}
-                  onStartInlineEdit={onStartInlineEdit}
-                  onToggleStar={onToggleStar}
-                  onDelete={onDelete}
-                  onToggleChecklist={onToggleChecklist}
-                />
+              key="note-overlay-portal"
+              ref={setPortalBoxRef}
+              data-dnd-card-surface="true"
+              data-dnd-no-drag={editing ? 'true' : undefined}
+              data-stash-popover-open={editing ? 'true' : undefined}
+              onPointerEnter={onOverlayPointerEnter}
+              onPointerLeave={onOverlayPointerLeave}
+              style={{
+                position: 'fixed',
+                top: Math.round(anchorRect.top),
+                left: Math.round(anchorRect.left),
+                width: Math.round(anchorRect.width),
+                opacity: hiddenForDrag ? 0 : 1,
+                pointerEvents: hiddenForDrag ? 'none' : 'auto',
+              }}
+              className={cn(
+                'z-50',
+                editing ? 'select-text' : 'select-none',
+                !dragDisabled &&
+                  !editing &&
+                  'cursor-grab active:cursor-grabbing',
               )}
+            >
+              <motion.div
+                style={{ transformOrigin: 'top center' }}
+                initial={overlayMotion.initial}
+                animate={
+                  metrics
+                    ? {
+                        y: targetDeltaY,
+                        height: targetHeight,
+                        boxShadow: elevatedShadow,
+                        opacity: 1,
+                      }
+                    : {
+                        y: 0,
+                        height: restHeight,
+                        boxShadow: flatShadow,
+                        opacity: isReduced ? 0 : 1,
+                      }
+                }
+                exit={overlayMotion.exit}
+                transition={overlayMotion.transition}
+                className={cn(
+                  'stash-surface-bevel relative rounded-card border border-border bg-[var(--stash-card)]',
+                  editing ? 'overflow-visible' : 'overflow-hidden',
+                )}
+              >
+                {/* Unconstrained natural-height wrapper (never h-full / flex-1 / max-h) */}
+                <div
+                  ref={contentMeasureRef}
+                  className={cn('relative z-10', cardPadding)}
+                >
+                  {editing ? (
+                    <NoteCardInlineEditor
+                      title={draftTitle}
+                      body={draftBody}
+                      onChangeTitle={setDraftTitle}
+                      onChangeBody={setDraftBody}
+                      onSave={commitInlineEdit}
+                      onCancel={onCancelInlineEdit}
+                      onOpenFullModal={onOpenFullModal}
+                    />
+                  ) : (
+                    <NoteCardOverlayReader
+                      link={link}
+                      displayTitle={displayTitle}
+                      searchQuery={searchQuery}
+                      isMicro={isMicro}
+                      isStarred={isStarred}
+                      hasBody={hasBody}
+                      isOff={isOff}
+                      copied={copied}
+                      needsScroll={needsScroll}
+                      bodyScrollMaxHeight={bodyScrollMaxHeight}
+                      onCopy={(e) => void handleCopyNote(e)}
+                      onStartInlineEdit={onStartInlineEdit}
+                      onToggleStar={onToggleStar}
+                      onDelete={onDelete}
+                      onToggleChecklist={onToggleChecklist}
+                    />
+                  )}
+                </div>
+              </motion.div>
             </div>
-          </motion.div>
-        </div>
+          )}
+        </AnimatePresence>,
+        document.body,
       )}
-    </AnimatePresence>,
-    document.body,
+    </>
   );
 }

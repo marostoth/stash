@@ -1,14 +1,16 @@
 import { useDroppable } from '@dnd-kit/react';
-import { Layers, Plus, SlidersHorizontal } from 'lucide-react';
+import { Layers, Plus, SlidersHorizontal, StickyNote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { RollingNumber } from '@/components/ui/rolling-number';
 import { SpaceBarControls } from '@/components/workbench/space-bar-controls';
 import {
   CreateSpacePopover,
   EditSpacePopover,
 } from '@/components/workbench/space-bar-popovers';
 import { isTactileMotion } from '@/lib/motion/presets';
+import { isVirtualNotesSpace, NOTES_SPACE_ID } from '@/lib/notes/notes-space';
 import { stashRepo } from '@/lib/storage/repo';
 import { getCuratedCollectionIcon } from '@/lib/themes/collection-icons';
 import {
@@ -121,7 +123,7 @@ function DroppableSpacePill({
               : `${space.name} (drag cards, tabs, or collections here)`
           }
           className={cn(
-            'inline-flex h-7 items-center gap-1.5 px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-control',
+            'stash-pressable inline-flex h-7 items-center gap-1.5 px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-control',
             isActive && 'pr-1.5',
           )}
         >
@@ -138,7 +140,7 @@ function DroppableSpacePill({
           />
           <span className="max-w-[140px] truncate">{space.name}</span>
           <span className="font-mono text-[10px] text-fg-muted/85">
-            {colCount}
+            <RollingNumber value={colCount} motionMode={motionMode} />
           </span>
         </button>
 
@@ -170,10 +172,16 @@ interface SpaceBarProps {
   collections: readonly Collection[];
   activeSpaceId: string;
   checkedCountInSpace: number;
+  notesCount: number;
+  notesGroupCount: number;
+  notesViewMode: SpaceViewMode;
+  notesAllCollapsed: boolean;
   wideBoard: boolean;
   motionMode: MotionMode;
   fxAmbientWaves: boolean;
   onSelectSpace: (spaceId: string) => void;
+  onSetNotesViewMode: (mode: SpaceViewMode) => void;
+  onToggleNotesAllCollapsed: () => void;
 }
 
 export function SpaceBar({
@@ -181,10 +189,16 @@ export function SpaceBar({
   collections,
   activeSpaceId,
   checkedCountInSpace,
+  notesCount,
+  notesGroupCount,
+  notesViewMode,
+  notesAllCollapsed,
   wideBoard,
   motionMode,
   fxAmbientWaves,
   onSelectSpace,
+  onSetNotesViewMode,
+  onToggleNotesAllCollapsed,
 }: SpaceBarProps) {
   const [creating, setCreating] = useState(false);
   const [editingSpaceId, setEditingSpaceId] = useState<string | null>(null);
@@ -232,12 +246,19 @@ export function SpaceBar({
     };
   }, [creating, editingSpaceId]);
 
+  const isNotesActive = isVirtualNotesSpace(activeSpaceId);
   const activeSpace = spaces.find((s) => s.id === activeSpaceId) ?? spaces[0];
-  const activeViewMode: SpaceViewMode = activeSpace?.viewMode ?? 'grid';
+  const activeViewMode: SpaceViewMode = isNotesActive
+    ? notesViewMode
+    : (activeSpace?.viewMode ?? 'grid');
   const activeGroupBy: SpaceGroupBy = activeSpace?.groupBy ?? 'collection';
-  const hideChecked = activeSpace?.hideChecked === true;
+  const hideChecked = !isNotesActive && activeSpace?.hideChecked === true;
 
   const handleSetViewMode = (mode: SpaceViewMode) => {
+    if (isNotesActive) {
+      if (notesViewMode !== mode) onSetNotesViewMode(mode);
+      return;
+    }
     if (activeSpace && activeViewMode !== mode)
       void stashRepo.updateSpace(activeSpace.id, { viewMode: mode });
   };
@@ -267,6 +288,10 @@ export function SpaceBar({
     activeSpaceCollections.length > 0 &&
     activeSpaceCollections.every((col) => col.collapsed);
   const handleToggleAllCollapsed = () => {
+    if (isNotesActive) {
+      onToggleNotesAllCollapsed();
+      return;
+    }
     if (activeSpaceCollections.length === 0) return;
     void stashRepo.setCollectionsCollapsed(
       activeSpaceCollections.map((c) => c.id),
@@ -306,6 +331,47 @@ export function SpaceBar({
               />
             ))}
 
+            {notesCount > 0 && (
+              <div
+                className={cn(
+                  'group relative inline-flex shrink-0 items-center rounded-control border transition-colors',
+                  isNotesActive
+                    ? 'border-hairline bg-elevated text-fg'
+                    : 'border-transparent text-fg-muted hover:border-hairline hover:bg-card/60 hover:text-fg',
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCreating(false);
+                    setEditingSpaceId(null);
+                    onSelectSpace(NOTES_SPACE_ID);
+                  }}
+                  aria-current={isNotesActive ? 'page' : undefined}
+                  title="All standalone notes and attached card notes across every Space"
+                  className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                >
+                  <StickyNote
+                    className={cn(
+                      'h-3.5 w-3.5 shrink-0',
+                      isNotesActive ? 'text-accent' : 'text-fg-muted',
+                    )}
+                    aria-hidden="true"
+                  />
+                  <span>Notes</span>
+                  <span className="font-mono text-[10px] text-fg-muted/85">
+                    <RollingNumber value={notesCount} motionMode={motionMode} />
+                  </span>
+                </button>
+                {isNotesActive && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2.5 -bottom-[8px] h-[2px] rounded-full bg-accent/90"
+                  />
+                )}
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => {
@@ -313,7 +379,7 @@ export function SpaceBar({
                 setCreating((prev) => !prev);
               }}
               className={cn(
-                'ml-1 inline-flex h-7 shrink-0 items-center gap-1 rounded-control border border-dashed px-2 text-[11px] font-medium transition-colors cursor-pointer',
+                'stash-pressable ml-1 inline-flex h-7 shrink-0 items-center gap-1 rounded-control border border-dashed px-2 text-[11px] font-medium cursor-pointer',
                 creating
                   ? 'border-border bg-elevated text-fg'
                   : 'border-hairline text-fg-muted hover:border-border hover:text-fg',
@@ -328,9 +394,14 @@ export function SpaceBar({
             activeViewMode={activeViewMode}
             activeGroupBy={activeGroupBy}
             hideChecked={hideChecked}
-            checkedCountInSpace={checkedCountInSpace}
-            collectionCount={activeSpaceCollections.length}
-            allCollapsed={allSpaceCollectionsCollapsed}
+            checkedCountInSpace={isNotesActive ? 0 : checkedCountInSpace}
+            collectionCount={
+              isNotesActive ? notesGroupCount : activeSpaceCollections.length
+            }
+            allCollapsed={
+              isNotesActive ? notesAllCollapsed : allSpaceCollectionsCollapsed
+            }
+            hideGroupByToggle={isNotesActive}
             onSetViewMode={handleSetViewMode}
             onSetGroupBy={handleSetGroupBy}
             onToggleHideChecked={handleToggleHideChecked}

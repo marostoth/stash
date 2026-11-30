@@ -20,6 +20,7 @@
   --stash-text-muted: #8b949e;
   --stash-danger: #f87171;
   --stash-warning: #fbbf24;
+  --stash-note-scrim: rgba(0, 0, 0, 0.48);
   --stash-badge-bg: color-mix(
     in srgb,
     var(--stash-accent) 14%,

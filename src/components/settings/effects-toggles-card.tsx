@@ -59,7 +59,11 @@ export function EffectsTogglesCard({ settings }: EffectsTogglesCardProps) {
         <SettingsToggleRow
           id="fx-hover-sheen"
           label="3D hover tilt & specular sheen"
-          hint="Cursor-following light reflection and subtle 3D perspective tilt on link cards (full foil in Arcade, soft matte in Tactile)."
+          hint={
+            arcade
+              ? 'Cursor-following specular reflection and 7° 3D perspective tilt on link cards.'
+              : 'Arcade mode only — 3D foil tilt & specular sheen (Tactile stays crisp and flat).'
+          }
           checked={settings.fxHoverSheen ?? true}
           onCheckedChange={(checked) =>
             void stashRepo.updateSettings({ fxHoverSheen: checked })

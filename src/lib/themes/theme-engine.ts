@@ -5,6 +5,7 @@ import {
 import { CARD_RADIUS_PRESETS } from '@/lib/themes/presets';
 import type {
   BackdropOverride,
+  MotionMode,
   ThemeDefinition,
   ThemeMode,
 } from '@/lib/types/stash';
@@ -12,8 +13,33 @@ import type {
 export const WARNING_COLOR_LIGHT = '#B45309';
 export const WARNING_COLOR_DARK = '#FBBF24';
 
+export const NOTE_SCRIM_LIGHT = 'rgba(15, 23, 42, 0.18)';
+export const NOTE_SCRIM_DARK = 'rgba(0, 0, 0, 0.48)';
+
+interface ViewTransitionHandle {
+  ready?: Promise<unknown>;
+  updateCallbackDone?: Promise<unknown>;
+  finished?: Promise<unknown>;
+}
+
+type StartViewTransitionFn = (
+  updateCallback: () => void,
+) => ViewTransitionHandle;
+
+function getStartViewTransition(): StartViewTransitionFn | null {
+  if (typeof document === 'undefined') return null;
+  const candidate = (
+    document as unknown as { startViewTransition?: StartViewTransitionFn }
+  ).startViewTransition;
+  return typeof candidate === 'function' ? candidate.bind(document) : null;
+}
+
 export function resolveWarningColor(mode: ThemeMode): string {
   return mode === 'light' ? WARNING_COLOR_LIGHT : WARNING_COLOR_DARK;
+}
+
+export function resolveNoteScrimColor(mode: ThemeMode): string {
+  return mode === 'light' ? NOTE_SCRIM_LIGHT : NOTE_SCRIM_DARK;
 }
 
 export function getAllThemes(
@@ -39,43 +65,14 @@ export function resolveTheme(
   return all.find((theme) => theme.id === themeId) ?? OSCILLOSCOPE_THEME;
 }
 
-const THEME_TRANSITION_MS = 320;
-let themeTransitionTimer: ReturnType<typeof setTimeout> | null = null;
-
-function pulseThemeTransition(root: HTMLElement): void {
-  if (typeof window === 'undefined' || root.dataset.motion === 'off') return;
-  root.dataset.themeTransition = 'true';
-  if (themeTransitionTimer) clearTimeout(themeTransitionTimer);
-  themeTransitionTimer = setTimeout(() => {
-    delete root.dataset.themeTransition;
-    themeTransitionTimer = null;
-  }, THEME_TRANSITION_MS);
-}
-
-export function applyThemeToDocument(
+function writeThemeTokensToDocument(
   theme: ThemeDefinition,
-  root: HTMLElement = document.documentElement,
-  backdropOverride: BackdropOverride = 'theme',
-  options?: { animate?: boolean },
+  root: HTMLElement,
+  backdrop: string,
 ): void {
-  const backdrop =
-    backdropOverride !== 'theme'
-      ? backdropOverride
-      : (theme.backdropStyle ?? 'flat');
   const radiusSpec = theme.cardRadius
     ? CARD_RADIUS_PRESETS[theme.cardRadius]
     : null;
-
-  const prevTheme = root.dataset.theme;
-  const prevBackdrop = root.dataset.backdrop;
-  const shouldAnimate = options?.animate !== false;
-  if (
-    shouldAnimate &&
-    prevTheme &&
-    (prevTheme !== theme.id || (prevBackdrop && prevBackdrop !== backdrop))
-  ) {
-    pulseThemeTransition(root);
-  }
 
   root.dataset.theme = theme.id;
   root.dataset.themeMode = theme.mode;
@@ -104,6 +101,7 @@ export function applyThemeToDocument(
       `color-mix(in srgb, ${theme.colors.text} 58%, ${theme.colors.canvas})`,
     '--stash-danger': theme.colors.danger,
     '--stash-warning': resolveWarningColor(theme.mode),
+    '--stash-note-scrim': resolveNoteScrimColor(theme.mode),
     '--stash-badge-bg': `color-mix(in srgb, ${theme.colors.accent} 14%, ${surface})`,
     '--stash-accent-border': `color-mix(in srgb, ${theme.colors.accent} 42%, ${theme.colors.border})`,
     '--stash-glow': `color-mix(in srgb, ${theme.colors.accent} 24%, transparent)`,
@@ -122,4 +120,89 @@ export function applyThemeToDocument(
     document.body.style.backgroundColor = theme.colors.canvas;
     document.body.style.color = theme.colors.text;
   }
+}
+
+function prefersReducedMotion(): boolean {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function canUseViewTransition(root: HTMLElement, mode?: MotionMode): boolean {
+  const effectiveMode = mode ?? (root.dataset.motion as MotionMode | undefined);
+  if (effectiveMode !== 'tactile' && effectiveMode !== 'arcade') return false;
+  if (prefersReducedMotion()) return false;
+  if (getStartViewTransition() === null) return false;
+  return !document.documentElement || root === document.documentElement;
+}
+
+function applyThemeInstant(
+  theme: ThemeDefinition,
+  root: HTMLElement,
+  backdrop: string,
+): void {
+  root.setAttribute?.('data-theme-switching', 'true');
+  try {
+    writeThemeTokensToDocument(theme, root, backdrop);
+    // Force a synchronous style commit so transition-colors adopts new theme tokens at 0ms
+    void root.offsetHeight;
+  } finally {
+    root.removeAttribute?.('data-theme-switching');
+  }
+}
+
+export function applyThemeToDocument(
+  theme: ThemeDefinition,
+  root: HTMLElement = document.documentElement,
+  backdropOverride: BackdropOverride = 'theme',
+  options?: { animate?: boolean; motionMode?: MotionMode },
+): void {
+  const backdrop =
+    backdropOverride !== 'theme'
+      ? backdropOverride
+      : (theme.backdropStyle ?? 'flat');
+
+  const prevTheme = root.dataset.theme;
+  const prevBackdrop = root.dataset.backdrop;
+  const themeChanged = Boolean(
+    prevTheme &&
+      (prevTheme !== theme.id || (prevBackdrop && prevBackdrop !== backdrop)),
+  );
+  const startViewTransition =
+    options?.animate === true &&
+    themeChanged &&
+    canUseViewTransition(root, options?.motionMode)
+      ? getStartViewTransition()
+      : null;
+
+  if (startViewTransition) {
+    const clearSwitching = () => {
+      root.removeAttribute?.('data-theme-switching');
+    };
+    try {
+      const vt = startViewTransition(() => {
+        root.setAttribute?.('data-theme-switching', 'true');
+        writeThemeTokensToDocument(theme, root, backdrop);
+        void root.offsetHeight;
+      });
+      if (vt?.ready) {
+        // Silence AbortError / InvalidStateError on interrupted transitions and always clear freeze attr
+        vt.ready.catch(() => undefined).finally(clearSwitching);
+      } else {
+        clearSwitching();
+      }
+      vt?.updateCallbackDone?.catch(() => undefined);
+      vt?.finished?.catch(() => undefined);
+      return;
+    } catch {
+      clearSwitching();
+      // Fall through to synchronous instant theme swap if View Transition throws
+    }
+  }
+
+  applyThemeInstant(theme, root, backdrop);
 }

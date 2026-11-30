@@ -7,6 +7,9 @@ import { getContrastRatio } from '@/lib/themes/contrast';
 import {
   applyThemeToDocument,
   getAllThemes,
+  NOTE_SCRIM_DARK,
+  NOTE_SCRIM_LIGHT,
+  resolveNoteScrimColor,
   resolveTheme,
   resolveWarningColor,
   WARNING_COLOR_DARK,
@@ -95,9 +98,11 @@ describe('theme-engine', () => {
     expect(resolveTheme('amber-crt', [custom]).name).toBe('Amber CRT');
   });
 
-  it('derives mode-aware --stash-warning tokens and skips transition fade on cold-boot hydration', () => {
+  it('derives mode-aware --stash-warning & --stash-note-scrim tokens and uses View Transitions only when allowed', async () => {
     expect(resolveWarningColor('light')).toBe(WARNING_COLOR_LIGHT);
     expect(resolveWarningColor('dark')).toBe(WARNING_COLOR_DARK);
+    expect(resolveNoteScrimColor('light')).toBe(NOTE_SCRIM_LIGHT);
+    expect(resolveNoteScrimColor('dark')).toBe(NOTE_SCRIM_DARK);
 
     const lightTheme = resolveTheme('clean-light');
     expect(
@@ -105,8 +110,20 @@ describe('theme-engine', () => {
     ).toBeGreaterThanOrEqual(4.5);
 
     const props = new Map<string, string>();
+    const attrs = new Map<string, string>();
+    const switchingTrace: Array<string | undefined> = [];
     const fakeRoot = {
-      dataset: {} as Record<string, string>,
+      dataset: { motion: 'tactile' } as Record<string, string>,
+      get offsetHeight() {
+        switchingTrace.push(attrs.get('data-theme-switching'));
+        return 800;
+      },
+      setAttribute: (name: string, value: string) => {
+        attrs.set(name, value);
+      },
+      removeAttribute: (name: string) => {
+        attrs.delete(name);
+      },
       style: {
         colorScheme: '',
         setProperty: (key: string, value: string) => {
@@ -115,24 +132,70 @@ describe('theme-engine', () => {
       },
     } as unknown as HTMLElement;
 
-    vi.stubGlobal('window', {});
+    const startViewTransition = vi.fn((cb: () => void) => {
+      cb();
+      return {
+        ready: Promise.reject(new DOMException('Interrupted', 'AbortError')),
+        finished: Promise.reject(new DOMException('Interrupted', 'AbortError')),
+      };
+    });
+
+    vi.stubGlobal('window', {
+      matchMedia: () => ({ matches: false }),
+    });
+    vi.stubGlobal('document', {
+      documentElement: fakeRoot,
+      startViewTransition,
+    });
     try {
-      // Initial dark theme hydration
+      // Initial boot & default hover-preview path (animate defaults to false): instant flush, no VT
       applyThemeToDocument(OSCILLOSCOPE_THEME, fakeRoot, 'theme', {
-        animate: false,
+        motionMode: 'tactile',
       });
       expect(props.get('--stash-warning')).toBe(WARNING_COLOR_DARK);
-      expect(fakeRoot.dataset.themeTransition).toBeUndefined();
+      expect(props.get('--stash-note-scrim')).toBe(NOTE_SCRIM_DARK);
+      expect(attrs.has('data-theme-switching')).toBe(false);
+      expect(switchingTrace.at(-1)).toBe('true');
+      expect(startViewTransition).not.toHaveBeenCalled();
 
-      // Hydrating to a stored light theme with animate: false must NOT pulse a cold-boot fade
-      applyThemeToDocument(lightTheme, fakeRoot, 'theme', { animate: false });
-      expect(props.get('--stash-warning')).toBe(WARNING_COLOR_LIGHT);
-      expect(fakeRoot.dataset.themeTransition).toBeUndefined();
+      // Hover preview (animate: false) switches instantly without View Transition
+      applyThemeToDocument(lightTheme, fakeRoot, 'theme', {
+        animate: false,
+        motionMode: 'tactile',
+      });
+      expect(startViewTransition).not.toHaveBeenCalled();
+      expect(attrs.has('data-theme-switching')).toBe(false);
 
-      // Interactive switch (default animate: true) arms the smooth transition flag
-      applyThemeToDocument(OSCILLOSCOPE_THEME, fakeRoot, 'theme');
+      // Clicking a theme already rendered by hover preview skips redundant View Transition
+      applyThemeToDocument(lightTheme, fakeRoot, 'theme', {
+        animate: true,
+        motionMode: 'tactile',
+      });
+      expect(startViewTransition).not.toHaveBeenCalled();
+
+      // Explicit committed click to a different theme in Tactile uses startViewTransition & cleans up attr after AbortError
+      applyThemeToDocument(OSCILLOSCOPE_THEME, fakeRoot, 'theme', {
+        animate: true,
+        motionMode: 'tactile',
+      });
       expect(props.get('--stash-warning')).toBe(WARNING_COLOR_DARK);
-      expect(fakeRoot.dataset.themeTransition).toBe('true');
+      expect(props.get('--stash-note-scrim')).toBe(NOTE_SCRIM_DARK);
+      expect(startViewTransition).toHaveBeenCalledTimes(1);
+
+      // Flush microtasks so vt.ready.catch().finally(clearSwitching) completes
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(attrs.has('data-theme-switching')).toBe(false);
+
+      // Reduced & Off modes skip startViewTransition even when animate: true
+      applyThemeToDocument(lightTheme, fakeRoot, 'theme', {
+        animate: true,
+        motionMode: 'reduced',
+      });
+      applyThemeToDocument(OSCILLOSCOPE_THEME, fakeRoot, 'theme', {
+        animate: true,
+        motionMode: 'off',
+      });
+      expect(startViewTransition).toHaveBeenCalledTimes(1);
     } finally {
       vi.unstubAllGlobals();
     }

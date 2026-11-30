@@ -19,6 +19,7 @@ import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
 import {
   isArcadeMotion,
   isTactileMotion,
+  resolveCardInitialPose,
   TACTILE_SPRING,
 } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
@@ -141,7 +142,7 @@ export const NoteCard = memo(function NoteCard({
     [ref],
   );
 
-  const isSettling = tactile && settledBurstKey > 0;
+  const isSettling = motionMode !== 'off' && settledBurstKey > 0;
   const isStarred = Boolean(link.starred);
   const isChecked = Boolean(link.checked);
   const isMicro = density === 'micro';
@@ -270,139 +271,131 @@ export const NoteCard = memo(function NoteCard({
         />
       )}
 
-      {isDragging ? (
+      {isDragging && (
         <div
           aria-hidden="true"
-          className={cn(
-            'h-full rounded-card border-2 border-dashed border-accent/60 bg-accent/[0.06]',
-            isMicro
-              ? 'min-h-[60px]'
-              : isCompact
-                ? 'min-h-[84px]'
-                : 'min-h-[108px]',
-          )}
+          className="pointer-events-none absolute inset-0 rounded-card border-2 border-dashed border-accent/60 bg-accent/[0.06]"
         />
-      ) : (
-        <div ref={cardMeasureRef} className="relative h-full">
-          <DropSparks
-            active={tactile && isSettling}
-            arcade={arcade}
-            burstKey={settledBurstKey}
-          />
-          <DeleteVaporPuff
-            active={motionMode !== 'off' && vaporizing}
-            arcade={arcade}
-          />
-
-          {isKeyboardFocused && tactile && (
-            <motion.div
-              layoutId="stash-kbd-spotlight"
-              transition={TACTILE_SPRING}
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-[2px] z-[18] rounded-[calc(var(--stash-radius-card)+2px)] border-2 border-accent shadow-[0_0_18px_-3px_color-mix(in_srgb,var(--stash-accent)_68%,transparent)]"
-            />
-          )}
-
-          {/* Resting Grid Card — stays visibly painted behind the opaque portal so exit never blinks */}
-          <motion.div
-            initial={
-              isSettling && arcade
-                ? { opacity: 1, scale: 1.08, y: -4 }
-                : cascadeActive && arcade
-                  ? { opacity: 0, y: 16, x: -10, rotate: -2.5, scale: 0.94 }
-                  : cascadeActive && tactile
-                    ? { opacity: 0, y: 10, scale: 0.97 }
-                    : false
-            }
-            animate={cardAnimate}
-            transition={cardTransition}
-            onClick={handleCardClick}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              hover.dismissImmediate();
-              openEditLink(link);
-            }}
-            className={cn(
-              'group relative z-[1] flex h-full select-none flex-col overflow-hidden rounded-card border border-hairline bg-card transition-[background-color,border-color] hover:border-border',
-              cardPadding,
-              !dragDisabled && 'cursor-grab active:cursor-grabbing',
-              isSelected &&
-                'border-accent bg-accent/[0.11] ring-2 ring-accent/70',
-              isDropTarget && 'border-accent/65 ring-1 ring-accent/35',
-              isChecked &&
-                !hover.overlayPresent &&
-                'opacity-65 hover:opacity-95',
-              isKeyboardFocused &&
-                !tactile &&
-                'border-accent ring-2 ring-accent/75 ring-offset-2 ring-offset-canvas',
-            )}
-          >
-            <div className="flex h-full flex-col">
-              {isStarred && <StarredCardAccents viewMode={viewMode} />}
-              <StarShimmerOverlay
-                active={isStarFlashing && tactile && fxAmbientWaves}
-                arcade={arcade}
-              />
-
-              <div className="flex items-center gap-1.5">
-                <StickyNote
-                  className="h-3.5 w-3.5 shrink-0 text-fg-muted"
-                  aria-hidden="true"
-                />
-                <span
-                  className={cn(
-                    'min-w-0 flex-1 truncate font-semibold text-fg',
-                    isMicro ? 'text-xs' : 'text-[13px]',
-                  )}
-                >
-                  <HighlightText text={displayTitle} query={searchQuery} />
-                </span>
-              </div>
-
-              {hasBody && (
-                <div
-                  className={cn(
-                    'relative mt-1.5 flex-1 overflow-hidden',
-                    isMicro
-                      ? 'max-h-[2.4rem]'
-                      : isCompact
-                        ? 'max-h-[3.4rem]'
-                        : 'max-h-[4.2rem]',
-                  )}
-                >
-                  <MiniMarkdown
-                    content={link.note}
-                    compact
-                    interactive={false}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[var(--stash-card)] to-transparent"
-                  />
-                </div>
-              )}
-
-              {!isMicro && visibleTags.length > 0 && (
-                <div className="mt-1.5">
-                  <CardTagsRow
-                    visibleTags={visibleTags}
-                    hiddenTagCount={hiddenTagCount}
-                    seenTags={seenTagsRef.current}
-                    tactile={tactile}
-                    arcade={arcade}
-                    isCompact={isCompact}
-                  />
-                </div>
-              )}
-            </div>
-          </motion.div>
-        </div>
       )}
+      <div
+        ref={cardMeasureRef}
+        className={cn(
+          'relative h-full',
+          isDragging && 'invisible pointer-events-none',
+        )}
+      >
+        <DropSparks
+          active={isSettling}
+          arcade={arcade}
+          motionMode={motionMode}
+          burstKey={settledBurstKey}
+        />
+        <DeleteVaporPuff
+          active={motionMode !== 'off' && vaporizing}
+          arcade={arcade}
+        />
+
+        {isKeyboardFocused && tactile && (
+          <motion.div
+            layoutId="stash-kbd-spotlight"
+            transition={TACTILE_SPRING}
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-[2px] z-[18] rounded-[calc(var(--stash-radius-card)+2px)] border-2 border-accent shadow-[0_0_18px_-3px_color-mix(in_srgb,var(--stash-accent)_68%,transparent)]"
+          />
+        )}
+
+        {/* Resting Grid Card — stays visibly painted behind the opaque portal so exit never blinks */}
+        <motion.div
+          initial={resolveCardInitialPose({
+            isSettling,
+            arcade,
+            tactile,
+            reduced: isReduced,
+            cascadeActive,
+          })}
+          animate={cardAnimate}
+          transition={cardTransition}
+          onClick={handleCardClick}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            hover.dismissImmediate();
+            openEditLink(link);
+          }}
+          className={cn(
+            'stash-card-lift group relative z-[1] flex h-full select-none flex-col overflow-hidden rounded-card border border-hairline bg-card',
+            cardPadding,
+            !dragDisabled && 'cursor-grab active:cursor-grabbing',
+            isSelected &&
+              'border-accent bg-accent/[0.11] ring-2 ring-accent/70',
+            isDropTarget && 'border-accent/65 ring-1 ring-accent/35',
+            isChecked && !hover.overlayPresent && 'opacity-65 hover:opacity-95',
+            isKeyboardFocused &&
+              !tactile &&
+              'border-accent ring-2 ring-accent/75 ring-offset-2 ring-offset-canvas',
+          )}
+        >
+          <div className="flex h-full flex-col">
+            {isStarred && <StarredCardAccents viewMode={viewMode} />}
+            <StarShimmerOverlay
+              active={isStarFlashing && tactile && fxAmbientWaves}
+              arcade={arcade}
+            />
+
+            <div className="flex items-center gap-1.5">
+              <StickyNote
+                className="h-3.5 w-3.5 shrink-0 text-fg-muted"
+                aria-hidden="true"
+              />
+              <span
+                className={cn(
+                  'min-w-0 flex-1 truncate font-semibold text-fg',
+                  isMicro ? 'text-xs' : 'text-[13px]',
+                )}
+              >
+                <HighlightText text={displayTitle} query={searchQuery} />
+              </span>
+            </div>
+
+            {hasBody && (
+              <div
+                className={cn(
+                  'relative mt-1.5 flex-1 overflow-hidden',
+                  isMicro
+                    ? 'max-h-[2.4rem]'
+                    : isCompact
+                      ? 'max-h-[3.4rem]'
+                      : 'max-h-[4.2rem]',
+                )}
+              >
+                <MiniMarkdown content={link.note} compact interactive={false} />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[var(--stash-card)] to-transparent"
+                />
+              </div>
+            )}
+
+            {!isMicro && visibleTags.length > 0 && (
+              <div className="mt-1.5">
+                <CardTagsRow
+                  visibleTags={visibleTags}
+                  hiddenTagCount={hiddenTagCount}
+                  seenTags={seenTagsRef.current}
+                  tactile={tactile}
+                  arcade={arcade}
+                  isCompact={isCompact}
+                />
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
 
       {/* Portaled downward-expanding overlay stays mounted during active drag so handleRef never drops */}
       <NoteCardOverlay
         open={hover.isOverlayOpen}
         hiddenForDrag={hover.isDragGhostHidden}
+        skipEnterAnim={hover.skipEnterAnim}
         editing={inlineEditing}
         anchorRect={hover.anchorRect}
         dragHandleRef={handleRef}

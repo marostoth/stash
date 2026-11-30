@@ -81,6 +81,7 @@ export function CollectionModal({
         color,
         spaceId,
       });
+      useUiStore.getState().markCollectionFresh(created.id);
       toast.success(`Created "${trimmed}"`);
       void autoAssignCollectionIconIfEmpty(created.id, created.name);
     }

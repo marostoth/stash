@@ -9,11 +9,12 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { SettingsSectionCard } from '@/components/settings/settings-section-card';
 import { ThemeStudio } from '@/components/themes/ThemeStudio';
 import { Button } from '@/components/ui/button';
+import { useThemeHoverPreview } from '@/hooks/use-theme-hover-preview';
 import { triggerFileDownload } from '@/lib/import-export/chrome-bookmarks';
 import { stashRepo } from '@/lib/storage/repo';
 import {
@@ -25,7 +26,6 @@ import {
   encodeThemeShareCode,
   parseAndValidateThemeShareInput,
 } from '@/lib/themes/share';
-import { applyThemeToDocument } from '@/lib/themes/theme-engine';
 import { serializeThemeForExport } from '@/lib/themes/theme-validator';
 import type { StashSettings, ThemeDefinition } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -46,7 +46,6 @@ export function ThemesPanel({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [editingThemeId, setEditingThemeId] = useState<string | null>(null);
   const [modeFilter, setModeFilter] = useState<ThemeModeFilter>('all');
-  const [previewThemeId, setPreviewThemeId] = useState<string | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [importInput, setImportInput] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
@@ -56,34 +55,14 @@ export function ThemesPanel({
       ? (allThemes.find((t) => t.id === editingThemeId && !t.isBuiltIn) ?? null)
       : null;
 
-  // Live hover preview: temporarily apply hovered theme, revert cleanly on leave/unmount
-  useEffect(() => {
-    if (editingTheme) return;
-    const target =
-      previewThemeId !== null
-        ? (allThemes.find((t) => t.id === previewThemeId) ?? activeTheme)
-        : activeTheme;
-    applyThemeToDocument(
-      target,
-      document.documentElement,
-      settings.backdropOverride,
-    );
-    return () => {
-      if (previewThemeId !== null) {
-        applyThemeToDocument(
-          activeTheme,
-          document.documentElement,
-          settings.backdropOverride,
-        );
-      }
-    };
-  }, [
-    activeTheme,
-    allThemes,
-    editingTheme,
-    previewThemeId,
-    settings.backdropOverride,
-  ]);
+  const { previewThemeId, setPreviewThemeId, handleApply } =
+    useThemeHoverPreview({
+      allThemes,
+      activeTheme,
+      editing: editingTheme !== null,
+      backdropOverride: settings.backdropOverride,
+      motionMode: settings.motionMode,
+    });
 
   const darkCount = allThemes.filter((t) => t.mode === 'dark').length;
   const lightCount = allThemes.filter((t) => t.mode === 'light').length;
@@ -91,11 +70,6 @@ export function ThemesPanel({
     modeFilter === 'all'
       ? allThemes
       : allThemes.filter((t) => t.mode === modeFilter);
-
-  const handleApply = (themeId: string) => {
-    setPreviewThemeId(null);
-    void stashRepo.updateSettings({ activeThemeId: themeId });
-  };
 
   const handleDuplicateAndCustomize = async (source: ThemeDefinition) => {
     const core = extractCoreThemeColors(source);
