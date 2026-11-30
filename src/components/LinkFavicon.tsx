@@ -25,6 +25,12 @@ const SIZE_STYLES: Record<
 };
 
 /**
+ * Favicons already shown once in this page. They appear at once later (e.g.
+ * after a Space switch) instead of fading in again every time a card mounts.
+ */
+const shownFavicons = new Set<string>();
+
+/**
  * Renders a site favicon when available and valid; smoothly falls back to a
  * monochrome domain/path-matched Lucide icon on missing or broken favicons.
  */
@@ -35,12 +41,15 @@ export function LinkFavicon({
   className,
 }: LinkFaviconProps) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
 
   const safeFaviconUrl = sanitizeFaviconUrl(faviconUrl);
   const spec = SIZE_STYLES[size];
   const showImage = Boolean(safeFaviconUrl) && failedUrl !== safeFaviconUrl;
 
   if (showImage && safeFaviconUrl) {
+    const loading =
+      loadedUrl !== safeFaviconUrl && !shownFavicons.has(safeFaviconUrl);
     return (
       <img
         src={safeFaviconUrl}
@@ -49,8 +58,13 @@ export function LinkFavicon({
         height={spec.imgPx}
         loading="lazy"
         draggable={false}
+        data-loading={loading ? '' : undefined}
+        onLoad={() => {
+          shownFavicons.add(safeFaviconUrl);
+          setLoadedUrl(safeFaviconUrl);
+        }}
         onError={() => setFailedUrl(safeFaviconUrl)}
-        className={cn(spec.imgClass, 'object-contain', className)}
+        className={cn(spec.imgClass, 'stash-favicon object-contain', className)}
       />
     );
   }

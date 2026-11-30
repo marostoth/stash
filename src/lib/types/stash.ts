@@ -315,7 +315,8 @@ export const DEFAULT_SETTINGS: StashSettings = {
   tagBarVisible: false,
   enableOnDeviceAi: true,
   autoTagOnSave: true,
-  motionMode: 'off',
+  // Calm, quick feedback on by default; sound stays opt-in.
+  motionMode: 'tactile',
   dropEffectStyle: 'dust',
   fxDropDust: true,
   fxDropFissures: true,

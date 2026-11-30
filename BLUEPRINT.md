@@ -87,9 +87,9 @@ All durable extension storage uses `chrome.storage.local` via WXT `storage.defin
 
 | Tier | Behavior |
 | :--- | :--- |
-| `off` | **Shipping default.** Hard CSS lock (`html[data-motion="off"] * { animation: none; transition-duration: 0ms }`), `<MotionConfig transition={{ duration: 0 }}>`, instant scrolling, `<VfxCanvas>` unmounted, and hard-muted Web Audio (`foley.ts` + locked Sounds tab with 1-click `Enable Tactile + Sounds`). |
+| `off` | Hard CSS lock (`html[data-motion="off"] * { animation: none; transition-duration: 0ms }`), `<MotionConfig transition={{ duration: 0 }}>`, instant scrolling, `<VfxCanvas>` unmounted, and hard-muted Web Audio (`foley.ts` + locked Sounds tab with 1-click `Enable Tactile + Sounds`). |
 | `reduced` | Honors OS `prefers-reduced-motion`, disables decorative animations and wake waves, uses instant scrolling. |
-| `tactile` | Crisp springs, 1px inset rim-light drop flashes, card foil tilt (cached `DOMRect` in `card-foil-wrapper.tsx`), `<VfxCanvas>` unmounted. |
+| `tactile` | **Shipping default (v1.30+; sound stays off).** Crisp springs, 1px inset rim-light drop flashes, card foil tilt (cached `DOMRect` in `card-foil-wrapper.tsx`), `<VfxCanvas>` unmounted. |
 | `arcade` | Mounts fixed `<VfxCanvas>`, vertical container punch (`use-container-shake.ts`), lockstep audio + impact VFX on first painted frame, combo pitch scaling, vacuum-implosion delete. |
 
 * **`VfxCanvas` Engine (`src/lib/vfx/`):** Fixed DPR-scaled HTML5 2D canvas running a single `requestAnimationFrame` loop across two depth passes—`'floor'` (ground cracks/fissures, dust clouds, perimeter shockwaves) and `'air'` (sparks, vapor puffs). Ground fractures collect `excludeRects` from `[data-vfx-occluder="true"]` elements (`LinkCard`, `DetailsRow`, Settings preview cards) using rounded `evenodd` clipping so cracks travel across gutters and duck cleanly underneath sibling cards while sparks fly over top. Independent toggles: `fxDropDust` (Impact Shockwave) and `fxDropFissures` (Ground Fracture).

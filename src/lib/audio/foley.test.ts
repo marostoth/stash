@@ -267,8 +267,8 @@ describe('Web Audio layered mechanical foley', () => {
     expect(noiseStartMock).not.toHaveBeenCalled();
   });
 
-  it('defaults to silent Off preset and hard-mutes all foley whenever motionMode is off', () => {
-    expect(DEFAULT_SETTINGS.motionMode).toBe('off');
+  it('defaults to Tactile with sound off, and hard-mutes all foley whenever motionMode is off', () => {
+    expect(DEFAULT_SETTINGS.motionMode).toBe('tactile');
     expect(DEFAULT_SETTINGS.soundEffects).toBe(false);
 
     const { MockAudioContext, ctorSpy, oscStartMock, noiseStartMock } =
