@@ -262,10 +262,12 @@ export function mergeBundleIntoSnapshot(
   const urlIndex = createCollectionUrlIndex(current.links);
   const countByCollection = new Map<string, number>();
 
+  // Next free slot = highest existing order + 1 (orders may have gaps after
+  // deletes, so a plain count could repeat an order).
   for (const link of current.links) {
     countByCollection.set(
       link.collectionId,
-      (countByCollection.get(link.collectionId) ?? 0) + 1,
+      Math.max(countByCollection.get(link.collectionId) ?? 0, link.order + 1),
     );
   }
 

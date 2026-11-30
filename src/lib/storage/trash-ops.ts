@@ -210,14 +210,25 @@ export async function restoreTrashEntryInStorage(
     ? crypto.randomUUID()
     : target.collection.id;
 
+  // Put the collection back where it was (Undo right after delete restores
+  // the exact spot), not at the bottom of the board.
+  const sortedCollections = sortByOrder(existingCollections);
+  const insertAt = Math.max(
+    0,
+    Math.min(target.collection.order, sortedCollections.length),
+  );
   const restoredCollection: Collection = {
     ...target.collection,
     id: restoredColId,
     spaceId: resolvedSpaceId,
-    order: existingCollections.length,
+    order: insertAt,
     collapsed: false,
     updatedAt: now,
   };
+  sortedCollections.splice(insertAt, 0, restoredCollection);
+  const nextCollections = sortedCollections.map((collection, index) =>
+    collection.order === index ? collection : { ...collection, order: index },
+  );
 
   const existingLinkIds = new Set(existingLinks.map((l) => l.id));
   const restoredLinks: LinkItem[] = sortByOrder(target.links).map(
@@ -233,7 +244,7 @@ export async function restoreTrashEntryInStorage(
   await storage.setItems([
     {
       item: collectionsStorage,
-      value: [...existingCollections, restoredCollection],
+      value: nextCollections,
     },
     { item: linksStorage, value: [...existingLinks, ...restoredLinks] },
     { item: trashStorage, value: remainingTrash },

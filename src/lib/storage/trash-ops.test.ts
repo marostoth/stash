@@ -81,6 +81,25 @@ describe('7-day Recently Deleted Trash', () => {
     expect((await stashRepo.getLinks())[0]?.title).toBe('Test Repo');
   });
 
+  it('restores a deleted collection to its old position, not the bottom', async () => {
+    await stashRepo.createCollection({ name: 'A' });
+    const b = await stashRepo.createCollection({ name: 'B' });
+    await stashRepo.createCollection({ name: 'C' });
+    const namesInOrder = async () =>
+      (await stashRepo.getCollections())
+        .sort((x, y) => x.order - y.order)
+        .map((col) => `${col.name}:${col.order}`);
+    const before = await namesInOrder();
+
+    await stashRepo.deleteCollection(b.id);
+    const entryId = (await stashRepo.getTrash())[0]?.id;
+    expect(entryId).toBeDefined();
+    if (!entryId) return;
+    await stashRepo.restoreTrashEntry(entryId);
+
+    expect(await namesInOrder()).toEqual(before);
+  });
+
   it('auto-prunes trash entries older than 7 days and supports Empty Trash', async () => {
     const now = Date.parse('2026-11-26T12:00:00.000Z');
     const expiredIso = new Date(
