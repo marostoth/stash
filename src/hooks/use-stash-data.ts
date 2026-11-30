@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useStorageWriteErrorToast } from '@/hooks/use-storage-write-error-toast';
 import { customSfxStore } from '@/lib/audio/custom-sfx-store';
 import {
   setCustomSfxClips,
@@ -47,6 +48,7 @@ export interface StashDataState {
 }
 
 export function useStashData(): StashDataState {
+  useStorageWriteErrorToast();
   const [loading, setLoading] = useState(true);
   const [spaces, setSpaces] = useState<Space[]>(() => [createDefaultSpace()]);
   const [collections, setCollections] = useState<Collection[]>([]);
