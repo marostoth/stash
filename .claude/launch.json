@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "stash-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["preview:web"],
+      "port": 5199
+    }
+  ]
+}

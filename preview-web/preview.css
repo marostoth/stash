@@ -1,0 +1,3 @@
+/* Tailwind only scans the Vite root (preview-web) by itself: point it at the app too. */
+@import "../src/styles/globals.css";
+@source "../src";

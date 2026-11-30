@@ -11,7 +11,8 @@
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "test": "vitest run",
-    "make:large-library": "node scripts/make-large-library.mjs"
+    "make:large-library": "node scripts/make-large-library.mjs",
+    "preview:web": "vite --config preview-web/vite.config.ts"
   },
   "dependencies": {
     "@dnd-kit/react": "^0.5.3",
@@ -34,9 +35,12 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
     "@wxt-dev/module-react": "^1.2.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
+    "unimport": "6.5.0",
+    "vite": "8.3.8",
     "vitest": "^5.1.1",
     "wxt": "^0.21.5"
   }
