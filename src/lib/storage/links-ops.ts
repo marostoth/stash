@@ -8,7 +8,8 @@ import type {
 } from '@/lib/storage/repo-types';
 import { pruneEmptyAutoInboxesInStorage } from '@/lib/storage/spaces-ops';
 import { isStashableUrl } from '@/lib/tabs/session-filter';
-import { isNoteItem, type LinkItem, type ProductMeta } from '@/lib/types/stash';
+import type { LinkItem, ProductMeta } from '@/lib/types/stash';
+import { findDuplicateLinkInList } from '@/lib/utils/link-duplicates';
 import {
   insertLinkAtIndexInList,
   type MoveLinkListResult,
@@ -17,7 +18,6 @@ import {
 import {
   extractDomain,
   normalizeTags,
-  normalizeUrlForComparison,
   sanitizeFaviconUrl,
 } from '@/lib/utils/url';
 
@@ -30,23 +30,6 @@ export {
 
 function nowIso(): string {
   return new Date().toISOString();
-}
-
-export function findDuplicateLinkInList(
-  links: readonly LinkItem[],
-  collectionId: string,
-  url: string,
-  excludeLinkId?: string,
-): LinkItem | undefined {
-  const normalized = normalizeUrlForComparison(url);
-  if (!normalized) return undefined;
-  return links.find(
-    (item) =>
-      !isNoteItem(item) &&
-      item.collectionId === collectionId &&
-      item.id !== excludeLinkId &&
-      normalizeUrlForComparison(item.url) === normalized,
-  );
 }
 
 function normalizeProductMeta(

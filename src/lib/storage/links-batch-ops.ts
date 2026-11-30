@@ -1,7 +1,7 @@
 import { linksStorage } from '@/lib/storage/items';
 import { pruneEmptyAutoInboxesInStorage } from '@/lib/storage/spaces-ops';
-import { isNoteItem } from '@/lib/types/stash';
-import { normalizeTags, normalizeUrlForComparison } from '@/lib/utils/url';
+import { createCollectionUrlIndex } from '@/lib/utils/link-duplicates';
+import { normalizeTags } from '@/lib/utils/url';
 
 function nowIso(): string {
   return new Date().toISOString();
@@ -82,10 +82,8 @@ export async function moveLinksToCollectionInStorage(
   const existing = await linksStorage.getValue();
   const timestamp = nowIso();
 
-  const existingUrlsInTarget = new Set(
-    existing
-      .filter((l) => l.collectionId === targetCollectionId && !isNoteItem(l))
-      .map((l) => normalizeUrlForComparison(l.url)),
+  const urlIndex = createCollectionUrlIndex(
+    existing.filter((l) => l.collectionId === targetCollectionId),
   );
   let nextOrder = existing
     .filter((l) => l.collectionId === targetCollectionId)
@@ -99,13 +97,9 @@ export async function moveLinksToCollectionInStorage(
     if (!idSet.has(item.id) || item.collectionId === targetCollectionId) {
       return item;
     }
-    if (!isNoteItem(item)) {
-      const normUrl = normalizeUrlForComparison(item.url);
-      if (existingUrlsInTarget.has(normUrl)) {
-        skippedDuplicates += 1;
-        return item;
-      }
-      existingUrlsInTarget.add(normUrl);
+    if (!urlIndex.claim({ ...item, collectionId: targetCollectionId })) {
+      skippedDuplicates += 1;
+      return item;
     }
     sourceCollections.add(item.collectionId);
     nextOrder += 1;

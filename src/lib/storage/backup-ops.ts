@@ -31,12 +31,9 @@ import {
   TAB_GROUP_COLORS,
   type ThemeDefinition,
 } from '@/lib/types/stash';
+import { createCollectionUrlIndex } from '@/lib/utils/link-duplicates';
 import { sortByOrder } from '@/lib/utils/ordering';
-import {
-  extractDomain,
-  normalizeUrlForComparison,
-  sanitizeFaviconUrl,
-} from '@/lib/utils/url';
+import { extractDomain, sanitizeFaviconUrl } from '@/lib/utils/url';
 
 export {
   deleteCollectionInStorage,
@@ -89,12 +86,9 @@ export async function importBookmarkFoldersInStorage(
     collections.map((c) => [c.name.trim().toLowerCase(), c]),
   );
 
-  const urlsByCollection = new Map<string, Set<string>>();
+  const urlIndex = createCollectionUrlIndex(existingLinks);
   const countByCollection = new Map<string, number>();
   for (const link of existingLinks) {
-    const urlSet = urlsByCollection.get(link.collectionId) ?? new Set<string>();
-    urlSet.add(normalizeUrlForComparison(link.url));
-    urlsByCollection.set(link.collectionId, urlSet);
     countByCollection.set(
       link.collectionId,
       (countByCollection.get(link.collectionId) ?? 0) + 1,
@@ -132,17 +126,13 @@ export async function importBookmarkFoldersInStorage(
       collectionsCreated += 1;
     }
 
-    const urlSet =
-      urlsByCollection.get(targetCollection.id) ?? new Set<string>();
-    urlsByCollection.set(targetCollection.id, urlSet);
-
     for (const item of folder.links) {
-      const normalized = normalizeUrlForComparison(item.url);
-      if (urlSet.has(normalized)) {
+      if (
+        !urlIndex.claim({ collectionId: targetCollection.id, url: item.url })
+      ) {
         linksSkipped += 1;
         continue;
       }
-      urlSet.add(normalized);
       const order = countByCollection.get(targetCollection.id) ?? 0;
       countByCollection.set(targetCollection.id, order + 1);
       nextLinks.push({

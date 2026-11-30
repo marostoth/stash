@@ -21,6 +21,7 @@ import { stashRepo } from '@/lib/storage/repo';
 import { DEFAULT_SPACE_ID } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { collectSpaceTagStats } from '@/lib/utils/collection-sort';
+import { duplicateUrlKey } from '@/lib/utils/link-duplicates';
 import { groupAndFilterCollections } from '@/lib/utils/search';
 import { normalizeUrlForComparison } from '@/lib/utils/url';
 
@@ -131,7 +132,7 @@ export function SidePanelApp() {
   const activeTabSaved = useMemo(() => {
     if (!activeTab?.url) return false;
     const norm = normalizeUrlForComparison(activeTab.url);
-    return links.some((l) => normalizeUrlForComparison(l.url) === norm);
+    return norm.length > 0 && links.some((l) => duplicateUrlKey(l) === norm);
   }, [activeTab?.url, links]);
 
   const isFiltering =

@@ -1,10 +1,9 @@
 import {
   type Collection,
   DEFAULT_SPACE_ID,
-  isNoteItem,
   type LinkItem,
 } from '@/lib/types/stash';
-import { normalizeUrlForComparison } from '@/lib/utils/url';
+import { findDuplicateLink } from '@/lib/utils/link-duplicates';
 
 export function sortByOrder<T extends { order: number }>(
   items: readonly T[],
@@ -112,14 +111,12 @@ export function moveOrReorderLinkInList(
   }
 
   const isCrossCollection = current.collectionId !== targetCollectionId;
-  if (isCrossCollection && !isNoteItem(current)) {
-    const normalized = normalizeUrlForComparison(current.url);
-    const duplicate = links.find(
-      (item) =>
-        !isNoteItem(item) &&
-        item.collectionId === targetCollectionId &&
-        item.id !== linkId &&
-        normalizeUrlForComparison(item.url) === normalized,
+  if (isCrossCollection) {
+    const duplicate = findDuplicateLink(
+      links,
+      targetCollectionId,
+      current,
+      linkId,
     );
     if (duplicate) {
       return { ok: false, reason: 'duplicate', existingLink: duplicate };

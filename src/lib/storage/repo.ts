@@ -32,7 +32,6 @@ import {
   addLinkInStorage,
   addTagsToLinksInStorage,
   applyAutoTagsInStorage,
-  findDuplicateLinkInList,
   markLinkOpenedInStorage,
   moveLinksToCollectionInStorage,
   moveOrReorderLinkInStorage,
@@ -101,6 +100,7 @@ import {
   type ThemeDefinition,
   type TrashEntry,
 } from '@/lib/types/stash';
+import { findDuplicateLinkInList } from '@/lib/utils/link-duplicates';
 import { sortByOrder } from '@/lib/utils/ordering';
 
 export type * from '@/lib/storage/repo-types';

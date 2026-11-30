@@ -8,12 +8,11 @@ import {
 import {
   type Collection,
   DEFAULT_SPACE_ID,
-  isNoteItem,
   type LinkItem,
   type TrashEntry,
 } from '@/lib/types/stash';
+import { findDuplicateLink } from '@/lib/utils/link-duplicates';
 import { insertLinkAtIndexInList, sortByOrder } from '@/lib/utils/ordering';
-import { normalizeUrlForComparison } from '@/lib/utils/url';
 
 export const TRASH_RETENTION_DAYS = 7;
 export const TRASH_RETENTION_MS = TRASH_RETENTION_DAYS * 24 * 60 * 60 * 1000;
@@ -151,13 +150,10 @@ export async function restoreTrashEntryInStorage(
       }
     }
 
-    const normalized = normalizeUrlForComparison(target.link.url);
-    const duplicate = existingLinks.find(
-      (item) =>
-        !isNoteItem(target.link) &&
-        !isNoteItem(item) &&
-        item.collectionId === targetCollectionId &&
-        normalizeUrlForComparison(item.url) === normalized,
+    const duplicate = findDuplicateLink(
+      existingLinks,
+      targetCollectionId,
+      target.link,
     );
 
     const writes: Parameters<typeof storage.setItems>[0] = [

@@ -10,8 +10,8 @@ import {
   type LinkItem,
   TAB_GROUP_COLORS,
 } from '@/lib/types/stash';
+import { createCollectionUrlIndex } from '@/lib/utils/link-duplicates';
 import { sortByOrder } from '@/lib/utils/ordering';
-import { normalizeUrlForComparison } from '@/lib/utils/url';
 
 export type ReorganizeScope =
   | {
@@ -160,19 +160,10 @@ export function buildReorganizationPlan(
   };
 
   // Track normalized URLs per destination collection (pre-seeded with untouched links)
-  const urlsByCollectionId = new Map<string, Set<string>>();
+  const urlIndex = createCollectionUrlIndex(untouchedLinks);
   const linksByCollectionId = new Map<string, LinkItem[]>();
 
   for (const link of untouchedLinks) {
-    if (!isNoteItem(link)) {
-      const normalized = normalizeUrlForComparison(link.url);
-      if (normalized) {
-        const urlSet = urlsByCollectionId.get(link.collectionId) ?? new Set();
-        urlSet.add(normalized);
-        urlsByCollectionId.set(link.collectionId, urlSet);
-      }
-    }
-
     const bucket = linksByCollectionId.get(link.collectionId) ?? [];
     bucket.push({ ...link });
     linksByCollectionId.set(link.collectionId, bucket);
@@ -209,15 +200,10 @@ export function buildReorganizationPlan(
       uncategorizedCount += 1;
     }
 
-    const normalizedUrl = normalizeUrlForComparison(link.url);
-    const urlSet = urlsByCollectionId.get(targetCollection.id) ?? new Set();
-    if (urlSet.has(normalizedUrl)) {
+    if (!urlIndex.claim({ ...link, collectionId: targetCollection.id })) {
       deduplicatedLinks += 1;
       continue;
     }
-
-    urlSet.add(normalizedUrl);
-    urlsByCollectionId.set(targetCollection.id, urlSet);
     populatedTargetIds.add(targetCollection.id);
 
     const bucket = linksByCollectionId.get(targetCollection.id) ?? [];

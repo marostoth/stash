@@ -13,12 +13,11 @@ import {
 import {
   type Collection,
   DEFAULT_SPACE_ID,
-  isNoteItem,
   type LinkItem,
   type TrashEntry,
 } from '@/lib/types/stash';
+import { findDuplicateLink } from '@/lib/utils/link-duplicates';
 import { insertLinkAtIndexInList, sortByOrder } from '@/lib/utils/ordering';
-import { normalizeUrlForComparison } from '@/lib/utils/url';
 
 function pruneEmptyAutoInboxesInList(
   collections: readonly Collection[],
@@ -174,15 +173,9 @@ export async function restoreLinkInStorage(
     );
   }
 
-  const normalized = normalizeUrlForComparison(link.url);
-  const duplicate = existingLinks.find(
-    (item) =>
-      item.id === link.id ||
-      (!isNoteItem(link) &&
-        !isNoteItem(item) &&
-        item.collectionId === link.collectionId &&
-        normalizeUrlForComparison(item.url) === normalized),
-  );
+  const duplicate =
+    existingLinks.some((item) => item.id === link.id) ||
+    findDuplicateLink(existingLinks, link.collectionId, link) !== undefined;
   if (duplicate) return null;
 
   const nextLinks = insertLinkAtIndexInList(existingLinks, link, link.order);
@@ -305,15 +298,9 @@ export async function restoreLinksInStorage(
       recoveredCollections.push(recovered);
       validCollectionIds.add(recovered.id);
     }
-    const normalized = normalizeUrlForComparison(link.url);
-    const duplicate = working.find(
-      (item) =>
-        item.id === link.id ||
-        (!isNoteItem(link) &&
-          !isNoteItem(item) &&
-          item.collectionId === link.collectionId &&
-          normalizeUrlForComparison(item.url) === normalized),
-    );
+    const duplicate =
+      working.some((item) => item.id === link.id) ||
+      findDuplicateLink(working, link.collectionId, link) !== undefined;
     if (duplicate) continue;
 
     working = insertLinkAtIndexInList(working, link, link.order);

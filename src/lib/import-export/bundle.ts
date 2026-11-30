@@ -19,14 +19,13 @@ import {
   type CategorizationRule,
   type Collection,
   DEFAULT_SETTINGS,
-  isNoteItem,
   type LinkItem,
   type Space,
   type StashExportBundle,
   type ThemeDefinition,
 } from '@/lib/types/stash';
+import { createCollectionUrlIndex } from '@/lib/utils/link-duplicates';
 import { sortByOrder } from '@/lib/utils/ordering';
-import { normalizeUrlForComparison } from '@/lib/utils/url';
 
 const BUILT_IN_THEME_IDS = new Set(BUILT_IN_THEMES.map((t) => t.id));
 
@@ -178,7 +177,7 @@ export function prepareReplaceSnapshot(bundle: StashExportBundle): {
 
   // Keep valid links, deduplicating per collection by normalized URL
   const linksByCollection = new Map<string, LinkItem[]>();
-  const seenUrlsByCollection = new Map<string, Set<string>>();
+  const urlIndex = createCollectionUrlIndex();
   let skippedLinks = 0;
 
   for (const link of sortByOrder(bundle.links)) {
@@ -186,17 +185,9 @@ export function prepareReplaceSnapshot(bundle: StashExportBundle): {
       skippedLinks += 1;
       continue;
     }
-    // Standalone notes share `url: ''`, so they must never be URL-deduplicated.
-    if (!isNoteItem(link)) {
-      const urlSet =
-        seenUrlsByCollection.get(link.collectionId) ?? new Set<string>();
-      const normalized = normalizeUrlForComparison(link.url);
-      if (urlSet.has(normalized)) {
-        skippedLinks += 1;
-        continue;
-      }
-      urlSet.add(normalized);
-      seenUrlsByCollection.set(link.collectionId, urlSet);
+    if (!urlIndex.claim(link)) {
+      skippedLinks += 1;
+      continue;
     }
 
     const bucket = linksByCollection.get(link.collectionId) ?? [];
@@ -268,16 +259,10 @@ export function mergeBundleIntoSnapshot(
   }
 
   const linkIds = new Set(current.links.map((l) => l.id));
-  const urlsByCollection = new Map<string, Set<string>>();
+  const urlIndex = createCollectionUrlIndex(current.links);
   const countByCollection = new Map<string, number>();
 
   for (const link of current.links) {
-    if (!isNoteItem(link)) {
-      const urlSet =
-        urlsByCollection.get(link.collectionId) ?? new Set<string>();
-      urlSet.add(normalizeUrlForComparison(link.url));
-      urlsByCollection.set(link.collectionId, urlSet);
-    }
     countByCollection.set(
       link.collectionId,
       (countByCollection.get(link.collectionId) ?? 0) + 1,
@@ -293,16 +278,9 @@ export function mergeBundleIntoSnapshot(
       skippedLinks += 1;
       continue;
     }
-    if (!isNoteItem(link)) {
-      const urlSet =
-        urlsByCollection.get(link.collectionId) ?? new Set<string>();
-      const normalized = normalizeUrlForComparison(link.url);
-      if (urlSet.has(normalized)) {
-        skippedLinks += 1;
-        continue;
-      }
-      urlSet.add(normalized);
-      urlsByCollection.set(link.collectionId, urlSet);
+    if (!urlIndex.claim(link)) {
+      skippedLinks += 1;
+      continue;
     }
     linkIds.add(link.id);
 

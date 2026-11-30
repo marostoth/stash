@@ -12,6 +12,7 @@ import {
 import { stashRepo } from '@/lib/storage/repo';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
 import type { LinkItem } from '@/lib/types/stash';
+import { duplicateUrlKey } from '@/lib/utils/link-duplicates';
 import { cleanProductUrl } from '@/lib/utils/product-url';
 import { normalizeUrlForComparison } from '@/lib/utils/url';
 
@@ -55,9 +56,10 @@ export function useQuickStashProduct({
     if (!activeTab) return undefined;
     const normCanonical = normalizeUrlForComparison(canonicalUrl);
     const normRaw = normalizeUrlForComparison(activeTab.url);
+    // Notes (url '') must never count as "already stashed".
     return links.find((item) => {
-      const norm = normalizeUrlForComparison(item.url);
-      return norm === normCanonical || norm === normRaw;
+      const norm = duplicateUrlKey(item);
+      return norm !== null && (norm === normCanonical || norm === normRaw);
     });
   }, [activeTab, canonicalUrl, links]);
 
