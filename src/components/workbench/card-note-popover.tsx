@@ -3,11 +3,13 @@ import { AnimatePresence, motion } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
+import { CopyNoteButton } from '@/components/workbench/copy-note-button';
 import { NoteBackdropScrim } from '@/components/workbench/note-backdrop-scrim';
 import {
   CARD_NOTE_POPOVER_WIDTH_PX,
   useCardNotePopover,
 } from '@/hooks/use-card-note-popover';
+import { useCopyNoteText } from '@/hooks/use-copy-note-text';
 import { resolveTextPopoverMotion } from '@/lib/motion/presets';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -69,6 +71,7 @@ export function CardNotePopover({
     onPopoverOpenChange,
   });
 
+  const { copied, copyText } = useCopyNoteText(soundEffects, motionMode);
   const isAbove = coords?.placement === 'above';
   const popoverMotion = resolveTextPopoverMotion(
     motionMode,
@@ -155,6 +158,13 @@ export function CardNotePopover({
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1">
+                    {draft.trim().length > 0 && (
+                      <CopyNoteButton
+                        copied={copied}
+                        label={`Copy card note for ${link.title}`}
+                        onCopy={() => void copyText(draft)}
+                      />
+                    )}
                     {draft.trim().length > 0 && (
                       <button
                         type="button"

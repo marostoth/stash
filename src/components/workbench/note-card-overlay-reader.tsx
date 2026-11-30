@@ -1,7 +1,8 @@
-import { Check, Copy, Pencil, Star, StickyNote, Trash2 } from 'lucide-react';
+import { Pencil, Star, StickyNote, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type * as React from 'react';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
+import { CopyNoteButton } from '@/components/workbench/copy-note-button';
 import type { LinkItem } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { HighlightText } from '@/lib/utils/highlight-match';
@@ -72,22 +73,11 @@ export function NoteCardOverlayReader({
           className="-my-1 flex shrink-0 cursor-default items-center gap-0.5"
           onPointerDown={(e) => e.stopPropagation()}
         >
-          <button
-            type="button"
-            aria-label={`Copy ${displayTitle}`}
-            title={copied ? 'Copied!' : 'Copy note text'}
-            onClick={onCopy}
-            className={cn(
-              'inline-flex h-6 w-6 items-center justify-center rounded-control transition-colors hover:bg-card-hover cursor-pointer',
-              copied ? 'text-accent' : 'text-fg-muted hover:text-fg',
-            )}
-          >
-            {copied ? (
-              <Check className="h-3 w-3" />
-            ) : (
-              <Copy className="h-3 w-3" />
-            )}
-          </button>
+          <CopyNoteButton
+            copied={copied}
+            label={`Copy ${displayTitle}`}
+            onCopy={onCopy}
+          />
           <button
             type="button"
             aria-label={`Edit ${displayTitle}`}

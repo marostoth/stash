@@ -18,8 +18,10 @@ import { createPortal } from 'react-dom';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
+import { CopyNoteButton } from '@/components/workbench/copy-note-button';
 import { NoteBackdropScrim } from '@/components/workbench/note-backdrop-scrim';
 import type { NoteAnchorRect } from '@/components/workbench/note-card-overlay';
+import { useCopyNoteText } from '@/hooks/use-copy-note-text';
 import { resolveNoteOverlayMotion } from '@/lib/motion/presets';
 import type { CardDensity, LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -34,6 +36,7 @@ interface AttachedNoteOverlayProps {
   density: CardDensity;
   link: LinkItem;
   motionMode: MotionMode;
+  soundEffects: boolean;
   onOverlayPointerEnter: () => void;
   onOverlayPointerLeave: () => void;
   onDismissImmediate: () => void;
@@ -93,6 +96,7 @@ export function AttachedNoteOverlay({
   density,
   link,
   motionMode,
+  soundEffects,
   onOverlayPointerEnter,
   onOverlayPointerLeave,
   onDismissImmediate,
@@ -115,6 +119,7 @@ export function AttachedNoteOverlay({
     needsScroll: boolean;
   } | null>(null);
   const [draft, setDraft] = useState(link.cardNote ?? '');
+  const { copied, copyText } = useCopyNoteText(soundEffects, motionMode);
   const draftRef = useRef(draft);
   draftRef.current = draft;
   const lockedDeltaYRef = useRef<number | null>(null);
@@ -352,6 +357,13 @@ export function AttachedNoteOverlay({
                       >
                         <Crosshair className="h-3 w-3" />
                       </button>
+                      {!editing && (
+                        <CopyNoteButton
+                          copied={copied}
+                          label={`Copy note on ${link.title}`}
+                          onCopy={() => void copyText(link.cardNote ?? '')}
+                        />
+                      )}
                       {!editing && (
                         <button
                           type="button"

@@ -8,11 +8,10 @@ import {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { toast } from 'sonner';
 import { NoteBackdropScrim } from '@/components/workbench/note-backdrop-scrim';
 import { NoteCardInlineEditor } from '@/components/workbench/note-card-inline-editor';
 import { NoteCardOverlayReader } from '@/components/workbench/note-card-overlay-reader';
-import { playTagPop } from '@/lib/audio/foley';
+import { useCopyNoteText } from '@/hooks/use-copy-note-text';
 import { resolveNoteOverlayMotion } from '@/lib/motion/presets';
 import type { CardDensity, LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -136,14 +135,13 @@ export function NoteCardOverlay({
   const portalBoxRef = useRef<HTMLDivElement | null>(null);
   const contentMeasureRef = useRef<HTMLDivElement | null>(null);
   const [metrics, setMetrics] = useState<ExpansionMetrics | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copyText } = useCopyNoteText(soundEffects, motionMode);
   const [draftTitle, setDraftTitle] = useState(link.title);
   const [draftBody, setDraftBody] = useState(link.note);
   const draftTitleRef = useRef(draftTitle);
   const draftBodyRef = useRef(draftBody);
   draftTitleRef.current = draftTitle;
   draftBodyRef.current = draftBody;
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lockedEditDeltaYRef = useRef<number | null>(null);
   const metricsDeltaYRef = useRef(0);
   metricsDeltaYRef.current = metrics?.deltaY ?? 0;
@@ -174,12 +172,6 @@ export function NoteCardOverlay({
       setDraftBody(link.note);
     }
   }, [editing, link.note, link.title]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
 
   const remeasure = useCallback(() => {
     if (!open || !anchorRect) return;
@@ -277,23 +269,9 @@ export function NoteCardOverlay({
     open,
   ]);
 
-  const handleCopyNote = async (event: React.MouseEvent) => {
+  const handleCopyNote = (event: React.MouseEvent) => {
     event.stopPropagation();
-    const rawText = link.note.trim() || link.title.trim();
-    if (!rawText) return;
-    try {
-      await navigator.clipboard.writeText(rawText);
-      setCopied(true);
-      playTagPop(soundEffects, motionMode);
-      toast.success('Copied note');
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => {
-        setCopied(false);
-        copyTimerRef.current = null;
-      }, 1400);
-    } catch {
-      toast.error('Could not copy note');
-    }
+    void copyText(link.note.trim() || link.title.trim());
   };
 
   if (typeof document === 'undefined') return null;
@@ -421,7 +399,7 @@ export function NoteCardOverlay({
                       copied={copied}
                       needsScroll={needsScroll}
                       bodyScrollMaxHeight={bodyScrollMaxHeight}
-                      onCopy={(e) => void handleCopyNote(e)}
+                      onCopy={handleCopyNote}
                       onStartInlineEdit={onStartInlineEdit}
                       onToggleStar={onToggleStar}
                       onDelete={onDelete}

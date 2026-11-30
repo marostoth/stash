@@ -290,6 +290,7 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
         density={density}
         link={link}
         motionMode={motionMode}
+        soundEffects={soundEffects}
         onOverlayPointerEnter={() => {
           pointerInOverlayRef.current = true;
           if (closeTimerRef.current) {
