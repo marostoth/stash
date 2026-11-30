@@ -1,6 +1,7 @@
 import { useDraggable } from '@dnd-kit/react';
 import { FolderPlus, Pin, Plus, Volume2, X } from 'lucide-react';
 import { motion } from 'motion/react';
+import { memo } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import {
   DropdownMenu,
@@ -30,7 +31,9 @@ export interface OpenTabRowProps {
   onQuickStashTab: (tab: OpenTabInfo, collectionId: string) => Promise<void>;
 }
 
-export function OpenTabRow({
+// Memoized: the sidebar re-renders on save state changes, but a row only
+// needs to redraw when its own tab or its props change.
+export const OpenTabRow = memo(function OpenTabRow({
   tab,
   index,
   dimmed,
@@ -211,4 +214,4 @@ export function OpenTabRow({
       </motion.div>
     </div>
   );
-}
+});

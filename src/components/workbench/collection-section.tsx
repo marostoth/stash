@@ -49,6 +49,7 @@ import {
   formatCurrencySummaries,
   summarizePrices,
 } from '@/lib/utils/price-math';
+import { propsEqualWithShallowArrays } from '@/lib/utils/structural-sharing';
 import { useFxStore } from '@/store/fx-store';
 import { useUiStore } from '@/store/ui-store';
 
@@ -436,4 +437,4 @@ export const CollectionSection = memo(function CollectionSection({
       </div>
     </section>
   );
-});
+}, propsEqualWithShallowArrays);

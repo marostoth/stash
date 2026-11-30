@@ -27,6 +27,7 @@ import {
   type StashSettings,
   type ThemeDefinition,
 } from '@/lib/types/stash';
+import { reuseUnchangedItems } from '@/lib/utils/structural-sharing';
 import { useUiStore } from '@/store/ui-store';
 
 let storagePersistRequested = false;
@@ -91,8 +92,14 @@ export function useStashData(): StashDataState {
         }
       }
     });
-    const unwatchCollections = stashRepo.watchCollections(setCollections);
-    const unwatchLinks = stashRepo.watchLinks(setLinks);
+    // Reuse unchanged objects so one change (e.g. Save Session) only redraws
+    // the cards that actually changed, not the whole board.
+    const unwatchCollections = stashRepo.watchCollections((next) =>
+      setCollections((prev) => reuseUnchangedItems(prev, next)),
+    );
+    const unwatchLinks = stashRepo.watchLinks((next) =>
+      setLinks((prev) => reuseUnchangedItems(prev, next)),
+    );
     const unwatchRules = stashRepo.watchRules(setRules);
     const unwatchSettings = stashRepo.watchSettings(setSettings);
     const unwatchThemes = stashRepo.watchCustomThemes(setCustomThemes);

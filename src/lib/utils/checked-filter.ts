@@ -8,8 +8,9 @@ export function filterHiddenChecked<T extends Pick<LinkItem, 'id' | 'checked'>>(
   links: readonly T[],
   hideChecked: boolean,
   revealedLinkId: string | null = null,
-): T[] {
-  if (!hideChecked) return [...links];
+): readonly T[] {
+  // Same array when nothing is hidden, so memoized sections can skip redraws.
+  if (!hideChecked) return links;
   return links.filter(
     (link) => link.checked !== true || link.id === revealedLinkId,
   );
