@@ -450,3 +450,14 @@ html[data-page-hidden="true"] *::after {
     animation: stash-tooltip-in 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
+
+/* Guided tour: the highlight ring glides between targets. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .stash-tour-spotlight {
+    transition:
+      top 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      left 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      width 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      height 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}

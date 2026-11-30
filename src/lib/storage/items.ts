@@ -1,5 +1,9 @@
 import { storage } from '#imports';
 import {
+  DEFAULT_ONBOARDING,
+  type OnboardingState,
+} from '@/lib/onboarding/onboarding';
+import {
   type CategorizationRule,
   type Collection,
   DEFAULT_SETTINGS,
@@ -74,5 +78,13 @@ export const trashStorage = storage.defineItem<TrashEntry[]>(
   {
     version: 1,
     fallback: [],
+  },
+);
+
+export const onboardingStorage = storage.defineItem<OnboardingState>(
+  'local:stash_onboarding',
+  {
+    version: 1,
+    fallback: DEFAULT_ONBOARDING,
   },
 );

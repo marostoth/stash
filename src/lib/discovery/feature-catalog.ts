@@ -249,6 +249,20 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     entryPoints: [{ kind: 'button', where: 'Quick Launch strip → Pin' }],
   },
 
+  {
+    id: 'guided-tour',
+    name: 'Guided tour and tips',
+    summary:
+      'A short tour of the main features, plus one-time tips the first time you use them.',
+    area: 'board',
+    since: '1.31.0',
+    entryPoints: [
+      { kind: 'automatic', where: 'After the first install' },
+      { kind: 'button', where: 'Settings → General → Take the tour' },
+      { kind: 'button', where: 'Settings → Shortcuts → Take the tour' },
+    ],
+  },
+
   // ── Cards ───────────────────────────────────────────────────────────────
   {
     id: 'card-actions',

@@ -70,6 +70,7 @@ interface UiStoreState extends CardCuesSlice {
   hoveredPreviewCandidate: PreviewTarget | null;
   activePreview: PreviewTarget | null;
   previewSkipEnterAnim: boolean;
+  tourOpen: boolean;
   setActiveSpaceId: (spaceId: string, persist?: boolean) => void;
   setNotesViewMode: (mode: SpaceViewMode) => void;
   setSearchQuery: (query: string) => void;
@@ -101,6 +102,9 @@ interface UiStoreState extends CardCuesSlice {
   schedulePreview: (target: PreviewTarget) => void;
   openPreviewImmediate: (target: PreviewTarget) => void;
   dismissPreview: () => void;
+  /** Guided tour overlay (closes Settings and previews when it starts). */
+  startTour: () => void;
+  endTour: () => void;
 }
 
 const HOVER_PREVIEW_DELAY_MS = 500;
@@ -135,6 +139,7 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
   hoveredPreviewCandidate: null,
   activePreview: null,
   previewSkipEnterAnim: false,
+  tourOpen: false,
 
   setActiveSpaceId: (spaceId, persist = true) => {
     const trimmed = spaceId.trim() || DEFAULT_SPACE_ID;
@@ -240,6 +245,17 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
   },
   setSettingsTab: (tab) => set({ settingsTab: tab }),
   closeSettings: () => set({ settingsOpen: false }),
+  startTour: () => {
+    clearPreviewTimer();
+    set({
+      tourOpen: true,
+      settingsOpen: false,
+      keyboardFocusedLinkId: null,
+      hoveredPreviewCandidate: null,
+      activePreview: null,
+    });
+  },
+  endTour: () => set({ tourOpen: false }),
 
   openHealthCheck: () => {
     clearPreviewTimer();

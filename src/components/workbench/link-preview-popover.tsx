@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { showFeatureTipOnce } from '@/components/onboarding/feature-tips';
 import { resolveTextPopoverMotion } from '@/lib/motion/presets';
 import type { PreviewCacheEntry } from '@/lib/previews/cache';
 import { loadVisualPreview } from '@/lib/previews/preview-client';
@@ -81,6 +82,7 @@ export function LinkPreviewPopover({
     setOgImageBroken(false);
 
     if (!hoverPreviews || !activePreview) return;
+    showFeatureTipOnce('hover-preview');
 
     let cancelled = false;
     void loadVisualPreview(activePreview.url, visualPreviewsEnabled).then(

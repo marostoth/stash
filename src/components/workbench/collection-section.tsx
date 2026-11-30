@@ -350,6 +350,7 @@ export const CollectionSection = memo(function CollectionSection({
                   size="icon"
                   onClick={() => openCreateLink(collection.id, 'note')}
                   aria-label={`Add note to ${collection.name}`}
+                  data-tour="standalone-notes"
                   className="h-7 w-7 text-fg-muted hover:text-accent"
                 >
                   <StickyNote className="h-3.5 w-3.5" />

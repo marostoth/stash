@@ -52,6 +52,7 @@ export function CollectionActionsMenu({
           variant="ghost"
           size="icon"
           aria-label={`Collection actions for ${collectionName}`}
+          data-tour="multi-select"
           className="h-7 w-7"
         >
           <MoreHorizontal className="h-4 w-4" />

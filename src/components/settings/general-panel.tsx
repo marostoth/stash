@@ -1,10 +1,11 @@
-import { AppWindow, LayoutGrid } from 'lucide-react';
+import { AppWindow, Compass, LayoutGrid } from 'lucide-react';
 import { PreviewsSettingsCard } from '@/components/settings/previews-settings-card';
 import {
   SettingsControlRow,
   SettingsSectionCard,
   SettingsToggleRow,
 } from '@/components/settings/settings-section-card';
+import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/input';
 import { stashRepo } from '@/lib/storage/repo';
 import type {
@@ -23,6 +24,40 @@ interface GeneralPanelProps {
 export function GeneralPanel({ settings, settingsOpen }: GeneralPanelProps) {
   return (
     <div className="space-y-6">
+      {/* 0. Tour & Tips */}
+      <SettingsSectionCard
+        icon={<Compass className="h-4 w-4" />}
+        title="Tour & Tips"
+        subtitle="Walk through the main features again, or turn off the one-time hints."
+      >
+        <div className="divide-y divide-border/55">
+          <SettingsControlRow
+            htmlFor="settings-take-tour"
+            label="Guided tour"
+            hint="Eight short steps that point at the real buttons on your board."
+            control={
+              <Button
+                id="settings-take-tour"
+                variant="secondary"
+                size="sm"
+                onClick={() => useUiStore.getState().startTour()}
+              >
+                Take the tour
+              </Button>
+            }
+          />
+          <SettingsToggleRow
+            id="settings-feature-tips"
+            label="Feature tips"
+            hint="Small one-time hints the first time you use a feature (for example the 1–9 Space keys)."
+            checked={settings.featureTips !== false}
+            onCheckedChange={(checked) =>
+              void stashRepo.updateSettings({ featureTips: checked })
+            }
+          />
+        </div>
+      </SettingsSectionCard>
+
       {/* 1. Board & Layout */}
       <SettingsSectionCard
         icon={<LayoutGrid className="h-4 w-4" />}

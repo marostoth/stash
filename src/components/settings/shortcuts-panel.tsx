@@ -11,6 +11,7 @@ import {
   SHORTCUT_GROUPS,
   type ShortcutGroup,
 } from '@/lib/shortcuts/shortcut-catalog';
+import { useUiStore } from '@/store/ui-store';
 
 interface ShortcutsPanelProps {
   settingsOpen: boolean;
@@ -79,6 +80,20 @@ export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
 
   return (
     <div className="space-y-6">
+      <div className="flex items-center justify-between gap-3 rounded-card border border-border/70 bg-card/60 px-4 py-3">
+        <p className="text-[13px] text-fg-muted">
+          New to Stash? The guided tour shows where the main features live.
+        </p>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => useUiStore.getState().startTour()}
+          className="shrink-0"
+        >
+          Take the tour
+        </Button>
+      </div>
+
       {/* Live Global Chrome Commands */}
       <SettingsSectionCard
         icon={<Command className="h-4 w-4" />}

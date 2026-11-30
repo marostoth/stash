@@ -2,6 +2,7 @@ import { DragDropProvider, DragOverlay } from '@dnd-kit/react';
 import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Toaster } from 'sonner';
+import { OnboardingLayer } from '@/components/onboarding/onboarding-layer';
 import { VfxCanvas } from '@/components/vfx-canvas';
 import { BackgroundJobsTray } from '@/components/workbench/background-jobs-tray';
 import { BulkActionBar } from '@/components/workbench/bulk-action-bar';
@@ -397,6 +398,12 @@ export function Workbench() {
             activeSpace={activeSpace}
             resolvedSpaceId={resolvedSpaceId}
             defaultCurrency={defaultCurrency}
+          />
+
+          <OnboardingLayer
+            loading={loading}
+            linkCount={links.length}
+            motionMode={settings.motionMode}
           />
 
           <DragOverlay dropAnimation={null}>

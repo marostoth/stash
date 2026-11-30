@@ -173,7 +173,7 @@ export function OpenTabsSidebar({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5">
+        <div data-tour="save-session" className="grid grid-cols-2 gap-1.5">
           <Tip
             label="Save open tabs into a dated session collection and leave them open"
             wrapperClassName="flex"

@@ -214,6 +214,8 @@ export interface StashSettings {
   soundEventVolumes?: SoundEventVolumes;
   customSoundsEnabled: boolean;
   hoverPreviews: boolean;
+  /** One-time feature tips (toasts). Missing in old backups = on. */
+  featureTips?: boolean;
   visualPreviewsEnabled: boolean;
   density: CardDensity;
   boardWidth: BoardWidthMode;
@@ -329,6 +331,7 @@ export const DEFAULT_SETTINGS: StashSettings = {
   soundPack: 'studio-desk',
   customSoundsEnabled: true,
   hoverPreviews: true,
+  featureTips: true,
   visualPreviewsEnabled: false,
   density: 'comfortable',
   boardWidth: 'standard',

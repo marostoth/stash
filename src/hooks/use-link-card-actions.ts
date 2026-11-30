@@ -1,4 +1,5 @@
 import type * as React from 'react';
+import { showFeatureTipOnce } from '@/components/onboarding/feature-tips';
 import { showDeletedLinkToast } from '@/components/workbench/card-effects';
 import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
 import { isArcadeMotion, isTactileMotion } from '@/lib/motion/presets';
@@ -93,6 +94,7 @@ export function useLinkCardActions({
 
   const handleQuickDelete = async () => {
     if (vaporizing) return;
+    showFeatureTipOnce('multi-select');
     const snapshot: LinkItem = { ...link, tags: [...link.tags] };
     dismissPreview();
     playDelete();

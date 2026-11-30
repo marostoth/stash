@@ -1,5 +1,6 @@
 import { registerContextMenuAndCommands } from '@/lib/background/context-menu-handler';
 import { registerOmniboxHandler } from '@/lib/background/omnibox-handler';
+import { registerOnboardingHandler } from '@/lib/background/onboarding-handler';
 import { registerHealthScanPortListener } from '@/lib/health/scanner';
 import { FETCH_OG_PREVIEW_MESSAGE } from '@/lib/previews/preview-client';
 import {
@@ -11,6 +12,7 @@ export default defineBackground(() => {
   registerHealthScanPortListener();
   registerOmniboxHandler();
   registerContextMenuAndCommands();
+  registerOnboardingHandler();
 
   if (browser.sidePanel?.setPanelBehavior) {
     browser.sidePanel

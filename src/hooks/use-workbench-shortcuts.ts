@@ -29,6 +29,7 @@ export function isAnyModalOpen(): boolean {
     ui.collectionModal !== null ||
     ui.linkModal !== null ||
     ui.settingsOpen ||
+    ui.tourOpen ||
     ui.healthCheckOpen ||
     ui.reorganizeOpen ||
     ui.triageOpen

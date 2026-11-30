@@ -157,13 +157,13 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 - [x] **Keys from the catalog:** `<Tip shortcut="<row id>">` reads keys from the Feature Catalog (`resolveShortcutChord`, tested). Space pills, Clear selection, the Starred filter, Save note, and inline Code show their keys as keycaps.
 
 ### Milestone G (v1.33.0) — First-Run Tour & "What's New"
-- [ ] **Onboarding state** behind `repo.ts`: `local:stash_onboarding` (`version: 1`) with `tourCompletedVersion`, `tipsSeen[]`, and `tipsEnabled`.
-- [ ] **Install trigger:** `runtime.onInstalled` with `reason === 'install'` opens a New Tab that starts the tour after the user imports bookmarks or seeds the starter collections, so every step has real cards to point at.
-- [ ] **Guided tour (6–8 steps):** Coach marks that point at real elements via `data-tour="<catalog id>"`. They cover Save Session, cards and the hover drawer, Space peek, multi-select, Spaces, the Notes Space, the Side Panel and Quick Stash, and Settings. The tour has Back / Next / Skip, works with the keyboard, closes on `Esc`, and respects Motion Off. A step whose target is missing is skipped, not broken.
-- [ ] **Replay:** "Take the tour" in Settings → General and in the `?` panel.
-- [ ] **One-time tips:** Small hints the first time a feature is near (for example "Alt+Click selects many" after the first card click). Each shows once. Settings has an off switch.
-- [ ] **What's New:** On `reason === 'update'`, one small toast lists catalog entries whose `since` is newer than the last version the user saw.
-- [ ] **Tests:** Onboarding defaults and migration, tour step order built from catalog ids, What's New picks only newer entries.
+- [x] **Onboarding state** behind `repo.ts`: `local:stash_onboarding` (`version: 1`) with `tourPending`, `tourCompletedVersion`, `tipsSeen[]`, and `whatsNewFrom` (`src/lib/onboarding/onboarding.ts`, `src/lib/storage/onboarding-ops.ts`). The tips switch is `settings.featureTips` (optional, missing = on).
+- [x] **Install trigger:** `runtime.onInstalled` (`src/lib/background/onboarding-handler.ts`): `install` queues the tour and opens a Stash New Tab; `update` stores the old version for What's New (the oldest unseen one wins).
+- [x] **Guided tour (8 steps):** `src/components/onboarding/guided-tour.tsx` dims the board and rings real elements marked `data-tour="<catalog id>"`: Spaces, search, card actions, multi-select, Save Session, notes, Side Panel (centered), Settings. Back / Next / Skip, → / ← / Esc, Tab stays in the card, Motion Off respected. Missing or hidden targets are skipped. It starts ~1 s after the library first has links.
+- [x] **Replay:** "Take the tour" in Settings → General (new Tour & Tips card) and Settings → Shortcuts.
+- [x] **One-time tips:** `showFeatureTipOnce` toasts once per feature across all tabs (claimed under the storage lock): first Space pill click, first click into search, first hover preview, first card delete. Silent during or before the tour, and when Settings → General → Feature tips is off.
+- [x] **What's New:** The first New Tab after an update shows one toast with catalog entries whose `since` is newer than the old version, plus a "Take the tour" button.
+- [x] **Tests:** State repair, version compare, What's New range, steps and tips use real catalog ids, tips claimed once across tabs, install/update handling, card placement.
 
 ### Milestone H (v1.34.0) — Store Promo Video (Remotion)
 - [ ] **Separate `promo/` workspace** with its own `package.json`. It is never in the extension build or zip. It is excluded from the root `tsconfig` and has no ESLint or Prettier (Biome only).

@@ -199,7 +199,12 @@ export const LinkCard = memo(function LinkCard({
 
   return (
     /* Direct CSS grid child — strictly owns @dnd-kit/react ref & transforms (never wrap in another div!) */
-    <div ref={ref} data-link-id={link.id} className="relative h-full">
+    <div
+      ref={ref}
+      data-link-id={link.id}
+      data-tour="card-actions"
+      className="relative h-full"
+    >
       {showInsertBefore && (
         <div
           aria-hidden="true"

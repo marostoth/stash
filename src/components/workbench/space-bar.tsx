@@ -3,6 +3,7 @@ import { Layers, Plus, SlidersHorizontal, StickyNote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { showFeatureTipOnce } from '@/components/onboarding/feature-tips';
 import { RollingNumber } from '@/components/ui/rolling-number';
 import { Tip } from '@/components/ui/tooltip';
 import { SpaceBarControls } from '@/components/workbench/space-bar-controls';
@@ -313,7 +314,10 @@ export function SpaceBar({
             wideBoard ? 'max-w-[1720px]' : 'max-w-[1320px]',
           )}
         >
-          <div className="flex min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden py-2.5">
+          <div
+            data-tour="spaces"
+            className="flex min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden py-2.5"
+          >
             {spaces.map((space, idx) => (
               <DroppableSpacePill
                 key={space.id}
@@ -323,7 +327,10 @@ export function SpaceBar({
                 colCount={collectionCountBySpace.get(space.id) ?? 0}
                 motionMode={motionMode}
                 fxAmbientWaves={fxAmbientWaves}
-                onSelect={() => onSelectSpace(space.id)}
+                onSelect={() => {
+                  onSelectSpace(space.id);
+                  showFeatureTipOnce('spaces');
+                }}
                 onToggleEdit={() => {
                   setCreating(false);
                   setEditingSpaceId((prev) =>

@@ -1,5 +1,6 @@
 import type { ImportedBookmarkFolder } from '@/lib/import-export/bookmarks-html';
 import type { RestoreStats } from '@/lib/import-export/bundle';
+import type { OnboardingState } from '@/lib/onboarding/onboarding';
 import type { LibraryBoardState } from '@/lib/reorganize/plan';
 import {
   type BookmarkImportSummary,
@@ -40,6 +41,14 @@ import {
   setLinksStarredInStorage,
   updateLinkInStorage,
 } from '@/lib/storage/links-ops';
+import {
+  claimFeatureTipInStorage,
+  consumeWhatsNewFromInStorage,
+  getOnboardingFromStorage,
+  recordInstallEventInStorage,
+  updateOnboardingInStorage,
+  watchOnboardingInStorage,
+} from '@/lib/storage/onboarding-ops';
 import {
   applyReorganizationInStorage,
   restoreLibrarySnapshotInStorage,
@@ -376,4 +385,21 @@ export const stashRepo = {
   deleteTrashEntry: (entryId: string): Promise<boolean> =>
     withStorageLock(() => deleteTrashEntryInStorage(entryId)),
   emptyTrash: (): Promise<void> => withStorageLock(() => emptyTrashInStorage()),
+
+  getOnboarding: (): Promise<OnboardingState> => getOnboardingFromStorage(),
+  watchOnboarding: (cb: (state: OnboardingState) => void): (() => void) =>
+    watchOnboardingInStorage(cb),
+  updateOnboarding: (
+    patch: Partial<OnboardingState>,
+  ): Promise<OnboardingState> =>
+    withStorageLock(() => updateOnboardingInStorage(patch)),
+  claimFeatureTip: (featureId: string): Promise<boolean> =>
+    withStorageLock(() => claimFeatureTipInStorage(featureId)),
+  consumeWhatsNewFrom: (): Promise<string | null> =>
+    withStorageLock(() => consumeWhatsNewFromInStorage()),
+  recordInstallEvent: (
+    reason: 'install' | 'update',
+    previousVersion?: string,
+  ): Promise<OnboardingState> =>
+    withStorageLock(() => recordInstallEventInStorage(reason, previousVersion)),
 };

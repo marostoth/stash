@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type * as React from 'react';
 import { useRef } from 'react';
+import { showFeatureTipOnce } from '@/components/onboarding/feature-tips';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -158,7 +159,7 @@ export function TopBar({
 
         {/* Live Search + Starred Quick Filter */}
         <div className="flex flex-1 max-w-xl items-center gap-2">
-          <div className="relative flex-1">
+          <div data-tour="live-search" className="relative flex-1">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-muted"
               aria-hidden="true"
@@ -168,6 +169,7 @@ export function TopBar({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onPointerDown={() => showFeatureTipOnce('live-search')}
               placeholder="Search links, tags, notes..."
               aria-label="Search links, tags, and notes"
               className="h-8 w-full rounded-control border border-border bg-canvas pl-8 pr-16 text-xs text-fg placeholder:text-fg-muted/75 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
@@ -427,6 +429,7 @@ export function TopBar({
               size="icon"
               onClick={() => openSettings()}
               aria-label="Settings"
+              data-tour="shortcuts-help"
             >
               <Settings className="h-4 w-4" />
             </Button>
