@@ -1,3 +1,8 @@
+import {
+  type ShortcutGroupId,
+  shortcutsForGroup,
+} from '@/lib/discovery/feature-catalog';
+
 export type ShortcutPlatform = 'mac' | 'other';
 
 export interface ShortcutEntry {
@@ -11,7 +16,7 @@ export interface ShortcutEntry {
 }
 
 export interface ShortcutGroup {
-  id: 'board-search' | 'cards-previews' | 'chrome-native';
+  id: ShortcutGroupId;
   title: string;
   subtitle?: string;
   items: readonly ShortcutEntry[];
@@ -36,111 +41,34 @@ export const FALLBACK_GLOBAL_COMMANDS: readonly GlobalChromeCommandInfo[] = [
   },
 ] as const;
 
-export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
+const SHORTCUT_GROUP_HEADINGS: readonly Omit<ShortcutGroup, 'items'>[] = [
   {
     id: 'board-search',
     title: 'Board & Search',
     subtitle:
       'Navigate, filter, and launch saved links without leaving the keyboard.',
-    items: [
-      {
-        id: 'focus-search',
-        keys: ['/', 'Ctrl+K'],
-        joiner: '/',
-        label: 'Focus live search bar',
-      },
-      {
-        id: 'navigate-cards',
-        keys: ['↑', '↓', '←', '→'],
-        joiner: '/',
-        label: 'Glide keyboard spotlight across visible links',
-      },
-      {
-        id: 'open-selected',
-        keys: ['Enter'],
-        label: 'Open spotlighted link',
-      },
-      {
-        id: 'clear-or-close',
-        keys: ['Esc'],
-        label:
-          'Clear search, Smart Views, Starred filter, multi-select, or close modal',
-      },
-      {
-        id: 'open-shortcuts',
-        keys: ['?'],
-        label: 'Open Keyboard Shortcuts',
-      },
-      {
-        id: 'switch-space',
-        keys: ['1–9'],
-        label: 'Switch Space',
-      },
-      {
-        id: 'starred-token',
-        keys: ['is:starred'],
-        label: 'Search token to show starred links only',
-      },
-    ],
   },
   {
     id: 'cards-previews',
     title: 'Cards, Selection & Editing',
     subtitle:
       'Inspect pages, batch-organize links, and edit shopping specs without leaving the board.',
-    items: [
-      {
-        id: 'instant-preview',
-        keys: ['Space'],
-        qualifier: 'on card hover/focus',
-        label: 'Instant peek preview',
-      },
-      {
-        id: 'multi-select',
-        keys: ['Alt', 'Click'],
-        joiner: '+',
-        label: 'Toggle multi-select & open Bulk Action Bar',
-      },
-      {
-        id: 'range-select',
-        keys: ['Shift', 'Click'],
-        joiner: '+',
-        label: 'Select a contiguous range of visible links',
-      },
-      {
-        id: 'inline-details-edit',
-        keys: ['Click'],
-        qualifier: 'Details Spec or Price cell',
-        label: 'Edit product spec, note, or unit price inline',
-      },
-      {
-        id: 'drag-open-tab',
-        keys: ['Drag'],
-        qualifier: 'from Open Tabs rail',
-        label: 'Stash tab directly into a collection',
-      },
-    ],
   },
   {
     id: 'chrome-native',
     title: 'Address Bar & Right-Click',
     subtitle: 'Reach your Stash library from any tab in Chrome.',
-    items: [
-      {
-        id: 'omnibox-search',
-        keys: ['s', 'Space', 'query'],
-        joiner: '+',
-        qualifier: 'address bar',
-        label: 'Instant omnibox search across Stash',
-      },
-      {
-        id: 'context-menu-stash',
-        keys: ['Right-click link'],
-        label: 'Stash this link',
-      },
-    ],
   },
-] as const;
+];
+
+/** Shortcuts panel rows, built from the Feature Catalog so they never drift. */
+export const SHORTCUT_GROUPS: readonly ShortcutGroup[] =
+  SHORTCUT_GROUP_HEADINGS.map((heading) => ({
+    ...heading,
+    items: shortcutsForGroup(heading.id).map(
+      ({ group: _group, ...row }) => row,
+    ),
+  }));
 
 const MAC_GLYPH_MAP: Readonly<Record<string, { mac: string; other: string }>> =
   {

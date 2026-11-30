@@ -136,3 +136,39 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 ### Milestone D (v1.21.0) — Custom Audio Pack Uploader & Dedicated Sounds Settings (Shipped)
 - [x] **Custom Audio Pack (`.mp3` / `.wav` / `.ogg` per-event clips):** Upload your own sound files for any of the 7 events (`Drop Slam`, `Pickup`, `Star / Tag`, `Session Lock`, `Hover Riffle`, `Delete`, `Blocked`) stored locally via WXT storage, decoded into an instant 0ms `AudioBuffer` cache, routed through the shared master Volume + soft limiter with subtle ±3.5% pitch jitter, and automatic fallback to your active Sound Pack for unfilled slots.
 - [x] **Dedicated Settings → Sounds Page:** Split **Sounds** (Sound Packs, Volume, Audition Soundboard, and Custom Audio Clips) into its own Settings tab separate from visual **Effects**.
+
+---
+
+## Discoverability Roadmap (v1.31.0 – v1.34.0)
+
+**Why:** Many Stash features are hidden behind hover, right-click, modifier clicks, or shortcuts (`Space` peek, `Alt`/`Shift+Click` multi-select, right-click Quick Edit, `1–9` Space switch, `is:starred`, omnibox `s`, `Alt+Shift+S/D`, dragging from Open Tabs, inline Details editing, Notes Space Locate). Tooltips are plain browser `title=` text (126 places): slow, unstyled, and without shortcut keys. The only onboarding is the empty-library welcome screen.
+
+**Core rule — one source of truth:** A typed **Feature Catalog** feeds the tooltips, the tour, the `?` help, and the promo video script. After a UI change, update the catalog once; the tour and video follow it. No full visual redesign: the look stays, discoverability is the fix.
+
+### Milestone E (v1.31.0) — Feature Catalog & Visible Entry Points
+- [x] **Feature Catalog (`src/lib/discovery/feature-catalog.ts`):** One typed entry per user-facing feature: `id` (later the tour target), `name`, one-line `summary`, `area`, `entryPoints` (`button`, `menu`, `chrome`, `automatic`, `keyboard`, `gesture`), optional Shortcuts-panel rows, and `since` when known. `shortcut-catalog.ts` now builds `SHORTCUT_GROUPS` from it.
+- [x] **Audit:** 48 features listed from the card drawer, collection header, Space bar, Top Bar, Notes Space, Side Panel, Settings, background commands, omnibox, and context menu.
+- [x] **Visible entry points:** Every feature has a button, menu item, Chrome place, or automatic cue (hover-revealed buttons count). Only arrow-key navigation and Esc are keyboard-only, and both are listed in Settings → Shortcuts. The one gap found, multi-select (Alt/Shift+Click only), got **Collection ⋯ → Select links**.
+- [x] **Tests:** Unique ids, one-sentence summaries, no gesture-only feature, keyboard-only features listed in the panel, every catalog shortcut row reaches the panel.
+
+### Milestone F (v1.32.0) — Real Tooltips
+- [ ] **One tooltip primitive (`src/components/ui/tooltip.tsx`):** Built on `@radix-ui/react-tooltip`, which matches the Radix Dialog and Dropdown already in use. It shows a short label plus the shortcut chord (`KeyChord`). It waits ~400 ms on the first hover and shows at once on the next buttons. It uses theme tokens, respects Motion Off and reduced motion, and opens on keyboard focus.
+- [ ] **Replace `title=` on icon-only buttons** across New Tab, Side Panel, and Settings. Keep `aria-label` for screen readers. Keep native `title` only to show full text that is cut off (for example long link titles).
+- [ ] **Text from the catalog:** A tooltip that names a feature reads its label and shortcut from the Feature Catalog, so text and keys never drift.
+
+### Milestone G (v1.33.0) — First-Run Tour & "What's New"
+- [ ] **Onboarding state** behind `repo.ts`: `local:stash_onboarding` (`version: 1`) with `tourCompletedVersion`, `tipsSeen[]`, and `tipsEnabled`.
+- [ ] **Install trigger:** `runtime.onInstalled` with `reason === 'install'` opens a New Tab that starts the tour after the user imports bookmarks or seeds the starter collections, so every step has real cards to point at.
+- [ ] **Guided tour (6–8 steps):** Coach marks that point at real elements via `data-tour="<catalog id>"`. They cover Save Session, cards and the hover drawer, Space peek, multi-select, Spaces, the Notes Space, the Side Panel and Quick Stash, and Settings. The tour has Back / Next / Skip, works with the keyboard, closes on `Esc`, and respects Motion Off. A step whose target is missing is skipped, not broken.
+- [ ] **Replay:** "Take the tour" in Settings → General and in the `?` panel.
+- [ ] **One-time tips:** Small hints the first time a feature is near (for example "Alt+Click selects many" after the first card click). Each shows once. Settings has an off switch.
+- [ ] **What's New:** On `reason === 'update'`, one small toast lists catalog entries whose `since` is newer than the last version the user saw.
+- [ ] **Tests:** Onboarding defaults and migration, tour step order built from catalog ids, What's New picks only newer entries.
+
+### Milestone H (v1.34.0) — Store Promo Video (Remotion)
+- [ ] **Separate `promo/` workspace** with its own `package.json`. It is never in the extension build or zip. It is excluded from the root `tsconfig` and has no ESLint or Prettier (Biome only).
+- [ ] **Real components, demo data:** Scenes render actual Stash components with a fixed demo library fixture, so the video matches the shipped UI. Chrome APIs are replaced with fakes.
+- [ ] **Script from the catalog:** Scene order and captions come from Feature Catalog entries marked for the promo. There is no voice-over; captions only.
+- [ ] **Output:** `pnpm --dir promo render` writes `promo/out/stash-promo.mp4` (1280×720, 30–45 s). The same scenes export the 1280×800 store screenshots. After a UI change, run the render command again.
+- [ ] **Store:** Upload the MP4 to YouTube as unlisted, and add the link to the Chrome Web Store listing.
+- [ ] **License note:** Remotion is free for individuals and very small companies. Check its license before commercial use.

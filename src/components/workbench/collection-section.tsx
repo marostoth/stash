@@ -51,6 +51,7 @@ import {
 } from '@/lib/utils/price-math';
 import { propsEqualWithShallowArrays } from '@/lib/utils/structural-sharing';
 import { useFxStore } from '@/store/fx-store';
+import { useSelectionStore } from '@/store/selection-store';
 import { useUiStore } from '@/store/ui-store';
 
 interface CollectionSectionProps {
@@ -203,6 +204,14 @@ export const CollectionSection = memo(function CollectionSection({
     });
   const handleWakeUp = () => runWakeAction('group');
   const handleOpenInNewWindow = () => runWakeAction('window');
+
+  const handleSelectLinks = () => {
+    const { selectedIds, selectAll } = useSelectionStore.getState();
+    selectAll([...selectedIds, ...links.map((l) => l.id)]);
+    toast('Click cards to add or remove them. Esc clears.', {
+      id: 'select-links-hint',
+    });
+  };
 
   return (
     <section
@@ -375,6 +384,7 @@ export const CollectionSection = memo(function CollectionSection({
                 onAddLink={() => openCreateLink(collection.id)}
                 onWakeUp={() => void handleWakeUp()}
                 onOpenInNewWindow={() => void handleOpenInNewWindow()}
+                onSelectLinks={handleSelectLinks}
                 onEditCollection={() => openEditCollection(collection)}
                 onMoveToSpace={(targetSpace) =>
                   void handleMoveToSpace(targetSpace)

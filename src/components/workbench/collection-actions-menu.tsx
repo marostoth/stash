@@ -1,6 +1,7 @@
 import {
   ArrowRightLeft,
   ArrowUpRight,
+  CheckSquare,
   ExternalLink,
   MoreHorizontal,
   Pencil,
@@ -25,6 +26,8 @@ interface CollectionActionsMenuProps {
   onAddLink: () => void;
   onWakeUp: () => void;
   onOpenInNewWindow: () => void;
+  /** Visible way into multi-select (besides Alt/Shift+Click). */
+  onSelectLinks: () => void;
   onEditCollection: () => void;
   onMoveToSpace: (space: Space) => void;
   onDeleteCollection: () => void;
@@ -37,6 +40,7 @@ export function CollectionActionsMenu({
   onAddLink,
   onWakeUp,
   onOpenInNewWindow,
+  onSelectLinks,
   onEditCollection,
   onMoveToSpace,
   onDeleteCollection,
@@ -67,6 +71,10 @@ export function CollectionActionsMenu({
             <DropdownMenuItem onSelect={onOpenInNewWindow}>
               <ExternalLink className="h-3.5 w-3.5 text-fg-muted" />
               Open in New Window
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={onSelectLinks}>
+              <CheckSquare className="h-3.5 w-3.5 text-fg-muted" />
+              Select links
             </DropdownMenuItem>
           </>
         )}
