@@ -6,6 +6,7 @@ import {
   SettingsToggleRow,
 } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { getReadyAudioBus } from '@/lib/audio/audio-bus';
 import {
   type CustomSfxMap,
@@ -257,18 +258,19 @@ export function CustomAudioCard({
                         </div>
 
                         <div className="flex shrink-0 items-center gap-1">
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            disabled={!settings.soundEffects}
-                            onClick={() => auditionSlot(slot.id)}
-                            aria-label={`Play ${slot.label}`}
-                            title={`Play ${slot.label}`}
-                            className="h-7 w-7 text-fg-muted hover:text-accent"
-                          >
-                            <Play className="h-3 w-3" />
-                          </Button>
+                          <Tip label={`Play ${slot.label}`}>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              disabled={!settings.soundEffects}
+                              onClick={() => auditionSlot(slot.id)}
+                              aria-label={`Play ${slot.label}`}
+                              className="h-7 w-7 text-fg-muted hover:text-accent"
+                            >
+                              <Play className="h-3 w-3" />
+                            </Button>
+                          </Tip>
                           <Button
                             type="button"
                             variant="secondary"
@@ -280,17 +282,18 @@ export function CustomAudioCard({
                             <span>{clip ? 'Replace' : 'Upload'}</span>
                           </Button>
                           {clip && (
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => void handleRemoveClip(slot.id)}
-                              aria-label={`Remove custom ${slot.label} sound`}
-                              title="Revert to built-in Sound Pack"
-                              className="h-7 w-7 text-fg-muted hover:text-danger"
-                            >
-                              <X className="h-3 w-3" />
-                            </Button>
+                            <Tip label="Revert to built-in Sound Pack">
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => void handleRemoveClip(slot.id)}
+                                aria-label={`Remove custom ${slot.label} sound`}
+                                className="h-7 w-7 text-fg-muted hover:text-danger"
+                              >
+                                <X className="h-3 w-3" />
+                              </Button>
+                            </Tip>
                           )}
                         </div>
                       </div>

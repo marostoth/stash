@@ -1,8 +1,13 @@
 import type * as React from 'react';
 import { useEffect } from 'react';
+import { NOTES_SPACE_ID } from '@/lib/notes/notes-space';
+import { spaceIndexFromKey } from '@/lib/shortcuts/shortcut-catalog';
 import { stashRepo } from '@/lib/storage/repo';
 import { isNoteItem, type LinkItem, type Space } from '@/lib/types/stash';
-import { isStashPopoverOpen } from '@/lib/utils/popover-guard';
+import {
+  isKeyEventHandledElsewhere,
+  isStashPopoverOpen,
+} from '@/lib/utils/popover-guard';
 import { toSafeHref } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
@@ -80,12 +85,14 @@ interface UseWorkbenchShortcutsOptions {
   spaces: readonly Space[];
   openLinkInNewTab: boolean;
   onSelectSpace?: (spaceId: string) => void;
+  /** True while the Notes pill shows in the Space bar (it takes the next number). */
+  notesSpaceVisible?: boolean;
 }
 
 /**
  * Global keyboard shortcuts for the Stash New Tab workbench:
  * - Ctrl/Cmd+K or `/`: focus live search
- * - 1–9: switch active Space directly (with directional slide)
+ * - 1–9: switch Space by Space bar position (Notes pill last), with slide
  * - ArrowDown / ArrowUp / ArrowLeft / ArrowRight: glide keyboard spotlight across visible links
  * - Enter: open the highlighted link card immediately
  * - Space: immediately open hovered link preview
@@ -99,12 +106,13 @@ export function useWorkbenchShortcuts({
   spaces,
   openLinkInNewTab,
   onSelectSpace,
+  notesSpaceVisible = false,
 }: UseWorkbenchShortcutsOptions): void {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       // Respect capture-phase Escape handlers (popovers, drags, Clear Tabs) and
       // @dnd-kit keyboard sensor keys that already handled this keydown event.
-      if (event.defaultPrevented) return;
+      if (isKeyEventHandledElsewhere(event)) return;
 
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         if (isAnyModalOpen()) return;
@@ -157,22 +165,24 @@ export function useWorkbenchShortcuts({
         return;
       }
 
+      const spaceIndex = spaceIndexFromKey(event);
       if (
-        event.key >= '1' &&
-        event.key <= '9' &&
-        !event.ctrlKey &&
-        !event.metaKey &&
-        !event.altKey &&
+        spaceIndex !== null &&
         !isEditableElement(event.target) &&
         !isAnyModalOpen()
       ) {
-        const targetSpace = spaces[Number(event.key) - 1];
-        if (targetSpace) {
+        // Numbers follow the Space bar pills in order; Notes is the last pill.
+        const pillIds = [
+          ...spaces.map((s) => s.id),
+          ...(notesSpaceVisible ? [NOTES_SPACE_ID] : []),
+        ];
+        const targetId = pillIds[spaceIndex];
+        if (targetId) {
           event.preventDefault();
           if (onSelectSpace) {
-            onSelectSpace(targetSpace.id);
+            onSelectSpace(targetId);
           } else {
-            useUiStore.getState().setActiveSpaceId(targetSpace.id);
+            useUiStore.getState().setActiveSpaceId(targetId);
           }
           return;
         }
@@ -312,6 +322,7 @@ export function useWorkbenchShortcuts({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
     hoverPreviews,
+    notesSpaceVisible,
     onSelectSpace,
     openLinkInNewTab,
     searchInputRef,

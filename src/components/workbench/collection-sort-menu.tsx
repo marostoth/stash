@@ -7,6 +7,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Tip } from '@/components/ui/tooltip';
 import { stashRepo } from '@/lib/storage/repo';
 import type { Collection, CollectionSortMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -32,25 +33,28 @@ export function CollectionSortMenu({ collection }: CollectionSortMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size={isSorted ? 'sm' : 'icon'}
-          aria-label={`Sort ${collection.name} (currently ${meta.label})`}
-          title={
+        <Tip
+          label={
             isSorted
               ? `Sorted by ${meta.label} (manual drag paused — click to change)`
               : 'Sort collection links'
           }
-          className={cn(
-            'h-7 text-fg-muted hover:text-accent',
-            isSorted
-              ? 'gap-1 border border-accent/40 bg-accent/12 px-2 font-mono text-[11px] text-accent hover:bg-accent/18'
-              : 'w-7',
-          )}
         >
-          <ArrowUpDown className="h-3.5 w-3.5 shrink-0" />
-          {isSorted && <span>{meta.shortLabel}</span>}
-        </Button>
+          <Button
+            variant="ghost"
+            size={isSorted ? 'sm' : 'icon'}
+            aria-label={`Sort ${collection.name} (currently ${meta.label})`}
+            className={cn(
+              'h-7 text-fg-muted hover:text-accent',
+              isSorted
+                ? 'gap-1 border border-accent/40 bg-accent/12 px-2 font-mono text-[11px] text-accent hover:bg-accent/18'
+                : 'w-7',
+            )}
+          >
+            <ArrowUpDown className="h-3.5 w-3.5 shrink-0" />
+            {isSorted && <span>{meta.shortLabel}</span>}
+          </Button>
+        </Tip>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuLabel>Sort Links</DropdownMenuLabel>

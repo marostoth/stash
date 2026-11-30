@@ -13,6 +13,7 @@ import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
 import { RollingNumber } from '@/components/ui/rolling-number';
+import { Tip } from '@/components/ui/tooltip';
 import { CollectionSortMenu } from '@/components/workbench/collection-sort-menu';
 import { CopyListButton } from '@/components/workbench/details-inline-cells';
 import { DetailsNoteRow } from '@/components/workbench/details-note-row';
@@ -163,15 +164,16 @@ export function DetailsCollectionSection({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-panel/70 px-3 py-2">
           <div className="flex min-w-0 items-center gap-1.5">
             {!dragDisabled && (
-              <button
-                ref={handleRef}
-                type="button"
-                aria-label={`Drag ${collection.name} collection`}
-                title="Drag to reorder collection or move to another Space"
-                className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
-              >
-                <GripVertical className="h-3.5 w-3.5" />
-              </button>
+              <Tip label="Drag to reorder collection or move to another Space">
+                <button
+                  ref={handleRef}
+                  type="button"
+                  aria-label={`Drag ${collection.name} collection`}
+                  className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
+                >
+                  <GripVertical className="h-3.5 w-3.5" />
+                </button>
+              </Tip>
             )}
 
             <button

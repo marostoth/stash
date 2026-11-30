@@ -24,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { RollingNumber } from '@/components/ui/rolling-number';
+import { Tip } from '@/components/ui/tooltip';
 import { stashRepo } from '@/lib/storage/repo';
 import { applyThemeToDocument } from '@/lib/themes/theme-engine';
 import type { StashSettings, ThemeDefinition } from '@/lib/types/stash';
@@ -191,85 +192,93 @@ export function TopBar({
           </div>
 
           {spacesCount > 1 && (
-            <button
-              type="button"
-              onClick={toggleSearchAllSpaces}
-              aria-pressed={searchAllSpaces}
-              aria-label={
-                searchAllSpaces
-                  ? 'Search active Space only'
-                  : 'Search across all Spaces'
-              }
-              title={
+            <Tip
+              label={
                 searchAllSpaces
                   ? 'Searching across all Spaces'
                   : 'Search active Space only (click to search all Spaces)'
               }
-              className={cn(
-                'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-                searchAllSpaces
-                  ? 'border-accent/65 bg-accent/15 text-accent'
-                  : 'border-border bg-canvas text-fg-muted/80 hover:border-accent/45 hover:text-fg',
-              )}
             >
-              <Globe className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">All Spaces</span>
-            </button>
+              <button
+                type="button"
+                onClick={toggleSearchAllSpaces}
+                aria-pressed={searchAllSpaces}
+                aria-label={
+                  searchAllSpaces
+                    ? 'Search active Space only'
+                    : 'Search across all Spaces'
+                }
+                className={cn(
+                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  searchAllSpaces
+                    ? 'border-accent/65 bg-accent/15 text-accent'
+                    : 'border-border bg-canvas text-fg-muted/80 hover:border-accent/45 hover:text-fg',
+                )}
+              >
+                <Globe className="h-3.5 w-3.5" />
+                <span className="hidden md:inline">All Spaces</span>
+              </button>
+            </Tip>
           )}
 
           {(starredCount > 0 || starredOnly) && (
-            <button
-              type="button"
-              onClick={toggleStarredOnly}
-              aria-pressed={starredOnly}
-              aria-label={
+            <Tip
+              label={
                 starredOnly
-                  ? 'Show all links (clear Starred filter)'
-                  : `Filter to ${starredCount} starred link${starredCount === 1 ? '' : 's'}`
-              }
-              title={
-                starredOnly
-                  ? 'Showing starred links only (Esc to clear)'
+                  ? 'Showing starred links only'
                   : 'Filter starred links'
               }
-              className={cn(
-                'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-                starredOnly
-                  ? 'border-accent/65 bg-accent/15 text-accent'
-                  : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
-              )}
+              shortcut={starredOnly ? 'clear-or-close' : undefined}
             >
-              <Star className="h-3.5 w-3.5 fill-accent text-accent" />
-              <span className="hidden sm:inline">Starred</span>
-              <span className="font-mono text-[11px]">{starredCount}</span>
-              {starredSubtotal && (
-                <span className="hidden font-mono text-[11px] text-accent md:inline">
-                  · {starredSubtotal}
-                </span>
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={toggleStarredOnly}
+                aria-pressed={starredOnly}
+                aria-label={
+                  starredOnly
+                    ? 'Show all links (clear Starred filter)'
+                    : `Filter to ${starredCount} starred link${starredCount === 1 ? '' : 's'}`
+                }
+                className={cn(
+                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  starredOnly
+                    ? 'border-accent/65 bg-accent/15 text-accent'
+                    : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
+                )}
+              >
+                <Star className="h-3.5 w-3.5 fill-accent text-accent" />
+                <span className="hidden sm:inline">Starred</span>
+                <span className="font-mono text-[11px]">{starredCount}</span>
+                {starredSubtotal && (
+                  <span className="hidden font-mono text-[11px] text-accent md:inline">
+                    · {starredSubtotal}
+                  </span>
+                )}
+              </button>
+            </Tip>
           )}
 
           {/* Smart Filter Views Dropdown */}
           {!hideSmartViews && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={`Smart filter view (${SMART_FILTER_LABELS[smartFilter]})`}
-                  title="Smart Views: Recently Added, Most Opened, Untagged"
-                  className={cn(
-                    'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-                    smartFilter !== 'all'
-                      ? 'border-accent/65 bg-accent/15 text-accent'
-                      : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
-                  )}
-                >
-                  <Filter className="h-3.5 w-3.5" />
-                  <span className="hidden lg:inline">
-                    {SMART_FILTER_LABELS[smartFilter]}
-                  </span>
-                </button>
+                <Tip label="Smart Views: Recently Added, Most Opened, Untagged">
+                  <button
+                    type="button"
+                    aria-label={`Smart filter view (${SMART_FILTER_LABELS[smartFilter]})`}
+                    className={cn(
+                      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                      smartFilter !== 'all'
+                        ? 'border-accent/65 bg-accent/15 text-accent'
+                        : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
+                    )}
+                  >
+                    <Filter className="h-3.5 w-3.5" />
+                    <span className="hidden lg:inline">
+                      {SMART_FILTER_LABELS[smartFilter]}
+                    </span>
+                  </button>
+                </Tip>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuLabel>Smart Views</DropdownMenuLabel>
@@ -327,19 +336,20 @@ export function TopBar({
             }}
           >
             <DropdownMenuTrigger asChild>
-              <Button
-                variant="secondary"
-                size="sm"
-                aria-label={`Switch theme (${activeTheme.name})`}
-                title={`Theme: ${activeTheme.name}`}
-                className="gap-1.5 px-2"
-              >
-                <Palette className="h-3.5 w-3.5 text-fg-muted" />
-                <span
-                  className="h-2.5 w-2.5 rounded-full border border-border"
-                  style={{ backgroundColor: activeTheme.colors.accent }}
-                />
-              </Button>
+              <Tip label={`Theme: ${activeTheme.name}`}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  aria-label={`Switch theme (${activeTheme.name})`}
+                  className="gap-1.5 px-2"
+                >
+                  <Palette className="h-3.5 w-3.5 text-fg-muted" />
+                  <span
+                    className="h-2.5 w-2.5 rounded-full border border-border"
+                    style={{ backgroundColor: activeTheme.colors.accent }}
+                  />
+                </Button>
+              </Tip>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
@@ -380,42 +390,47 @@ export function TopBar({
           </DropdownMenu>
 
           {/* Open Tabs Sidebar Toggle */}
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={handleToggleSidebar}
-            aria-pressed={settings.openTabsSidebarVisible}
-            aria-label={
+          <Tip
+            label={
               settings.openTabsSidebarVisible
                 ? 'Hide Open Tabs sidebar'
                 : 'Show Open Tabs sidebar'
             }
-            title={
-              settings.openTabsSidebarVisible
-                ? 'Hide Open Tabs sidebar'
-                : 'Show Open Tabs sidebar'
-            }
-            className={cn(
-              'gap-1.5 px-2',
-              settings.openTabsSidebarVisible && 'border-accent/50 text-accent',
-            )}
           >
-            <PanelRight className="h-3.5 w-3.5" />
-            <span className="hidden font-mono text-[11px] sm:inline">
-              {openTabsCount}
-            </span>
-          </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleToggleSidebar}
+              aria-pressed={settings.openTabsSidebarVisible}
+              aria-label={
+                settings.openTabsSidebarVisible
+                  ? 'Hide Open Tabs sidebar'
+                  : 'Show Open Tabs sidebar'
+              }
+              className={cn(
+                'gap-1.5 px-2',
+                settings.openTabsSidebarVisible &&
+                  'border-accent/50 text-accent',
+              )}
+            >
+              <PanelRight className="h-3.5 w-3.5" />
+              <span className="hidden font-mono text-[11px] sm:inline">
+                {openTabsCount}
+              </span>
+            </Button>
+          </Tip>
 
           {/* Settings */}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => openSettings()}
-            aria-label="Settings"
-            title="Settings & Auto-Rules"
-          >
-            <Settings className="h-4 w-4" />
-          </Button>
+          <Tip label="Settings & Auto-Rules">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => openSettings()}
+              aria-label="Settings"
+            >
+              <Settings className="h-4 w-4" />
+            </Button>
+          </Tip>
         </div>
       </div>
     </header>

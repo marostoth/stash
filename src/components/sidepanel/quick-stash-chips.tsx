@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { QuickStashProductPanel } from '@/components/sidepanel/quick-stash-product-panel';
 import { Input } from '@/components/ui/input';
+import { Tip } from '@/components/ui/tooltip';
 import type { ProductFormDraft } from '@/components/workbench/product-fields-section';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import type { MotionMode, ProductMeta } from '@/lib/types/stash';
@@ -112,54 +113,57 @@ export function QuickStashChips({
       {/* Compact Single-Line Summary Chip Row */}
       <div className="flex flex-wrap items-center gap-1.5">
         {/* Secondary CTA: Detect Price / Detected Product Summary */}
-        <button
-          type="button"
-          onClick={handleProductChipClick}
-          aria-expanded={productOpen}
-          disabled={extractingProduct}
-          title={
+        <Tip
+          label={
             productSummary
               ? 'Edit product & price details'
               : 'Auto-detect price & retailer from this tab'
           }
-          className={cn(
-            'inline-flex h-6.5 max-w-full items-center gap-1.5 rounded-pill border px-2.5 text-[11px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:opacity-60',
-            productOpen
-              ? 'border-accent/70 bg-accent/20 text-fg'
-              : productSummary
-                ? 'border-accent/55 bg-accent/14 text-fg hover:border-accent/75 hover:bg-accent/20'
-                : 'border-accent/50 bg-accent/12 text-accent hover:border-accent/75 hover:bg-accent/20',
-          )}
         >
-          {extractingProduct ? (
-            <Loader2 className="h-3 w-3 shrink-0 animate-spin text-accent" />
-          ) : (
-            <ShoppingBag className="h-3 w-3 shrink-0 text-accent" />
-          )}
-          <span
+          <button
+            type="button"
+            onClick={handleProductChipClick}
+            aria-expanded={productOpen}
+            disabled={extractingProduct}
             className={cn(
-              'truncate',
-              productSummary &&
-                'font-mono text-[10px] font-medium tabular-nums',
+              'inline-flex h-6.5 max-w-full items-center gap-1.5 rounded-pill border px-2.5 text-[11px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:opacity-60',
+              productOpen
+                ? 'border-accent/70 bg-accent/20 text-fg'
+                : productSummary
+                  ? 'border-accent/55 bg-accent/14 text-fg hover:border-accent/75 hover:bg-accent/20'
+                  : 'border-accent/50 bg-accent/12 text-accent hover:border-accent/75 hover:bg-accent/20',
             )}
           >
-            {extractingProduct
-              ? 'Detecting...'
-              : productSummary
-                ? productSummary
-                : isAlreadyStashed
-                  ? 'Refresh Price'
-                  : 'Detect Price'}
-          </span>
-          {(productSummary || productOpen) && (
-            <ChevronDown
+            {extractingProduct ? (
+              <Loader2 className="h-3 w-3 shrink-0 animate-spin text-accent" />
+            ) : (
+              <ShoppingBag className="h-3 w-3 shrink-0 text-accent" />
+            )}
+            <span
               className={cn(
-                'h-2.5 w-2.5 shrink-0 text-fg-muted transition-transform',
-                productOpen && 'rotate-180',
+                'truncate',
+                productSummary &&
+                  'font-mono text-[10px] font-medium tabular-nums',
               )}
-            />
-          )}
-        </button>
+            >
+              {extractingProduct
+                ? 'Detecting...'
+                : productSummary
+                  ? productSummary
+                  : isAlreadyStashed
+                    ? 'Refresh Price'
+                    : 'Detect Price'}
+            </span>
+            {(productSummary || productOpen) && (
+              <ChevronDown
+                className={cn(
+                  'h-2.5 w-2.5 shrink-0 text-fg-muted transition-transform',
+                  productOpen && 'rotate-180',
+                )}
+              />
+            )}
+          </button>
+        </Tip>
 
         {/* Tags Chip */}
         <button

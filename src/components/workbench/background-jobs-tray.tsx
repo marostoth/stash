@@ -1,6 +1,7 @@
 import { ArrowUpRight, CheckCircle2, Loader2, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef } from 'react';
+import { Tip } from '@/components/ui/tooltip';
 import { isTactileMotion, TACTILE_SPRING } from '@/lib/motion/physics';
 import { INSTANT_TRANSITION } from '@/lib/motion/presets';
 import type { MotionMode } from '@/lib/types/stash';
@@ -107,34 +108,36 @@ function JobTrayCard({
 
         <div className="flex shrink-0 items-center gap-1">
           {job.onReopen ? (
-            <button
-              type="button"
-              onClick={handleOpen}
-              className={cn(
-                'inline-flex h-6 items-center gap-0.5 rounded-control border px-2 font-mono text-[10px] font-medium transition-colors cursor-pointer',
-                isReady
-                  ? 'border-accent/60 bg-accent/15 text-accent hover:bg-accent/25'
-                  : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
-              )}
-              title={isReady ? 'Open results to review' : 'Expand window'}
-            >
-              <span>{job.reopenLabel ?? (isReady ? 'Review' : 'Open')}</span>
-              <ArrowUpRight className="h-3 w-3" />
-            </button>
+            <Tip label={isReady ? 'Open results to review' : 'Expand window'}>
+              <button
+                type="button"
+                onClick={handleOpen}
+                className={cn(
+                  'inline-flex h-6 items-center gap-0.5 rounded-control border px-2 font-mono text-[10px] font-medium transition-colors cursor-pointer',
+                  isReady
+                    ? 'border-accent/60 bg-accent/15 text-accent hover:bg-accent/25'
+                    : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
+                )}
+              >
+                <span>{job.reopenLabel ?? (isReady ? 'Review' : 'Open')}</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </button>
+            </Tip>
           ) : null}
 
           {job.onCancel || isReady ? (
-            <button
-              type="button"
-              onClick={handleCloseOrCancel}
-              aria-label={
-                isReady ? `Dismiss ${job.title}` : `Cancel ${job.title}`
-              }
-              title={isReady ? 'Dismiss' : 'Cancel task'}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
+            <Tip label={isReady ? 'Dismiss' : 'Cancel task'}>
+              <button
+                type="button"
+                onClick={handleCloseOrCancel}
+                aria-label={
+                  isReady ? `Dismiss ${job.title}` : `Cancel ${job.title}`
+                }
+                className="inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </Tip>
           ) : null}
         </div>
       </div>

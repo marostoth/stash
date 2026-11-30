@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { SettingsSectionCard } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { stashRepo } from '@/lib/storage/repo';
 import { TRASH_RETENTION_DAYS } from '@/lib/storage/trash-ops';
 import { isNoteItem, type TrashEntry } from '@/lib/types/stash';
@@ -234,18 +235,19 @@ export function TrashCard() {
                     <RotateCcw className="h-3 w-3 text-accent" />
                     <span>Restore</span>
                   </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    disabled={anyBusy}
-                    onClick={() => void handlePermanentDelete(entry.id)}
-                    aria-label={`Permanently delete ${title}`}
-                    title="Delete permanently"
-                    className="h-7 w-7 text-fg-muted hover:text-danger"
-                  >
-                    <X className="h-3 w-3" />
-                  </Button>
+                  <Tip label="Delete permanently">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      disabled={anyBusy}
+                      onClick={() => void handlePermanentDelete(entry.id)}
+                      aria-label={`Permanently delete ${title}`}
+                      className="h-7 w-7 text-fg-muted hover:text-danger"
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </Tip>
                 </div>
               </div>
             );

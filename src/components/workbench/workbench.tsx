@@ -254,6 +254,7 @@ export function Workbench() {
     spaces,
     openLinkInNewTab: settings.openLinkInNewTab,
     onSelectSpace: handleSelectSpace,
+    notesSpaceVisible: notesCtrl.snapshot.totalNoteCount > 0,
   });
 
   const effectiveDensity = activeSpace?.densityOverride ?? settings.density;

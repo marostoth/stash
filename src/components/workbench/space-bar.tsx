@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { RollingNumber } from '@/components/ui/rolling-number';
+import { Tip } from '@/components/ui/tooltip';
 import { SpaceBarControls } from '@/components/workbench/space-bar-controls';
 import {
   CreateSpacePopover,
@@ -113,47 +114,48 @@ function DroppableSpacePill({
               : 'border-transparent text-fg-muted hover:border-hairline hover:bg-card/60 hover:text-fg',
         )}
       >
-        <button
-          type="button"
-          onClick={onSelect}
-          aria-current={isActive ? 'page' : undefined}
-          title={
-            index < 9
-              ? `${space.name} (press ${index + 1} · drag cards, tabs, or collections here)`
-              : `${space.name} (drag cards, tabs, or collections here)`
-          }
-          className={cn(
-            'stash-pressable inline-flex h-7 items-center gap-1.5 px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-control',
-            isActive && 'pr-1.5',
-          )}
+        <Tip
+          label={`${space.name}\nDrop cards, tabs, or collections here`}
+          keys={index < 9 ? [String(index + 1)] : undefined}
         >
-          <SpaceIcon
-            className={cn(
-              'h-3.5 w-3.5 shrink-0',
-              isDropTarget
-                ? 'text-accent'
-                : isActive
-                  ? 'text-fg'
-                  : 'text-fg-muted',
-            )}
-            aria-hidden="true"
-          />
-          <span className="max-w-[140px] truncate">{space.name}</span>
-          <span className="font-mono text-[10px] text-fg-muted/85">
-            <RollingNumber value={colCount} motionMode={motionMode} />
-          </span>
-        </button>
-
-        {isActive && (
           <button
             type="button"
-            onClick={onToggleEdit}
-            aria-label={`Edit ${space.name} space`}
-            title="Rename, icon, density, or delete Space"
-            className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            onClick={onSelect}
+            aria-current={isActive ? 'page' : undefined}
+            className={cn(
+              'stash-pressable inline-flex h-7 items-center gap-1.5 px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-control',
+              isActive && 'pr-1.5',
+            )}
           >
-            <SlidersHorizontal className="h-3 w-3" />
+            <SpaceIcon
+              className={cn(
+                'h-3.5 w-3.5 shrink-0',
+                isDropTarget
+                  ? 'text-accent'
+                  : isActive
+                    ? 'text-fg'
+                    : 'text-fg-muted',
+              )}
+              aria-hidden="true"
+            />
+            <span className="max-w-[140px] truncate">{space.name}</span>
+            <span className="font-mono text-[10px] text-fg-muted/85">
+              <RollingNumber value={colCount} motionMode={motionMode} />
+            </span>
           </button>
+        </Tip>
+
+        {isActive && (
+          <Tip label="Rename, icon, density, or delete Space">
+            <button
+              type="button"
+              onClick={onToggleEdit}
+              aria-label={`Edit ${space.name} space`}
+              className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            >
+              <SlidersHorizontal className="h-3 w-3" />
+            </button>
+          </Tip>
         )}
 
         {isActive && (
@@ -340,29 +342,38 @@ export function SpaceBar({
                     : 'border-transparent text-fg-muted hover:border-hairline hover:bg-card/60 hover:text-fg',
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCreating(false);
-                    setEditingSpaceId(null);
-                    onSelectSpace(NOTES_SPACE_ID);
-                  }}
-                  aria-current={isNotesActive ? 'page' : undefined}
-                  title="All standalone notes and attached card notes across every Space"
-                  className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                <Tip
+                  label="All standalone notes and attached card notes across every Space"
+                  keys={
+                    spaces.length < 9 ? [String(spaces.length + 1)] : undefined
+                  }
                 >
-                  <StickyNote
-                    className={cn(
-                      'h-3.5 w-3.5 shrink-0',
-                      isNotesActive ? 'text-accent' : 'text-fg-muted',
-                    )}
-                    aria-hidden="true"
-                  />
-                  <span>Notes</span>
-                  <span className="font-mono text-[10px] text-fg-muted/85">
-                    <RollingNumber value={notesCount} motionMode={motionMode} />
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCreating(false);
+                      setEditingSpaceId(null);
+                      onSelectSpace(NOTES_SPACE_ID);
+                    }}
+                    aria-current={isNotesActive ? 'page' : undefined}
+                    className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                  >
+                    <StickyNote
+                      className={cn(
+                        'h-3.5 w-3.5 shrink-0',
+                        isNotesActive ? 'text-accent' : 'text-fg-muted',
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span>Notes</span>
+                    <span className="font-mono text-[10px] text-fg-muted/85">
+                      <RollingNumber
+                        value={notesCount}
+                        motionMode={motionMode}
+                      />
+                    </span>
+                  </button>
+                </Tip>
                 {isNotesActive && (
                   <span
                     aria-hidden="true"

@@ -10,6 +10,7 @@ import {
 } from '@/components/sidepanel/quick-stash-hero';
 import { Button } from '@/components/ui/button';
 import { parseSpaceInboxValue } from '@/components/ui/space-grouped-collection-options';
+import { Tip } from '@/components/ui/tooltip';
 import { useQuickStashCategorizer } from '@/hooks/use-quick-stash-categorizer';
 import { useQuickStashProduct } from '@/hooks/use-quick-stash-product';
 import { useStampFeedback } from '@/hooks/use-stamp-feedback';
@@ -365,57 +366,60 @@ export function QuickStashCard({
           <span className="truncate">Close tab</span>
         </label>
 
-        <Button
-          type="submit"
-          variant="primary"
-          size="sm"
-          disabled={saving || (alreadyInSelected && !product.productMeta)}
-          title={
+        <Tip
+          label={
             alreadyInSelected
               ? product.productMeta
                 ? 'Update saved product details'
                 : 'Already saved in selected collection'
               : 'Stash active tab (Alt+Shift+D)'
           }
-          className="h-8 shrink-0 gap-1.5 px-3"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            {justStamped ? (
-              <motion.span
-                key="stamped"
-                initial={tactile ? { scale: 0.55, opacity: 0 } : false}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={offSafeTransition(settings.motionMode, {
-                  type: 'spring',
-                  stiffness: 560,
-                  damping: 22,
-                })}
-                className="inline-flex items-center gap-1.5"
-              >
-                <Check className="h-3.5 w-3.5" />
-                <span>Stashed!</span>
-              </motion.span>
-            ) : (
-              <motion.span
-                key="idle"
-                initial={false}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="inline-flex items-center gap-1.5"
-              >
-                <BookmarkPlus className="h-3.5 w-3.5" />
-                <span>
-                  {alreadyInSelected
-                    ? product.productMeta
-                      ? 'Save Product'
-                      : 'Saved'
-                    : 'Stash Tab'}
-                </span>
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </Button>
+          <Button
+            type="submit"
+            variant="primary"
+            size="sm"
+            disabled={saving || (alreadyInSelected && !product.productMeta)}
+            className="h-8 shrink-0 gap-1.5 px-3"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {justStamped ? (
+                <motion.span
+                  key="stamped"
+                  initial={tactile ? { scale: 0.55, opacity: 0 } : false}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.8, opacity: 0 }}
+                  transition={offSafeTransition(settings.motionMode, {
+                    type: 'spring',
+                    stiffness: 560,
+                    damping: 22,
+                  })}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  <Check className="h-3.5 w-3.5" />
+                  <span>Stashed!</span>
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="idle"
+                  initial={false}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  <BookmarkPlus className="h-3.5 w-3.5" />
+                  <span>
+                    {alreadyInSelected
+                      ? product.productMeta
+                        ? 'Save Product'
+                        : 'Saved'
+                      : 'Stash Tab'}
+                  </span>
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </Button>
+        </Tip>
       </div>
     </motion.form>
   );

@@ -2,6 +2,7 @@ import { Check, Layers, Trash2, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
+import { Tip } from '@/components/ui/tooltip';
 import { filterIconCatalog } from '@/lib/icons/catalog';
 import { getCuratedCollectionIcon } from '@/lib/themes/collection-icons';
 import type { CardDensity, Space } from '@/lib/types/stash';
@@ -248,22 +249,22 @@ export function EditSpacePopover({
             const IconComp = entry.Icon;
             const selected = icon === entry.key;
             return (
-              <button
-                key={entry.key}
-                type="button"
-                onClick={() => setIcon(entry.key)}
-                title={entry.label}
-                aria-label={entry.label}
-                aria-pressed={selected}
-                className={cn(
-                  'inline-flex h-7 w-7 items-center justify-center rounded-control border transition-colors cursor-pointer',
-                  selected
-                    ? 'border-accent bg-accent/15 text-accent'
-                    : 'border-border bg-canvas text-fg-muted hover:text-fg',
-                )}
-              >
-                <IconComp className="h-3.5 w-3.5" />
-              </button>
+              <Tip key={entry.key} label={entry.label}>
+                <button
+                  type="button"
+                  onClick={() => setIcon(entry.key)}
+                  aria-label={entry.label}
+                  aria-pressed={selected}
+                  className={cn(
+                    'inline-flex h-7 w-7 items-center justify-center rounded-control border transition-colors cursor-pointer',
+                    selected
+                      ? 'border-accent bg-accent/15 text-accent'
+                      : 'border-border bg-canvas text-fg-muted hover:text-fg',
+                  )}
+                >
+                  <IconComp className="h-3.5 w-3.5" />
+                </button>
+              </Tip>
             );
           })}
         </div>

@@ -152,9 +152,9 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 - [x] **Tests:** Unique ids, one-sentence summaries, no gesture-only feature, keyboard-only features listed in the panel, every catalog shortcut row reaches the panel.
 
 ### Milestone F (v1.32.0) — Real Tooltips
-- [ ] **One tooltip primitive (`src/components/ui/tooltip.tsx`):** Built on `@radix-ui/react-tooltip`, which matches the Radix Dialog and Dropdown already in use. It shows a short label plus the shortcut chord (`KeyChord`). It waits ~400 ms on the first hover and shows at once on the next buttons. It uses theme tokens, respects Motion Off and reduced motion, and opens on keyboard focus.
-- [ ] **Replace `title=` on icon-only buttons** across New Tab, Side Panel, and Settings. Keep `aria-label` for screen readers. Keep native `title` only to show full text that is cut off (for example long link titles).
-- [ ] **Text from the catalog:** A tooltip that names a feature reads its label and shortcut from the Feature Catalog, so text and keys never drift.
+- [x] **One tooltip primitive (`src/components/ui/tooltip.tsx`):** Built on `@radix-ui/react-tooltip`, which matches the Radix Dialog and Dropdown already in use. It shows a short label plus the shortcut chord (`KeyChord`). It waits ~400 ms on the first hover and shows at once on the next buttons. It uses theme tokens, respects Motion Off and reduced motion, and opens on keyboard focus. A disabled button gets a focusable wrapper so its tooltip can still say why it is off. An Esc that only closes a tooltip still clears search, filters, or the selection (`isKeyEventHandledElsewhere`).
+- [x] **Replaced `title=` on all 132 buttons and links** (`button`, `Button`, `motion.button`, `a`) across New Tab, Side Panel, and Settings with `<Tip>`. `aria-label` stays for screen readers. Native `title` stays only on plain text, badges, and inputs.
+- [x] **Keys from the catalog:** `<Tip shortcut="<row id>">` reads keys from the Feature Catalog (`resolveShortcutChord`, tested). Space pills, Clear selection, the Starred filter, Save note, and inline Code show their keys as keycaps.
 
 ### Milestone G (v1.33.0) — First-Run Tour & "What's New"
 - [ ] **Onboarding state** behind `repo.ts`: `local:stash_onboarding` (`version: 1`) with `tourCompletedVersion`, `tipsSeen[]`, and `tipsEnabled`.

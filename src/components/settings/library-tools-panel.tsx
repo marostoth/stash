@@ -8,6 +8,7 @@ import {
 import { TrashCard } from '@/components/settings/trash-card';
 import { InlineProgressPill } from '@/components/ui/ai-activity-panel';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { useAutoTagSweep } from '@/hooks/use-auto-tag-sweep';
 import type { NanoAvailabilityStatus } from '@/lib/categorizer/types';
 import { startAutoIconSweep } from '@/lib/jobs/background-sweeps';
@@ -99,21 +100,24 @@ export function LibraryToolsPanel({
             className="flex flex-col justify-between sm:col-span-2"
           >
             <div>
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={!nanoReady || links.length === 0}
-                onClick={onOpenReorganize}
-                title={
+              <Tip
+                label={
                   !nanoReady
                     ? 'Requires Chrome on-device Gemini Nano (enable in AI & Rules)'
                     : 'Restructure collections with 2-pass on-device AI'
                 }
-                className="gap-1.5"
               >
-                <Sparkles className="h-3.5 w-3.5 text-accent" />
-                Smart Reorganize
-              </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={!nanoReady || links.length === 0}
+                  onClick={onOpenReorganize}
+                  className="gap-1.5"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-accent" />
+                  Smart Reorganize
+                </Button>
+              </Tip>
             </div>
           </SettingsSectionCard>
 
@@ -138,23 +142,26 @@ export function LibraryToolsPanel({
                   className="h-8 px-2.5 text-xs"
                 />
               ) : (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={!nanoReady || missingIconCount === 0}
-                  onClick={() => void startAutoIconSweep(collections, links)}
-                  title={
+                <Tip
+                  label={
                     !nanoReady
                       ? 'Requires Chrome on-device Gemini Nano (enable in AI & Rules)'
                       : missingIconCount === 0
                         ? 'Every collection already has an icon'
                         : 'Assign matching icons to collections missing one'
                   }
-                  className="gap-1.5"
                 >
-                  <Wand2 className="h-3.5 w-3.5 text-accent" />
-                  Auto-Icon ({missingIconCount})
-                </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={!nanoReady || missingIconCount === 0}
+                    onClick={() => void startAutoIconSweep(collections, links)}
+                    className="gap-1.5"
+                  >
+                    <Wand2 className="h-3.5 w-3.5 text-accent" />
+                    Auto-Icon ({missingIconCount})
+                  </Button>
+                </Tip>
               )}
             </div>
           </SettingsSectionCard>
@@ -180,23 +187,26 @@ export function LibraryToolsPanel({
                   className="h-8 px-2.5 text-xs"
                 />
               ) : (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={!nanoReady || untaggedCount === 0}
-                  onClick={() => void autoTagAll.start()}
-                  title={
+                <Tip
+                  label={
                     !nanoReady
                       ? 'Requires Chrome on-device Gemini Nano (enable in AI & Rules)'
                       : untaggedCount === 0
                         ? 'No untagged, unlocked links remaining'
                         : 'Auto-tag all untagged links with Gemini Nano'
                   }
-                  className="gap-1.5"
                 >
-                  <Tag className="h-3.5 w-3.5 text-accent" />
-                  Auto-Tag All ({untaggedCount})
-                </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={!nanoReady || untaggedCount === 0}
+                    onClick={() => void autoTagAll.start()}
+                    className="gap-1.5"
+                  >
+                    <Tag className="h-3.5 w-3.5 text-accent" />
+                    Auto-Tag All ({untaggedCount})
+                  </Button>
+                </Tip>
               )}
             </div>
           </SettingsSectionCard>

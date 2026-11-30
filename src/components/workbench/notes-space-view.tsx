@@ -2,6 +2,7 @@ import { ChevronDown, ChevronRight, Layers, SearchX } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Button } from '@/components/ui/button';
 import { RollingNumber } from '@/components/ui/rolling-number';
+import { Tip } from '@/components/ui/tooltip';
 import { AttachedNoteCard } from '@/components/workbench/attached-note-card';
 import { resolveCollectionGridClass } from '@/components/workbench/collection-header-badges';
 import { NoteCard } from '@/components/workbench/note-card';
@@ -157,15 +158,18 @@ export function NotesSpaceView({
                     </span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectSpace(spaceId)}
-                    title={`Open ${spaceName} Space`}
-                    className="stash-pressable inline-flex shrink-0 items-center gap-1 rounded-pill border border-hairline bg-panel/75 px-2 py-0.5 font-mono text-[10px] text-fg-muted hover:border-accent/45 hover:text-fg cursor-pointer"
-                  >
-                    <Layers className="h-2.5 w-2.5 text-accent/80" />
-                    <span className="max-w-[120px] truncate">{spaceName}</span>
-                  </button>
+                  <Tip label={`Open ${spaceName} Space`}>
+                    <button
+                      type="button"
+                      onClick={() => onSelectSpace(spaceId)}
+                      className="stash-pressable inline-flex shrink-0 items-center gap-1 rounded-pill border border-hairline bg-panel/75 px-2 py-0.5 font-mono text-[10px] text-fg-muted hover:border-accent/45 hover:text-fg cursor-pointer"
+                    >
+                      <Layers className="h-2.5 w-2.5 text-accent/80" />
+                      <span className="max-w-[120px] truncate">
+                        {spaceName}
+                      </span>
+                    </button>
+                  </Tip>
                 </div>
               </div>
 

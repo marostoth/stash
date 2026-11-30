@@ -1,5 +1,6 @@
 import { Check, Compass, Loader2, Star } from 'lucide-react';
 import { LinkFavicon } from '@/components/LinkFavicon';
+import { Tip } from '@/components/ui/tooltip';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
 import { cn } from '@/lib/utils/cn';
 
@@ -66,25 +67,31 @@ export function QuickStashHeroRow({
           )}
         </div>
       </div>
-      <button
-        type="button"
-        aria-pressed={starOnSave}
-        aria-label={starOnSave ? 'Unstar link on save' : 'Star link on save'}
-        title={
+      <Tip
+        label={
           starOnSave ? 'Will save as Starred' : 'Star this link when saving'
         }
-        onClick={onToggleStar}
-        className={cn(
-          'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-          starOnSave
-            ? 'border-accent/55 bg-accent/15 text-accent'
-            : 'border-hairline bg-[var(--stash-card)]/70 text-fg-muted hover:border-border hover:bg-card-hover hover:text-accent',
-        )}
       >
-        <Star
-          className={cn('h-3.5 w-3.5', starOnSave && 'fill-accent text-accent')}
-        />
-      </button>
+        <button
+          type="button"
+          aria-pressed={starOnSave}
+          aria-label={starOnSave ? 'Unstar link on save' : 'Star link on save'}
+          onClick={onToggleStar}
+          className={cn(
+            'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+            starOnSave
+              ? 'border-accent/55 bg-accent/15 text-accent'
+              : 'border-hairline bg-[var(--stash-card)]/70 text-fg-muted hover:border-border hover:bg-card-hover hover:text-accent',
+          )}
+        >
+          <Star
+            className={cn(
+              'h-3.5 w-3.5',
+              starOnSave && 'fill-accent text-accent',
+            )}
+          />
+        </button>
+      </Tip>
     </div>
   );
 }

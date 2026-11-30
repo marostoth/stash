@@ -16,6 +16,7 @@ import {
   parseSpaceInboxValue,
   SpaceGroupedCollectionOptions,
 } from '@/components/ui/space-grouped-collection-options';
+import { Tip } from '@/components/ui/tooltip';
 import { isAnyModalOpen } from '@/hooks/use-workbench-shortcuts';
 import { playDelete, playDrop, playTagPop } from '@/lib/audio/foley';
 import {
@@ -32,6 +33,7 @@ import type {
   MotionMode,
   Space,
 } from '@/lib/types/stash';
+import { isKeyEventHandledElsewhere } from '@/lib/utils/popover-guard';
 import { parseTagsInput } from '@/lib/utils/url';
 import { useFxStore } from '@/store/fx-store';
 import { useSelectionStore } from '@/store/selection-store';
@@ -69,7 +71,7 @@ export function BulkActionBar({
     const onKeyDown = (event: KeyboardEvent) => {
       if (
         event.key !== 'Escape' ||
-        event.defaultPrevented ||
+        isKeyEventHandledElsewhere(event) ||
         isAnyModalOpen()
       ) {
         return;
@@ -324,16 +326,17 @@ export function BulkActionBar({
             <span className="hidden sm:inline">Delete</span>
           </Button>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={clearSelection}
-            aria-label="Clear selection"
-            title="Clear selection (Esc)"
-            className="h-7 w-7 text-fg-muted hover:text-fg"
-          >
-            <X className="h-3.5 w-3.5" />
-          </Button>
+          <Tip label="Clear selection" shortcut="clear-or-close">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={clearSelection}
+              aria-label="Clear selection"
+              className="h-7 w-7 text-fg-muted hover:text-fg"
+            >
+              <X className="h-3.5 w-3.5" />
+            </Button>
+          </Tip>
         </motion.div>
       )}
     </AnimatePresence>

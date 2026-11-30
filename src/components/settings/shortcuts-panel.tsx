@@ -1,7 +1,8 @@
 import { Command, ExternalLink, Globe, Layers, Search } from 'lucide-react';
-import { Fragment, type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { SettingsSectionCard } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
+import { KeyChord } from '@/components/ui/key-chord';
 import {
   detectPlatform,
   FALLBACK_GLOBAL_COMMANDS,
@@ -20,44 +21,6 @@ const GROUP_ICON: Record<ShortcutGroup['id'], ReactNode> = {
   'cards-previews': <Layers className="h-4 w-4" />,
   'chrome-native': <Globe className="h-4 w-4" />,
 };
-
-function Keycap({ children }: { children: string }) {
-  return (
-    <kbd className="inline-flex min-w-[24px] items-center justify-center rounded border border-border/90 bg-panel px-2 py-0.5 font-mono text-[11px] leading-tight text-fg shadow-[inset_0_-1px_0_rgba(0,0,0,0.35)]">
-      {children}
-    </kbd>
-  );
-}
-
-function KeyChord({
-  tokens,
-  joiner = '+',
-}: {
-  tokens: readonly string[];
-  joiner?: '+' | '/' | ' ';
-}) {
-  const seen = new Map<string, number>();
-  const keyedTokens = tokens.map((token) => {
-    const count = (seen.get(token) ?? 0) + 1;
-    seen.set(token, count);
-    return { token, key: `${token}:${count}` };
-  });
-
-  return (
-    <span className="inline-flex flex-wrap items-center gap-1">
-      {keyedTokens.map((entry, idx) => (
-        <Fragment key={entry.key}>
-          {idx > 0 && joiner !== ' ' ? (
-            <span className="font-mono text-[10px] text-fg-muted">
-              {joiner}
-            </span>
-          ) : null}
-          <Keycap>{entry.token}</Keycap>
-        </Fragment>
-      ))}
-    </span>
-  );
-}
 
 export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
   const [commands, setCommands] = useState<GlobalChromeCommandInfo[]>([]);

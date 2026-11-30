@@ -15,6 +15,7 @@ import {
 } from 'react';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
+import { Tip } from '@/components/ui/tooltip';
 import { handleMarkdownTextareaKeyDown } from '@/lib/utils/markdown-editor';
 
 interface NoteCardInlineEditorProps {
@@ -104,24 +105,27 @@ export function NoteCardInlineEditor({
           aria-label="Note title"
           className="min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-fg placeholder:font-normal placeholder:text-fg-muted/65 focus:outline-none"
         />
-        <button
-          type="button"
-          onClick={() => setPreviewMode((prev) => !prev)}
-          title={previewMode ? 'Back to editor' : 'Preview rendered Markdown'}
-          className="inline-flex h-6 shrink-0 items-center gap-1 rounded-control border border-hairline bg-panel/75 px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
+        <Tip
+          label={previewMode ? 'Back to editor' : 'Preview rendered Markdown'}
         >
-          {previewMode ? (
-            <>
-              <Pencil className="h-2.5 w-2.5" />
-              <span>Edit</span>
-            </>
-          ) : (
-            <>
-              <Eye className="h-2.5 w-2.5" />
-              <span>Preview</span>
-            </>
-          )}
-        </button>
+          <button
+            type="button"
+            onClick={() => setPreviewMode((prev) => !prev)}
+            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-control border border-hairline bg-panel/75 px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
+          >
+            {previewMode ? (
+              <>
+                <Pencil className="h-2.5 w-2.5" />
+                <span>Edit</span>
+              </>
+            ) : (
+              <>
+                <Eye className="h-2.5 w-2.5" />
+                <span>Preview</span>
+              </>
+            )}
+          </button>
+        </Tip>
       </div>
 
       {previewMode ? (
@@ -174,15 +178,16 @@ export function NoteCardInlineEditor({
       )}
 
       <div className="flex items-center justify-between gap-2 border-t border-hairline/75 pt-2">
-        <button
-          type="button"
-          onClick={onOpenFullModal}
-          title="Edit tags, collection, or full details"
-          className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
-        >
-          <SlidersHorizontal className="h-3 w-3" />
-          <span>Tags &amp; Move</span>
-        </button>
+        <Tip label="Edit tags, collection, or full details">
+          <button
+            type="button"
+            onClick={onOpenFullModal}
+            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+          >
+            <SlidersHorizontal className="h-3 w-3" />
+            <span>Tags &amp; Move</span>
+          </button>
+        </Tip>
 
         <div className="flex items-center gap-1">
           <button
@@ -193,14 +198,15 @@ export function NoteCardInlineEditor({
             <X className="h-3 w-3" />
             <span>Cancel</span>
           </button>
-          <button
-            type="submit"
-            title="Save note (Cmd/Ctrl+Enter)"
-            className="inline-flex h-6 items-center gap-1 rounded-control border border-accent/55 bg-accent/15 px-2.5 text-[11px] font-medium text-accent transition-colors hover:bg-accent/25 cursor-pointer"
-          >
-            <Check className="h-3 w-3" />
-            <span>Save</span>
-          </button>
+          <Tip label="Save note" keys={['Ctrl+Enter']}>
+            <button
+              type="submit"
+              className="inline-flex h-6 items-center gap-1 rounded-control border border-accent/55 bg-accent/15 px-2.5 text-[11px] font-medium text-accent transition-colors hover:bg-accent/25 cursor-pointer"
+            >
+              <Check className="h-3 w-3" />
+              <span>Save</span>
+            </button>
+          </Tip>
         </div>
       </div>
     </form>

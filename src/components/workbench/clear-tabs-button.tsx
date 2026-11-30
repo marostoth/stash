@@ -2,6 +2,7 @@ import { Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { Tip } from '@/components/ui/tooltip';
 import { playDelete } from '@/lib/audio/foley';
 import {
   isArcadeMotion,
@@ -172,33 +173,36 @@ export function ClearTabsButton({
         : `Clear ${clearableCount} unpinned, silent ${clearableCount === 1 ? 'tab' : 'tabs'} (pinned and audible tabs are protected)`;
 
   return (
-    <motion.button
-      ref={buttonRef}
-      type="button"
-      disabled={isDisabled}
-      onClick={() => void handleClick()}
-      onBlur={() => {
-        if (armed) disarm();
-      }}
-      title={tooltip}
-      aria-label={armed ? `Confirm clear ${clearableCount} tabs` : 'Clear Tabs'}
-      animate={tactile ? { scale: armed ? 1.03 : 1 } : undefined}
-      whileTap={tactile && !isDisabled ? { scale: 0.96 } : undefined}
-      transition={tactile ? TACTILE_SPRING : { duration: 0 }}
-      className={cn(
-        'inline-flex h-6 shrink-0 items-center gap-1 rounded-control border px-1.5 font-mono text-[10px] font-medium transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:pointer-events-none disabled:opacity-40 cursor-pointer',
-        armed
-          ? 'border-warning/70 bg-warning/15 text-danger hover:bg-warning/25'
-          : 'border-transparent text-fg-muted hover:border-border hover:bg-card hover:text-fg',
-      )}
-    >
-      <Trash2
+    <Tip label={tooltip}>
+      <motion.button
+        ref={buttonRef}
+        type="button"
+        disabled={isDisabled}
+        onClick={() => void handleClick()}
+        onBlur={() => {
+          if (armed) disarm();
+        }}
+        aria-label={
+          armed ? `Confirm clear ${clearableCount} tabs` : 'Clear Tabs'
+        }
+        animate={tactile ? { scale: armed ? 1.03 : 1 } : undefined}
+        whileTap={tactile && !isDisabled ? { scale: 0.96 } : undefined}
+        transition={tactile ? TACTILE_SPRING : { duration: 0 }}
         className={cn(
-          'h-3 w-3 shrink-0',
-          armed ? 'text-danger' : 'text-fg-muted',
+          'inline-flex h-6 shrink-0 items-center gap-1 rounded-control border px-1.5 font-mono text-[10px] font-medium transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:pointer-events-none disabled:opacity-40 cursor-pointer',
+          armed
+            ? 'border-warning/70 bg-warning/15 text-danger hover:bg-warning/25'
+            : 'border-transparent text-fg-muted hover:border-border hover:bg-card hover:text-fg',
         )}
-      />
-      <span>{armed ? `Clear ${clearableCount}?` : 'Clear Tabs'}</span>
-    </motion.button>
+      >
+        <Trash2
+          className={cn(
+            'h-3 w-3 shrink-0',
+            armed ? 'text-danger' : 'text-fg-muted',
+          )}
+        />
+        <span>{armed ? `Clear ${clearableCount}?` : 'Clear Tabs'}</span>
+      </motion.button>
+    </Tip>
   );
 }

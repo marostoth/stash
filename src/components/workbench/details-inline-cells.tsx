@@ -2,6 +2,7 @@ import { Check, Copy, Minus, PenLine, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, ProductMeta } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -132,19 +133,22 @@ export function InlineSpecCell({ link, specOrNote }: InlineSpecCellProps) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={startEditing}
-      title={
+    <Tip
+      label={
         specOrNote
           ? `${specOrNote} · Click to edit`
           : 'Click to add spec or note'
       }
-      aria-label={`Edit spec or note for ${link.title}`}
-      className="hidden min-w-0 w-full truncate rounded px-1.5 py-0.5 -mx-1.5 text-left text-[11px] text-fg-muted transition-colors hover:bg-panel/90 hover:text-fg cursor-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60 md:block"
     >
-      {specOrNote || '—'}
-    </button>
+      <button
+        type="button"
+        onClick={startEditing}
+        aria-label={`Edit spec or note for ${link.title}`}
+        className="hidden min-w-0 w-full truncate rounded px-1.5 py-0.5 -mx-1.5 text-left text-[11px] text-fg-muted transition-colors hover:bg-panel/90 hover:text-fg cursor-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60 md:block"
+      >
+        {specOrNote || '—'}
+      </button>
+    </Tip>
   );
 }
 
@@ -294,61 +298,66 @@ export function InlinePriceCell({
 
   return (
     <div className="flex items-center justify-end font-mono text-[11px] tabular-nums">
-      <button
-        type="button"
-        onClick={startEditing}
-        title={
+      <Tip
+        label={
           linePrice !== undefined
             ? `${priceTooltip} · Click to edit unit price`
             : 'Click to add price'
         }
-        aria-label={
-          linePrice !== undefined
-            ? `Edit unit price for ${link.title}`
-            : `Add price for ${link.title}`
-        }
-        className="inline-flex items-center justify-end gap-1 rounded px-1.5 py-0.5 -mr-1.5 transition-colors hover:bg-panel/90 hover:text-accent cursor-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60"
       >
-        {linePrice !== undefined && product ? (
-          <>
-            {priceDelta && product.previousPrice !== undefined && (
+        <button
+          type="button"
+          onClick={startEditing}
+          aria-label={
+            linePrice !== undefined
+              ? `Edit unit price for ${link.title}`
+              : `Add price for ${link.title}`
+          }
+          className="inline-flex items-center justify-end gap-1 rounded px-1.5 py-0.5 -mr-1.5 transition-colors hover:bg-panel/90 hover:text-accent cursor-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60"
+        >
+          {linePrice !== undefined && product ? (
+            <>
+              {priceDelta && product.previousPrice !== undefined && (
+                <span
+                  title={
+                    priceDelta.direction === 'down'
+                      ? `Price dropped ${formatPrice(priceDelta.amount, resolvedCurrency)} (was ${formatPrice(product.previousPrice, resolvedCurrency)})`
+                      : `Price up ${formatPrice(priceDelta.amount, resolvedCurrency)} (was ${formatPrice(product.previousPrice, resolvedCurrency)})`
+                  }
+                  className={cn(
+                    'hidden shrink-0 items-center rounded px-1 py-0.25 font-mono text-[9px] font-semibold leading-none sm:inline-flex',
+                    priceDelta.direction === 'down'
+                      ? 'border border-accent/35 bg-accent/15 text-accent'
+                      : 'border border-danger/35 bg-danger/15 text-danger',
+                  )}
+                >
+                  {priceDelta.direction === 'down' ? '↓' : '↑'}
+                  {formatPrice(priceDelta.amount, resolvedCurrency)}
+                </span>
+              )}
+              {product.source === 'manual' && (
+                <PenLine
+                  className="h-3 w-3 shrink-0 text-fg-muted/70"
+                  aria-label="Manual price entry"
+                />
+              )}
               <span
-                title={
-                  priceDelta.direction === 'down'
-                    ? `Price dropped ${formatPrice(priceDelta.amount, resolvedCurrency)} (was ${formatPrice(product.previousPrice, resolvedCurrency)})`
-                    : `Price up ${formatPrice(priceDelta.amount, resolvedCurrency)} (was ${formatPrice(product.previousPrice, resolvedCurrency)})`
-                }
                 className={cn(
-                  'hidden shrink-0 items-center rounded px-1 py-0.25 font-mono text-[9px] font-semibold leading-none sm:inline-flex',
-                  priceDelta.direction === 'down'
-                    ? 'border border-accent/35 bg-accent/15 text-accent'
-                    : 'border border-danger/35 bg-danger/15 text-danger',
+                  isStarred ? 'font-semibold text-fg' : 'text-fg/95',
                 )}
               >
-                {priceDelta.direction === 'down' ? '↓' : '↑'}
-                {formatPrice(priceDelta.amount, resolvedCurrency)}
+                {formatPrice(
+                  linePrice,
+                  resolvedCurrency,
+                  product.priceIsEstimate,
+                )}
               </span>
-            )}
-            {product.source === 'manual' && (
-              <PenLine
-                className="h-3 w-3 shrink-0 text-fg-muted/70"
-                aria-label="Manual price entry"
-              />
-            )}
-            <span
-              className={cn(isStarred ? 'font-semibold text-fg' : 'text-fg/95')}
-            >
-              {formatPrice(
-                linePrice,
-                resolvedCurrency,
-                product.priceIsEstimate,
-              )}
-            </span>
-          </>
-        ) : (
-          <span className="text-fg-muted/50">—</span>
-        )}
-      </button>
+            </>
+          ) : (
+            <span className="text-fg-muted/50">—</span>
+          )}
+        </button>
+      </Tip>
     </div>
   );
 }
@@ -393,20 +402,21 @@ export function CopyListButton({
   };
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => void handleCopy()}
-      title={title}
-      className="h-7 gap-1 px-2 text-[11px] text-fg-muted hover:text-fg"
-    >
-      {copied ? (
-        <Check className="h-3 w-3 text-accent" />
-      ) : (
-        <Copy className="h-3 w-3" />
-      )}
-      <span className="hidden sm:inline">{copied ? 'Copied' : label}</span>
-    </Button>
+    <Tip label={title}>
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={() => void handleCopy()}
+        className="h-7 gap-1 px-2 text-[11px] text-fg-muted hover:text-fg"
+      >
+        {copied ? (
+          <Check className="h-3 w-3 text-accent" />
+        ) : (
+          <Copy className="h-3 w-3" />
+        )}
+        <span className="hidden sm:inline">{copied ? 'Copied' : label}</span>
+      </Button>
+    </Tip>
   );
 }
 

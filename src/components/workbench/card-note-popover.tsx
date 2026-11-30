@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
+import { Tip } from '@/components/ui/tooltip';
 import { CopyNoteButton } from '@/components/workbench/copy-note-button';
 import { NoteBackdropScrim } from '@/components/workbench/note-backdrop-scrim';
 import {
@@ -81,35 +82,36 @@ export function CardNotePopover({
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        data-dnd-no-drag="true"
-        aria-label={
-          hasCardNote
-            ? `View or edit card note for ${link.title}`
-            : `Add card note to ${link.title}`
-        }
-        aria-expanded={open}
-        title={hasCardNote ? undefined : 'Add card note'}
-        onPointerEnter={handleTriggerPointerEnter}
-        onPointerLeave={handleTriggerPointerLeave}
-        onPointerDown={(e) => e.stopPropagation()}
-        onMouseDown={(e) => e.stopPropagation()}
-        onClick={handleToggleOpen}
-        className={cn(
-          'absolute right-2 bottom-2 z-[14] inline-flex h-6 w-6 items-center justify-center rounded-control border transition-[opacity,background-color,border-color,color] duration-150 cursor-pointer focus-visible:opacity-100 focus-visible:pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
-          open
-            ? 'pointer-events-auto opacity-100 border-accent/70 bg-accent/20 text-accent'
-            : hasCardNote
-              ? 'pointer-events-auto opacity-95 border-accent/45 bg-accent/12 text-accent hover:opacity-100 hover:border-accent/70 hover:bg-accent/20'
-              : visible
-                ? 'pointer-events-auto opacity-65 border-transparent bg-panel/75 text-fg-muted hover:opacity-100 hover:border-hairline hover:text-fg'
-                : 'pointer-events-none opacity-0 border-transparent text-fg-muted',
-        )}
-      >
-        <StickyNote className="h-3 w-3" />
-      </button>
+      <Tip label={hasCardNote ? undefined : 'Add card note'}>
+        <button
+          ref={triggerRef}
+          type="button"
+          data-dnd-no-drag="true"
+          aria-label={
+            hasCardNote
+              ? `View or edit card note for ${link.title}`
+              : `Add card note to ${link.title}`
+          }
+          aria-expanded={open}
+          onPointerEnter={handleTriggerPointerEnter}
+          onPointerLeave={handleTriggerPointerLeave}
+          onPointerDown={(e) => e.stopPropagation()}
+          onMouseDown={(e) => e.stopPropagation()}
+          onClick={handleToggleOpen}
+          className={cn(
+            'absolute right-2 bottom-2 z-[14] inline-flex h-6 w-6 items-center justify-center rounded-control border transition-[opacity,background-color,border-color,color] duration-150 cursor-pointer focus-visible:opacity-100 focus-visible:pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
+            open
+              ? 'pointer-events-auto opacity-100 border-accent/70 bg-accent/20 text-accent'
+              : hasCardNote
+                ? 'pointer-events-auto opacity-95 border-accent/45 bg-accent/12 text-accent hover:opacity-100 hover:border-accent/70 hover:bg-accent/20'
+                : visible
+                  ? 'pointer-events-auto opacity-65 border-transparent bg-panel/75 text-fg-muted hover:opacity-100 hover:border-hairline hover:text-fg'
+                  : 'pointer-events-none opacity-0 border-transparent text-fg-muted',
+          )}
+        >
+          <StickyNote className="h-3 w-3" />
+        </button>
+      </Tip>
 
       <NoteBackdropScrim
         open={Boolean(open && coords)}
@@ -166,26 +168,29 @@ export function CardNotePopover({
                       />
                     )}
                     {draft.trim().length > 0 && (
-                      <button
-                        type="button"
-                        onClick={handleToggleTab}
-                        title={
+                      <Tip
+                        label={
                           tab === 'edit' ? 'Preview Markdown' : 'Edit note'
                         }
-                        className="inline-flex h-6 items-center gap-1 rounded-control border border-hairline bg-card/80 px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
                       >
-                        {tab === 'edit' ? (
-                          <>
-                            <Eye className="h-2.5 w-2.5" />
-                            <span>Preview</span>
-                          </>
-                        ) : (
-                          <>
-                            <Pencil className="h-2.5 w-2.5" />
-                            <span>Edit</span>
-                          </>
-                        )}
-                      </button>
+                        <button
+                          type="button"
+                          onClick={handleToggleTab}
+                          className="inline-flex h-6 items-center gap-1 rounded-control border border-hairline bg-card/80 px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
+                        >
+                          {tab === 'edit' ? (
+                            <>
+                              <Eye className="h-2.5 w-2.5" />
+                              <span>Preview</span>
+                            </>
+                          ) : (
+                            <>
+                              <Pencil className="h-2.5 w-2.5" />
+                              <span>Edit</span>
+                            </>
+                          )}
+                        </button>
+                      </Tip>
                     )}
                     <button
                       type="button"

@@ -1,6 +1,7 @@
 import { Loader2, Minus, Plus, RefreshCw, RotateCcw } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { Tip } from '@/components/ui/tooltip';
 import {
   createProductFormDraft,
   type ProductFormDraft,
@@ -68,19 +69,20 @@ export function QuickStashProductPanel({
         </span>
         <div className="flex items-center gap-1">
           {hasAnyValue && (
-            <button
-              type="button"
-              onClick={() =>
-                onChangeDraft(
-                  createProductFormDraft(undefined, defaultCurrency),
-                )
-              }
-              title="Clear product fields"
-              className="inline-flex h-6 items-center gap-1 rounded px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
-            >
-              <RotateCcw className="h-2.5 w-2.5" />
-              <span>Clear</span>
-            </button>
+            <Tip label="Clear product fields">
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeDraft(
+                    createProductFormDraft(undefined, defaultCurrency),
+                  )
+                }
+                className="inline-flex h-6 items-center gap-1 rounded px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+              >
+                <RotateCcw className="h-2.5 w-2.5" />
+                <span>Clear</span>
+              </button>
+            </Tip>
           )}
           <button
             type="button"
@@ -135,21 +137,21 @@ export function QuickStashProductPanel({
             {CURRENCY_PILLS.map(({ code, symbol }) => {
               const selected = activeCurrency === code;
               return (
-                <button
-                  key={code}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => updateManual({ currency: code })}
-                  title={code}
-                  className={cn(
-                    'inline-flex h-5.5 items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 font-mono text-[10px] font-medium transition-colors cursor-pointer',
-                    selected
-                      ? 'bg-elevated text-accent shadow-xs'
-                      : 'text-fg-muted hover:text-fg',
-                  )}
-                >
-                  {symbol}
-                </button>
+                <Tip key={code} label={code}>
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => updateManual({ currency: code })}
+                    className={cn(
+                      'inline-flex h-5.5 items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 font-mono text-[10px] font-medium transition-colors cursor-pointer',
+                      selected
+                        ? 'bg-elevated text-accent shadow-xs'
+                        : 'text-fg-muted hover:text-fg',
+                    )}
+                  >
+                    {symbol}
+                  </button>
+                </Tip>
               );
             })}
           </fieldset>

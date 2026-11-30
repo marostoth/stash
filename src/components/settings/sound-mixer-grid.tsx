@@ -1,5 +1,6 @@
 import { RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Tip } from '@/components/ui/tooltip';
 import {
   SOUND_EVENT_GROUPS,
   SOUND_EVENT_META,
@@ -204,56 +205,62 @@ export function SoundMixerGrid({
                     >
                       {/* Top row: click label to audition; click % to mute/unmute */}
                       <div className="flex items-center justify-between gap-1.5 px-2.5 pt-1.5 pb-1">
-                        <button
-                          type="button"
-                          disabled={disabledAudio}
-                          onClick={() => onAudition(slot.id)}
-                          title={
+                        <Tip
+                          label={
                             isMuted
                               ? `${slot.label} is muted — drag slider or click Off to unmute`
                               : slot.hint
                           }
-                          className={cn(
-                            'flex min-w-0 flex-1 items-center gap-1.5 text-left text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:text-accent cursor-pointer disabled:cursor-not-allowed',
-                            isMuted
-                              ? 'text-fg-muted line-through decoration-fg-muted/60'
-                              : 'text-fg',
-                          )}
                         >
-                          <span className="truncate">{slot.label}</span>
-                          <ModeScopeTag scope={slot.modeScope} />
-                        </button>
+                          <button
+                            type="button"
+                            disabled={disabledAudio}
+                            onClick={() => onAudition(slot.id)}
+                            className={cn(
+                              'flex min-w-0 flex-1 items-center gap-1.5 text-left text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:text-accent cursor-pointer disabled:cursor-not-allowed',
+                              isMuted
+                                ? 'text-fg-muted line-through decoration-fg-muted/60'
+                                : 'text-fg',
+                            )}
+                          >
+                            <span className="truncate">{slot.label}</span>
+                            <ModeScopeTag scope={slot.modeScope} />
+                          </button>
+                        </Tip>
 
-                        <button
-                          type="button"
-                          disabled={disabledAudio}
-                          onClick={() => handleToggleMute(slot.id)}
-                          aria-label={
+                        <Tip
+                          label={
                             isMuted
                               ? `Unmute ${slot.label}`
                               : `Mute ${slot.label}`
                           }
-                          title={
-                            isMuted
-                              ? `Unmute ${slot.label}`
-                              : `Mute ${slot.label}`
-                          }
-                          className={cn(
-                            'inline-flex shrink-0 items-center gap-0.5 rounded px-1 py-0.5 font-mono text-[9.5px] tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
-                            isMuted
-                              ? 'text-fg-muted/80 hover:text-fg'
-                              : vol < 100
-                                ? 'text-accent'
-                                : 'text-fg-muted hover:text-fg',
-                          )}
                         >
-                          {isMuted ? (
-                            <VolumeX className="h-2.5 w-2.5" />
-                          ) : (
-                            <Volume2 className="h-2.5 w-2.5 opacity-65" />
-                          )}
-                          <span>{isMuted ? 'Off' : `${vol}%`}</span>
-                        </button>
+                          <button
+                            type="button"
+                            disabled={disabledAudio}
+                            onClick={() => handleToggleMute(slot.id)}
+                            aria-label={
+                              isMuted
+                                ? `Unmute ${slot.label}`
+                                : `Mute ${slot.label}`
+                            }
+                            className={cn(
+                              'inline-flex shrink-0 items-center gap-0.5 rounded px-1 py-0.5 font-mono text-[9.5px] tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
+                              isMuted
+                                ? 'text-fg-muted/80 hover:text-fg'
+                                : vol < 100
+                                  ? 'text-accent'
+                                  : 'text-fg-muted hover:text-fg',
+                            )}
+                          >
+                            {isMuted ? (
+                              <VolumeX className="h-2.5 w-2.5" />
+                            ) : (
+                              <Volume2 className="h-2.5 w-2.5 opacity-65" />
+                            )}
+                            <span>{isMuted ? 'Off' : `${vol}%`}</span>
+                          </button>
+                        </Tip>
                       </div>
 
                       {/* Bottom volume slider matching master Effect volume */}

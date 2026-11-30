@@ -6,6 +6,7 @@ import {
   parseRollingNumericValue,
   RollingNumber,
 } from '@/components/ui/rolling-number';
+import { Tip } from '@/components/ui/tooltip';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import {
   playDelete,
@@ -254,16 +255,21 @@ export function SidePanelCollectionList({
 
               <div className="flex shrink-0 items-center gap-1">
                 {colLinks.some((l) => !isNoteItem(l)) && (
-                  <button
-                    type="button"
-                    onClick={(e) => void handleWakeUp(e, collection, colLinks)}
-                    title={`Wake Up "${collection.name}" in a Chrome Tab Group`}
-                    aria-label={`Wake Up ${collection.name}`}
-                    className="inline-flex h-6 items-center gap-0.5 rounded-control border border-transparent px-1.5 font-mono text-[10px] font-medium text-fg-muted opacity-0 transition-[opacity,background-color,border-color,color] hover:border-accent/40 hover:bg-[var(--stash-card)] hover:text-accent group-hover/hdr:opacity-100 focus-visible:opacity-100 cursor-pointer"
+                  <Tip
+                    label={`Wake Up "${collection.name}" in a Chrome Tab Group`}
                   >
-                    <span className="hidden min-[360px]:inline">Wake Up</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={(e) =>
+                        void handleWakeUp(e, collection, colLinks)
+                      }
+                      aria-label={`Wake Up ${collection.name}`}
+                      className="inline-flex h-6 items-center gap-0.5 rounded-control border border-transparent px-1.5 font-mono text-[10px] font-medium text-fg-muted opacity-0 transition-[opacity,background-color,border-color,color] hover:border-accent/40 hover:bg-[var(--stash-card)] hover:text-accent group-hover/hdr:opacity-100 focus-visible:opacity-100 cursor-pointer"
+                    >
+                      <span className="hidden min-[360px]:inline">Wake Up</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </button>
+                  </Tip>
                 )}
                 {subtotalText && (
                   <span

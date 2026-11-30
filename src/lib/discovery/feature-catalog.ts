@@ -180,7 +180,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
         id: 'switch-space',
         group: 'board-search',
         keys: ['1–9'],
-        label: 'Switch Space',
+        label: 'Switch Space in Space bar order (Notes is the last number)',
       },
     ],
   },
@@ -454,7 +454,10 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     summary: 'See every note and card note from all Spaces in one place.',
     area: 'notes',
     since: '1.30.0',
-    entryPoints: [{ kind: 'button', where: 'Space bar → Notes' }],
+    entryPoints: [
+      { kind: 'button', where: 'Space bar → Notes' },
+      { kind: 'keyboard', where: 'The number after your last Space' },
+    ],
   },
   {
     id: 'locate-card',
@@ -674,6 +677,15 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
 /** True when a person can find the feature without knowing a secret move. */
 export function hasVisibleEntryPoint(entry: FeatureCatalogEntry): boolean {
   return entry.entryPoints.some((point) => VISIBLE_ENTRY_KINDS.has(point.kind));
+}
+
+/** One Shortcuts-panel row by its id (used by tooltips to show keys). */
+export function findShortcutRow(id: string): FeatureShortcut | undefined {
+  for (const entry of FEATURE_CATALOG) {
+    const row = entry.shortcuts?.find((shortcut) => shortcut.id === id);
+    if (row) return row;
+  }
+  return undefined;
 }
 
 /** All Shortcuts-panel rows of one group, in catalog order. */

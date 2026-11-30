@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
+import { Tip } from '@/components/ui/tooltip';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import { playTagPop, playUncheck } from '@/lib/audio/foley';
 import { stashRepo } from '@/lib/storage/repo';
@@ -199,15 +200,16 @@ export function SidePanelNoteRow({
                     )}
                   />
                 </button>
-                <button
-                  type="button"
-                  onClick={(e) => onDelete(e, link)}
-                  aria-label={`Delete ${displayTitle}`}
-                  title="Delete (Undo available)"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
-                >
-                  <Trash2 className="h-3 w-3" />
-                </button>
+                <Tip label="Delete (Undo available)">
+                  <button
+                    type="button"
+                    onClick={(e) => onDelete(e, link)}
+                    aria-label={`Delete ${displayTitle}`}
+                    className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </Tip>
               </div>
             </>
           )}

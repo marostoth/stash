@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Tip } from '@/components/ui/tooltip';
 import { stashRepo } from '@/lib/storage/repo';
 import {
   evaluateThemeContrast,
@@ -214,19 +215,20 @@ export function ThemeStudio({
             )}
             {copied ? 'Copied' : 'Copy Theme Code'}
           </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              cancelPendingSave();
-              void onDelete(theme);
-            }}
-            className="h-7 gap-1 px-2 text-[11px] hover:text-danger"
-            title="Delete custom theme"
-          >
-            <Trash2 className="h-3 w-3" />
-            Delete
-          </Button>
+          <Tip label="Delete custom theme">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                cancelPendingSave();
+                void onDelete(theme);
+              }}
+              className="h-7 gap-1 px-2 text-[11px] hover:text-danger"
+            >
+              <Trash2 className="h-3 w-3" />
+              Delete
+            </Button>
+          </Tip>
           <Button
             variant="ghost"
             size="icon"

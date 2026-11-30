@@ -1,5 +1,6 @@
 import { Check, Copy, ExternalLink, Star, Trash2 } from 'lucide-react';
 import { LinkFavicon } from '@/components/LinkFavicon';
+import { Tip } from '@/components/ui/tooltip';
 import { isTactileMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
@@ -150,63 +151,70 @@ export function SidePanelLinkRow({
 
       {/* Floating Overlaid Hover Action Strip (zero text-collision) */}
       <div className="pointer-events-none absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5 rounded-control border border-hairline bg-[var(--stash-panel)]/95 p-0.5 opacity-0 shadow-md backdrop-blur-xs transition-opacity group-focus-within/row:pointer-events-auto group-focus-within/row:opacity-100 group-hover/row:pointer-events-auto group-hover/row:opacity-100">
-        <a
-          href={safeHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => void stashRepo.markLinkOpened(link.id)}
-          aria-label={`Open ${link.title} in new tab`}
-          title="Open in new tab"
-          className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-card-hover hover:text-fg"
-        >
-          <ExternalLink className="h-3 w-3" />
-        </a>
-        <button
-          type="button"
-          onClick={(e) => onToggleChecked(e, link)}
-          aria-label={
-            isChecked ? `Uncheck ${link.title}` : `Mark ${link.title} done`
-          }
-          title={isChecked ? 'Unmark done' : 'Mark done'}
-          className={cn(
-            'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-card-hover cursor-pointer',
-            isChecked ? 'text-accent' : 'text-fg-muted hover:text-accent',
-          )}
-        >
-          <Check className="h-3 w-3" />
-        </button>
-        <button
-          type="button"
-          onClick={(e) => onToggleStar(e, link)}
-          aria-label={isStarred ? `Unstar ${link.title}` : `Star ${link.title}`}
-          title={isStarred ? 'Remove star' : 'Star link'}
-          className={cn(
-            'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-card-hover cursor-pointer',
-            isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
-          )}
-        >
-          <Star
-            className={cn('h-3 w-3', isStarred && 'fill-accent text-accent')}
-          />
-        </button>
-        <button
-          type="button"
-          onClick={(e) => onCopyUrl(e, link.url)}
-          aria-label={`Copy URL for ${link.title}`}
-          title="Copy URL"
-          className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
-        >
-          <Copy className="h-3 w-3" />
-        </button>
-        <button
-          type="button"
-          onClick={(e) => onDelete(e, link)}
-          aria-label={`Delete ${link.title}`}
-          title="Delete (Undo available)"
-          className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
-        >
-          <Trash2 className="h-3 w-3" />
-        </button>
+        <Tip label="Open in new tab">
+          <a
+            href={safeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => void stashRepo.markLinkOpened(link.id)}
+            aria-label={`Open ${link.title} in new tab`}
+            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-card-hover hover:text-fg"
+          >
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </Tip>
+        <Tip label={isChecked ? 'Unmark done' : 'Mark done'}>
+          <button
+            type="button"
+            onClick={(e) => onToggleChecked(e, link)}
+            aria-label={
+              isChecked ? `Uncheck ${link.title}` : `Mark ${link.title} done`
+            }
+            className={cn(
+              'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-card-hover cursor-pointer',
+              isChecked ? 'text-accent' : 'text-fg-muted hover:text-accent',
+            )}
+          >
+            <Check className="h-3 w-3" />
+          </button>
+        </Tip>
+        <Tip label={isStarred ? 'Remove star' : 'Star link'}>
+          <button
+            type="button"
+            onClick={(e) => onToggleStar(e, link)}
+            aria-label={
+              isStarred ? `Unstar ${link.title}` : `Star ${link.title}`
+            }
+            className={cn(
+              'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-card-hover cursor-pointer',
+              isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
+            )}
+          >
+            <Star
+              className={cn('h-3 w-3', isStarred && 'fill-accent text-accent')}
+            />
+          </button>
+        </Tip>
+        <Tip label="Copy URL">
+          <button
+            type="button"
+            onClick={(e) => onCopyUrl(e, link.url)}
+            aria-label={`Copy URL for ${link.title}`}
+            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+          >
+            <Copy className="h-3 w-3" />
+          </button>
+        </Tip>
+        <Tip label="Delete (Undo available)">
+          <button
+            type="button"
+            onClick={(e) => onDelete(e, link)}
+            aria-label={`Delete ${link.title}`}
+            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+          >
+            <Trash2 className="h-3 w-3" />
+          </button>
+        </Tip>
       </div>
     </div>
   );

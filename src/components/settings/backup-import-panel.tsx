@@ -16,6 +16,7 @@ import {
   SettingsSectionCard,
 } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import {
   type AiAuditPromptMode,
   buildAiAuditPrompt,
@@ -260,15 +261,16 @@ export function BackupImportPanel({
               <Download className="h-3.5 w-3.5" />
               Export JSON Backup
             </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => void handleExportHtml()}
-              title="Export standard Netscape HTML bookmarks for Chrome, Edge, or Firefox"
-            >
-              <FileCode2 className="h-3.5 w-3.5 text-accent" />
-              Export HTML Bookmarks (.html)
-            </Button>
+            <Tip label="Export standard Netscape HTML bookmarks for Chrome, Edge, or Firefox">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => void handleExportHtml()}
+              >
+                <FileCode2 className="h-3.5 w-3.5 text-accent" />
+                Export HTML Bookmarks (.html)
+              </Button>
+            </Tip>
             <Button
               variant="secondary"
               size="sm"

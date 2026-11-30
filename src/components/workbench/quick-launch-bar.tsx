@@ -1,6 +1,7 @@
 import { Check, Pin, Plus, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
+import { Tip } from '@/components/ui/tooltip';
 import { stashRepo } from '@/lib/storage/repo';
 import { isNoteItem, type LinkItem } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -130,53 +131,56 @@ export function QuickLaunchBar({
               key={link.id}
               className="group/pill relative inline-flex shrink-0 items-center rounded-pill border border-border/75 bg-panel/85 transition-colors hover:border-accent/55 hover:bg-card"
             >
-              <a
-                href={toSafeHref(link.url)}
-                target={openInNewTab ? '_blank' : '_self'}
-                rel={openInNewTab ? 'noopener noreferrer' : undefined}
-                onClick={() => void stashRepo.markLinkOpened(link.id)}
-                title={`${link.title}\n${extractDomain(link.url)}`}
-                className="inline-flex h-7 max-w-[160px] items-center gap-1.5 px-2.5 text-[11px] font-medium text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-pill"
-              >
-                <LinkFavicon
-                  url={link.url}
-                  faviconUrl={link.faviconUrl}
-                  size="sm"
-                />
-                <span className="truncate">{link.title}</span>
-              </a>
-              {usingCustomPins && (
-                <button
-                  type="button"
-                  onClick={() => void handleTogglePin(link)}
-                  aria-label={`Unpin ${link.title} from Quick Launch`}
-                  title="Unpin"
-                  className="mr-1 hidden h-4 w-4 items-center justify-center rounded-full text-fg-muted hover:bg-canvas hover:text-danger group-hover/pill:inline-flex cursor-pointer"
+              <Tip label={`${link.title}\n${extractDomain(link.url)}`}>
+                <a
+                  href={toSafeHref(link.url)}
+                  target={openInNewTab ? '_blank' : '_self'}
+                  rel={openInNewTab ? 'noopener noreferrer' : undefined}
+                  onClick={() => void stashRepo.markLinkOpened(link.id)}
+                  className="inline-flex h-7 max-w-[160px] items-center gap-1.5 px-2.5 text-[11px] font-medium text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-pill"
                 >
-                  <X className="h-2.5 w-2.5" />
-                </button>
+                  <LinkFavicon
+                    url={link.url}
+                    faviconUrl={link.faviconUrl}
+                    size="sm"
+                  />
+                  <span className="truncate">{link.title}</span>
+                </a>
+              </Tip>
+              {usingCustomPins && (
+                <Tip label="Unpin">
+                  <button
+                    type="button"
+                    onClick={() => void handleTogglePin(link)}
+                    aria-label={`Unpin ${link.title} from Quick Launch`}
+                    className="mr-1 hidden h-4 w-4 items-center justify-center rounded-full text-fg-muted hover:bg-canvas hover:text-danger group-hover/pill:inline-flex cursor-pointer"
+                  >
+                    <X className="h-2.5 w-2.5" />
+                  </button>
+                </Tip>
               )}
             </div>
           ))}
 
-          <button
-            type="button"
-            onClick={() => {
-              setPickerQuery('');
-              setPickerOpen((prev) => !prev);
-            }}
-            aria-expanded={pickerOpen}
-            title="Pin or unpin Quick Launch links"
-            className={cn(
-              'inline-flex h-7 shrink-0 items-center gap-1 rounded-pill border border-dashed px-2.5 font-mono text-[10px] transition-colors cursor-pointer',
-              pickerOpen
-                ? 'border-accent/70 bg-accent/15 text-accent'
-                : 'border-border/80 text-fg-muted hover:border-accent/50 hover:text-fg',
-            )}
-          >
-            <Plus className="h-2.5 w-2.5" />
-            <span>Pin</span>
-          </button>
+          <Tip label="Pin or unpin Quick Launch links">
+            <button
+              type="button"
+              onClick={() => {
+                setPickerQuery('');
+                setPickerOpen((prev) => !prev);
+              }}
+              aria-expanded={pickerOpen}
+              className={cn(
+                'inline-flex h-7 shrink-0 items-center gap-1 rounded-pill border border-dashed px-2.5 font-mono text-[10px] transition-colors cursor-pointer',
+                pickerOpen
+                  ? 'border-accent/70 bg-accent/15 text-accent'
+                  : 'border-border/80 text-fg-muted hover:border-accent/50 hover:text-fg',
+              )}
+            >
+              <Plus className="h-2.5 w-2.5" />
+              <span>Pin</span>
+            </button>
+          </Tip>
         </div>
       </div>
 

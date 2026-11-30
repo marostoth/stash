@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { Tip } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils/cn';
 import {
   applyMarkdownFormat,
@@ -181,24 +182,25 @@ export function MiniMarkdownToolbar({
     >
       {/* Heading Dropdown (H1, H2, H3, Normal) */}
       <div className="relative shrink-0">
-        <button
-          type="button"
-          title="Heading level (H1, H2, H3, Normal)"
-          aria-label="Heading level"
-          aria-expanded={openMenu === 'heading'}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleMenu('heading');
-          }}
-          className={cn(
-            'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
-            openMenu === 'heading' && 'bg-card-hover text-fg',
-          )}
-        >
-          <Heading className="h-3.5 w-3.5" />
-          <ChevronDown className="h-2.5 w-2.5 opacity-75" />
-        </button>
+        <Tip label="Heading level (H1, H2, H3, Normal)">
+          <button
+            type="button"
+            aria-label="Heading level"
+            aria-expanded={openMenu === 'heading'}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleMenu('heading');
+            }}
+            className={cn(
+              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
+              openMenu === 'heading' && 'bg-card-hover text-fg',
+            )}
+          >
+            <Heading className="h-3.5 w-3.5" />
+            <ChevronDown className="h-2.5 w-2.5 opacity-75" />
+          </button>
+        </Tip>
 
         {openMenu === 'heading' && (
           <div
@@ -229,42 +231,43 @@ export function MiniMarkdownToolbar({
 
       {/* Inline Styles: Bold, Italic, Strikethrough */}
       {INLINE_ITEMS.map(({ action, label, icon: Icon }) => (
-        <button
-          key={action}
-          type="button"
-          title={label}
-          aria-label={label}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleAction(action);
-          }}
-          className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer"
-        >
-          <Icon className="h-3.5 w-3.5" />
-        </button>
+        <Tip key={action} label={label}>
+          <button
+            type="button"
+            aria-label={label}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleAction(action);
+            }}
+            className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer"
+          >
+            <Icon className="h-3.5 w-3.5" />
+          </button>
+        </Tip>
       ))}
 
       {/* List Dropdown (Bullet, Numbered, Checklist) */}
       <div className="relative shrink-0">
-        <button
-          type="button"
-          title="Lists (Bullet, Numbered, Checklist)"
-          aria-label="List type"
-          aria-expanded={openMenu === 'list'}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleMenu('list');
-          }}
-          className={cn(
-            'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
-            openMenu === 'list' && 'bg-card-hover text-fg',
-          )}
-        >
-          <List className="h-3.5 w-3.5" />
-          <ChevronDown className="h-2.5 w-2.5 opacity-75" />
-        </button>
+        <Tip label="Lists (Bullet, Numbered, Checklist)">
+          <button
+            type="button"
+            aria-label="List type"
+            aria-expanded={openMenu === 'list'}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleMenu('list');
+            }}
+            className={cn(
+              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
+              openMenu === 'list' && 'bg-card-hover text-fg',
+            )}
+          >
+            <List className="h-3.5 w-3.5" />
+            <ChevronDown className="h-2.5 w-2.5 opacity-75" />
+          </button>
+        </Tip>
 
         {openMenu === 'list' && (
           <div
@@ -298,24 +301,25 @@ export function MiniMarkdownToolbar({
 
       {/* Code Dropdown (Inline code, Code block) */}
       <div className="relative shrink-0">
-        <button
-          type="button"
-          title="Code (Inline code Ctrl+E, Code block)"
-          aria-label="Code format"
-          aria-expanded={openMenu === 'code'}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleMenu('code');
-          }}
-          className={cn(
-            'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
-            openMenu === 'code' && 'bg-card-hover text-fg',
-          )}
-        >
-          <Code className="h-3.5 w-3.5" />
-          <ChevronDown className="h-2.5 w-2.5 opacity-75" />
-        </button>
+        <Tip label="Code: inline or block" keys={['Ctrl+E']}>
+          <button
+            type="button"
+            aria-label="Code format"
+            aria-expanded={openMenu === 'code'}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleMenu('code');
+            }}
+            className={cn(
+              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
+              openMenu === 'code' && 'bg-card-hover text-fg',
+            )}
+          >
+            <Code className="h-3.5 w-3.5" />
+            <ChevronDown className="h-2.5 w-2.5 opacity-75" />
+          </button>
+        </Tip>
 
         {openMenu === 'code' && (
           <div
@@ -349,20 +353,20 @@ export function MiniMarkdownToolbar({
 
       {/* Block & Link Actions: Quote, Divider, Link */}
       {BLOCK_ITEMS.map(({ action, label, icon: Icon }) => (
-        <button
-          key={action}
-          type="button"
-          title={label}
-          aria-label={label}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleAction(action);
-          }}
-          className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer"
-        >
-          <Icon className="h-3.5 w-3.5" />
-        </button>
+        <Tip key={action} label={label}>
+          <button
+            type="button"
+            aria-label={label}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleAction(action);
+            }}
+            className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer"
+          >
+            <Icon className="h-3.5 w-3.5" />
+          </button>
+        </Tip>
       ))}
     </div>
   );

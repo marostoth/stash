@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Tip } from '@/components/ui/tooltip';
 import { checkNanoAvailability } from '@/lib/categorizer/nano-engine';
 import { pickCollectionIcon } from '@/lib/icons/aiIconPicker';
 import { filterIconCatalog, getCatalogIcon } from '@/lib/icons/catalog';
@@ -136,20 +137,21 @@ export function CollectionAppearancePopover({
 
   return (
     <div ref={containerRef} className="relative">
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-label={`Customize appearance for ${collection.name}`}
-        aria-expanded={open}
-        title="Collection tint & icon"
-        className={cn(
-          'h-7 w-7 text-fg-muted hover:text-accent',
-          (open || collection.tintColor || collection.icon) && 'text-accent',
-        )}
-      >
-        <Palette className="h-3.5 w-3.5" />
-      </Button>
+      <Tip label="Collection tint & icon">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label={`Customize appearance for ${collection.name}`}
+          aria-expanded={open}
+          className={cn(
+            'h-7 w-7 text-fg-muted hover:text-accent',
+            (open || collection.tintColor || collection.icon) && 'text-accent',
+          )}
+        >
+          <Palette className="h-3.5 w-3.5" />
+        </Button>
+      </Tip>
 
       {open ? (
         <div className="absolute right-0 top-full z-40 mt-1.5 w-76 space-y-3 rounded-card border border-border bg-panel p-3.5 shadow-xl">
@@ -186,37 +188,38 @@ export function CollectionAppearancePopover({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => handleSetTint(null)}
-                title="No tint (neutral)"
-                className={cn(
-                  'flex h-6 w-6 items-center justify-center rounded-full border bg-canvas font-mono text-[10px] text-fg-muted cursor-pointer',
-                  !collection.tintColor
-                    ? 'border-accent ring-2 ring-accent/40'
-                    : 'border-border',
-                )}
-              >
-                ×
-              </button>
+              <Tip label="No tint (neutral)">
+                <button
+                  type="button"
+                  onClick={() => handleSetTint(null)}
+                  className={cn(
+                    'flex h-6 w-6 items-center justify-center rounded-full border bg-canvas font-mono text-[10px] text-fg-muted cursor-pointer',
+                    !collection.tintColor
+                      ? 'border-accent ring-2 ring-accent/40'
+                      : 'border-border',
+                  )}
+                >
+                  ×
+                </button>
+              </Tip>
 
               {COLLECTION_TINT_SWATCHES.map((swatch) => {
                 const selected =
                   collection.tintColor?.toUpperCase() === swatch.hex;
                 return (
-                  <button
-                    key={swatch.hex}
-                    type="button"
-                    onClick={() => handleSetTint(swatch.hex)}
-                    title={swatch.label}
-                    aria-label={`Set tint to ${swatch.label}`}
-                    style={{ backgroundColor: swatch.hex }}
-                    className={cn(
-                      'h-6 w-6 rounded-full border border-black/20 transition-transform hover:scale-110 cursor-pointer',
-                      selected &&
-                        'ring-2 ring-fg ring-offset-1 ring-offset-panel',
-                    )}
-                  />
+                  <Tip key={swatch.hex} label={swatch.label}>
+                    <button
+                      type="button"
+                      onClick={() => handleSetTint(swatch.hex)}
+                      aria-label={`Set tint to ${swatch.label}`}
+                      style={{ backgroundColor: swatch.hex }}
+                      className={cn(
+                        'h-6 w-6 rounded-full border border-black/20 transition-transform hover:scale-110 cursor-pointer',
+                        selected &&
+                          'ring-2 ring-fg ring-offset-1 ring-offset-panel',
+                      )}
+                    />
+                  </Tip>
                 );
               })}
 
@@ -270,21 +273,22 @@ export function CollectionAppearancePopover({
               </div>
 
               {nanoAvailable ? (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={suggesting}
-                  onClick={() => void handleSuggestWithAi()}
-                  title="Suggest a matching icon with on-device Gemini Nano"
-                  className="h-7 shrink-0 gap-1 px-2 text-[10px]"
-                >
-                  {suggesting ? (
-                    <Loader2 className="h-3 w-3 animate-spin text-accent" />
-                  ) : (
-                    <Sparkles className="h-3 w-3 text-accent" />
-                  )}
-                  <span>{suggesting ? '...' : 'AI'}</span>
-                </Button>
+                <Tip label="Suggest a matching icon with on-device Gemini Nano">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={suggesting}
+                    onClick={() => void handleSuggestWithAi()}
+                    className="h-7 shrink-0 gap-1 px-2 text-[10px]"
+                  >
+                    {suggesting ? (
+                      <Loader2 className="h-3 w-3 animate-spin text-accent" />
+                    ) : (
+                      <Sparkles className="h-3 w-3 text-accent" />
+                    )}
+                    <span>{suggesting ? '...' : 'AI'}</span>
+                  </Button>
+                </Tip>
               ) : null}
             </div>
 
@@ -297,24 +301,24 @@ export function CollectionAppearancePopover({
                 {filteredIcons.map(({ key, label, Icon }) => {
                   const selected = collection.icon === key;
                   return (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => {
-                        setEmojiDraft('');
-                        handleSetIcon(key);
-                      }}
-                      title={label}
-                      aria-label={`Set icon to ${label}`}
-                      className={cn(
-                        'flex h-7 w-full items-center justify-center rounded-control border transition-colors cursor-pointer',
-                        selected
-                          ? 'border-accent bg-accent/15 text-accent'
-                          : 'border-transparent bg-canvas text-fg-muted hover:border-border hover:text-fg',
-                      )}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                    </button>
+                    <Tip key={key} label={label}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmojiDraft('');
+                          handleSetIcon(key);
+                        }}
+                        aria-label={`Set icon to ${label}`}
+                        className={cn(
+                          'flex h-7 w-full items-center justify-center rounded-control border transition-colors cursor-pointer',
+                          selected
+                            ? 'border-accent bg-accent/15 text-accent'
+                            : 'border-transparent bg-canvas text-fg-muted hover:border-border hover:text-fg',
+                        )}
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                      </button>
+                    </Tip>
                   );
                 })}
               </div>

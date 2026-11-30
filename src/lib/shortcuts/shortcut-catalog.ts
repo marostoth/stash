@@ -1,4 +1,5 @@
 import {
+  findShortcutRow,
   type ShortcutGroupId,
   shortcutsForGroup,
 } from '@/lib/discovery/feature-catalog';
@@ -167,4 +168,47 @@ export function detectPlatform(): ShortcutPlatform {
   const raw =
     nav.userAgentData?.platform ?? navigator.platform ?? navigator.userAgent;
   return /mac|iphone|ipad|ipod/i.test(raw) ? 'mac' : 'other';
+}
+
+export interface ShortcutChord {
+  tokens: readonly string[];
+  joiner: '+' | '/' | ' ';
+}
+
+/**
+ * Keys a tooltip shows: explicit `keys` win, else the catalog row's keys.
+ * Each key is adapted to the platform (`Ctrl+K` → `⌘K` on macOS).
+ */
+export function resolveShortcutChord(
+  shortcutId: string | undefined,
+  keys: readonly string[] | undefined,
+  platform: ShortcutPlatform,
+): ShortcutChord | null {
+  const row = shortcutId ? findShortcutRow(shortcutId) : undefined;
+  const raw = keys ?? row?.keys;
+  if (!raw || raw.length === 0) return null;
+  const tokens = raw.map((token) =>
+    formatShortcutTokens(token, platform).join(platform === 'mac' ? '' : '+'),
+  );
+  return { tokens, joiner: keys ? '+' : (row?.joiner ?? '+') };
+}
+
+interface SpaceKeyEventLike {
+  key: string;
+  code: string;
+  ctrlKey: boolean;
+  metaKey: boolean;
+  altKey: boolean;
+}
+
+/**
+ * Space index (0–8) for the 1–9 shortcut, or null. Reads the physical key
+ * (`Digit3`, `Numpad3`) so it works on every keyboard layout: on Slovak,
+ * Czech or French layouts the top-row key types `š` or `"`, not `3`.
+ */
+export function spaceIndexFromKey(event: SpaceKeyEventLike): number | null {
+  if (event.ctrlKey || event.metaKey || event.altKey) return null;
+  const match = /^(?:Digit|Numpad)([1-9])$/.exec(event.code);
+  const digit = match?.[1] ?? (/^[1-9]$/.test(event.key) ? event.key : null);
+  return digit ? Number(digit) - 1 : null;
 }

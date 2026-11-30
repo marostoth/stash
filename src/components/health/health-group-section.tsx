@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
+import { Tip } from '@/components/ui/tooltip';
 import type { LinkItem } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { extractDomain, toSafeHref } from '@/lib/utils/url';
@@ -166,16 +167,17 @@ export function HealthGroupSection({
                     {reason}
                   </span>
 
-                  <a
-                    href={toSafeHref(link.url)}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={`Open ${link.url} in new tab`}
-                    aria-label={`Verify ${link.title} in new tab`}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-panel hover:text-fg"
-                  >
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  <Tip label={`Open ${link.url} in new tab`}>
+                    <a
+                      href={toSafeHref(link.url)}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Verify ${link.title} in new tab`}
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-panel hover:text-fg"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </Tip>
                 </li>
               );
             })}

@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Tip } from '@/components/ui/tooltip';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
 import { closeTabs, switchToTab } from '@/lib/tabs/tab-actions';
 import { type Collection, TAB_GROUP_COLOR_SWATCH } from '@/lib/types/stash';
@@ -81,65 +82,70 @@ export const OpenTabRow = memo(function OpenTabRow({
           isDragging && 'opacity-35',
         )}
       >
-        <button
-          type="button"
-          onClick={() => {
-            dismissPreview();
-            void switchToTab(tab.id);
-          }}
-          onPointerEnter={(event) => {
-            if (!hoverPreviews || isDragging) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            schedulePreview({
-              id: `tab:${tab.id}`,
-              url: tab.url,
-              title: tab.title,
-              faviconUrl: tab.favIconUrl,
-              anchor: {
-                top: rect.top,
-                right: rect.right,
-                bottom: rect.bottom,
-                left: rect.left,
-                width: rect.width,
-                height: rect.height,
-              },
-              preferredSide: 'left',
-            });
-          }}
-          onPointerLeave={dismissPreview}
-          title={`${tab.title}\n${tab.url}`}
-          className="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded cursor-pointer"
-        >
-          <div className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-canvas">
-            <LinkFavicon url={tab.url} faviconUrl={tab.favIconUrl} size="sm" />
-          </div>
+        <Tip label={`${tab.title}\n${tab.url}`}>
+          <button
+            type="button"
+            onClick={() => {
+              dismissPreview();
+              void switchToTab(tab.id);
+            }}
+            onPointerEnter={(event) => {
+              if (!hoverPreviews || isDragging) return;
+              const rect = event.currentTarget.getBoundingClientRect();
+              schedulePreview({
+                id: `tab:${tab.id}`,
+                url: tab.url,
+                title: tab.title,
+                faviconUrl: tab.favIconUrl,
+                anchor: {
+                  top: rect.top,
+                  right: rect.right,
+                  bottom: rect.bottom,
+                  left: rect.left,
+                  width: rect.width,
+                  height: rect.height,
+                },
+                preferredSide: 'left',
+              });
+            }}
+            onPointerLeave={dismissPreview}
+            className="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded cursor-pointer"
+          >
+            <div className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-canvas">
+              <LinkFavicon
+                url={tab.url}
+                faviconUrl={tab.favIconUrl}
+                size="sm"
+              />
+            </div>
 
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1">
-              {tab.pinned && (
-                <Pin
-                  className="h-2.5 w-2.5 shrink-0 text-fg-muted"
-                  aria-label="Pinned tab"
-                />
-              )}
-              {tab.audible && (
-                <Volume2
-                  className="h-2.5 w-2.5 shrink-0 text-accent"
-                  aria-label="Playing audio"
-                />
-              )}
-              <span
-                title={tab.title}
-                className="truncate text-xs font-medium text-fg"
-              >
-                {tab.title}
-              </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1">
+                {tab.pinned && (
+                  <Pin
+                    className="h-2.5 w-2.5 shrink-0 text-fg-muted"
+                    aria-label="Pinned tab"
+                  />
+                )}
+                {tab.audible && (
+                  <Volume2
+                    className="h-2.5 w-2.5 shrink-0 text-accent"
+                    aria-label="Playing audio"
+                  />
+                )}
+                <span
+                  title={tab.title}
+                  className="truncate text-xs font-medium text-fg"
+                >
+                  {tab.title}
+                </span>
+              </div>
+              <div className="truncate font-mono text-[10px] text-fg-muted">
+                {domain}
+              </div>
             </div>
-            <div className="truncate font-mono text-[10px] text-fg-muted">
-              {domain}
-            </div>
-          </div>
-        </button>
+          </button>
+        </Tip>
 
         {/* Hover quick actions: 1-click stash + close */}
         <div
@@ -148,33 +154,35 @@ export const OpenTabRow = memo(function OpenTabRow({
           className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100"
         >
           {collections.length === 1 && collections[0] ? (
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation();
-                const target = collections[0];
-                if (target) {
-                  void onQuickStashTab(tab, target.id);
-                }
-              }}
-              aria-label={`Stash to ${collections[0].name}`}
-              title={`Stash to ${collections[0].name}`}
-              className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
-            >
-              <Plus className="h-3.5 w-3.5" />
-            </button>
+            <Tip label={`Stash to ${collections[0].name}`}>
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  const target = collections[0];
+                  if (target) {
+                    void onQuickStashTab(tab, target.id);
+                  }
+                }}
+                aria-label={`Stash to ${collections[0].name}`}
+                className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </Tip>
           ) : (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={(event) => event.stopPropagation()}
-                  aria-label="Stash tab to collection"
-                  title="Stash to collection"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                </button>
+                <Tip label="Stash to collection">
+                  <button
+                    type="button"
+                    onClick={(event) => event.stopPropagation()}
+                    aria-label="Stash tab to collection"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
+                </Tip>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuLabel>Stash to...</DropdownMenuLabel>
@@ -201,15 +209,16 @@ export const OpenTabRow = memo(function OpenTabRow({
             </DropdownMenu>
           )}
 
-          <button
-            type="button"
-            onClick={handleCloseTab}
-            aria-label={`Close ${tab.title}`}
-            title="Close tab"
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-danger cursor-pointer"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
+          <Tip label="Close tab">
+            <button
+              type="button"
+              onClick={handleCloseTab}
+              aria-label={`Close ${tab.title}`}
+              className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-danger cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </Tip>
         </div>
       </motion.div>
     </div>

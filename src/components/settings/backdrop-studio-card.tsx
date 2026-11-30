@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { SettingsSectionCard } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import { Tip } from '@/components/ui/tooltip';
 import { stashRepo } from '@/lib/storage/repo';
 import { BACKDROP_STYLE_OPTIONS } from '@/lib/themes/presets';
 import {
@@ -177,19 +178,20 @@ export function BackdropStudioCard({
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <button
-            type="button"
-            onClick={() => handleBackdropOverride('theme')}
-            title={`Follow active theme default (${themeDefaultLabel})`}
-            className={cn(
-              'rounded-control border px-2.5 py-2 text-left text-xs font-medium transition-colors cursor-pointer',
-              settings.backdropOverride === 'theme'
-                ? 'border-accent/70 bg-accent/15 text-accent'
-                : 'border-border/80 bg-panel/60 text-fg-muted hover:border-border hover:text-fg',
-            )}
-          >
-            Theme Default
-          </button>
+          <Tip label={`Follow active theme default (${themeDefaultLabel})`}>
+            <button
+              type="button"
+              onClick={() => handleBackdropOverride('theme')}
+              className={cn(
+                'rounded-control border px-2.5 py-2 text-left text-xs font-medium transition-colors cursor-pointer',
+                settings.backdropOverride === 'theme'
+                  ? 'border-accent/70 bg-accent/15 text-accent'
+                  : 'border-border/80 bg-panel/60 text-fg-muted hover:border-border hover:text-fg',
+              )}
+            >
+              Theme Default
+            </button>
+          </Tip>
 
           {BACKDROP_STYLE_OPTIONS.map((opt) => (
             <button
@@ -295,16 +297,17 @@ export function BackdropStudioCard({
                   />
                 </div>
 
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => void handleRemoveWallpaper()}
-                  className="h-7 gap-1 px-2 text-[11px] hover:text-danger"
-                  title="Remove stored wallpaper"
-                >
-                  <Trash2 className="h-3 w-3" />
-                  Remove
-                </Button>
+                <Tip label="Remove stored wallpaper">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => void handleRemoveWallpaper()}
+                    className="h-7 gap-1 px-2 text-[11px] hover:text-danger"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                    Remove
+                  </Button>
+                </Tip>
               </div>
             </div>
 

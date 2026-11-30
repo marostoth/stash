@@ -2,6 +2,7 @@ import { Crosshair, ExternalLink, Pencil, Trash2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
+import { Tip } from '@/components/ui/tooltip';
 import { AttachedNoteOverlay } from '@/components/workbench/attached-note-overlay';
 import { clearAttachedCardNoteWithUndo } from '@/components/workbench/card-note-undo-toast';
 import type { NoteAnchorRect } from '@/components/workbench/note-card-overlay';
@@ -200,62 +201,73 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
     >
       {/* Slim parent-link header strip */}
       <div className="relative flex items-center gap-1.5 border-b border-hairline/80 bg-panel/65 px-2.5 py-1.5">
-        <a
-          href={toSafeHref(link.url)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => void stashRepo.markLinkOpened(link.id)}
-          title={`${link.title} — ${domain}`}
-          className="flex min-w-0 flex-1 items-center gap-1.5 text-left hover:text-accent"
-        >
-          <LinkFavicon url={link.url} faviconUrl={link.faviconUrl} size="sm" />
-          <span className="min-w-0 truncate text-[11.5px] font-medium text-fg">
-            {link.title}
-          </span>
-        </a>
+        <Tip label={`${link.title} — ${domain}`}>
+          <a
+            href={toSafeHref(link.url)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => void stashRepo.markLinkOpened(link.id)}
+            className="flex min-w-0 flex-1 items-center gap-1.5 text-left hover:text-accent"
+          >
+            <LinkFavicon
+              url={link.url}
+              faviconUrl={link.faviconUrl}
+              size="sm"
+            />
+            <span className="min-w-0 truncate text-[11.5px] font-medium text-fg">
+              {link.title}
+            </span>
+          </a>
+        </Tip>
 
         {/* Actions float over the title end on hover / keyboard focus, so the
             resting title can use the full header width. */}
         <div className="pointer-events-none absolute inset-y-0 right-0 bg-card opacity-0 transition-opacity duration-150 group-hover/attached:pointer-events-auto group-hover/attached:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100">
           <div className="flex h-full items-center gap-0.5 bg-panel/65 pr-2 pl-1.5">
-            <a
-              href={toSafeHref(link.url)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => void stashRepo.markLinkOpened(link.id)}
-              aria-label={`Open ${link.title}`}
-              title={`Open ${domain}`}
-              className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-fg"
-            >
-              <ExternalLink className="h-3 w-3" />
-            </a>
-            <button
-              type="button"
-              onClick={() => onLocate(link)}
-              aria-label={`Locate ${link.title} in its Space`}
-              title="Locate card in its Space"
-              className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-accent cursor-pointer"
-            >
-              <Crosshair className="h-3 w-3" />
-            </button>
-            <button
-              type="button"
-              onClick={openForEdit}
-              aria-label={`Edit note on ${link.title}`}
-              title="Edit note"
-              className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
-            >
-              <Pencil className="h-3 w-3" />
-            </button>
-            <button
-              type="button"
-              onClick={() => clearAttachedCardNoteWithUndo(link, soundEffects)}
-              aria-label={`Clear note on ${link.title}`}
-              title="Clear note (keeps link)"
-              className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
-            >
-              <Trash2 className="h-3 w-3" />
-            </button>
+            <Tip label={`Open ${domain}`}>
+              <a
+                href={toSafeHref(link.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => void stashRepo.markLinkOpened(link.id)}
+                aria-label={`Open ${link.title}`}
+                className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-fg"
+              >
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </Tip>
+            <Tip label="Locate card in its Space">
+              <button
+                type="button"
+                onClick={() => onLocate(link)}
+                aria-label={`Locate ${link.title} in its Space`}
+                className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-accent cursor-pointer"
+              >
+                <Crosshair className="h-3 w-3" />
+              </button>
+            </Tip>
+            <Tip label="Edit note">
+              <button
+                type="button"
+                onClick={openForEdit}
+                aria-label={`Edit note on ${link.title}`}
+                className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
+              >
+                <Pencil className="h-3 w-3" />
+              </button>
+            </Tip>
+            <Tip label="Clear note (keeps link)">
+              <button
+                type="button"
+                onClick={() =>
+                  clearAttachedCardNoteWithUndo(link, soundEffects)
+                }
+                aria-label={`Clear note on ${link.title}`}
+                className="stash-pressable inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
+              >
+                <Trash2 className="h-3 w-3" />
+              </button>
+            </Tip>
           </div>
         </div>
       </div>

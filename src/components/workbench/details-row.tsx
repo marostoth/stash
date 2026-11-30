@@ -3,6 +3,7 @@ import { useSortable } from '@dnd-kit/react/sortable';
 import { Pencil, Trash2 } from 'lucide-react';
 import { memo } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
+import { Tip } from '@/components/ui/tooltip';
 import { showDeletedLinkToast } from '@/components/workbench/card-effects';
 import {
   buildPriceTooltip,
@@ -318,24 +319,26 @@ function DetailsRowView({
 
       {/* 8. Hover Actions */}
       <div className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
-        <button
-          type="button"
-          onClick={() => openEditLink(link)}
-          aria-label={`Edit ${link.title}`}
-          title="Quick edit"
-          className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
-        >
-          <Pencil className="h-3 w-3" />
-        </button>
-        <button
-          type="button"
-          onClick={() => void handleDelete()}
-          aria-label={`Delete ${link.title}`}
-          title="Delete link (Undo available)"
-          className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
-        >
-          <Trash2 className="h-3 w-3" />
-        </button>
+        <Tip label="Quick edit">
+          <button
+            type="button"
+            onClick={() => openEditLink(link)}
+            aria-label={`Edit ${link.title}`}
+            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+          >
+            <Pencil className="h-3 w-3" />
+          </button>
+        </Tip>
+        <Tip label="Delete link (Undo available)">
+          <button
+            type="button"
+            onClick={() => void handleDelete()}
+            aria-label={`Delete ${link.title}`}
+            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+          >
+            <Trash2 className="h-3 w-3" />
+          </button>
+        </Tip>
       </div>
     </div>
   );

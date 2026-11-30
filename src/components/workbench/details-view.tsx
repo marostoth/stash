@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
+import { Tip } from '@/components/ui/tooltip';
 import { DetailsCollectionSection } from '@/components/workbench/details-collection-section';
 import { CopyListButton } from '@/components/workbench/details-inline-cells';
 import {
@@ -132,14 +133,15 @@ export function DetailsView({
       )}
     >
       <div className="flex items-center justify-end pr-1">
-        <button
-          type="button"
-          onClick={() => cycleSort('starred')}
-          title="Sort by Starred"
-          className="inline-flex items-center justify-center gap-0.5 hover:text-fg cursor-pointer"
-        >
-          <Star className="h-3 w-3" />
-        </button>
+        <Tip label="Sort by Starred">
+          <button
+            type="button"
+            onClick={() => cycleSort('starred')}
+            className="inline-flex items-center justify-center gap-0.5 hover:text-fg cursor-pointer"
+          >
+            <Star className="h-3 w-3" />
+          </button>
+        </Tip>
       </div>
       <button
         type="button"
@@ -396,16 +398,17 @@ export function DetailsView({
               <div className="inline-flex items-center gap-1.5 rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] text-accent">
                 <Check className="h-3 w-3" />
                 <span>{checkedAll.length} done</span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => void handleUncheckAll()}
-                  title="Uncheck all items in this Space"
-                  className="h-4 gap-0.5 px-1 text-[10px] text-accent hover:bg-accent/15 hover:text-accent"
-                >
-                  <RotateCcw className="h-2.5 w-2.5" />
-                  <span>Reset</span>
-                </Button>
+                <Tip label="Uncheck all items in this Space">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => void handleUncheckAll()}
+                    className="h-4 gap-0.5 px-1 text-[10px] text-accent hover:bg-accent/15 hover:text-accent"
+                  >
+                    <RotateCcw className="h-2.5 w-2.5" />
+                    <span>Reset</span>
+                  </Button>
+                </Tip>
               </div>
             )}
             {starredAll.length > 0 && (

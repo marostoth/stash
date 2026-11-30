@@ -2,6 +2,7 @@ import { Archive, Layers, Loader2, Pin } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { ClearTabsButton } from '@/components/workbench/clear-tabs-button';
 import { OpenTabRow } from '@/components/workbench/open-tab-row';
 import { playSessionFreeze } from '@/lib/audio/foley';
@@ -173,32 +174,40 @@ export function OpenTabsSidebar({
         </div>
 
         <div className="grid grid-cols-2 gap-1.5">
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={saving || eligibleTabs.length === 0}
-            onClick={() => void handleSaveSession(false)}
-            className="w-full px-2 text-xs"
-            title="Save open tabs into a dated session collection and leave them open"
+          <Tip
+            label="Save open tabs into a dated session collection and leave them open"
+            wrapperClassName="flex"
           >
-            {saving ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Archive className="h-3.5 w-3.5 text-fg-muted" />
-            )}
-            {saving ? 'Saving...' : 'Save Session'}
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={saving || eligibleTabs.length === 0}
-            onClick={() => void handleSaveSession(true)}
-            className="w-full px-2 text-xs"
-            title="Save open tabs into a dated session collection and close them"
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={saving || eligibleTabs.length === 0}
+              onClick={() => void handleSaveSession(false)}
+              className="w-full px-2 text-xs"
+            >
+              {saving ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Archive className="h-3.5 w-3.5 text-fg-muted" />
+              )}
+              {saving ? 'Saving...' : 'Save Session'}
+            </Button>
+          </Tip>
+          <Tip
+            label="Save open tabs into a dated session collection and close them"
+            wrapperClassName="flex"
           >
-            {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-            Save &amp; Close
-          </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={saving || eligibleTabs.length === 0}
+              onClick={() => void handleSaveSession(true)}
+              className="w-full px-2 text-xs"
+            >
+              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              Save &amp; Close
+            </Button>
+          </Tip>
         </div>
 
         <label className="flex cursor-pointer items-center gap-2 text-[11px] text-fg-muted select-none hover:text-fg">

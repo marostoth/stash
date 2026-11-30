@@ -2,6 +2,7 @@ import { Pencil, Star, StickyNote, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type * as React from 'react';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
+import { Tip } from '@/components/ui/tooltip';
 import { CopyNoteButton } from '@/components/workbench/copy-note-button';
 import type { LinkItem } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -78,43 +79,49 @@ export function NoteCardOverlayReader({
             label={`Copy ${displayTitle}`}
             onCopy={onCopy}
           />
-          <button
-            type="button"
-            aria-label={`Edit ${displayTitle}`}
-            title="Edit note inline"
-            onClick={(e) => {
-              e.stopPropagation();
-              onStartInlineEdit();
-            }}
-            className="inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
-          >
-            <Pencil className="h-3 w-3" />
-          </button>
-          <button
-            type="button"
-            aria-label={
-              isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
-            }
-            title={isStarred ? 'Remove star' : 'Star note'}
-            onClick={onToggleStar}
-            className={cn(
-              'inline-flex h-6 w-6 items-center justify-center rounded-control transition-colors hover:bg-card-hover cursor-pointer',
-              isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
-            )}
-          >
-            <Star
-              className={cn('h-3 w-3', isStarred && 'fill-accent text-accent')}
-            />
-          </button>
-          <button
-            type="button"
-            aria-label={`Delete ${displayTitle}`}
-            title="Delete (Undo available)"
-            onClick={onDelete}
-            className="inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
-          >
-            <Trash2 className="h-3 w-3" />
-          </button>
+          <Tip label="Edit note inline">
+            <button
+              type="button"
+              aria-label={`Edit ${displayTitle}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onStartInlineEdit();
+              }}
+              className="inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+            >
+              <Pencil className="h-3 w-3" />
+            </button>
+          </Tip>
+          <Tip label={isStarred ? 'Remove star' : 'Star note'}>
+            <button
+              type="button"
+              aria-label={
+                isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
+              }
+              onClick={onToggleStar}
+              className={cn(
+                'inline-flex h-6 w-6 items-center justify-center rounded-control transition-colors hover:bg-card-hover cursor-pointer',
+                isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
+              )}
+            >
+              <Star
+                className={cn(
+                  'h-3 w-3',
+                  isStarred && 'fill-accent text-accent',
+                )}
+              />
+            </button>
+          </Tip>
+          <Tip label="Delete (Undo available)">
+            <button
+              type="button"
+              aria-label={`Delete ${displayTitle}`}
+              onClick={onDelete}
+              className="inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+            >
+              <Trash2 className="h-3 w-3" />
+            </button>
+          </Tip>
         </motion.div>
       </div>
 

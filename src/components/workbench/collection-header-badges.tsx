@@ -1,6 +1,7 @@
 import { Layers, Plus, Star } from 'lucide-react';
 import { RollingCurrency } from '@/components/ui/rolling-currency';
 import { RollingNumber } from '@/components/ui/rolling-number';
+import { Tip } from '@/components/ui/tooltip';
 import type {
   CardDensity,
   Collection,
@@ -95,18 +96,19 @@ export function CollectionHeaderBadges({
         </span>
       )}
       {spaceBadge && onSwitchSpace && (
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onSwitchSpace(spaceBadge.id);
-          }}
-          title={`Switch to ${spaceBadge.name} Space`}
-          className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-accent/50 hover:text-accent cursor-pointer"
-        >
-          <Layers className="h-2.5 w-2.5" />
-          <span>{spaceBadge.name}</span>
-        </button>
+        <Tip label={`Switch to ${spaceBadge.name} Space`}>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSwitchSpace(spaceBadge.id);
+            }}
+            className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-accent/50 hover:text-accent cursor-pointer"
+          >
+            <Layers className="h-2.5 w-2.5" />
+            <span>{spaceBadge.name}</span>
+          </button>
+        </Tip>
       )}
     </>
   );

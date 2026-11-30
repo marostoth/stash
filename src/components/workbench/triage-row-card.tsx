@@ -3,6 +3,7 @@ import { LinkFavicon } from '@/components/LinkFavicon';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
 import { SpaceGroupedCollectionOptions } from '@/components/ui/space-grouped-collection-options';
+import { Tip } from '@/components/ui/tooltip';
 import type { CategorizationSuggestion } from '@/lib/categorizer/types';
 import type { Collection, LinkItem, Space } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -178,33 +179,36 @@ export function TriageRowCard({
               </option>
             </Select>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onToggleDiscard}
-              aria-label={
-                isMarkedDelete
-                  ? `Restore ${link.title}`
-                  : `Discard ${link.title} from session`
-              }
-              title={
+            <Tip
+              label={
                 isMarkedDelete
                   ? 'Undo delete (restore row)'
                   : 'Discard from session'
               }
-              className={cn(
-                'h-8 w-8 shrink-0',
-                isMarkedDelete
-                  ? 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20'
-                  : 'text-fg-muted hover:bg-danger/10 hover:text-danger',
-              )}
             >
-              {isMarkedDelete ? (
-                <RotateCcw className="h-3.5 w-3.5" />
-              ) : (
-                <Trash2 className="h-3.5 w-3.5" />
-              )}
-            </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onToggleDiscard}
+                aria-label={
+                  isMarkedDelete
+                    ? `Restore ${link.title}`
+                    : `Discard ${link.title} from session`
+                }
+                className={cn(
+                  'h-8 w-8 shrink-0',
+                  isMarkedDelete
+                    ? 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20'
+                    : 'text-fg-muted hover:bg-danger/10 hover:text-danger',
+                )}
+              >
+                {isMarkedDelete ? (
+                  <RotateCcw className="h-3.5 w-3.5" />
+                ) : (
+                  <Trash2 className="h-3.5 w-3.5" />
+                )}
+              </Button>
+            </Tip>
           </>
         )}
       </div>

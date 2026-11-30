@@ -9,6 +9,7 @@ import {
   SIDE_PANEL_ALL_SPACES,
   SidePanelSpaceBar,
 } from '@/components/sidepanel/side-panel-space-bar';
+import { Tip } from '@/components/ui/tooltip';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import { useActiveTab } from '@/hooks/use-active-tab';
 import { useStashData } from '@/hooks/use-stash-data';
@@ -22,6 +23,7 @@ import { DEFAULT_SPACE_ID } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { collectSpaceTagStats } from '@/lib/utils/collection-sort';
 import { duplicateUrlKey } from '@/lib/utils/link-duplicates';
+import { isKeyEventHandledElsewhere } from '@/lib/utils/popover-guard';
 import { groupAndFilterCollections } from '@/lib/utils/search';
 import { normalizeUrlForComparison } from '@/lib/utils/url';
 
@@ -68,7 +70,7 @@ export function SidePanelApp() {
   // Global Side Panel keyboard shortcuts: Ctrl/Cmd+K or / focuses search, Esc clears
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented) return;
+      if (isKeyEventHandledElsewhere(event)) return;
       const target = event.target;
       const editable =
         target instanceof HTMLElement &&
@@ -280,51 +282,57 @@ export function SidePanelApp() {
               )}
             </div>
 
-            <button
-              type="button"
-              aria-pressed={starredOnly}
-              onClick={() => setStarredOnly((prev) => !prev)}
-              title={
+            <Tip
+              label={
                 starredOnly ? 'Showing Starred only' : 'Filter Starred links'
               }
-              className={cn(
-                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-                starredOnly
-                  ? 'border-accent/55 bg-accent/15 text-accent'
-                  : 'border-hairline bg-[var(--stash-panel)] text-fg-muted hover:border-border hover:text-accent',
-              )}
             >
-              <Star
-                className={cn(
-                  'h-3.5 w-3.5',
-                  starredOnly && 'fill-accent text-accent',
-                )}
-              />
-            </button>
-
-            {groups.length > 0 && (
               <button
                 type="button"
-                disabled={isFiltering}
-                onClick={handleToggleAllCollections}
-                aria-label={
-                  allCollectionsCollapsed ? 'Expand all' : 'Collapse all'
-                }
-                title={
+                aria-pressed={starredOnly}
+                onClick={() => setStarredOnly((prev) => !prev)}
+                className={cn(
+                  'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  starredOnly
+                    ? 'border-accent/55 bg-accent/15 text-accent'
+                    : 'border-hairline bg-[var(--stash-panel)] text-fg-muted hover:border-border hover:text-accent',
+                )}
+              >
+                <Star
+                  className={cn(
+                    'h-3.5 w-3.5',
+                    starredOnly && 'fill-accent text-accent',
+                  )}
+                />
+              </button>
+            </Tip>
+
+            {groups.length > 0 && (
+              <Tip
+                label={
                   isFiltering
                     ? 'All matching collections stay open while filtering'
                     : allCollectionsCollapsed
                       ? 'Expand all'
                       : 'Collapse all'
                 }
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border border-hairline bg-[var(--stash-panel)] text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-45 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
               >
-                {allCollectionsCollapsed ? (
-                  <ChevronsUpDown className="h-3.5 w-3.5" />
-                ) : (
-                  <ChevronsDownUp className="h-3.5 w-3.5" />
-                )}
-              </button>
+                <button
+                  type="button"
+                  disabled={isFiltering}
+                  onClick={handleToggleAllCollections}
+                  aria-label={
+                    allCollectionsCollapsed ? 'Expand all' : 'Collapse all'
+                  }
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border border-hairline bg-[var(--stash-panel)] text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-45 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                >
+                  {allCollectionsCollapsed ? (
+                    <ChevronsUpDown className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronsDownUp className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </Tip>
             )}
           </div>
 

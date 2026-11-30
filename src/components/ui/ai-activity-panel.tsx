@@ -1,6 +1,7 @@
 import { Loader2, Minimize2, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils/cn';
 
 const SKELETON_ROW_KEYS = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
@@ -90,16 +91,17 @@ export function AiActivityPanel({
             <Sparkles className="h-3.5 w-3.5 animate-pulse text-accent" />
           )}
           {onMinimize ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onMinimize}
-              title="Minimize to bottom-right activity tray"
-              className="h-7 gap-1 px-2 text-[11px] text-fg-muted hover:text-fg"
-            >
-              <Minimize2 className="h-3 w-3" />
-              Minimize
-            </Button>
+            <Tip label="Minimize to bottom-right activity tray">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onMinimize}
+                className="h-7 gap-1 px-2 text-[11px] text-fg-muted hover:text-fg"
+              >
+                <Minimize2 className="h-3 w-3" />
+                Minimize
+              </Button>
+            </Tip>
           ) : null}
           {onCancel ? (
             <Button
@@ -179,16 +181,17 @@ export function InlineProgressPill({
     >
       <Loader2 className="h-3 w-3 shrink-0 animate-spin text-accent" />
       <span>{label}</span>
-      <button
-        type="button"
-        onClick={onCancel}
-        aria-label="Cancel operation"
-        title="Cancel"
-        className="inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[10px] text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
-      >
-        <X className="h-3 w-3" />
-        Cancel
-      </button>
+      <Tip label="Cancel">
+        <button
+          type="button"
+          onClick={onCancel}
+          aria-label="Cancel operation"
+          className="inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[10px] text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
+        >
+          <X className="h-3 w-3" />
+          Cancel
+        </button>
+      </Tip>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-border/40"

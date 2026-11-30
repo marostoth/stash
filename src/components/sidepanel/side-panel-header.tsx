@@ -9,6 +9,7 @@ import {
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
+import { Tip } from '@/components/ui/tooltip';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import { playDrop, playTagPop } from '@/lib/audio/foley';
 import { stashRepo } from '@/lib/storage/repo';
@@ -89,76 +90,81 @@ export function SidePanelHeader({
 
         {/* Unified Subtle/Ghost Header Actions */}
         <div className="flex shrink-0 items-center gap-1">
-          <button
-            type="button"
-            onClick={() => {
-              const next = !creatingCollection;
-              setCreatingCollection(next);
-              if (next) playTagPop(soundEffects, motionMode);
-            }}
-            aria-expanded={creatingCollection}
-            aria-label="New collection"
-            title="New collection"
-            className={cn(
-              'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-              creatingCollection
-                ? 'border-accent/45 bg-elevated text-fg'
-                : 'border-hairline bg-[var(--stash-card)]/65 text-fg-muted hover:border-border hover:bg-card-hover hover:text-fg',
-            )}
-          >
-            <FolderPlus className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden min-[365px]:inline">Collection</span>
-          </button>
-
-          {hasStashableTab && (
+          <Tip label="New collection">
             <button
               type="button"
-              onClick={onToggleCapture}
-              aria-expanded={captureExpanded}
-              aria-label={
-                captureExpanded
-                  ? 'Collapse Quick Stash drawer'
-                  : 'Expand Quick Stash drawer'
-              }
-              title={
-                captureExpanded
-                  ? 'Collapse Quick Stash drawer'
-                  : 'Expand Quick Stash drawer'
-              }
+              onClick={() => {
+                const next = !creatingCollection;
+                setCreatingCollection(next);
+                if (next) playTagPop(soundEffects, motionMode);
+              }}
+              aria-expanded={creatingCollection}
+              aria-label="New collection"
               className={cn(
                 'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-                captureExpanded
-                  ? 'border-accent/40 bg-accent/10 text-accent hover:border-accent/55'
+                creatingCollection
+                  ? 'border-accent/45 bg-elevated text-fg'
                   : 'border-hairline bg-[var(--stash-card)]/65 text-fg-muted hover:border-border hover:bg-card-hover hover:text-fg',
               )}
             >
-              <BookmarkPlus className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden min-[425px]:inline">Capture</span>
-              {activeTabSaved && (
-                <span
-                  aria-hidden="true"
-                  title="This tab is already in Stash"
-                  className="h-1.5 w-1.5 rounded-full bg-accent"
-                />
-              )}
-              {captureExpanded ? (
-                <ChevronUp className="h-3 w-3 shrink-0 opacity-75" />
-              ) : (
-                <ChevronDown className="h-3 w-3 shrink-0 opacity-75" />
-              )}
+              <FolderPlus className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden min-[365px]:inline">Collection</span>
             </button>
+          </Tip>
+
+          {hasStashableTab && (
+            <Tip
+              label={
+                captureExpanded
+                  ? 'Collapse Quick Stash drawer'
+                  : 'Expand Quick Stash drawer'
+              }
+            >
+              <button
+                type="button"
+                onClick={onToggleCapture}
+                aria-expanded={captureExpanded}
+                aria-label={
+                  captureExpanded
+                    ? 'Collapse Quick Stash drawer'
+                    : 'Expand Quick Stash drawer'
+                }
+                className={cn(
+                  'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  captureExpanded
+                    ? 'border-accent/40 bg-accent/10 text-accent hover:border-accent/55'
+                    : 'border-hairline bg-[var(--stash-card)]/65 text-fg-muted hover:border-border hover:bg-card-hover hover:text-fg',
+                )}
+              >
+                <BookmarkPlus className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden min-[425px]:inline">Capture</span>
+                {activeTabSaved && (
+                  <span
+                    aria-hidden="true"
+                    title="This tab is already in Stash"
+                    className="h-1.5 w-1.5 rounded-full bg-accent"
+                  />
+                )}
+                {captureExpanded ? (
+                  <ChevronUp className="h-3 w-3 shrink-0 opacity-75" />
+                ) : (
+                  <ChevronDown className="h-3 w-3 shrink-0 opacity-75" />
+                )}
+              </button>
+            </Tip>
           )}
 
-          <button
-            type="button"
-            onClick={onOpenBoard}
-            title="Open Stash New Tab workbench"
-            aria-label="Open Stash New Tab workbench"
-            className="inline-flex h-7 items-center gap-1 rounded-control border border-hairline bg-[var(--stash-card)]/65 px-2 text-[11px] font-medium text-fg-muted transition-colors hover:border-border hover:bg-card-hover hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-          >
-            <span className="hidden min-[345px]:inline">Board</span>
-            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-          </button>
+          <Tip label="Open Stash New Tab workbench">
+            <button
+              type="button"
+              onClick={onOpenBoard}
+              aria-label="Open Stash New Tab workbench"
+              className="inline-flex h-7 items-center gap-1 rounded-control border border-hairline bg-[var(--stash-card)]/65 px-2 text-[11px] font-medium text-fg-muted transition-colors hover:border-border hover:bg-card-hover hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+            >
+              <span className="hidden min-[345px]:inline">Board</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+            </button>
+          </Tip>
         </div>
       </header>
 

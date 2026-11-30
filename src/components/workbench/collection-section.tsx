@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import { CollectionAppearancePopover } from '@/components/CollectionAppearancePopover';
 import { InlineProgressPill } from '@/components/ui/ai-activity-panel';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { CollectionActionsMenu } from '@/components/workbench/collection-actions-menu';
 import { CollectionGridItem } from '@/components/workbench/collection-grid-item';
 import {
@@ -247,15 +248,16 @@ export const CollectionSection = memo(function CollectionSection({
             )}
             <div className="flex min-w-0 items-center gap-1.5">
               {!dragDisabled && (
-                <button
-                  ref={handleRef}
-                  type="button"
-                  aria-label={`Reorder ${collection.name}`}
-                  title="Drag to reorder collection"
-                  className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
-                >
-                  <GripVertical className="h-3.5 w-3.5" />
-                </button>
+                <Tip label="Drag to reorder collection">
+                  <button
+                    ref={handleRef}
+                    type="button"
+                    aria-label={`Reorder ${collection.name}`}
+                    className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
+                  >
+                    <GripVertical className="h-3.5 w-3.5" />
+                  </button>
+                </Tip>
               )}
 
               <CollectionTitleButton
@@ -288,43 +290,48 @@ export const CollectionSection = memo(function CollectionSection({
                 />
               ) : (
                 untaggedCount > 0 && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => void autoTag.start()}
-                    title={`Auto-tag ${untaggedCount} untagged link${untaggedCount === 1 ? '' : 's'} with on-device AI`}
-                    className="h-7 gap-1 px-2 text-xs text-fg/80 hover:text-accent"
+                  <Tip
+                    label={`Auto-tag ${untaggedCount} untagged link${untaggedCount === 1 ? '' : 's'} with on-device AI`}
                   >
-                    <Tag className="h-3.5 w-3.5" />
-                    <span className="hidden md:inline">Auto-Tag</span>
-                  </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => void autoTag.start()}
+                      className="h-7 gap-1 px-2 text-xs text-fg/80 hover:text-accent"
+                    >
+                      <Tag className="h-3.5 w-3.5" />
+                      <span className="hidden md:inline">Auto-Tag</span>
+                    </Button>
+                  </Tip>
                 )
               )}
 
               {collection.isSession && links.length > 0 && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => openTriage(collection.id)}
-                  title="Auto-categorize and file links from this session"
-                  className="h-7 gap-1 border-accent/45 px-2 text-xs text-accent hover:bg-accent/10"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Auto-Categorize</span>
-                </Button>
+                <Tip label="Auto-categorize and file links from this session">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => openTriage(collection.id)}
+                    className="h-7 gap-1 border-accent/45 px-2 text-xs text-accent hover:bg-accent/10"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>Auto-Categorize</span>
+                  </Button>
+                </Tip>
               )}
 
               {links.some((l) => !isNoteItem(l)) && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => void handleWakeUp()}
-                  title="Open all links in a Chrome Tab Group"
-                  className="h-7 gap-1 border-fg-muted/30 px-2 text-xs text-fg hover:border-accent/50"
-                >
-                  <span>Wake Up</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
-                </Button>
+                <Tip label="Open all links in a Chrome Tab Group">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => void handleWakeUp()}
+                    className="h-7 gap-1 border-fg-muted/30 px-2 text-xs text-fg hover:border-accent/50"
+                  >
+                    <span>Wake Up</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                  </Button>
+                </Tip>
               )}
 
               <Button
@@ -337,38 +344,42 @@ export const CollectionSection = memo(function CollectionSection({
                 <span className="hidden sm:inline">Add Link</span>
               </Button>
 
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => openCreateLink(collection.id, 'note')}
-                aria-label={`Add note to ${collection.name}`}
-                title="Add standalone Markdown note"
-                className="h-7 w-7 text-fg-muted hover:text-accent"
-              >
-                <StickyNote className="h-3.5 w-3.5" />
-              </Button>
+              <Tip label="Add standalone Markdown note">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => openCreateLink(collection.id, 'note')}
+                  aria-label={`Add note to ${collection.name}`}
+                  className="h-7 w-7 text-fg-muted hover:text-accent"
+                >
+                  <StickyNote className="h-3.5 w-3.5" />
+                </Button>
+              </Tip>
 
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleToggleViewMode}
-                aria-label={`Switch ${collection.name} to ${viewMode === 'cover' ? 'compact' : 'visual cover'} view`}
-                title={
+              <Tip
+                label={
                   viewMode === 'cover'
                     ? 'Cover view active (click for Compact)'
                     : 'Compact view active (click for Visual Cover view)'
                 }
-                className={cn(
-                  'h-7 w-7 text-fg-muted hover:text-accent',
-                  viewMode === 'cover' && 'bg-accent/15 text-accent',
-                )}
               >
-                {viewMode === 'cover' ? (
-                  <ImageIcon className="h-3.5 w-3.5" />
-                ) : (
-                  <LayoutGrid className="h-3.5 w-3.5" />
-                )}
-              </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleToggleViewMode}
+                  aria-label={`Switch ${collection.name} to ${viewMode === 'cover' ? 'compact' : 'visual cover'} view`}
+                  className={cn(
+                    'h-7 w-7 text-fg-muted hover:text-accent',
+                    viewMode === 'cover' && 'bg-accent/15 text-accent',
+                  )}
+                >
+                  {viewMode === 'cover' ? (
+                    <ImageIcon className="h-3.5 w-3.5" />
+                  ) : (
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                  )}
+                </Button>
+              </Tip>
 
               <CollectionSortMenu collection={collection} />
 

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { memo, useState } from 'react';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
+import { Tip } from '@/components/ui/tooltip';
 import { showDeletedLinkToast } from '@/components/workbench/card-effects';
 import type { DetailsRowDragMode } from '@/components/workbench/details-row';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
@@ -109,15 +110,16 @@ function DetailsNoteRowView({
 
       <div className="flex items-center gap-2 px-3 py-2">
         {dragMode !== 'none' ? (
-          <button
-            ref={handleRef}
-            type="button"
-            aria-label={`Drag ${displayTitle}`}
-            title="Drag to reorder or move note"
-            className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/50 transition-colors hover:bg-panel hover:text-fg cursor-grab active:cursor-grabbing"
-          >
-            <GripVertical className="h-3.5 w-3.5" />
-          </button>
+          <Tip label="Drag to reorder or move note">
+            <button
+              ref={handleRef}
+              type="button"
+              aria-label={`Drag ${displayTitle}`}
+              className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/50 transition-colors hover:bg-panel hover:text-fg cursor-grab active:cursor-grabbing"
+            >
+              <GripVertical className="h-3.5 w-3.5" />
+            </button>
+          </Tip>
         ) : (
           <span className="w-5 shrink-0" aria-hidden="true" />
         )}
@@ -164,40 +166,46 @@ function DetailsNoteRowView({
         )}
 
         <div className="flex shrink-0 items-center gap-0.5">
-          <button
-            type="button"
-            onClick={(e) => void handleToggleStar(e)}
-            aria-label={
-              isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
-            }
-            title={isStarred ? 'Remove star' : 'Star note'}
-            className={cn(
-              'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-panel cursor-pointer',
-              isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
-            )}
-          >
-            <Star
-              className={cn('h-3 w-3', isStarred && 'fill-accent text-accent')}
-            />
-          </button>
-          <button
-            type="button"
-            onClick={() => openEditLink(link)}
-            aria-label={`Edit ${displayTitle}`}
-            title="Edit note"
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
-          >
-            <Pencil className="h-3 w-3" />
-          </button>
-          <button
-            type="button"
-            onClick={(e) => void handleDelete(e)}
-            aria-label={`Delete ${displayTitle}`}
-            title="Delete (Undo available)"
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
-          >
-            <Trash2 className="h-3 w-3" />
-          </button>
+          <Tip label={isStarred ? 'Remove star' : 'Star note'}>
+            <button
+              type="button"
+              onClick={(e) => void handleToggleStar(e)}
+              aria-label={
+                isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
+              }
+              className={cn(
+                'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-panel cursor-pointer',
+                isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
+              )}
+            >
+              <Star
+                className={cn(
+                  'h-3 w-3',
+                  isStarred && 'fill-accent text-accent',
+                )}
+              />
+            </button>
+          </Tip>
+          <Tip label="Edit note">
+            <button
+              type="button"
+              onClick={() => openEditLink(link)}
+              aria-label={`Edit ${displayTitle}`}
+              className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            >
+              <Pencil className="h-3 w-3" />
+            </button>
+          </Tip>
+          <Tip label="Delete (Undo available)">
+            <button
+              type="button"
+              onClick={(e) => void handleDelete(e)}
+              aria-label={`Delete ${displayTitle}`}
+              className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+            >
+              <Trash2 className="h-3 w-3" />
+            </button>
+          </Tip>
         </div>
       </div>
 

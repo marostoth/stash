@@ -18,6 +18,7 @@ import { createPortal } from 'react-dom';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
+import { Tip } from '@/components/ui/tooltip';
 import { CopyNoteButton } from '@/components/workbench/copy-note-button';
 import { NoteBackdropScrim } from '@/components/workbench/note-backdrop-scrim';
 import type { NoteAnchorRect } from '@/components/workbench/note-card-overlay';
@@ -319,44 +320,47 @@ export function AttachedNoteOverlay({
                 <div ref={contentRef} className="relative z-10">
                   {/* Parent-link header strip */}
                   <div className="flex items-center justify-between gap-2 rounded-t-card border-b border-hairline bg-panel/75 px-3 py-2">
-                    <a
-                      href={toSafeHref(link.url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={onOpenLink}
-                      title={`${link.title} — ${domain}`}
-                      className="flex min-w-0 flex-1 items-center gap-2 text-left hover:text-accent"
-                    >
-                      <LinkFavicon
-                        url={link.url}
-                        faviconUrl={link.faviconUrl}
-                        size="sm"
-                      />
-                      <span className="min-w-0 truncate text-xs font-semibold text-fg">
-                        {link.title}
-                      </span>
-                    </a>
-                    <div className="flex shrink-0 items-center gap-0.5">
+                    <Tip label={`${link.title} — ${domain}`}>
                       <a
                         href={toSafeHref(link.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={onOpenLink}
-                        aria-label={`Open ${link.title}`}
-                        title={`Open ${domain}`}
-                        className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-card-hover hover:text-fg"
+                        className="flex min-w-0 flex-1 items-center gap-2 text-left hover:text-accent"
                       >
-                        <ExternalLink className="h-3 w-3" />
+                        <LinkFavicon
+                          url={link.url}
+                          faviconUrl={link.faviconUrl}
+                          size="sm"
+                        />
+                        <span className="min-w-0 truncate text-xs font-semibold text-fg">
+                          {link.title}
+                        </span>
                       </a>
-                      <button
-                        type="button"
-                        onClick={onLocate}
-                        aria-label={`Locate ${link.title} in its Space`}
-                        title="Locate card in its Space"
-                        className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-card-hover hover:text-accent cursor-pointer"
-                      >
-                        <Crosshair className="h-3 w-3" />
-                      </button>
+                    </Tip>
+                    <div className="flex shrink-0 items-center gap-0.5">
+                      <Tip label={`Open ${domain}`}>
+                        <a
+                          href={toSafeHref(link.url)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={onOpenLink}
+                          aria-label={`Open ${link.title}`}
+                          className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-card-hover hover:text-fg"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </Tip>
+                      <Tip label="Locate card in its Space">
+                        <button
+                          type="button"
+                          onClick={onLocate}
+                          aria-label={`Locate ${link.title} in its Space`}
+                          className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-card-hover hover:text-accent cursor-pointer"
+                        >
+                          <Crosshair className="h-3 w-3" />
+                        </button>
+                      </Tip>
                       {!editing && (
                         <CopyNoteButton
                           copied={copied}
@@ -365,25 +369,27 @@ export function AttachedNoteOverlay({
                         />
                       )}
                       {!editing && (
+                        <Tip label="Edit note">
+                          <button
+                            type="button"
+                            onClick={onStartInlineEdit}
+                            aria-label={`Edit note for ${link.title}`}
+                            className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
+                          >
+                            <Pencil className="h-3 w-3" />
+                          </button>
+                        </Tip>
+                      )}
+                      <Tip label="Clear note (keeps link)">
                         <button
                           type="button"
-                          onClick={onStartInlineEdit}
-                          aria-label={`Edit note for ${link.title}`}
-                          title="Edit note"
-                          className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
+                          onClick={onClearNote}
+                          aria-label={`Clear note on ${link.title}`}
+                          className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
                         >
-                          <Pencil className="h-3 w-3" />
+                          <Trash2 className="h-3 w-3" />
                         </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={onClearNote}
-                        aria-label={`Clear note on ${link.title}`}
-                        title="Clear note (keeps link)"
-                        className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-control text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
+                      </Tip>
                     </div>
                   </div>
 

@@ -12,6 +12,7 @@ import { memo, useRef, useState } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
+import { Tip } from '@/components/ui/tooltip';
 import { showDeletedLinkToast } from '@/components/workbench/card-effects';
 import { clearAttachedCardNoteWithUndo } from '@/components/workbench/card-note-undo-toast';
 import {
@@ -157,28 +158,29 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
               </span>
             </>
           ) : (
-            <a
-              href={toSafeHref(item.url)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => void stashRepo.markLinkOpened(item.id)}
-              title={`${displayTitle} — ${domain}`}
-              className="flex min-w-0 items-center gap-2 text-left hover:text-accent"
-            >
-              <LinkFavicon
-                url={item.url}
-                faviconUrl={item.faviconUrl}
-                size="sm"
-              />
-              <span className="truncate text-xs font-medium text-fg">
-                <HighlightText text={displayTitle} query={searchQuery} />
-              </span>
-              {domain && (
-                <span className="hidden shrink-0 font-mono text-[10px] text-fg-muted/85 sm:inline">
-                  {domain}
+            <Tip label={`${displayTitle} — ${domain}`}>
+              <a
+                href={toSafeHref(item.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => void stashRepo.markLinkOpened(item.id)}
+                className="flex min-w-0 items-center gap-2 text-left hover:text-accent"
+              >
+                <LinkFavicon
+                  url={item.url}
+                  faviconUrl={item.faviconUrl}
+                  size="sm"
+                />
+                <span className="truncate text-xs font-medium text-fg">
+                  <HighlightText text={displayTitle} query={searchQuery} />
                 </span>
-              )}
-            </a>
+                {domain && (
+                  <span className="hidden shrink-0 font-mono text-[10px] text-fg-muted/85 sm:inline">
+                    {domain}
+                  </span>
+                )}
+              </a>
+            </Tip>
           )}
 
           {item.tags.length > 0 && (
@@ -199,78 +201,85 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
         <div className="flex shrink-0 items-center gap-0.5">
           {!isStandalone && (
             <>
-              <a
-                href={toSafeHref(item.url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => void stashRepo.markLinkOpened(item.id)}
-                aria-label={`Open ${displayTitle}`}
-                title={`Open ${domain}`}
-                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-fg"
-              >
-                <ExternalLink className="h-3 w-3" />
-              </a>
-              <button
-                type="button"
-                onClick={() => onLocate(item)}
-                aria-label={`Locate ${displayTitle} in its Space`}
-                title="Locate card in its Space"
-                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
-              >
-                <Crosshair className="h-3 w-3" />
-              </button>
+              <Tip label={`Open ${domain}`}>
+                <a
+                  href={toSafeHref(item.url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => void stashRepo.markLinkOpened(item.id)}
+                  aria-label={`Open ${displayTitle}`}
+                  className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-fg"
+                >
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </Tip>
+              <Tip label="Locate card in its Space">
+                <button
+                  type="button"
+                  onClick={() => onLocate(item)}
+                  aria-label={`Locate ${displayTitle} in its Space`}
+                  className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
+                >
+                  <Crosshair className="h-3 w-3" />
+                </button>
+              </Tip>
             </>
           )}
           {isStandalone && (
+            <Tip label={isStarred ? 'Remove star' : 'Star note'}>
+              <button
+                type="button"
+                onClick={() => void handleToggleStar()}
+                aria-label={
+                  isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
+                }
+                className={cn(
+                  'stash-pressable inline-flex h-6 w-6 items-center justify-center rounded hover:bg-panel cursor-pointer',
+                  isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
+                )}
+              >
+                <Star
+                  className={cn(
+                    'h-3 w-3',
+                    isStarred && 'fill-accent text-accent',
+                  )}
+                />
+              </button>
+            </Tip>
+          )}
+          <Tip label={editing ? 'Cancel edit' : 'Edit note'}>
             <button
               type="button"
-              onClick={() => void handleToggleStar()}
-              aria-label={
-                isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
-              }
-              title={isStarred ? 'Remove star' : 'Star note'}
+              onClick={editing ? () => setEditing(false) : startEditing}
+              aria-label={`Edit ${displayTitle}`}
               className={cn(
                 'stash-pressable inline-flex h-6 w-6 items-center justify-center rounded hover:bg-panel cursor-pointer',
-                isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
+                editing ? 'text-accent' : 'text-fg-muted hover:text-fg',
               )}
             >
-              <Star
-                className={cn(
-                  'h-3 w-3',
-                  isStarred && 'fill-accent text-accent',
-                )}
-              />
+              <Pencil className="h-3 w-3" />
             </button>
-          )}
-          <button
-            type="button"
-            onClick={editing ? () => setEditing(false) : startEditing}
-            aria-label={`Edit ${displayTitle}`}
-            title={editing ? 'Cancel edit' : 'Edit note'}
-            className={cn(
-              'stash-pressable inline-flex h-6 w-6 items-center justify-center rounded hover:bg-panel cursor-pointer',
-              editing ? 'text-accent' : 'text-fg-muted hover:text-fg',
-            )}
-          >
-            <Pencil className="h-3 w-3" />
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleDelete()}
-            aria-label={
-              isStandalone
-                ? `Delete ${displayTitle}`
-                : `Clear note on ${displayTitle}`
-            }
-            title={
+          </Tip>
+          <Tip
+            label={
               isStandalone
                 ? 'Delete note (Undo available)'
                 : 'Clear note (keeps link)'
             }
-            className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
           >
-            <Trash2 className="h-3 w-3" />
-          </button>
+            <button
+              type="button"
+              onClick={() => void handleDelete()}
+              aria-label={
+                isStandalone
+                  ? `Delete ${displayTitle}`
+                  : `Clear note on ${displayTitle}`
+              }
+              className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
+            >
+              <Trash2 className="h-3 w-3" />
+            </button>
+          </Tip>
         </div>
       </div>
 

@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { SettingsSectionCard } from '@/components/settings/settings-section-card';
 import { ThemeStudio } from '@/components/themes/ThemeStudio';
 import { Button } from '@/components/ui/button';
+import { Tip } from '@/components/ui/tooltip';
 import { useThemeHoverPreview } from '@/hooks/use-theme-hover-preview';
 import { triggerFileDownload } from '@/lib/import-export/chrome-bookmarks';
 import { stashRepo } from '@/lib/storage/repo';
@@ -186,16 +187,17 @@ export function ThemesPanel({
             <Upload className="h-3 w-3 text-accent" />
             Import Theme Code
           </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => fileInputRef.current?.click()}
-            title="Upload .stash-theme.json file"
-            className="h-7 gap-1.5 px-2.5 text-[11px]"
-          >
-            <FileJson className="h-3 w-3 text-fg-muted" />
-            Import .json
-          </Button>
+          <Tip label="Upload .stash-theme.json file">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => fileInputRef.current?.click()}
+              className="h-7 gap-1.5 px-2.5 text-[11px]"
+            >
+              <FileJson className="h-3 w-3 text-fg-muted" />
+              Import .json
+            </Button>
+          </Tip>
           <input
             ref={fileInputRef}
             type="file"
@@ -416,37 +418,40 @@ export function ThemesPanel({
                 </div>
 
                 <div className="flex items-center gap-0.5">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => void handleCopyShareCode(theme)}
-                    aria-label={`Copy share code for ${theme.name}`}
-                    title="Copy theme share code"
-                    className="h-6 w-6"
-                  >
-                    <Copy className="h-3 w-3" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleExportFile(theme)}
-                    aria-label={`Download ${theme.name} JSON`}
-                    title="Download .stash-theme.json"
-                    className="h-6 w-6"
-                  >
-                    <Download className="h-3 w-3" />
-                  </Button>
-                  {!theme.isBuiltIn ? (
+                  <Tip label="Copy theme share code">
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => void handleDelete(theme)}
-                      aria-label={`Delete ${theme.name}`}
-                      title="Delete custom theme"
-                      className="h-6 w-6 hover:text-danger"
+                      onClick={() => void handleCopyShareCode(theme)}
+                      aria-label={`Copy share code for ${theme.name}`}
+                      className="h-6 w-6"
                     >
-                      <Trash2 className="h-3 w-3" />
+                      <Copy className="h-3 w-3" />
                     </Button>
+                  </Tip>
+                  <Tip label="Download .stash-theme.json">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleExportFile(theme)}
+                      aria-label={`Download ${theme.name} JSON`}
+                      className="h-6 w-6"
+                    >
+                      <Download className="h-3 w-3" />
+                    </Button>
+                  </Tip>
+                  {!theme.isBuiltIn ? (
+                    <Tip label="Delete custom theme">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => void handleDelete(theme)}
+                        aria-label={`Delete ${theme.name}`}
+                        className="h-6 w-6 hover:text-danger"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </Button>
+                    </Tip>
                   ) : null}
                 </div>
               </div>
