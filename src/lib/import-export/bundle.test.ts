@@ -7,6 +7,7 @@ import {
   prepareReplaceSnapshot,
   validateExportBundle,
 } from '@/lib/import-export/bundle';
+import { parseLink } from '@/lib/import-export/bundle-parsers';
 import { stashRepo } from '@/lib/storage/repo';
 import { OSCILLOSCOPE_THEME } from '@/lib/themes/built-in-themes';
 import {
@@ -327,5 +328,40 @@ describe('StashExportBundle validation & restore', () => {
       source: 'manual',
       capturedAt: NOW,
     });
+  });
+});
+
+describe('parseLink legacy empty-URL items', () => {
+  it('keeps a legacy card note inside the restored note body', () => {
+    const parsed = parseLink(
+      {
+        id: 'legacy-1',
+        collectionId: 'col-1',
+        url: '',
+        title: 'Groceries',
+        note: '- [ ] milk',
+        cardNote: 'bring bags',
+      },
+      0,
+    );
+    expect(parsed?.kind).toBe('note');
+    expect(parsed?.note).toBe('- [ ] milk\n\nbring bags');
+    expect(parsed?.cardNote).toBeUndefined();
+  });
+
+  it('leaves real notes unchanged', () => {
+    const parsed = parseLink(
+      {
+        id: 'note-1',
+        collectionId: 'col-1',
+        kind: 'note',
+        url: '',
+        title: 'Plain',
+        note: 'body',
+        cardNote: 'ignored',
+      },
+      0,
+    );
+    expect(parsed?.note).toBe('body');
   });
 });

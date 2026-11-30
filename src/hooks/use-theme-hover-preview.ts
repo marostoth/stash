@@ -97,7 +97,16 @@ export function useThemeHoverPreview({
         motionMode,
       });
     }
-    void stashRepo.updateSettings({ activeThemeId: themeId });
+    stashRepo.updateSettings({ activeThemeId: themeId }).catch(() => {
+      // Not saved: go back to the stored theme and resume hover reverts.
+      cancelCommit();
+      applyThemeToDocument(
+        activeTheme,
+        document.documentElement,
+        backdropOverride,
+        { animate: false, motionMode },
+      );
+    });
   };
 
   return {

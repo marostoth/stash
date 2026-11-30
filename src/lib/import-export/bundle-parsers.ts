@@ -238,6 +238,16 @@ export function parseLink(
   const rawTags = Array.isArray(obj.tags)
     ? obj.tags.filter((t): t is string => typeof t === 'string')
     : [];
+  // A legacy empty-URL item keeps its card note text inside the note body,
+  // the same way the storage upgrade (`upgradeLegacyEmptyUrlLink`) does.
+  const rawNote = typeof obj.note === 'string' ? obj.note : '';
+  const legacyCardNote =
+    isNote && obj.kind !== 'note' && typeof obj.cardNote === 'string'
+      ? obj.cardNote.trim()
+      : '';
+  const note = legacyCardNote
+    ? [rawNote, legacyCardNote].filter(Boolean).join('\n\n')
+    : rawNote;
   const cardNote =
     !isNote && typeof obj.cardNote === 'string' && obj.cardNote.trim()
       ? obj.cardNote.trim()
@@ -255,7 +265,7 @@ export function parseLink(
       : typeof obj.title === 'string' && obj.title.trim()
         ? obj.title.trim()
         : trimmedUrl,
-    note: typeof obj.note === 'string' ? obj.note : '',
+    note,
     ...(cardNote !== undefined ? { cardNote } : {}),
     tags: normalizeTags(rawTags),
     tagsLocked: obj.tagsLocked === true ? true : undefined,

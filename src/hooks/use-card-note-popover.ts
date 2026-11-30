@@ -380,6 +380,7 @@ export function useCardNotePopover({
     hasCardNote,
     visible: hasCardNote || hoverRevealed || open,
     open,
+    pinnedOpen,
     skipEnterAnim,
     tab,
     draft,

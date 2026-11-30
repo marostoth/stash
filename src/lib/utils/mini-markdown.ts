@@ -294,10 +294,6 @@ export function parseMarkdownBlocks(raw: string): MarkdownBlock[] {
 }
 
 /**
- * Toggles `- [ ] ` <-> `- [x] ` on a specific 0-based line index without
- * disturbing any surrounding lines or formatting.
- */
-/**
  * Sets (not flips) the checkbox on `lineIndex` to `checked`. Idempotent, so two
  * tabs ticking the same box agree. Returns `markdown` unchanged when that line
  * is not a checklist line (e.g. the text was edited elsewhere meanwhile).
@@ -320,6 +316,10 @@ export function setMarkdownCheckboxLine(
   return lines.join(usesCrLf ? '\r\n' : '\n');
 }
 
+/**
+ * Toggles `- [ ] ` <-> `- [x] ` on a specific 0-based line index without
+ * disturbing any surrounding lines or formatting.
+ */
 export function toggleMarkdownCheckboxLine(
   markdown: string,
   lineIndex: number,

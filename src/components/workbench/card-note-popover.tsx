@@ -41,6 +41,7 @@ export function CardNotePopover({
     hasCardNote,
     visible,
     open,
+    pinnedOpen,
     skipEnterAnim,
     tab,
     draft,
@@ -120,7 +121,11 @@ export function CardNotePopover({
               <motion.div
                 key="card-note-popover"
                 ref={popoverRef}
-                data-stash-popover-open="true"
+                // Only a pinned / editing popover blocks hover-opens and
+                // shortcuts; a hover preview must let the user glide on.
+                data-stash-popover-open={
+                  pinnedOpen || tab === 'edit' ? 'true' : undefined
+                }
                 role="dialog"
                 aria-label={`Card note for ${link.title}`}
                 initial={popoverMotion.initial}

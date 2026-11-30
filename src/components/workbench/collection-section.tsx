@@ -114,6 +114,11 @@ export const CollectionSection = memo(function CollectionSection({
   const autoTag = useAutoTagSweep(collection.id);
   // Big grids (e.g. a 48-tab session) mount over a few frames, not all at once.
   const revealCount = useProgressiveReveal(links.length);
+  // A Notes Space `Locate` target must exist now, not after the reveal.
+  const locateIndex = useUiStore((s) =>
+    s.revealedLinkId ? links.findIndex((l) => l.id === s.revealedLinkId) : -1,
+  );
+  const renderCount = Math.max(revealCount, locateIndex + 1);
   const untaggedCount = links.filter(isEligibleForAutoTag).length;
 
   const {
@@ -389,7 +394,7 @@ export const CollectionSection = memo(function CollectionSection({
                     wideBoard,
                   )}
                 >
-                  {links.slice(0, revealCount).map((link, cardIndex) => (
+                  {links.slice(0, renderCount).map((link, cardIndex) => (
                     <CollectionGridItem
                       key={link.id}
                       link={link}
