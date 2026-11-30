@@ -83,6 +83,7 @@ export const LinkCard = memo(function LinkCard({
   const { openEditLink, schedulePreview, dismissPreview } =
     useUiStore.getState();
   const isHighlighted = useUiStore((s) => s.highlightedLinkId === link.id);
+  const isLocated = useUiStore((s) => s.locatedLinkId === link.id);
   const settledBurstKey = useUiStore((s) =>
     s.settledLinkId === link.id ? s.settledSeq : 0,
   );
@@ -339,7 +340,7 @@ export const LinkCard = memo(function LinkCard({
             'stash-card-lift group relative z-[1] h-full rounded-card border border-hairline bg-card hover:bg-card-hover',
             isSelected &&
               'border-accent bg-accent/[0.11] ring-2 ring-accent/70',
-            isChecked && 'opacity-65 hover:opacity-95',
+            isChecked && !isLocated && 'opacity-65 hover:opacity-95',
             !dragDisabled && 'cursor-grab active:cursor-grabbing',
             isDropTarget && 'border-accent/65 ring-1 ring-accent/35',
             isKeyboardFocused &&
@@ -347,6 +348,7 @@ export const LinkCard = memo(function LinkCard({
               'border-accent ring-2 ring-accent/75 ring-offset-2 ring-offset-canvas',
             isHighlighted && !arcade && 'stash-duplicate-pulse',
             isHighlighted && arcade && 'border-danger ring-2 ring-danger/45',
+            isLocated && 'stash-locate-ring border-accent',
             isTagging && arcade && 'border-accent/65',
           )}
         >

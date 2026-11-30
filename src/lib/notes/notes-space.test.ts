@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isNoteBearingItem,
   isVirtualNotesSpace,
   NOTES_SPACE_ID,
+  selectNotesKeyboardLinks,
   selectNotesSpaceSnapshot,
 } from '@/lib/notes/notes-space';
 import {
@@ -232,5 +234,30 @@ describe('virtual Notes Space selector', () => {
     const deletedSnap = selectNotesSpaceSnapshot(COLLECTIONS, [], SPACES);
     expect(deletedSnap.totalNoteCount).toBe(0);
     expect(deletedSnap.groups).toEqual([]);
+  });
+
+  it('scopes keyboard links to standalone notes in expanded Grid groups and never leaks plain bookmarks', () => {
+    const links: LinkItem[] = [
+      makeLink({ id: 'plain', title: 'Plain Bookmark' }),
+      makeLink({ id: 'attached', cardNote: 'remember this', order: 1 }),
+      makeLink({
+        id: 'standalone',
+        kind: 'note',
+        url: '',
+        title: 'Todo',
+        note: '- [ ] a',
+        order: 2,
+      }),
+    ];
+    expect(links.map(isNoteBearingItem)).toEqual([false, true, true]);
+
+    const snap = selectNotesSpaceSnapshot(COLLECTIONS, links, SPACES);
+    expect(
+      selectNotesKeyboardLinks(snap, new Set(), 'grid').map((l) => l.id),
+    ).toEqual(['standalone']);
+    expect(
+      selectNotesKeyboardLinks(snap, new Set(['col-dev']), 'grid'),
+    ).toEqual([]);
+    expect(selectNotesKeyboardLinks(snap, new Set(), 'details')).toEqual([]);
   });
 });

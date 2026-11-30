@@ -15,7 +15,7 @@ import {
   playTagPop,
   playUncheck,
 } from '@/lib/audio/foley';
-import { isTactileMotion } from '@/lib/motion/presets';
+import { isTactileMotion, offSafeTransition } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
 import { closeTabs } from '@/lib/tabs/tab-actions';
@@ -289,7 +289,10 @@ export function QuickStashCard({
           ? { y: [0, 5, -1.5, 0], scale: [1, 0.985, 1.004, 1] }
           : { y: 0, scale: 1 }
       }
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      transition={offSafeTransition(settings.motionMode, {
+        duration: 0.3,
+        ease: [0.22, 1, 0.36, 1],
+      })}
       className={cn(
         'relative space-y-2.5 overflow-hidden rounded-card border border-border bg-[var(--stash-panel)] p-3 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_6%,transparent)] transition-colors',
         stampMotion && 'border-accent/80 stash-stamp-flash',
@@ -451,11 +454,11 @@ export function QuickStashCard({
                 initial={tactile ? { scale: 0.55, opacity: 0 } : false}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.8, opacity: 0 }}
-                transition={{
+                transition={offSafeTransition(settings.motionMode, {
                   type: 'spring',
                   stiffness: 560,
                   damping: 22,
-                }}
+                })}
                 className="inline-flex items-center gap-1.5"
               >
                 <Check className="h-3.5 w-3.5" />

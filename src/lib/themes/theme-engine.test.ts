@@ -12,6 +12,7 @@ import {
   resolveNoteScrimColor,
   resolveTheme,
   resolveWarningColor,
+  THEME_SWITCHING_FALLBACK_MS,
   WARNING_COLOR_DARK,
   WARNING_COLOR_LIGHT,
 } from '@/lib/themes/theme-engine';
@@ -197,6 +198,91 @@ describe('theme-engine', () => {
       });
       expect(startViewTransition).toHaveBeenCalledTimes(1);
     } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('skips stale async View Transition callbacks and never leaves data-theme-switching stuck', async () => {
+    vi.useFakeTimers();
+    const attrs = new Map<string, string>();
+    const fakeRoot = {
+      dataset: { motion: 'tactile' } as Record<string, string>,
+      offsetHeight: 800,
+      setAttribute: (name: string, value: string) => {
+        attrs.set(name, value);
+      },
+      removeAttribute: (name: string) => {
+        attrs.delete(name);
+      },
+      style: { colorScheme: '', setProperty: () => undefined },
+    } as unknown as HTMLElement;
+
+    // Browser defers update callbacks; we run them manually to simulate async ordering.
+    const pending: Array<() => void> = [];
+    let nextHandle: () => object = () => ({});
+    const startViewTransition = vi.fn((cb: () => void) => {
+      pending.push(cb);
+      return nextHandle();
+    });
+    vi.stubGlobal('window', { matchMedia: () => ({ matches: false }) });
+    vi.stubGlobal('document', {
+      documentElement: fakeRoot,
+      startViewTransition,
+    });
+    const lightTheme = resolveTheme('clean-light');
+    const darkTheme = resolveTheme('clean-dark');
+    const animated = { animate: true, motionMode: 'tactile' } as const;
+
+    try {
+      applyThemeToDocument(OSCILLOSCOPE_THEME, fakeRoot, 'theme', animated);
+      expect(fakeRoot.dataset.theme).toBe('oscilloscope');
+
+      // 1) Click light (VT pending), then hover-preview dark instantly before the callback runs.
+      let resolveFinished: () => void = () => undefined;
+      nextHandle = () => ({
+        ready: Promise.resolve(),
+        finished: new Promise<void>((resolve) => {
+          resolveFinished = resolve;
+        }),
+      });
+      applyThemeToDocument(lightTheme, fakeRoot, 'theme', animated);
+      expect(startViewTransition).toHaveBeenCalledTimes(1);
+      applyThemeToDocument(darkTheme, fakeRoot, 'theme', {
+        animate: false,
+        motionMode: 'tactile',
+      });
+      expect(fakeRoot.dataset.theme).toBe('clean-dark');
+      pending.shift()?.();
+      // Stale light tokens must not overwrite the newer dark preview.
+      expect(fakeRoot.dataset.theme).toBe('clean-dark');
+      expect(attrs.has('data-theme-switching')).toBe(false);
+      resolveFinished();
+      await vi.runAllTimersAsync();
+      expect(attrs.has('data-theme-switching')).toBe(false);
+
+      // 2) vt.ready rejects (aborted) while the callback still runs later: attr clears on finished.
+      nextHandle = () => ({
+        ready: Promise.reject(new DOMException('Skipped', 'AbortError')),
+        finished: Promise.resolve(),
+      });
+      applyThemeToDocument(lightTheme, fakeRoot, 'theme', animated);
+      await Promise.resolve();
+      pending.shift()?.();
+      expect(fakeRoot.dataset.theme).toBe('clean-light');
+      expect(attrs.get('data-theme-switching')).toBe('true');
+      await vi.runAllTimersAsync();
+      expect(attrs.has('data-theme-switching')).toBe(false);
+
+      // 3) Falsy handle / never-settling transition: fallback timer clears the freeze.
+      nextHandle = () => ({ finished: new Promise(() => undefined) });
+      applyThemeToDocument(darkTheme, fakeRoot, 'theme', animated);
+      pending.shift()?.();
+      expect(attrs.get('data-theme-switching')).toBe('true');
+      await vi.advanceTimersByTimeAsync(THEME_SWITCHING_FALLBACK_MS);
+      expect(attrs.has('data-theme-switching')).toBe(false);
+      expect(fakeRoot.dataset.theme).toBe('clean-dark');
+    } finally {
+      vi.useRealTimers();
       vi.unstubAllGlobals();
     }
   });

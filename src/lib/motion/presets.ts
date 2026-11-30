@@ -1,3 +1,4 @@
+import type { Transition } from 'motion/react';
 import type { MotionMode } from '@/lib/types/stash';
 import {
   ARCADE_DEAL_IN_TRANSITION,
@@ -23,6 +24,32 @@ import {
 
 export * from './arcade';
 export * from './tactile';
+
+/** 0ms transition used to honor Motion: Off on explicit `transition` props. */
+export const INSTANT_TRANSITION = { duration: 0 } as const;
+
+/**
+ * Explicit `transition` props override `<MotionConfig transition>`, so they
+ * must collapse to 0ms themselves when Motion is Off.
+ */
+export function offSafeTransition(
+  mode: MotionMode | undefined,
+  transition: Transition,
+): Transition {
+  return mode === 'off' ? INSTANT_TRANSITION : transition;
+}
+
+/** Live motion mode from `<html data-motion>`, for components without a `motionMode` prop. */
+export function readDocumentMotionMode(): MotionMode | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const mode = document.documentElement.dataset.motion;
+  return mode === 'off' ||
+    mode === 'reduced' ||
+    mode === 'tactile' ||
+    mode === 'arcade'
+    ? mode
+    : undefined;
+}
 
 export function isArcadeMotion(mode: MotionMode): boolean {
   return mode === 'arcade';
@@ -244,7 +271,7 @@ export function resolveTextPopoverMotion(
   };
 }
 
-export interface NoteOverlayMotionInput {
+interface NoteOverlayMotionInput {
   mode: MotionMode;
   restHeight: number;
   targetHeight: number;

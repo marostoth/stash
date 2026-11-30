@@ -200,18 +200,23 @@ export function AttachedNoteOverlay({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        event.stopPropagation();
+        // Only the topmost overlay may react to this Escape.
+        event.stopImmediatePropagation();
         if (editing) onCancelInlineEdit();
         else onDismissWithSettle();
       }
     };
+    // Never throw away an in-progress edit because the window was resized.
+    const onResize = () => {
+      if (!editing) onDismissImmediate();
+    };
     window.addEventListener('scroll', onScroll, true);
-    window.addEventListener('resize', onDismissImmediate);
+    window.addEventListener('resize', onResize);
     document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('keydown', onKeyDown, true);
     return () => {
       window.removeEventListener('scroll', onScroll, true);
-      window.removeEventListener('resize', onDismissImmediate);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onKeyDown, true);
     };
@@ -232,8 +237,8 @@ export function AttachedNoteOverlay({
   const targetDeltaY = Math.round(metrics?.deltaY ?? 0);
   const isLightTheme = document.documentElement.dataset.themeMode === 'light';
   const elevatedShadow = isLightTheme
-    ? 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px -12px rgba(15, 23, 42, 0.2)'
-    : 'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px -12px rgba(0, 0, 0, 0.62)';
+    ? 'inset 0 1px 0 rgba(15, 23, 42, 0.08), 0 18px 40px -12px rgba(15, 23, 42, 0.2)'
+    : 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 48px -12px rgba(0, 0, 0, 0.62)';
   const flatShadow = '0 0 0 0 rgba(0, 0, 0, 0)';
 
   const overlayMotion = resolveNoteOverlayMotion({
@@ -268,6 +273,9 @@ export function AttachedNoteOverlay({
               key="attached-note-portal"
               ref={portalBoxRef}
               data-stash-popover-open={editing ? 'true' : undefined}
+              role="dialog"
+              aria-label={`Note on ${link.title || 'link'}`}
+              onKeyDown={editing ? (e) => e.stopPropagation() : undefined}
               onPointerEnter={onOverlayPointerEnter}
               onPointerLeave={onOverlayPointerLeave}
               style={{

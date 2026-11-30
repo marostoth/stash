@@ -76,8 +76,16 @@ export function QuickEditModal({
   const isEdit = modal?.mode === 'edit';
   const isNote = kind === 'note';
 
+  // Initialize the form once per opened modal. Cross-tab storage updates
+  // (new `collections` / settings) must never wipe what the user is typing.
+  const initializedModalRef = useRef<typeof modal>(null);
   useEffect(() => {
-    if (!modal) return;
+    if (!modal) {
+      initializedModalRef.current = null;
+      return;
+    }
+    if (initializedModalRef.current === modal) return;
+    initializedModalRef.current = modal;
     setUrlError(null);
     setTagsTouched(false);
     if (modal.mode === 'edit') {

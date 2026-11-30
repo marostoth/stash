@@ -1,8 +1,11 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { EASE_IN, EASE_OUT, isTactileMotion } from '@/lib/motion/presets';
 import type { MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
+
+/** CSS highlight pulse restarted imperatively on each displayed-text change. */
+const FLASH_CLASS = 'stash-total-flash';
 
 export const ROLL_ENTER_TRANSITION = {
   duration: 0.17,
@@ -117,7 +120,8 @@ export function RollingNumber({
   const prevValueRef = useRef(value);
   const prevTextRef = useRef(text);
   const directionRef = useRef<1 | -1>(1);
-  const [flashKey, setFlashKey] = useState(0);
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const animate = shouldAnimateRollingNumber(motionMode, enabled);
 
   const direction = computeRollDirection(
     prevValueRef.current,
@@ -128,15 +132,19 @@ export function RollingNumber({
 
   useEffect(() => {
     prevValueRef.current = value;
-    if (prevTextRef.current !== text) {
-      prevTextRef.current = text;
-      if (flashOnChange) {
-        setFlashKey((prev) => prev + 1);
-      }
-    }
-  }, [flashOnChange, text, value]);
+    if (prevTextRef.current === text) return;
+    prevTextRef.current = text;
+    if (!flashOnChange || !animate) return;
+    // Restart the CSS highlight in place. Remounting the digit container
+    // (e.g. via a changing `key`) would abort the in-flight digit roll.
+    const el = rootRef.current;
+    if (!el) return;
+    el.classList.remove(FLASH_CLASS);
+    void el.offsetWidth;
+    el.classList.add(FLASH_CLASS);
+  }, [animate, flashOnChange, text, value]);
 
-  if (!shouldAnimateRollingNumber(motionMode, enabled)) {
+  if (!animate) {
     return (
       <span className={cn('font-mono tabular-nums', className)}>{text}</span>
     );
@@ -147,10 +155,9 @@ export function RollingNumber({
 
   return (
     <span
-      key={flashOnChange && flashKey > 0 ? `flash-${flashKey}` : 'rolling'}
+      ref={rootRef}
       className={cn(
         'inline-flex items-baseline overflow-hidden font-mono tabular-nums leading-none',
-        flashOnChange && flashKey > 0 && 'stash-total-flash',
         className,
       )}
     >

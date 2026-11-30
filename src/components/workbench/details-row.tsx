@@ -82,6 +82,7 @@ function DetailsRowView({
     (s) => s.keyboardFocusedLinkId === link.id,
   );
   const isHighlighted = useUiStore((s) => s.highlightedLinkId === link.id);
+  const isLocated = useUiStore((s) => s.locatedLinkId === link.id);
   const settledBurstKey = useUiStore((s) =>
     s.settledLinkId === link.id ? s.settledSeq : 0,
   );
@@ -240,11 +241,13 @@ function DetailsRowView({
         'group relative grid min-h-[42px] items-center gap-3.5 border-b border-hairline px-3.5 py-1.5 text-xs transition-colors last:border-b-0 hover:bg-card-hover/80',
         gridTemplateClass,
         isSelected && 'bg-accent/[0.14] ring-1 ring-inset ring-accent/75',
-        isChecked && 'opacity-60 hover:opacity-90',
+        isChecked && !isLocated && 'opacity-60 hover:opacity-90',
         isDragging && 'opacity-40',
         isDropTarget && 'bg-elevated ring-1 ring-inset ring-accent/45',
         isKeyboardFocused && 'bg-elevated ring-1 ring-inset ring-accent/55',
         isHighlighted && 'bg-accent/[0.12] ring-2 ring-inset ring-accent/80',
+        isLocated &&
+          'stash-locate-ring stash-locate-ring-inset bg-accent/[0.12]',
       )}
     >
       <DropSparks

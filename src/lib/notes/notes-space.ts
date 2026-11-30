@@ -4,6 +4,7 @@ import {
   isNoteItem,
   type LinkItem,
   type Space,
+  type SpaceViewMode,
 } from '@/lib/types/stash';
 import { extractDomain } from '@/lib/utils/url';
 
@@ -146,4 +147,30 @@ export function selectNotesSpaceSnapshot(
   }
 
   return { totalNoteCount, groups, filteredNoteCount };
+}
+
+/** True for any item shown in the virtual `Notes` Space (standalone note or link with a card note). */
+export function isNoteBearingItem(link: LinkItem): boolean {
+  return toNotesSpaceEntry(link) !== null;
+}
+
+/**
+ * Items the keyboard spotlight may cycle through inside the virtual `Notes`
+ * Space: only standalone Note cards rendered in Grid mode inside expanded
+ * groups (the only Notes surfaces that render a spotlight-able card). Never
+ * falls back to a real Space's bookmarks.
+ */
+export function selectNotesKeyboardLinks(
+  snapshot: NotesSpaceSnapshot,
+  collapsedGroupIds: ReadonlySet<string>,
+  viewMode: SpaceViewMode,
+): LinkItem[] {
+  if (viewMode !== 'grid') return [];
+  return snapshot.groups.flatMap((group) =>
+    collapsedGroupIds.has(group.collection.id)
+      ? []
+      : group.items
+          .filter((entry) => entry.kind === 'standalone')
+          .map((entry) => entry.item),
+  );
 }

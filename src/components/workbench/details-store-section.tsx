@@ -18,6 +18,7 @@ import { DetailsRow } from '@/components/workbench/details-row';
 import { isTactileMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import { isNoteItem, type LinkItem, type MotionMode } from '@/lib/types/stash';
+import { filterHiddenChecked } from '@/lib/utils/checked-filter';
 import { cn } from '@/lib/utils/cn';
 import {
   formatCurrencySummaries,
@@ -26,6 +27,7 @@ import {
 } from '@/lib/utils/price-math';
 import { normalizeStoreName } from '@/lib/utils/product-url';
 import { formatShoppingListMarkdown } from '@/lib/utils/shopping-export';
+import { useUiStore } from '@/store/ui-store';
 
 export type DetailsSortColumn = 'starred' | 'title' | 'context' | 'price';
 
@@ -230,13 +232,16 @@ export function DetailsStoreSection({
   });
 
   const tactile = isTactileMotion(motionMode);
+  const revealedLinkId = useUiStore((s) => s.revealedLinkId);
   const checkedCount = group.items.filter((l) => l.checked === true).length;
   const remainingText = formatCurrencySummaries(
     summarizeRemainingPrices(group.items, defaultCurrency),
   );
-  const visibleItems = hideChecked
-    ? group.items.filter((l) => l.checked !== true)
-    : group.items;
+  const visibleItems = filterHiddenChecked(
+    group.items,
+    hideChecked,
+    revealedLinkId,
+  );
 
   return (
     <section

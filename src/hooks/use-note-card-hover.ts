@@ -8,6 +8,7 @@ import {
 } from 'react';
 import type { NoteAnchorRect } from '@/components/workbench/note-card-overlay';
 import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
+import { isStashPopoverOpen } from '@/lib/utils/popover-guard';
 
 const HOVER_EXPAND_DELAY_MS = 130;
 const CLOSE_GRACE_MS = 70;
@@ -176,6 +177,8 @@ export function useNoteCardHover({
       if (!pointerInCardRef.current || manager?.dragOperation.status.dragging) {
         return;
       }
+      // Never hover-open a second note while an editor/pinned note is open.
+      if (isStashPopoverOpen()) return;
       const rect = cardRef.current?.getBoundingClientRect();
       if (!rect || rect.width <= 0 || rect.height <= 0) return;
       setAnchorRect({

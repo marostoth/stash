@@ -117,7 +117,7 @@ export function EffectsSoundCard({
         playPickup(true);
         return;
       case 'hoverRiffle':
-        playHoverRiffle(true, 'arcade', Date.now() + 5000);
+        playHoverRiffle(true, 'arcade', Date.now());
         return;
       case 'tagPop':
         playTagPop(

@@ -77,7 +77,7 @@ export const ARCADE_NEIGHBOR_JOLT_TRANSITION = {
   ease: [0.22, 0.85, 0.34, 1] as const,
 };
 
-export interface FoilTiltResult {
+interface FoilTiltResult {
   rotateX: number;
   rotateY: number;
   glareX: number;
@@ -110,7 +110,7 @@ export function computeFoilTilt(
   };
 }
 
-export interface Point2D {
+interface Point2D {
   x: number;
   y: number;
 }

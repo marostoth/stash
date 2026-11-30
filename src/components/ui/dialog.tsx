@@ -3,6 +3,10 @@ import { X } from 'lucide-react';
 import { motion } from 'motion/react';
 import type * as React from 'react';
 import { MODAL_SPRING } from '@/lib/motion/physics';
+import {
+  offSafeTransition,
+  readDocumentMotionMode,
+} from '@/lib/motion/presets';
 import { cn } from '@/lib/utils/cn';
 
 export const Dialog = DialogPrimitive.Root;
@@ -14,13 +18,14 @@ export function DialogContent({
   children,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
+  const motionMode = readDocumentMotionMode();
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay asChild>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.14 }}
+          transition={offSafeTransition(motionMode, { duration: 0.14 })}
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]"
         />
       </DialogPrimitive.Overlay>
@@ -31,7 +36,7 @@ export function DialogContent({
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 6 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={MODAL_SPRING}
+          transition={offSafeTransition(motionMode, MODAL_SPRING)}
           className={cn(
             'relative w-[min(92vw,460px)] rounded-card border border-border bg-panel p-5 text-fg shadow-2xl',
             className,

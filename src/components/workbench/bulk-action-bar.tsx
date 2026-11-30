@@ -21,6 +21,7 @@ import { playDelete, playDrop, playTagPop } from '@/lib/audio/foley';
 import {
   isArcadeMotion,
   isTactileMotion,
+  offSafeTransition,
   TACTILE_SPRING,
 } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
@@ -203,7 +204,11 @@ export function BulkActionBar({
           }
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={tactile ? { y: 36, opacity: 0, scale: 0.97 } : { opacity: 0 }}
-          transition={tactile ? TACTILE_SPRING : { duration: 0.1 }}
+          transition={
+            tactile
+              ? TACTILE_SPRING
+              : offSafeTransition(motionMode, { duration: 0.1 })
+          }
           className="fixed bottom-5 left-1/2 z-40 flex max-w-[94vw] -translate-x-1/2 flex-wrap items-center gap-1.5 rounded-card border border-accent/60 bg-panel/95 px-3 py-2 shadow-2xl backdrop-blur-md"
         >
           <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent px-2 py-0.5 font-mono text-[11px] font-semibold text-accent-fg tabular-nums">

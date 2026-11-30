@@ -83,7 +83,7 @@ export function CustomAudioCard({
         playSessionFreeze(true, settings.motionMode);
         return;
       case 'hoverRiffle':
-        playHoverRiffle(true, 'arcade', Date.now() + 5000);
+        playHoverRiffle(true, 'arcade', Date.now());
         return;
       case 'delete':
         playDelete(true);

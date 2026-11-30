@@ -6,7 +6,6 @@
 
 export const EASE_OUT = [0.2, 0.7, 0.2, 1] as const;
 export const EASE_IN = [0.4, 0, 1, 1] as const;
-export const EASE_INOUT = [0.4, 0, 0.2, 1] as const;
 
 export const CASCADE_STAGGER_STEP_SEC = 0.025;
 export const CASCADE_MAX_STAGGER_INDEX = 12;
@@ -110,13 +109,6 @@ export const TAG_POP_SPRING = {
   stiffness: 520,
   damping: 24,
   mass: 0.6,
-};
-
-export const COLLAPSE_SPRING = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 32,
-  mass: 0.8,
 };
 
 export const MODAL_SPRING = {

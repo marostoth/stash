@@ -12,8 +12,8 @@ import { memo, useRef, useState } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { MiniMarkdownToolbar } from '@/components/ui/mini-markdown-toolbar';
-import { clearAttachedCardNoteWithUndo } from '@/components/workbench/attached-note-card';
 import { showDeletedLinkToast } from '@/components/workbench/card-effects';
+import { clearAttachedCardNoteWithUndo } from '@/components/workbench/card-note-undo-toast';
 import {
   playDelete,
   playHoverRiffle,
@@ -277,12 +277,30 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
       {/* Note Body or Inline Editor */}
       <div className="border-t border-hairline/60 bg-canvas/35 px-3.5 py-2.5">
         {editing ? (
-          <div className="space-y-2">
+          // Marked as an open popover + keydown isolation so workbench-level
+          // shortcuts (1–9 Space switching, arrows, `?`, Esc) never fire while typing.
+          // biome-ignore lint/a11y/noStaticElementInteractions: keydown isolation wrapper only
+          <div
+            className="space-y-2"
+            data-stash-popover-open="true"
+            onKeyDown={(e) => e.stopPropagation()}
+          >
             {isStandalone && (
               <input
                 type="text"
                 value={draftTitle}
                 onChange={(e) => setDraftTitle(e.target.value)}
+                onKeyDown={(e) => {
+                  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    void handleSave();
+                    return;
+                  }
+                  if (e.key === 'Escape') {
+                    e.preventDefault();
+                    setEditing(false);
+                  }
+                }}
                 placeholder="Note title..."
                 className="w-full rounded-control border border-border bg-panel px-2.5 py-1 text-xs font-semibold text-fg outline-none focus:border-accent"
               />

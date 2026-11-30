@@ -55,7 +55,9 @@ export function useThemeHoverPreview({
       motionMode,
     });
     return () => {
-      if (committedThemeIdRef.current === previewThemeId) return;
+      // A click / keyboard commit is in flight: `activeTheme` is still the
+      // previous theme until storage echoes back, so reverting would flash it.
+      if (committedThemeIdRef.current !== null) return;
       applyThemeToDocument(
         activeTheme,
         document.documentElement,
@@ -72,9 +74,22 @@ export function useThemeHoverPreview({
     previewThemeId,
   ]);
 
-  const handleApply = (themeId: string) => {
+  /**
+   * Synchronously marks `themeId` as the committed theme and drops any hover
+   * preview, so the preview effect cleanup never reverts to a stale theme.
+   */
+  const markCommitted = (themeId: string) => {
     committedThemeIdRef.current = themeId;
     setPreviewThemeId(null);
+  };
+
+  /** Rolls back `markCommitted` when the commit fails before persisting. */
+  const cancelCommit = () => {
+    committedThemeIdRef.current = null;
+  };
+
+  const handleApply = (themeId: string) => {
+    markCommitted(themeId);
     const chosen = allThemes.find((t) => t.id === themeId);
     if (chosen) {
       applyThemeToDocument(chosen, document.documentElement, backdropOverride, {
@@ -85,5 +100,11 @@ export function useThemeHoverPreview({
     void stashRepo.updateSettings({ activeThemeId: themeId });
   };
 
-  return { previewThemeId, setPreviewThemeId, handleApply };
+  return {
+    previewThemeId,
+    setPreviewThemeId,
+    handleApply,
+    markCommitted,
+    cancelCommit,
+  };
 }

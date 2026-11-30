@@ -67,8 +67,8 @@ export function NoteCardOverlayReader({
           data-dnd-no-drag="true"
           initial={isOff ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.08 } }}
-          transition={{ duration: 0.14 }}
+          exit={{ opacity: 0, transition: { duration: isOff ? 0 : 0.08 } }}
+          transition={{ duration: isOff ? 0 : 0.14 }}
           className="-my-1 flex shrink-0 cursor-default items-center gap-0.5"
           onPointerDown={(e) => e.stopPropagation()}
         >

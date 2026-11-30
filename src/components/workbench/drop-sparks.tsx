@@ -51,7 +51,7 @@ export function DropSparks({
                 boxShadow:
                   '0 0 0 1px color-mix(in srgb, var(--stash-accent) 60%, transparent), 0 0 14px -3px color-mix(in srgb, var(--stash-accent) 45%, transparent)',
               }}
-              className="absolute inset-0 rounded-xl border border-accent"
+              className="absolute inset-0 rounded-card border border-accent"
             />
             <motion.div
               initial={{ opacity: 0.9 }}

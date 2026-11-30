@@ -26,7 +26,8 @@ interface UseNotesSpaceControllerParams {
   onSelectSpace: (spaceId: string) => void;
 }
 
-const MAX_LOCATE_FRAMES = 24;
+// ~1s at 60fps: covers Space switch + collection uncollapse animation.
+const MAX_LOCATE_FRAMES = 60;
 
 /**
  * Encapsulates virtual `Notes` Space derivation, safe fallback when the last
@@ -129,6 +130,9 @@ export function useNotesSpaceController({
       ui.setSmartFilter('all');
       ui.clearSelectedTags();
       onSelectSpace(targetSpaceId);
+      // Set after switching Space (switching clears it): keeps a checked
+      // target visible even when the Space has "Hide done" turned on.
+      ui.setRevealedLinkId(link.id);
 
       const selector = `[data-link-id="${CSS.escape(link.id)}"]`;
       const scrollBehavior: ScrollBehavior = isTactileMotion(motionMode)
@@ -138,10 +142,12 @@ export function useNotesSpaceController({
 
       const tryFocusCard = () => {
         const el = document.querySelector<HTMLElement>(selector);
-        if (el) {
+        // Wait until an uncollapsing collection has real height, otherwise
+        // scrollIntoView targets the card's collapsed (wrong) position.
+        if (el && el.getBoundingClientRect().height > 0) {
           locateRafRef.current = null;
           el.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
-          useUiStore.getState().pulseLink(link.id);
+          useUiStore.getState().flashLocatedLink(link.id);
           return;
         }
         attempts += 1;

@@ -5,11 +5,13 @@ import {
   useRef,
   useState,
 } from 'react';
+import { clearAttachedCardNoteWithUndo } from '@/components/workbench/card-note-undo-toast';
 import { playTagPop, playUncheck } from '@/lib/audio/foley';
 import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
+import { isStashPopoverOpen } from '@/lib/utils/popover-guard';
 
 export const CARD_NOTE_POPOVER_WIDTH_PX = 320;
 const HOVER_REVEAL_DELAY_MS = 120;
@@ -68,6 +70,14 @@ export function useCardNotePopover({
   tabRef.current = tab;
   const draftRef = useRef(draft);
   draftRef.current = draft;
+  // True only after the user typed/formatted in this open session. Closing an
+  // untouched popover must never overwrite edits made in another tab / Side Panel.
+  const dirtyRef = useRef(false);
+
+  const updateDraft = useCallback((next: string) => {
+    dirtyRef.current = true;
+    setDraft(next);
+  }, []);
 
   const clearHoverTimers = useCallback(() => {
     if (hoverOpenTimerRef.current) {
@@ -143,12 +153,19 @@ export function useCardNotePopover({
       setPinnedOpen(false);
       setOpen(false);
       onPopoverOpenChange?.(false);
+      const wasDirty = dirtyRef.current;
+      dirtyRef.current = false;
+      if (!wasDirty) return;
       const trimmed = valueToSave.trim();
-      if (trimmed !== cardNoteText.trim()) {
-        await stashRepo.updateLink(link.id, { cardNote: trimmed });
+      if (trimmed === cardNoteText.trim()) return;
+      if (!trimmed) {
+        // Emptying an existing note is a clear: offer Undo.
+        clearAttachedCardNoteWithUndo(link, soundEffects);
+        return;
       }
+      await stashRepo.updateLink(link.id, { cardNote: trimmed });
     },
-    [cardNoteText, clearHoverTimers, link.id, onPopoverOpenChange],
+    [cardNoteText, clearHoverTimers, link, onPopoverOpenChange, soundEffects],
   );
 
   const scheduleHoverClose = useCallback(() => {
@@ -179,8 +196,11 @@ export function useCardNotePopover({
     if (hoverOpenTimerRef.current) clearTimeout(hoverOpenTimerRef.current);
 
     const openHoverPreview = (instant: boolean) => {
+      // Never hover-open a second note while an editor/pinned note is open.
+      if (isStashPopoverOpen()) return;
       computeCoords();
       setSkipEnterAnim(instant);
+      dirtyRef.current = false;
       setDraft(cardNoteText);
       setTab('preview');
       setPinnedOpen(false);
@@ -266,7 +286,8 @@ export function useCardNotePopover({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        event.stopPropagation();
+        // Only the topmost overlay may react to this Escape.
+        event.stopImmediatePropagation();
         void persistAndClose(draftRef.current);
       }
     };
@@ -300,6 +321,7 @@ export function useCardNotePopover({
     }
     computeCoords();
     setSkipEnterAnim(false);
+    dirtyRef.current = false;
     setDraft(cardNoteText);
     setTab(hasCardNote ? 'preview' : 'edit');
     setPinnedOpen(true);
@@ -329,12 +351,13 @@ export function useCardNotePopover({
   const handleClear = async () => {
     clearHoverTimers();
     if (openRef.current) markOverlayClosed();
+    dirtyRef.current = false;
     setDraft('');
     setPinnedOpen(false);
     setOpen(false);
     onPopoverOpenChange?.(false);
     if (hasCardNote) {
-      await stashRepo.updateLink(link.id, { cardNote: '' });
+      clearAttachedCardNoteWithUndo(link, soundEffects);
     }
   };
 
@@ -345,7 +368,7 @@ export function useCardNotePopover({
     skipEnterAnim,
     tab,
     draft,
-    setDraft,
+    setDraft: updateDraft,
     draftRef,
     coords,
     triggerRef,

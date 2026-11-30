@@ -49,6 +49,8 @@ interface TopBarProps {
   starredSubtotal?: string;
   spacesCount: number;
   hideCreateCollection?: boolean;
+  /** Hides Smart Views (link-only filters) e.g. inside the virtual Notes Space. */
+  hideSmartViews?: boolean;
 }
 
 export function TopBar({
@@ -61,6 +63,7 @@ export function TopBar({
   starredSubtotal,
   spacesCount,
   hideCreateCollection = false,
+  hideSmartViews = false,
 }: TopBarProps) {
   const openTabsCount = useOpenTabsStore((s) => s.tabs.length);
   const searchQuery = useUiStore((s) => s.searchQuery);
@@ -248,51 +251,53 @@ export function TopBar({
           )}
 
           {/* Smart Filter Views Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label={`Smart filter view (${SMART_FILTER_LABELS[smartFilter]})`}
-                title="Smart Views: Recently Added, Most Opened, Untagged"
-                className={cn(
-                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-                  smartFilter !== 'all'
-                    ? 'border-accent/65 bg-accent/15 text-accent'
-                    : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
-                )}
-              >
-                <Filter className="h-3.5 w-3.5" />
-                <span className="hidden lg:inline">
-                  {SMART_FILTER_LABELS[smartFilter]}
-                </span>
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuLabel>Smart Views</DropdownMenuLabel>
-              {(
-                [
-                  { id: 'all', label: 'All Links', Icon: Filter },
-                  { id: 'recent', label: 'Recently Added (7d)', Icon: Clock },
-                  { id: 'frequent', label: 'Recently Opened', Icon: Flame },
-                  { id: 'untagged', label: 'Untagged Links', Icon: Tag },
-                ] as const
-              ).map(({ id, label, Icon }) => (
-                <DropdownMenuItem
-                  key={id}
-                  onSelect={() => setSmartFilter(id)}
-                  className="justify-between"
-                >
-                  <span className="flex items-center gap-2">
-                    <Icon className="h-3.5 w-3.5 text-fg-muted" />
-                    <span>{label}</span>
-                  </span>
-                  {smartFilter === id && (
-                    <Check className="h-3.5 w-3.5 text-accent" />
+          {!hideSmartViews && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={`Smart filter view (${SMART_FILTER_LABELS[smartFilter]})`}
+                  title="Smart Views: Recently Added, Most Opened, Untagged"
+                  className={cn(
+                    'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                    smartFilter !== 'all'
+                      ? 'border-accent/65 bg-accent/15 text-accent'
+                      : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
                   )}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+                >
+                  <Filter className="h-3.5 w-3.5" />
+                  <span className="hidden lg:inline">
+                    {SMART_FILTER_LABELS[smartFilter]}
+                  </span>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuLabel>Smart Views</DropdownMenuLabel>
+                {(
+                  [
+                    { id: 'all', label: 'All Links', Icon: Filter },
+                    { id: 'recent', label: 'Recently Added (7d)', Icon: Clock },
+                    { id: 'frequent', label: 'Recently Opened', Icon: Flame },
+                    { id: 'untagged', label: 'Untagged Links', Icon: Tag },
+                  ] as const
+                ).map(({ id, label, Icon }) => (
+                  <DropdownMenuItem
+                    key={id}
+                    onSelect={() => setSmartFilter(id)}
+                    className="justify-between"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Icon className="h-3.5 w-3.5 text-fg-muted" />
+                      <span>{label}</span>
+                    </span>
+                    {smartFilter === id && (
+                      <Check className="h-3.5 w-3.5 text-accent" />
+                    )}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
 
         {/* Actions */}

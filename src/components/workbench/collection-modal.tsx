@@ -1,5 +1,5 @@
 import { Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
@@ -44,8 +44,16 @@ export function CollectionModal({
 
   const isEdit = modal?.mode === 'edit';
 
+  // Initialize the form once per opened modal. Cross-tab storage updates
+  // (new `spaces` / active Space) must never wipe what the user is typing.
+  const initializedModalRef = useRef<typeof modal>(null);
   useEffect(() => {
-    if (!modal) return;
+    if (!modal) {
+      initializedModalRef.current = null;
+      return;
+    }
+    if (initializedModalRef.current === modal) return;
+    initializedModalRef.current = modal;
     setConfirmDelete(false);
     const fallbackSpace = spaces[0]?.id ?? DEFAULT_SPACE_ID;
     if (modal.mode === 'edit') {

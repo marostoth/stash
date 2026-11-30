@@ -243,7 +243,8 @@ export function NoteCardOverlay({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        event.stopPropagation();
+        // Only the topmost overlay may react to this Escape.
+        event.stopImmediatePropagation();
         if (editing) {
           commitInlineEdit();
         } else {
@@ -252,13 +253,18 @@ export function NoteCardOverlay({
       }
     };
 
+    // Never throw away an in-progress edit because the window was resized.
+    const handleResize = () => {
+      if (!editing) onDismissImmediate();
+    };
+
     window.addEventListener('scroll', handleScroll, true);
-    window.addEventListener('resize', onDismissImmediate);
+    window.addEventListener('resize', handleResize);
     document.addEventListener('pointerdown', handlePointerDown, true);
     document.addEventListener('keydown', handleKeyDown, true);
     return () => {
       window.removeEventListener('scroll', handleScroll, true);
-      window.removeEventListener('resize', onDismissImmediate);
+      window.removeEventListener('resize', handleResize);
       document.removeEventListener('pointerdown', handlePointerDown, true);
       document.removeEventListener('keydown', handleKeyDown, true);
     };
@@ -313,8 +319,8 @@ export function NoteCardOverlay({
     typeof document !== 'undefined' &&
     document.documentElement.dataset.themeMode === 'light';
   const elevatedShadow = isLightTheme
-    ? 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px -12px rgba(15, 23, 42, 0.2)'
-    : 'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px -12px rgba(0, 0, 0, 0.62)';
+    ? 'inset 0 1px 0 rgba(15, 23, 42, 0.08), 0 18px 40px -12px rgba(15, 23, 42, 0.2)'
+    : 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 48px -12px rgba(0, 0, 0, 0.62)';
   const flatShadow = '0 0 0 0 rgba(0, 0, 0, 0)';
 
   const overlayMotion = resolveNoteOverlayMotion({

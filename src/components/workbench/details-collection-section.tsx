@@ -28,6 +28,7 @@ import {
   type Space,
   TAB_GROUP_COLOR_SWATCH,
 } from '@/lib/types/stash';
+import { filterHiddenChecked } from '@/lib/utils/checked-filter';
 import { cn } from '@/lib/utils/cn';
 import {
   formatCurrencySummaries,
@@ -36,6 +37,7 @@ import {
   summarizeRemainingPrices,
 } from '@/lib/utils/price-math';
 import { formatShoppingListMarkdown } from '@/lib/utils/shopping-export';
+import { useUiStore } from '@/store/ui-store';
 
 interface DetailsCollectionSectionProps {
   collection: Collection;
@@ -118,13 +120,16 @@ export function DetailsCollectionSection({
   const totalText = formatCurrencySummaries(
     summarizePrices(sortedLinks, defaultCurrency),
   );
+  const revealedLinkId = useUiStore((s) => s.revealedLinkId);
   const checkedCount = sortedLinks.filter((l) => l.checked === true).length;
   const remainingText = formatCurrencySummaries(
     summarizeRemainingPrices(sortedLinks, defaultCurrency),
   );
-  const visibleRows = hideChecked
-    ? sortedLinks.filter((l) => l.checked !== true)
-    : sortedLinks;
+  const visibleRows = filterHiddenChecked(
+    sortedLinks,
+    hideChecked,
+    revealedLinkId,
+  );
   const colStarred = sortedLinks.filter((l) => l.starred === true);
   const starredText = formatCurrencySummaries(
     summarizePrices(colStarred, defaultCurrency),

@@ -40,6 +40,13 @@ function getLeaderId(): string | null {
   return activeScrimOwners[0] ?? null;
 }
 
+/** True when another scrim owner is open/queued besides `id` (read synchronously). */
+function hasOtherScrimOwner(id: string): boolean {
+  return activeScrimOwners.some((owner) => owner !== id);
+}
+
+const INSTANT_EXIT = { opacity: 0, transition: { duration: 0 } } as const;
+
 function registerScrimOwner(id: string): void {
   if (!activeScrimOwners.includes(id)) {
     activeScrimOwners.push(id);
@@ -94,23 +101,30 @@ export function NoteBackdropScrim({
   if (open && handoffActive) {
     wasQueuedRef.current = true;
   }
+  // Resolved synchronously in the closing render (before our effect
+  // unregisters us): if another scrim is waiting to take over, vanish at 0ms
+  // so our fade-out never stacks over the successor's opacity: 1.
+  const instantExit = handoffActive || (!open && hasOtherScrimOwner(ownerId));
   const effectiveSkipEnter =
     wasQueuedRef.current || (skipEnterAnim ?? shouldSkipHoverDelay());
   const scrimMotion = resolveNoteScrimMotion(motionMode, effectiveSkipEnter);
 
   return createPortal(
-    <AnimatePresence>
+    // `custom` reaches the already-removed child, so the exit choice made in
+    // the closing render (not a stale earlier render) is the one that runs.
+    <AnimatePresence custom={instantExit}>
       {isLeader && (
         <motion.div
           key="stash-note-backdrop-scrim"
           aria-hidden="true"
+          custom={instantExit}
+          variants={{
+            exit: (instant: boolean) =>
+              instant ? INSTANT_EXIT : scrimMotion.exit,
+          }}
           initial={scrimMotion.initial}
           animate={scrimMotion.animate}
-          exit={
-            handoffActive
-              ? { opacity: 0, transition: { duration: 0 } }
-              : scrimMotion.exit
-          }
+          exit="exit"
           transition={scrimMotion.transition}
           style={{ backgroundColor: 'var(--stash-note-scrim)' }}
           className="pointer-events-none fixed inset-0 z-40"

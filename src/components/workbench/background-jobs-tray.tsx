@@ -2,6 +2,7 @@ import { ArrowUpRight, CheckCircle2, Loader2, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef } from 'react';
 import { isTactileMotion, TACTILE_SPRING } from '@/lib/motion/physics';
+import { INSTANT_TRANSITION } from '@/lib/motion/presets';
 import type { MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import {
@@ -18,9 +19,11 @@ interface BackgroundJobsTrayProps {
 function JobTrayCard({
   job,
   tactile,
+  motionOff,
 }: {
   job: BackgroundJob;
   tactile: boolean;
+  motionOff: boolean;
 }) {
   const removeJob = useBackgroundJobsStore((s) => s.removeJob);
   const cancelJob = useBackgroundJobsStore((s) => s.cancelJob);
@@ -59,7 +62,13 @@ function JobTrayCard({
       initial={tactile ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={tactile ? { opacity: 0, y: 8, scale: 0.96 } : { opacity: 0 }}
-      transition={tactile ? TACTILE_SPRING : { duration: 0.12 }}
+      transition={
+        tactile
+          ? TACTILE_SPRING
+          : motionOff
+            ? INSTANT_TRANSITION
+            : { duration: 0.12 }
+      }
       role="status"
       aria-live="polite"
       className={cn(
@@ -207,7 +216,12 @@ export function BackgroundJobsTray({ motionMode }: BackgroundJobsTrayProps) {
     >
       <AnimatePresence initial={false}>
         {visibleJobs.map((job) => (
-          <JobTrayCard key={job.id} job={job} tactile={tactile} />
+          <JobTrayCard
+            key={job.id}
+            job={job}
+            tactile={tactile}
+            motionOff={motionMode === 'off'}
+          />
         ))}
       </AnimatePresence>
     </section>

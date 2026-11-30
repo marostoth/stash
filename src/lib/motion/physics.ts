@@ -2,7 +2,7 @@ export * from '@/lib/motion/presets';
 
 export const MAX_DRAG_TILT_DEGREES = 12;
 export const DRAG_TILT_VELOCITY_SCALE = 0.012;
-export const DRAG_TILT_DEADZONE_DEGREES = 0.2;
+const DRAG_TILT_DEADZONE_DEGREES = 0.2;
 
 /**
  * Maps horizontal pointer velocity (px/s) to a clamped card tilt angle in

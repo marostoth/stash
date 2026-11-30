@@ -55,14 +55,19 @@ export function ThemesPanel({
       ? (allThemes.find((t) => t.id === editingThemeId && !t.isBuiltIn) ?? null)
       : null;
 
-  const { previewThemeId, setPreviewThemeId, handleApply } =
-    useThemeHoverPreview({
-      allThemes,
-      activeTheme,
-      editing: editingTheme !== null,
-      backdropOverride: settings.backdropOverride,
-      motionMode: settings.motionMode,
-    });
+  const {
+    previewThemeId,
+    setPreviewThemeId,
+    handleApply,
+    markCommitted,
+    cancelCommit,
+  } = useThemeHoverPreview({
+    allThemes,
+    activeTheme,
+    editing: editingTheme !== null,
+    backdropOverride: settings.backdropOverride,
+    motionMode: settings.motionMode,
+  });
 
   const darkCount = allThemes.filter((t) => t.mode === 'dark').length;
   const lightCount = allThemes.filter((t) => t.mode === 'light').length;
@@ -83,10 +88,18 @@ export function ThemesPanel({
       backdropStyle: source.backdropStyle ?? 'flat',
     });
 
-    const saved = await stashRepo.saveCustomTheme(cloned);
-    await stashRepo.updateSettings({ activeThemeId: saved.id });
-    setEditingThemeId(saved.id);
-    toast.success(`Created "${saved.name}" — editing live`);
+    // Drop the hover preview synchronously so its cleanup can't revert the
+    // document to the old active theme while the clone is being saved.
+    markCommitted(cloned.id);
+    try {
+      const saved = await stashRepo.saveCustomTheme(cloned);
+      await stashRepo.updateSettings({ activeThemeId: saved.id });
+      setEditingThemeId(saved.id);
+      toast.success(`Created "${saved.name}" — editing live`);
+    } catch {
+      cancelCommit();
+      toast.error('Could not duplicate this theme.');
+    }
   };
 
   const handleCopyShareCode = async (theme: ThemeDefinition) => {

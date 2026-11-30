@@ -291,9 +291,13 @@ export function DeleteVaporPuff({
             ease: 'easeOut',
           }}
           style={{
-            backgroundColor: arcade ? 'rgba(255, 255, 255, 0.24)' : undefined,
+            // Theme text tokens: near-white flash on dark themes, ink flash on
+            // light themes (a hardcoded white flash vanishes on white cards).
+            backgroundColor: arcade
+              ? 'color-mix(in srgb, var(--stash-text) 22%, transparent)'
+              : undefined,
             boxShadow: arcade
-              ? 'inset 0 0 0 1px #FFFFFF'
+              ? 'inset 0 0 0 1px color-mix(in srgb, var(--stash-text) 88%, transparent)'
               : 'inset 0 0 0 1px color-mix(in srgb, var(--stash-text) 42%, transparent)',
           }}
           className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-card"

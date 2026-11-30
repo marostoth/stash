@@ -93,6 +93,9 @@ interface UiStoreState {
   triageCollectionId: string | null;
   triageOpen: boolean;
   highlightedLinkId: string | null;
+  /** Notes Space `Locate`: accent-ringed card, and checked card kept visible despite Hide done. */
+  locatedLinkId: string | null;
+  revealedLinkId: string | null;
   settledLinkId: string | null;
   settledSeq: number;
   taggingLinkIds: string[];
@@ -130,6 +133,8 @@ interface UiStoreState {
   closeTriage: () => void;
   clearTriage: () => void;
   pulseLink: (linkId: string) => void;
+  setRevealedLinkId: (linkId: string | null) => void;
+  flashLocatedLink: (linkId: string) => void;
   settleLink: (linkId: string) => void;
   addTaggingLink: (linkId: string) => void;
   removeTaggingLink: (linkId: string) => void;
@@ -143,6 +148,7 @@ interface UiStoreState {
 const HOVER_PREVIEW_DELAY_MS = 500;
 
 let pulseTimer: ReturnType<typeof setTimeout> | null = null;
+let locateTimer: ReturnType<typeof setTimeout> | null = null;
 let settleTimer: ReturnType<typeof setTimeout> | null = null;
 let previewTimer: ReturnType<typeof setTimeout> | null = null;
 const cascadeTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -173,6 +179,8 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
   triageCollectionId: null,
   triageOpen: false,
   highlightedLinkId: null,
+  locatedLinkId: null,
+  revealedLinkId: null,
   settledLinkId: null,
   settledSeq: 0,
   taggingLinkIds: [],
@@ -190,11 +198,13 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
         void stashRepo.setActiveSpaceId(trimmed).catch(() => undefined);
       }
     }
-    set({
+    set((state) => ({
       activeSpaceId: trimmed,
       selectedTags: [],
       keyboardFocusedLinkId: null,
-    });
+      revealedLinkId: // Locate reveal lasts only while staying in that Space
+        state.activeSpaceId === trimmed ? state.revealedLinkId : null,
+    }));
   },
   setNotesViewMode: (notesViewMode) => set({ notesViewMode }),
   setSearchQuery: (query) =>
@@ -345,6 +355,21 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
           : state,
       );
       pulseTimer = null;
+    }, 2300);
+  },
+
+  setRevealedLinkId: (revealedLinkId) => set({ revealedLinkId }),
+
+  flashLocatedLink: (linkId) => {
+    if (locateTimer) {
+      clearTimeout(locateTimer);
+    }
+    set({ locatedLinkId: linkId });
+    locateTimer = setTimeout(() => {
+      set((state) =>
+        state.locatedLinkId === linkId ? { locatedLinkId: null } : state,
+      );
+      locateTimer = null;
     }, 2300);
   },
 

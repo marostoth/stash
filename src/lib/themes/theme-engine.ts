@@ -16,6 +16,12 @@ export const WARNING_COLOR_DARK = '#FBBF24';
 export const NOTE_SCRIM_LIGHT = 'rgba(15, 23, 42, 0.18)';
 export const NOTE_SCRIM_DARK = 'rgba(0, 0, 0, 0.48)';
 
+/** Upper bound for the `data-theme-switching` freeze if a View Transition never settles. */
+export const THEME_SWITCHING_FALLBACK_MS = 600;
+
+/** Monotonic counter: lets a newer apply cancel a stale pending View Transition callback. */
+let transitionGen = 0;
+
 interface ViewTransitionHandle {
   ready?: Promise<unknown>;
   updateCallbackDone?: Promise<unknown>;
@@ -179,24 +185,40 @@ export function applyThemeToDocument(
       ? getStartViewTransition()
       : null;
 
+  // Every apply (instant hover preview or animated click) supersedes any
+  // still-pending View Transition callback from an older apply.
+  transitionGen += 1;
+  const gen = transitionGen;
+
   if (startViewTransition) {
     const clearSwitching = () => {
+      // A newer apply owns the freeze attribute now; let it clean up.
+      if (gen !== transitionGen) return;
       root.removeAttribute?.('data-theme-switching');
     };
+    // Safety net: an aborted / never-settling transition must never leave
+    // `transition: none !important` stuck on <html>.
+    globalThis.setTimeout(clearSwitching, THEME_SWITCHING_FALLBACK_MS);
     try {
       const vt = startViewTransition(() => {
+        if (gen !== transitionGen) {
+          // Superseded before the browser ran this callback: skip stale tokens.
+          root.removeAttribute?.('data-theme-switching');
+          return;
+        }
         root.setAttribute?.('data-theme-switching', 'true');
         writeThemeTokensToDocument(theme, root, backdrop);
         void root.offsetHeight;
       });
-      if (vt?.ready) {
-        // Silence AbortError / InvalidStateError on interrupted transitions and always clear freeze attr
-        vt.ready.catch(() => undefined).finally(clearSwitching);
+      // Silence AbortError / InvalidStateError on interrupted transitions.
+      vt?.ready?.catch(() => undefined);
+      vt?.updateCallbackDone?.catch(() => undefined);
+      const settled = vt?.finished ?? vt?.updateCallbackDone;
+      if (settled) {
+        settled.catch(() => undefined).finally(clearSwitching);
       } else {
         clearSwitching();
       }
-      vt?.updateCallbackDone?.catch(() => undefined);
-      vt?.finished?.catch(() => undefined);
       return;
     } catch {
       clearSwitching();

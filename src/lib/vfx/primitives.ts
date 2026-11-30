@@ -133,7 +133,8 @@ export function createShockwaveRing(
       );
 
       ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
+      // Additive glow washes out to invisible on light canvases.
+      ctx.globalCompositeOperation = theme.isDark ? 'lighter' : 'source-over';
 
       traceRoundedRect(ctx, x, y, w, h, r);
       ctx.strokeStyle = rgbToCss(ringAccent, alpha * 0.28);
@@ -196,7 +197,8 @@ export function createIncandescentSpark(
       const tailY = kin.y - dy * stretch;
 
       ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
+      // Additive glow washes out to invisible on light canvases.
+      ctx.globalCompositeOperation = theme.isDark ? 'lighter' : 'source-over';
       ctx.lineCap = 'round';
 
       ctx.beginPath();

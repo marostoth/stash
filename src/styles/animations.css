@@ -173,6 +173,29 @@
   animation: stash-total-highlight 760ms ease-out forwards;
 }
 
+/* Notes Space `Locate` target: calm accent outline (distinct from the red
+   duplicate-error pulse). Uses outline so it never fights card box-shadows. */
+.stash-locate-ring {
+  --stash-locate-offset: 3px;
+  outline: 2px solid var(--stash-accent);
+  outline-offset: var(--stash-locate-offset);
+  animation: stash-locate-breathe 1150ms ease-in-out 2;
+}
+
+.stash-locate-ring-inset {
+  --stash-locate-offset: -2px;
+}
+
+@keyframes stash-locate-breathe {
+  0%,
+  100% {
+    outline-color: var(--stash-accent);
+  }
+  50% {
+    outline-color: color-mix(in srgb, var(--stash-accent) 35%, transparent);
+  }
+}
+
 @keyframes stash-match-pop {
   0% {
     background-color: color-mix(in srgb, var(--stash-accent) 44%, transparent);
@@ -276,14 +299,14 @@ html[data-theme-mode="light"] .stash-card-lift:hover {
 .stash-surface-bevel {
   border-color: color-mix(in srgb, var(--stash-text) 14%, var(--stash-border));
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--stash-text) 16%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 18px 42px -12px rgba(0, 0, 0, 0.68);
 }
 
 html[data-theme-mode="light"] .stash-surface-bevel {
   border-color: color-mix(in srgb, var(--stash-text) 14%, var(--stash-border));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(15, 23, 42, 0.08),
     0 16px 36px -12px rgba(15, 23, 42, 0.18);
 }
 
@@ -319,6 +342,11 @@ html:is([data-motion="reduced"], [data-motion="off"])
   transform: none;
 }
 
+html:is([data-motion="reduced"], [data-motion="off"]) .stash-locate-ring {
+  animation: none;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -342,7 +370,8 @@ html:is([data-motion="reduced"], [data-motion="off"])
   .stash-stamp-flash,
   .stash-total-flash,
   .stash-match-highlight,
-  .stash-duplicate-pulse {
+  .stash-duplicate-pulse,
+  .stash-locate-ring {
     animation: none;
     transform: none;
   }

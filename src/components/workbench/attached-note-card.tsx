@@ -1,16 +1,17 @@
 import { Crosshair, ExternalLink, Pencil, Trash2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { MiniMarkdown } from '@/components/ui/mini-markdown';
 import { AttachedNoteOverlay } from '@/components/workbench/attached-note-overlay';
+import { clearAttachedCardNoteWithUndo } from '@/components/workbench/card-note-undo-toast';
 import type { NoteAnchorRect } from '@/components/workbench/note-card-overlay';
-import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
+import { playTagPop, playUncheck } from '@/lib/audio/foley';
 import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { CardDensity, LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
+import { isStashPopoverOpen } from '@/lib/utils/popover-guard';
 import { extractDomain, toSafeHref } from '@/lib/utils/url';
 
 const HOVER_EXPAND_DELAY_MS = 130;
@@ -22,30 +23,6 @@ interface AttachedNoteCardProps {
   motionMode: MotionMode;
   soundEffects: boolean;
   onLocate: (link: LinkItem) => void;
-}
-
-export function clearAttachedCardNoteWithUndo(
-  link: LinkItem,
-  soundEffects: boolean,
-): void {
-  const previousNote = link.cardNote ?? '';
-  if (!previousNote.trim()) return;
-  playDelete(soundEffects);
-  void stashRepo.updateLink(link.id, { cardNote: '' });
-
-  let undone = false;
-  toast(`Cleared note on "${link.title}"`, {
-    duration: 5000,
-    className: 'stash-undo-toast',
-    action: {
-      label: 'Undo',
-      onClick: () => {
-        if (undone) return;
-        undone = true;
-        void stashRepo.updateLink(link.id, { cardNote: previousNote });
-      },
-    },
-  });
 }
 
 /**
@@ -156,6 +133,8 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
 
     const openExpanded = (instant: boolean) => {
       if (!pointerInCardRef.current) return;
+      // Never hover-open a second note while an editor/pinned note is open.
+      if (isStashPopoverOpen()) return;
       const rect = captureAnchor();
       if (!rect) return;
       setAnchorRect(rect);

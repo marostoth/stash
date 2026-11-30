@@ -186,15 +186,18 @@ export function prepareReplaceSnapshot(bundle: StashExportBundle): {
       skippedLinks += 1;
       continue;
     }
-    const urlSet =
-      seenUrlsByCollection.get(link.collectionId) ?? new Set<string>();
-    const normalized = normalizeUrlForComparison(link.url);
-    if (urlSet.has(normalized)) {
-      skippedLinks += 1;
-      continue;
+    // Standalone notes share `url: ''`, so they must never be URL-deduplicated.
+    if (!isNoteItem(link)) {
+      const urlSet =
+        seenUrlsByCollection.get(link.collectionId) ?? new Set<string>();
+      const normalized = normalizeUrlForComparison(link.url);
+      if (urlSet.has(normalized)) {
+        skippedLinks += 1;
+        continue;
+      }
+      urlSet.add(normalized);
+      seenUrlsByCollection.set(link.collectionId, urlSet);
     }
-    urlSet.add(normalized);
-    seenUrlsByCollection.set(link.collectionId, urlSet);
 
     const bucket = linksByCollection.get(link.collectionId) ?? [];
     bucket.push({ ...link, order: bucket.length });

@@ -8,6 +8,7 @@ import {
 import {
   type Collection,
   DEFAULT_SPACE_ID,
+  isNoteItem,
   type LinkItem,
   type TrashEntry,
 } from '@/lib/types/stash';
@@ -153,6 +154,8 @@ export async function restoreTrashEntryInStorage(
     const normalized = normalizeUrlForComparison(target.link.url);
     const duplicate = existingLinks.find(
       (item) =>
+        !isNoteItem(target.link) &&
+        !isNoteItem(item) &&
         item.collectionId === targetCollectionId &&
         normalizeUrlForComparison(item.url) === normalized,
     );

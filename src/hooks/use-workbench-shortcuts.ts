@@ -2,6 +2,7 @@ import type * as React from 'react';
 import { useEffect } from 'react';
 import { stashRepo } from '@/lib/storage/repo';
 import { isNoteItem, type LinkItem, type Space } from '@/lib/types/stash';
+import { isStashPopoverOpen } from '@/lib/utils/popover-guard';
 import { toSafeHref } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
@@ -18,11 +19,8 @@ function isEditableElement(target: EventTarget | null): boolean {
 
 export function isAnyModalOpen(): boolean {
   const ui = useUiStore.getState();
-  const hasOpenPopover =
-    typeof document !== 'undefined' &&
-    document.querySelector('[data-stash-popover-open="true"]') !== null;
   return (
-    hasOpenPopover ||
+    isStashPopoverOpen() ||
     ui.collectionModal !== null ||
     ui.linkModal !== null ||
     ui.settingsOpen ||
@@ -125,6 +123,7 @@ export function useWorkbenchShortcuts({
       ) {
         const ui = useUiStore.getState();
         const otherModalOpen =
+          isStashPopoverOpen() ||
           ui.collectionModal !== null ||
           ui.linkModal !== null ||
           ui.healthCheckOpen ||
@@ -185,10 +184,12 @@ export function useWorkbenchShortcuts({
       const editableTarget = isEditableElement(event.target);
 
       if (!modalOpen && visibleLinks.length > 0) {
+        // Never hijack ArrowUp/ArrowDown inside a textarea / input (other than
+        // the search box), even while a keyboard spotlight is active.
         const canCycleVertical =
           searchFocused ||
-          ui.keyboardFocusedLinkId !== null ||
-          (!editableTarget && event.key === 'ArrowDown');
+          (!editableTarget &&
+            (ui.keyboardFocusedLinkId !== null || event.key === 'ArrowDown'));
         const canCycleHorizontal =
           !searchFocused &&
           !editableTarget &&

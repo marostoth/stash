@@ -29,8 +29,14 @@ import {
   isTactileMotion,
   resolveReducedMotionPolicy,
 } from '@/lib/motion/presets';
-import { isVirtualNotesSpace, NOTES_SPACE_ID } from '@/lib/notes/notes-space';
+import {
+  isNoteBearingItem,
+  isVirtualNotesSpace,
+  NOTES_SPACE_ID,
+  selectNotesKeyboardLinks,
+} from '@/lib/notes/notes-space';
 import { DEFAULT_SPACE_ID } from '@/lib/types/stash';
+import { filterHiddenChecked } from '@/lib/utils/checked-filter';
 import {
   formatCurrencySummaries,
   summarizePrices,
@@ -61,6 +67,7 @@ export function Workbench() {
   const smartFilter = useUiStore((s) => s.smartFilter);
   const selectedTags = useUiStore((s) => s.selectedTags);
   const searchAllSpaces = useUiStore((s) => s.searchAllSpaces);
+  const revealedLinkId = useUiStore((s) => s.revealedLinkId);
   const uiActions = useUiStore.getState();
   const spaceSlideDirection = useFxStore((s) => s.spaceSlideDirection);
   const { setSpaceSlideDirection } = useFxStore.getState();
@@ -139,14 +146,20 @@ export function Workbench() {
   );
   const defaultCurrency = settings.defaultCurrency ?? 'GBP';
 
+  const isNotesActive = notesCtrl.isNotesSpaceActive;
+  // Inside the virtual Notes Space, starred counts cover note-bearing items
+  // across every Space instead of leaking the fallback `spaces[0]` scope.
   const scopedStarredLinks = useMemo(
     () =>
       links.filter(
         (link) =>
           link.starred === true &&
-          (searchAllSpaces || activeSpaceCollectionIds.has(link.collectionId)),
+          (isNotesActive
+            ? isNoteBearingItem(link)
+            : searchAllSpaces ||
+              activeSpaceCollectionIds.has(link.collectionId)),
       ),
-    [links, searchAllSpaces, activeSpaceCollectionIds],
+    [links, isNotesActive, searchAllSpaces, activeSpaceCollectionIds],
   );
   const starredCount = scopedStarredLinks.length;
   const starredSubtotal = useMemo(
@@ -186,22 +199,41 @@ export function Workbench() {
   const hideCheckedInSpace = activeSpace?.hideChecked === true && !isFiltering;
   const checkedCountInSpace = useMemo(
     () =>
-      links.filter(
-        (link) =>
-          link.checked === true &&
-          activeSpaceCollectionIds.has(link.collectionId),
-      ).length,
-    [links, activeSpaceCollectionIds],
+      isNotesActive
+        ? 0
+        : links.filter(
+            (link) =>
+              link.checked === true &&
+              activeSpaceCollectionIds.has(link.collectionId),
+          ).length,
+    [links, isNotesActive, activeSpaceCollectionIds],
   );
   const visibleLinks = useMemo(
     () =>
-      groups.flatMap((group) => {
-        if (group.collection.collapsed && !isFiltering) return [];
-        return hideCheckedInSpace
-          ? group.links.filter((l) => l.checked !== true)
-          : group.links;
-      }),
-    [groups, isFiltering, hideCheckedInSpace],
+      isNotesActive
+        ? selectNotesKeyboardLinks(
+            notesCtrl.snapshot,
+            notesCtrl.collapsedGroupIds,
+            notesViewMode,
+          )
+        : groups.flatMap((group) => {
+            if (group.collection.collapsed && !isFiltering) return [];
+            return filterHiddenChecked(
+              group.links,
+              hideCheckedInSpace,
+              revealedLinkId,
+            );
+          }),
+    [
+      isNotesActive,
+      notesCtrl.snapshot,
+      notesCtrl.collapsedGroupIds,
+      notesViewMode,
+      groups,
+      isFiltering,
+      hideCheckedInSpace,
+      revealedLinkId,
+    ],
   );
 
   const visibleLinkIds = useMemo(
@@ -274,9 +306,12 @@ export function Workbench() {
               settings={settings}
               totalLinks={links.length}
               starredCount={starredCount}
-              starredSubtotal={starredSubtotal || undefined}
+              starredSubtotal={
+                isNotesActive ? undefined : starredSubtotal || undefined
+              }
               spacesCount={spaces.length}
-              hideCreateCollection={notesCtrl.isNotesSpaceActive}
+              hideCreateCollection={isNotesActive}
+              hideSmartViews={isNotesActive}
             />
 
             <div className="flex min-h-0 flex-1 overflow-hidden">

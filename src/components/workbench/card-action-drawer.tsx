@@ -2,7 +2,7 @@ import { Check, Pencil, Star, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type * as React from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isTactileMotion } from '@/lib/motion/presets';
+import { INSTANT_TRANSITION, isTactileMotion } from '@/lib/motion/presets';
 import type { MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 
@@ -191,24 +191,26 @@ export function CardActionDrawer({
     collapseNow: onCollapse,
   } = drawer;
   const tactile = isTactileMotion(motionMode);
+  const fallbackTransition =
+    motionMode === 'off' ? INSTANT_TRANSITION : { duration: 0.05 };
 
   const editTransition = tactile
     ? expanded
       ? { duration: 0.18, delay: 0, ease: OPEN_EASE }
       : { duration: 0.14, delay: 0.085, ease: CLOSE_EASE }
-    : { duration: 0.05 };
+    : fallbackTransition;
 
   const doneTransition = tactile
     ? expanded
       ? { duration: 0.19, delay: 0.075, ease: OPEN_EASE }
       : { duration: 0.14, delay: 0.05, ease: CLOSE_EASE }
-    : { duration: 0.05 };
+    : fallbackTransition;
 
   const deleteTransition = tactile
     ? expanded
       ? { duration: 0.19, delay: 0.22, ease: OPEN_EASE }
       : { duration: 0.12, delay: 0, ease: CLOSE_EASE }
-    : { duration: 0.05 };
+    : fallbackTransition;
 
   const hiddenButtonClass = expanded
     ? 'pointer-events-auto'
@@ -351,7 +353,7 @@ export function CardActionDrawer({
                   damping: 16,
                   mass: 0.55,
                 }
-              : { duration: 0.05 }
+              : fallbackTransition
           }
           className="inline-flex items-center justify-center"
         >

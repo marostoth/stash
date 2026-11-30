@@ -21,7 +21,9 @@ import {
   type SpaceViewMode,
   type StashSettings,
 } from '@/lib/types/stash';
+import { filterHiddenChecked } from '@/lib/utils/checked-filter';
 import type { FilteredCollectionGroup } from '@/lib/utils/search';
+import { useUiStore } from '@/store/ui-store';
 
 interface WorkbenchBoardProps {
   loading: boolean;
@@ -96,6 +98,7 @@ export function WorkbenchBoard({
   onCreateCollection,
   onClearFilters,
 }: WorkbenchBoardProps) {
+  const revealedLinkId = useUiStore((s) => s.revealedLinkId);
   const effectiveViewMode = isNotesSpaceActive ? notesViewMode : activeViewMode;
 
   return (
@@ -198,9 +201,11 @@ export function WorkbenchBoard({
                     colSpaceId !== resolvedSpaceId
                       ? spaceById.get(colSpaceId)
                       : undefined;
-                  const displayedLinks = hideCheckedInSpace
-                    ? collectionLinks.filter((l) => l.checked !== true)
-                    : collectionLinks;
+                  const displayedLinks = filterHiddenChecked(
+                    collectionLinks,
+                    hideCheckedInSpace,
+                    revealedLinkId,
+                  );
                   return (
                     <CollectionSection
                       key={collection.id}

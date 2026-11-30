@@ -8,6 +8,7 @@ import { buildNetscapeBookmarksHtml } from '@/lib/import-export/bookmarks-html-e
 import {
   buildExportBundle,
   mergeBundleIntoSnapshot,
+  prepareReplaceSnapshot,
   validateExportBundle,
 } from '@/lib/import-export/bundle';
 import { buildLibraryDigest } from '@/lib/reorganize/digest';
@@ -298,5 +299,81 @@ describe('Standalone Note Cards (kind: "note") persistence, backups & URL guards
     if (!cleared.ok) return;
     expect(cleared.link.cardNote).toBeUndefined();
     expect(cleared.link.note).toBe('Official API reference');
+  });
+
+  it('keeps every standalone note in a collection during a JSON Replace Restore', async () => {
+    const col = await stashRepo.createCollection({ name: 'Ideas' });
+    for (const title of ['Note A', 'Note B', 'Note C']) {
+      const res = await stashRepo.addLink({
+        collectionId: col.id,
+        kind: 'note',
+        url: '',
+        title,
+        note: title.toLowerCase(),
+      });
+      expect(res.ok).toBe(true);
+    }
+    await stashRepo.addLink({
+      collectionId: col.id,
+      url: 'https://example.com/a',
+      title: 'Link',
+    });
+
+    const bundle = buildExportBundle(
+      await stashRepo.getSnapshot(),
+      '2026-11-30T12:00:00.000Z',
+    );
+    // Duplicate real link URL inside the same collection is still dropped.
+    const link = bundle.links.find((l) => l.kind !== 'note');
+    expect(link).toBeDefined();
+    if (!link) return;
+    bundle.links.push({ ...link, id: 'dup-link', order: 99 });
+
+    const preview = prepareReplaceSnapshot(bundle);
+    expect(preview.stats.skippedLinks).toBe(1);
+    expect(
+      preview.snapshot.links.filter((l) => l.kind === 'note'),
+    ).toHaveLength(3);
+
+    await stashRepo.restoreBundle(bundle, 'replace');
+    const restoredNotes = (await stashRepo.getLinks()).filter(
+      (l) => l.kind === 'note',
+    );
+    expect(restoredNotes.map((n) => n.title).sort()).toEqual([
+      'Note A',
+      'Note B',
+      'Note C',
+    ]);
+  });
+
+  it('restores a deleted standalone note from Trash when another note already exists in that collection', async () => {
+    const col = await stashRepo.createCollection({ name: 'Journal' });
+    const keep = await stashRepo.addLink({
+      collectionId: col.id,
+      kind: 'note',
+      url: '',
+      title: 'Stays',
+      note: 'kept',
+    });
+    const gone = await stashRepo.addLink({
+      collectionId: col.id,
+      kind: 'note',
+      url: '',
+      title: 'Deleted',
+      note: 'bring me back',
+    });
+    expect(keep.ok && gone.ok).toBe(true);
+    if (!gone.ok) return;
+
+    await stashRepo.deleteLink(gone.link.id);
+    const entryId = (await stashRepo.getTrash())[0]?.id;
+    expect(entryId).toBeDefined();
+    if (!entryId) return;
+
+    const restored = await stashRepo.restoreTrashEntry(entryId);
+    expect(restored?.restoredCount).toBe(1);
+    const titles = (await stashRepo.getLinks()).map((l) => l.title).sort();
+    expect(titles).toEqual(['Deleted', 'Stays']);
+    expect(await stashRepo.getTrash()).toHaveLength(0);
   });
 });
