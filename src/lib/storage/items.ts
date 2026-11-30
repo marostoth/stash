@@ -10,6 +10,7 @@ import {
   type ThemeDefinition,
   type TrashEntry,
 } from '@/lib/types/stash';
+import { upgradeLegacyEmptyUrlLinks } from '@/lib/utils/legacy-links';
 
 export const spacesStorage = storage.defineItem<Space[]>('local:stash_spaces', {
   version: 1,
@@ -35,8 +36,12 @@ export const collectionsStorage = storage.defineItem<Collection[]>(
 export const linksStorage = storage.defineItem<LinkItem[]>(
   'local:stash_links',
   {
-    version: 1,
+    version: 2,
     fallback: [],
+    migrations: {
+      // v2 (Stash 1.30): pre-1.26 empty-URL "links" become standalone notes.
+      2: (links: LinkItem[]) => upgradeLegacyEmptyUrlLinks(links ?? []),
+    },
   },
 );
 

@@ -1,8 +1,7 @@
 import { useDraggable } from '@dnd-kit/react';
 import { useSortable } from '@dnd-kit/react/sortable';
-import { Check, GripVertical, Pencil, Star, Trash2 } from 'lucide-react';
-import { motion } from 'motion/react';
-import { memo, useEffect, useRef, useState } from 'react';
+import { Pencil, Trash2 } from 'lucide-react';
+import { memo } from 'react';
 import { LinkFavicon } from '@/components/LinkFavicon';
 import { showDeletedLinkToast } from '@/components/workbench/card-effects';
 import {
@@ -11,7 +10,10 @@ import {
   InlineQtyCell,
   InlineSpecCell,
 } from '@/components/workbench/details-inline-cells';
+import type { DetailsRowDragMode } from '@/components/workbench/details-row-toggles';
+import { DetailsRowToggles } from '@/components/workbench/details-row-toggles';
 import { DropSparks } from '@/components/workbench/drop-sparks';
+import { useDebouncedOrderQty } from '@/hooks/use-debounced-order-qty';
 import {
   playDelete,
   playHoverRiffle,
@@ -20,12 +22,8 @@ import {
 } from '@/lib/audio/foley';
 import { isArcadeMotion, isTactileMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
-import type { LinkItem, MotionMode, ProductMeta } from '@/lib/types/stash';
+import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
-import {
-  createDebouncedWriter,
-  type DebouncedWriter,
-} from '@/lib/utils/coalesce';
 import { HighlightText } from '@/lib/utils/highlight-match';
 import { normalizeCurrencyCode } from '@/lib/utils/price-math';
 import { normalizeStoreName } from '@/lib/utils/product-url';
@@ -35,9 +33,7 @@ import { useFxStore } from '@/store/fx-store';
 import { useSelectionStore } from '@/store/selection-store';
 import { useUiStore } from '@/store/ui-store';
 
-const QTY_SAVE_DEBOUNCE_MS = 250;
-
-export type DetailsRowDragMode = 'collection' | 'cross-only' | 'none';
+export type { DetailsRowDragMode } from '@/components/workbench/details-row-toggles';
 
 interface DetailsRowProps {
   link: LinkItem;
@@ -100,37 +96,7 @@ function DetailsRowView({
   const product = link.product;
   const hasPrice =
     typeof product?.price === 'number' && Number.isFinite(product.price);
-  const qty =
-    typeof product?.orderQty === 'number' && product.orderQty >= 1
-      ? Math.floor(product.orderQty)
-      : 1;
-  const [displayQty, setDisplayQty] = useState(qty);
-  const productRef = useRef<ProductMeta | undefined>(product);
-  productRef.current = product;
-  const qtyWriterRef = useRef<DebouncedWriter<number> | null>(null);
-
-  useEffect(() => {
-    setDisplayQty(qty);
-  }, [qty]);
-
-  useEffect(() => {
-    const linkId = link.id;
-    const writer = createDebouncedWriter<number>((nextQty) => {
-      const latestProduct = productRef.current;
-      if (!latestProduct) return;
-      void stashRepo.updateLink(linkId, {
-        product: {
-          ...latestProduct,
-          orderQty: nextQty,
-        },
-      });
-    }, QTY_SAVE_DEBOUNCE_MS);
-    qtyWriterRef.current = writer;
-    return () => {
-      writer.flush();
-      qtyWriterRef.current = null;
-    };
-  }, [link.id]);
+  const { displayQty, changeQty } = useDebouncedOrderQty(link.id, product);
 
   const storeName = normalizeStoreName(link.url, product?.store);
   const resolvedContext = contextLabel ?? storeName;
@@ -174,13 +140,7 @@ function DetailsRowView({
 
   const handleChangeQty = (delta: number) => {
     if (!product || !hasPrice) return;
-    setDisplayQty((prev) => {
-      const nextQty = Math.max(1, Math.min(999, prev + delta));
-      if (nextQty !== prev) {
-        qtyWriterRef.current?.schedule(nextQty);
-      }
-      return nextQty;
-    });
+    changeQty(delta);
   };
 
   const handleDelete = async () => {
@@ -259,69 +219,16 @@ function DetailsRowView({
       />
 
       {/* 1. Left Drag Handle + Checked + Star toggle */}
-      <div className="flex items-center gap-0.5">
-        {dragMode !== 'none' ? (
-          <button
-            ref={handleRef}
-            type="button"
-            aria-label={`Drag ${link.title}`}
-            title={
-              dragMode === 'collection'
-                ? 'Drag to reorder or move to another collection / Space'
-                : 'Drag to move to another collection or Space'
-            }
-            className="inline-flex h-5 w-4 shrink-0 items-center justify-center rounded text-fg-muted/45 transition-colors hover:bg-panel hover:text-fg group-hover:text-fg-muted cursor-grab active:cursor-grabbing"
-          >
-            <GripVertical className="h-3 w-3" />
-          </button>
-        ) : (
-          <span aria-hidden="true" className="w-4 shrink-0" />
-        )}
-        <button
-          type="button"
-          onClick={() => void handleToggleChecked()}
-          aria-pressed={isChecked}
-          aria-label={
-            isChecked
-              ? `Uncheck ${link.title}`
-              : `Mark ${link.title} as bought / done`
-          }
-          title={isChecked ? 'Unmark done / bought' : 'Mark as bought / done'}
-          className={cn(
-            'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer',
-            isChecked
-              ? 'border-accent bg-accent text-accent-fg'
-              : 'border-border/80 bg-canvas/70 text-transparent hover:border-accent/65',
-          )}
-        >
-          <motion.span
-            key={isChecked ? 'chk' : 'unchk'}
-            initial={tactile && isChecked ? { scale: 0.35 } : false}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', stiffness: 600, damping: 20 }}
-            className="inline-flex items-center justify-center"
-          >
-            <Check className="h-3 w-3 stroke-[2.8]" />
-          </motion.span>
-        </button>
-        <button
-          type="button"
-          onClick={() => void handleToggleStar()}
-          aria-pressed={isStarred}
-          aria-label={isStarred ? `Unstar ${link.title}` : `Star ${link.title}`}
-          className={cn(
-            'inline-flex h-6 w-5 shrink-0 items-center justify-center rounded transition-colors cursor-pointer',
-            isStarred ? 'text-accent' : 'text-fg-muted/50 hover:text-accent',
-          )}
-        >
-          <Star
-            className={cn(
-              'h-3.5 w-3.5',
-              isStarred && 'fill-accent text-accent',
-            )}
-          />
-        </button>
-      </div>
+      <DetailsRowToggles
+        title={link.title}
+        dragMode={dragMode}
+        handleRef={handleRef}
+        isChecked={isChecked}
+        isStarred={isStarred}
+        tactile={tactile}
+        onToggleChecked={() => void handleToggleChecked()}
+        onToggleStar={() => void handleToggleStar()}
+      />
 
       {/* 2. Item (Favicon + Title) */}
       <a

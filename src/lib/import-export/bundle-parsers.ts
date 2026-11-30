@@ -224,7 +224,11 @@ export function parseLink(
     return null;
   }
 
-  const isNote = obj.kind === 'note';
+  // Pre-1.26 backups may hold empty-URL "links" used as makeshift notes:
+  // restore them as standalone notes instead of silently dropping them.
+  const isNote =
+    obj.kind === 'note' ||
+    (typeof obj.url === 'string' && obj.url.trim() === '');
   if (!isNote && (typeof obj.url !== 'string' || !isStashableUrl(obj.url))) {
     return null;
   }

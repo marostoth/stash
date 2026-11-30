@@ -10,6 +10,7 @@ import { pruneEmptyAutoInboxesInStorage } from '@/lib/storage/spaces-ops';
 import { isStashableUrl } from '@/lib/tabs/session-filter';
 import type { LinkItem, ProductMeta } from '@/lib/types/stash';
 import { findDuplicateLinkInList } from '@/lib/utils/link-duplicates';
+import { setMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
 import {
   insertLinkAtIndexInList,
   type MoveLinkListResult,
@@ -332,6 +333,30 @@ export async function moveOrReorderLinkInStorage(
     await pruneEmptyAutoInboxesInStorage([previousCollectionId], result.links);
   }
   return { ok: true, link: result.link };
+}
+
+/**
+ * Ticks / unticks one checklist line against the LATEST stored text (inside
+ * the storage lock), so ticks from two tabs or the Side Panel never overwrite
+ * each other with stale full-text copies.
+ */
+export async function setChecklistLineInStorage(
+  id: string,
+  field: 'note' | 'cardNote',
+  lineIndex: number,
+  checked: boolean,
+): Promise<LinkItem | null> {
+  const existing = await linksStorage.getValue();
+  const current = existing.find((item) => item.id === id);
+  if (!current) return null;
+  const before = current[field] ?? '';
+  const after = setMarkdownCheckboxLine(before, lineIndex, checked);
+  if (after === before) return current;
+  const updated: LinkItem = { ...current, [field]: after, updatedAt: nowIso() };
+  await linksStorage.setValue(
+    existing.map((item) => (item.id === id ? updated : item)),
+  );
+  return updated;
 }
 
 export async function markLinkOpenedInStorage(id: string): Promise<void> {

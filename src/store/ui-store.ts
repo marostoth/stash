@@ -10,6 +10,21 @@ import {
   type SpaceViewMode,
 } from '@/lib/types/stash';
 import type { SmartFilter } from '@/lib/utils/search';
+import { type CardCuesSlice, createCardCuesSlice } from '@/store/ui-card-cues';
+import type {
+  CollectionModalState,
+  LinkModalState,
+  PreviewTarget,
+  SettingsTab,
+} from '@/store/ui-store-types';
+
+export type {
+  CollectionModalState,
+  LinkModalState,
+  PreviewAnchorRect,
+  PreviewTarget,
+  SettingsTab,
+} from '@/store/ui-store-types';
 
 const ACTIVE_SPACE_LOCAL_KEY = 'stash_active_space_id';
 
@@ -35,47 +50,7 @@ function writeLocalActiveSpaceId(spaceId: string): void {
   }
 }
 
-export type SettingsTab =
-  | 'general'
-  | 'appearance'
-  | 'effects'
-  | 'sounds'
-  | 'ai-rules'
-  | 'library-tools'
-  | 'shortcuts'
-  | 'backup';
-
-export type LinkModalState =
-  | { mode: 'create'; defaultCollectionId: string; initialKind?: LinkItemKind }
-  | { mode: 'edit'; link: LinkItem; expandProduct?: boolean }
-  | null;
-
-export type CollectionModalState =
-  | { mode: 'create' }
-  | { mode: 'edit'; collection: Collection }
-  | null;
-
-export interface PreviewAnchorRect {
-  top: number;
-  right: number;
-  bottom: number;
-  left: number;
-  width: number;
-  height: number;
-}
-
-export interface PreviewTarget {
-  id: string;
-  url: string;
-  title: string;
-  note?: string;
-  tags?: string[];
-  faviconUrl?: string;
-  anchor: PreviewAnchorRect;
-  preferredSide: 'bottom' | 'left';
-}
-
-interface UiStoreState {
+interface UiStoreState extends CardCuesSlice {
   activeSpaceId: string;
   notesViewMode: SpaceViewMode;
   searchQuery: string;
@@ -92,15 +67,6 @@ interface UiStoreState {
   reorganizeOpen: boolean;
   triageCollectionId: string | null;
   triageOpen: boolean;
-  highlightedLinkId: string | null;
-  /** Notes Space `Locate`: accent-ringed card, and checked card kept visible despite Hide done. */
-  locatedLinkId: string | null;
-  revealedLinkId: string | null;
-  settledLinkId: string | null;
-  settledSeq: number;
-  taggingLinkIds: string[];
-  cascadingCollectionIds: string[];
-  freshCollectionIds: string[];
   hoveredPreviewCandidate: PreviewTarget | null;
   activePreview: PreviewTarget | null;
   previewSkipEnterAnim: boolean;
@@ -132,14 +98,6 @@ interface UiStoreState {
   reopenTriage: () => void;
   closeTriage: () => void;
   clearTriage: () => void;
-  pulseLink: (linkId: string) => void;
-  setRevealedLinkId: (linkId: string | null) => void;
-  flashLocatedLink: (linkId: string) => void;
-  settleLink: (linkId: string) => void;
-  addTaggingLink: (linkId: string) => void;
-  removeTaggingLink: (linkId: string) => void;
-  triggerCollectionCascade: (collectionId: string) => void;
-  markCollectionFresh: (collectionId: string) => void;
   schedulePreview: (target: PreviewTarget) => void;
   openPreviewImmediate: (target: PreviewTarget) => void;
   dismissPreview: () => void;
@@ -147,12 +105,7 @@ interface UiStoreState {
 
 const HOVER_PREVIEW_DELAY_MS = 500;
 
-let pulseTimer: ReturnType<typeof setTimeout> | null = null;
-let locateTimer: ReturnType<typeof setTimeout> | null = null;
-let settleTimer: ReturnType<typeof setTimeout> | null = null;
 let previewTimer: ReturnType<typeof setTimeout> | null = null;
-const cascadeTimers = new Map<string, ReturnType<typeof setTimeout>>();
-const freshCollectionTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
 function clearPreviewTimer(): void {
   if (previewTimer) {
@@ -162,6 +115,7 @@ function clearPreviewTimer(): void {
 }
 
 export const useUiStore = create<UiStoreState>((set, get) => ({
+  ...createCardCuesSlice(set),
   activeSpaceId: readInitialActiveSpaceId(),
   notesViewMode: 'grid',
   searchQuery: '',
@@ -178,14 +132,6 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
   reorganizeOpen: false,
   triageCollectionId: null,
   triageOpen: false,
-  highlightedLinkId: null,
-  locatedLinkId: null,
-  revealedLinkId: null,
-  settledLinkId: null,
-  settledSeq: 0,
-  taggingLinkIds: [],
-  cascadingCollectionIds: [],
-  freshCollectionIds: [],
   hoveredPreviewCandidate: null,
   activePreview: null,
   previewSkipEnterAnim: false,
@@ -342,113 +288,6 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
   },
   closeTriage: () => set({ triageOpen: false }),
   clearTriage: () => set({ triageOpen: false, triageCollectionId: null }),
-
-  pulseLink: (linkId) => {
-    if (pulseTimer) {
-      clearTimeout(pulseTimer);
-    }
-    set({ highlightedLinkId: linkId });
-    pulseTimer = setTimeout(() => {
-      set((state) =>
-        state.highlightedLinkId === linkId
-          ? { highlightedLinkId: null }
-          : state,
-      );
-      pulseTimer = null;
-    }, 2300);
-  },
-
-  setRevealedLinkId: (revealedLinkId) => set({ revealedLinkId }),
-
-  flashLocatedLink: (linkId) => {
-    if (locateTimer) {
-      clearTimeout(locateTimer);
-    }
-    set({ locatedLinkId: linkId });
-    locateTimer = setTimeout(() => {
-      set((state) =>
-        state.locatedLinkId === linkId ? { locatedLinkId: null } : state,
-      );
-      locateTimer = null;
-    }, 2300);
-  },
-
-  settleLink: (linkId) => {
-    if (settleTimer) {
-      clearTimeout(settleTimer);
-    }
-    set((state) => ({
-      settledLinkId: linkId,
-      settledSeq: state.settledSeq + 1,
-    }));
-    settleTimer = setTimeout(() => {
-      set((state) =>
-        state.settledLinkId === linkId ? { settledLinkId: null } : state,
-      );
-      settleTimer = null;
-    }, 720);
-  },
-
-  addTaggingLink: (linkId) =>
-    set((state) =>
-      state.taggingLinkIds.includes(linkId)
-        ? state
-        : { taggingLinkIds: [...state.taggingLinkIds, linkId] },
-    ),
-
-  removeTaggingLink: (linkId) =>
-    set((state) => ({
-      taggingLinkIds: state.taggingLinkIds.filter((id) => id !== linkId),
-    })),
-
-  triggerCollectionCascade: (collectionId) => {
-    const existing = cascadeTimers.get(collectionId);
-    if (existing) clearTimeout(existing);
-
-    set((state) =>
-      state.cascadingCollectionIds.includes(collectionId)
-        ? state
-        : {
-            cascadingCollectionIds: [
-              ...state.cascadingCollectionIds,
-              collectionId,
-            ],
-          },
-    );
-
-    const timer = setTimeout(() => {
-      cascadeTimers.delete(collectionId);
-      set((state) => ({
-        cascadingCollectionIds: state.cascadingCollectionIds.filter(
-          (id) => id !== collectionId,
-        ),
-      }));
-    }, 1050);
-    cascadeTimers.set(collectionId, timer);
-  },
-
-  markCollectionFresh: (collectionId) => {
-    const existing = freshCollectionTimers.get(collectionId);
-    if (existing) clearTimeout(existing);
-
-    set((state) =>
-      state.freshCollectionIds.includes(collectionId)
-        ? state
-        : {
-            freshCollectionIds: [...state.freshCollectionIds, collectionId],
-          },
-    );
-
-    const timer = setTimeout(() => {
-      freshCollectionTimers.delete(collectionId);
-      set((state) => ({
-        freshCollectionIds: state.freshCollectionIds.filter(
-          (id) => id !== collectionId,
-        ),
-      }));
-    }, 900);
-    freshCollectionTimers.set(collectionId, timer);
-  },
 
   schedulePreview: (target) => {
     clearPreviewTimer();

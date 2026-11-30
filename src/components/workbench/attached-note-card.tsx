@@ -10,7 +10,6 @@ import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { CardDensity, LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
-import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
 import { isStashPopoverOpen } from '@/lib/utils/popover-guard';
 import { extractDomain, toSafeHref } from '@/lib/utils/url';
 
@@ -162,10 +161,14 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
   };
 
   const handleToggleChecklist = (lineIndex: number, nextChecked: boolean) => {
-    const updated = toggleMarkdownCheckboxLine(link.cardNote ?? '', lineIndex);
     if (nextChecked) playTagPop(soundEffects, motionMode);
     else playUncheck(soundEffects);
-    void stashRepo.updateLink(link.id, { cardNote: updated });
+    void stashRepo.setChecklistLine(
+      link.id,
+      'cardNote',
+      lineIndex,
+      nextChecked,
+    );
   };
 
   const handleSaveInlineEdit = async (nextNote: string) => {

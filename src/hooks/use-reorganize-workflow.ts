@@ -11,10 +11,7 @@ import {
   formatBackupFilename,
 } from '@/lib/import-export/bundle';
 import { triggerFileDownload } from '@/lib/import-export/chrome-bookmarks';
-import {
-  type ProposedCategory,
-  UNCATEGORIZED_CATEGORY_NAME,
-} from '@/lib/reorganize/digest';
+import type { ProposedCategory } from '@/lib/reorganize/digest';
 import {
   proposeCategories,
   type SortLinksProgress,
@@ -25,6 +22,12 @@ import {
   mergeSpaceReorganization,
   type ReorganizeScope,
 } from '@/lib/reorganize/plan';
+import {
+  buildSortingBuckets,
+  buildTargetCategoryOptions,
+  countDistinctDomains,
+  pickDefaultScopeSelection,
+} from '@/lib/reorganize/wizard-helpers';
 import { cloneBoardState } from '@/lib/storage/reorganize-ops';
 import { stashRepo } from '@/lib/storage/repo';
 import {
@@ -34,7 +37,6 @@ import {
   type Space,
   type StashSettings,
 } from '@/lib/types/stash';
-import { extractDomain } from '@/lib/utils/url';
 import { useBackgroundJobsStore } from '@/store/background-jobs-store';
 import { useFxStore } from '@/store/fx-store';
 import { useUiStore } from '@/store/ui-store';
@@ -126,17 +128,9 @@ export function useReorganizeWorkflow(
     if (!proposingRef.current && stepRef.current === 'scope') {
       setErrorMessage(null);
       setSortProgress(null);
-      setSelectedCollectionIds((prev) => {
-        const valid = Array.from(prev).filter((id) =>
-          collections.some((c) => c.id === id),
-        );
-        if (valid.length > 0) return new Set(valid);
-        const imported = collections.find((c) =>
-          /import|bookmark|session/i.test(c.name),
-        );
-        const fallback = imported ?? collections[0];
-        return fallback ? new Set([fallback.id]) : new Set();
-      });
+      setSelectedCollectionIds((prev) =>
+        pickDefaultScopeSelection(prev, collections),
+      );
     }
 
     let active = true;
@@ -170,13 +164,10 @@ export function useReorganizeWorkflow(
     return links.filter((l) => selectedCollectionIds.has(l.collectionId));
   }, [mode, links, selectedCollectionIds]);
 
-  const scopedDomainsCount = useMemo(() => {
-    const domains = new Set<string>();
-    for (const link of scopedLinks) {
-      domains.add(extractDomain(link.url).toLowerCase());
-    }
-    return domains.size;
-  }, [scopedLinks]);
+  const scopedDomainsCount = useMemo(
+    () => countDistinctDomains(scopedLinks),
+    [scopedLinks],
+  );
 
   const untouchedCollectionNames = useMemo(() => {
     if (mode !== 'collections' || !keepExistingTargets) return [];
@@ -185,30 +176,10 @@ export function useReorganizeWorkflow(
       .map((c) => c.name);
   }, [mode, keepExistingTargets, collections, selectedCollectionIds]);
 
-  const targetCategoryOptions = useMemo(() => {
-    const seen = new Set<string>();
-    const options: string[] = [];
-    for (const cat of categories) {
-      const trimmed = cat.name.trim();
-      if (!trimmed) continue;
-      const key = trimmed.toLowerCase();
-      if (!seen.has(key)) {
-        seen.add(key);
-        options.push(trimmed);
-      }
-    }
-    for (const name of untouchedCollectionNames) {
-      const key = name.trim().toLowerCase();
-      if (key && !seen.has(key)) {
-        seen.add(key);
-        options.push(name.trim());
-      }
-    }
-    if (!seen.has(UNCATEGORIZED_CATEGORY_NAME.toLowerCase())) {
-      options.push(UNCATEGORIZED_CATEGORY_NAME);
-    }
-    return options;
-  }, [categories, untouchedCollectionNames]);
+  const targetCategoryOptions = useMemo(
+    () => buildTargetCategoryOptions(categories, untouchedCollectionNames),
+    [categories, untouchedCollectionNames],
+  );
 
   const previewPlan = useMemo(
     () =>
@@ -304,36 +275,15 @@ export function useReorganizeWorkflow(
   };
 
   const runPass2 = async () => {
-    const cleanCategories = categories
-      .map((c) => ({
-        ...c,
-        name: c.name.trim(),
-        description: c.description.trim(),
-      }))
-      .filter((c) => c.name.length > 0);
-    if (cleanCategories.length === 0) return;
+    const sortingBuckets = buildSortingBuckets(categories, collections, {
+      keepUntouchedTargets: mode === 'collections' && keepExistingTargets,
+      selectedCollectionIds,
+    });
+    if (sortingBuckets === null) return;
 
     if (useBackgroundJobsStore.getState().hasActiveNanoJob('reorganize')) {
       toast.info('Another on-device AI task is already running.');
       return;
-    }
-
-    const seen = new Set(cleanCategories.map((c) => c.name.toLowerCase()));
-    const sortingBuckets: ProposedCategory[] = [...cleanCategories];
-    for (const col of collections) {
-      if (
-        mode === 'collections' &&
-        keepExistingTargets &&
-        !selectedCollectionIds.has(col.id) &&
-        !seen.has(col.name.trim().toLowerCase())
-      ) {
-        seen.add(col.name.trim().toLowerCase());
-        sortingBuckets.push({
-          id: col.id,
-          name: col.name.trim(),
-          description: col.description ?? '',
-        });
-      }
     }
 
     abortRef.current?.abort();

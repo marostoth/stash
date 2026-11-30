@@ -376,4 +376,38 @@ describe('Standalone Note Cards (kind: "note") persistence, backups & URL guards
     expect(titles).toEqual(['Deleted', 'Stays']);
     expect(await stashRepo.getTrash()).toHaveLength(0);
   });
+
+  it('keeps checklist ticks from two tabs that tick different boxes at once', async () => {
+    const col = await stashRepo.createCollection({ name: 'Groceries' });
+    const res = await stashRepo.addLink({
+      collectionId: col.id,
+      kind: 'note',
+      url: '',
+      title: 'List',
+      note: '- [ ] Milk\n- [ ] Eggs\n- [ ] Bread',
+    });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+
+    // Both "tabs" act on the same stale copy at the same moment.
+    await Promise.all([
+      stashRepo.setChecklistLine(res.link.id, 'note', 0, true),
+      stashRepo.setChecklistLine(res.link.id, 'note', 2, true),
+    ]);
+    // Same box ticked twice stays ticked (idempotent, not flipped back).
+    await stashRepo.setChecklistLine(res.link.id, 'note', 0, true);
+
+    const saved = (await stashRepo.getLinks()).find(
+      (l) => l.id === res.link.id,
+    );
+    expect(saved?.note).toBe('- [x] Milk\n- [ ] Eggs\n- [x] Bread');
+
+    // A line that is no longer a checklist line is left alone.
+    await stashRepo.updateLink(res.link.id, { note: 'Plain text now' });
+    await stashRepo.setChecklistLine(res.link.id, 'note', 0, true);
+    const plain = (await stashRepo.getLinks()).find(
+      (l) => l.id === res.link.id,
+    );
+    expect(plain?.note).toBe('Plain text now');
+  });
 });

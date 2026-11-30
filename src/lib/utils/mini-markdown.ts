@@ -297,6 +297,29 @@ export function parseMarkdownBlocks(raw: string): MarkdownBlock[] {
  * Toggles `- [ ] ` <-> `- [x] ` on a specific 0-based line index without
  * disturbing any surrounding lines or formatting.
  */
+/**
+ * Sets (not flips) the checkbox on `lineIndex` to `checked`. Idempotent, so two
+ * tabs ticking the same box agree. Returns `markdown` unchanged when that line
+ * is not a checklist line (e.g. the text was edited elsewhere meanwhile).
+ */
+export function setMarkdownCheckboxLine(
+  markdown: string,
+  lineIndex: number,
+  checked: boolean,
+): string {
+  const usesCrLf = markdown.includes('\r\n');
+  const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
+  const target = lines[lineIndex];
+  if (target === undefined) return markdown;
+  const match = CHECKBOX_LINE_RE.exec(target);
+  if (!match) return markdown;
+  const isChecked = (match[2] ?? '').toLowerCase() === 'x';
+  if (isChecked === checked) return markdown;
+  lines[lineIndex] =
+    `${match[1] ?? '- ['}${checked ? 'x' : ' '}${match[3] ?? '] '}${match[4] ?? ''}`;
+  return lines.join(usesCrLf ? '\r\n' : '\n');
+}
+
 export function toggleMarkdownCheckboxLine(
   markdown: string,
   lineIndex: number,

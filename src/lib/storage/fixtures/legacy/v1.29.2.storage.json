@@ -1,0 +1,189 @@
+{
+  "stash_spaces": [
+    {
+      "id": "space-main",
+      "name": "Main",
+      "icon": "layers",
+      "order": 0,
+      "createdAt": "2026-11-30T15:27:34.540Z",
+      "updatedAt": "2026-11-30T15:27:34.540Z"
+    },
+    {
+      "id": "34bbf141-820a-404d-b2db-74d62ecd77c7",
+      "name": "Work",
+      "order": 1,
+      "createdAt": "2026-11-30T15:27:34.544Z",
+      "updatedAt": "2026-11-30T15:27:34.544Z"
+    }
+  ],
+  "stash_collections": [
+    {
+      "id": "952dd9ca-7525-49fc-bbd2-ca76c6a813c3",
+      "name": "Reading",
+      "color": "green",
+      "spaceId": "space-main",
+      "order": 0,
+      "collapsed": false,
+      "createdAt": "2026-11-30T15:27:34.549Z",
+      "updatedAt": "2026-11-30T15:27:34.549Z"
+    },
+    {
+      "id": "f47872bd-59b6-4c49-9f2b-2e66418e8638",
+      "name": "Tools",
+      "color": "green",
+      "spaceId": "34bbf141-820a-404d-b2db-74d62ecd77c7",
+      "order": 1,
+      "collapsed": false,
+      "createdAt": "2026-11-30T15:27:34.549Z",
+      "updatedAt": "2026-11-30T15:27:34.549Z"
+    },
+    {
+      "id": "65708fbe-93d3-4f2a-b3bb-fc56f52a3a6b",
+      "name": "Shopping",
+      "color": "green",
+      "spaceId": "space-main",
+      "order": 2,
+      "collapsed": false,
+      "createdAt": "2026-11-30T15:27:34.549Z",
+      "updatedAt": "2026-11-30T15:27:34.549Z"
+    }
+  ],
+  "stash_links": [
+    {
+      "id": "9fb08889-c749-48ae-8c6f-27db7358d020",
+      "collectionId": "65708fbe-93d3-4f2a-b3bb-fc56f52a3a6b",
+      "url": "https://shop.example.com/item/42",
+      "title": "Keyboard",
+      "note": "",
+      "tags": [],
+      "checked": true,
+      "product": {
+        "store": "Example",
+        "price": 89.99,
+        "currency": "GBP",
+        "source": "manual"
+      },
+      "order": 0,
+      "createdAt": "2026-11-30T15:27:34.556Z",
+      "updatedAt": "2026-11-30T15:27:34.556Z"
+    },
+    {
+      "id": "7645e858-38fa-4702-aa27-60901cb63235",
+      "collectionId": "952dd9ca-7525-49fc-bbd2-ca76c6a813c3",
+      "url": "https://example.com/article",
+      "title": "Deep Dive",
+      "note": "Great read",
+      "tags": ["dev", "longform"],
+      "order": 0,
+      "createdAt": "2026-11-30T15:27:34.552Z",
+      "updatedAt": "2026-11-30T15:27:34.552Z"
+    },
+    {
+      "id": "4e696a89-c7e4-4857-837d-c99b0c1fc2b0",
+      "collectionId": "952dd9ca-7525-49fc-bbd2-ca76c6a813c3",
+      "url": "https://wxt.dev/",
+      "title": "WXT",
+      "note": "",
+      "tags": [],
+      "order": 1,
+      "createdAt": "2026-11-30T15:27:34.555Z",
+      "updatedAt": "2026-11-30T15:27:34.555Z"
+    },
+    {
+      "id": "ce53e927-2350-4009-8424-6bea209b8d75",
+      "collectionId": "952dd9ca-7525-49fc-bbd2-ca76c6a813c3",
+      "kind": "note",
+      "url": "",
+      "title": "Todo",
+      "note": "- [ ] one\n- [x] two",
+      "tags": [],
+      "order": 2,
+      "createdAt": "2026-11-30T15:27:34.557Z",
+      "updatedAt": "2026-11-30T15:27:34.557Z"
+    },
+    {
+      "id": "731d8eb5-0e36-427f-b5b7-eb2f12b7b8ff",
+      "collectionId": "952dd9ca-7525-49fc-bbd2-ca76c6a813c3",
+      "kind": "note",
+      "url": "",
+      "title": "Second note",
+      "note": "More",
+      "tags": [],
+      "order": 3,
+      "createdAt": "2026-11-30T15:27:34.557Z",
+      "updatedAt": "2026-11-30T15:27:34.557Z"
+    },
+    {
+      "id": "262c0caf-b128-4c0f-9e39-11271417d0c8",
+      "collectionId": "f47872bd-59b6-4c49-9f2b-2e66418e8638",
+      "url": "https://github.com/a/b",
+      "title": "Repo",
+      "note": "",
+      "tags": [],
+      "starred": true,
+      "order": 0,
+      "createdAt": "2026-11-30T15:27:34.556Z",
+      "updatedAt": "2026-11-30T15:27:34.556Z"
+    },
+    {
+      "id": "227b3023-9452-484b-bad6-63e854022550",
+      "collectionId": "f47872bd-59b6-4c49-9f2b-2e66418e8638",
+      "url": "https://docs.example.com",
+      "title": "Docs",
+      "note": "",
+      "cardNote": "Remember the **auth** page",
+      "tags": [],
+      "order": 1,
+      "createdAt": "2026-11-30T15:27:34.558Z",
+      "updatedAt": "2026-11-30T15:27:34.558Z"
+    }
+  ],
+  "stash_rules": [
+    {
+      "id": "c6cf10f6-31dd-478b-8941-61e8bc73ea0c",
+      "name": "GitHub",
+      "enabled": true,
+      "priority": 1,
+      "match": {
+        "domainContains": ["github.com"]
+      },
+      "action": {
+        "targetCollectionId": "f47872bd-59b6-4c49-9f2b-2e66418e8638",
+        "addTags": ["code"]
+      }
+    }
+  ],
+  "stash_settings": {
+    "activeThemeId": "clean-light",
+    "backdropOverride": "theme",
+    "wallpaperEnabled": false,
+    "wallpaperDim": 45,
+    "wallpaperBlur": 4,
+    "openLinkInNewTab": true,
+    "includePinnedInSessions": false,
+    "closeTabOnQuickStash": false,
+    "openTabsSidebarVisible": true,
+    "quickLaunchVisible": false,
+    "tagBarVisible": false,
+    "enableOnDeviceAi": true,
+    "autoTagOnSave": true,
+    "motionMode": "off",
+    "dropEffectStyle": "dust",
+    "fxDropDust": true,
+    "fxDropFissures": true,
+    "fxDeskJolt": true,
+    "fxDragTilt": true,
+    "fxHoverSheen": true,
+    "fxAmbientWaves": true,
+    "soundEffects": false,
+    "soundVolume": 75,
+    "soundPack": "studio-desk",
+    "customSoundsEnabled": true,
+    "hoverPreviews": true,
+    "visualPreviewsEnabled": false,
+    "density": "comfortable",
+    "boardWidth": "standard",
+    "defaultCurrency": "GBP",
+    "customThemes": []
+  }
+}

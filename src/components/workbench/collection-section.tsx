@@ -2,8 +2,6 @@ import { useDroppable } from '@dnd-kit/react';
 import { useSortable } from '@dnd-kit/react/sortable';
 import {
   ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
   GripVertical,
   Image as ImageIcon,
   LayoutGrid,
@@ -27,18 +25,15 @@ import {
 } from '@/components/workbench/collection-header-badges';
 import { CollectionMotionShell } from '@/components/workbench/collection-motion-shell';
 import { CollectionSortMenu } from '@/components/workbench/collection-sort-menu';
+import { CollectionTitleButton } from '@/components/workbench/collection-title-button';
+import { wakeCollection } from '@/components/workbench/collection-wake';
 import { deleteCollectionWithUndo } from '@/components/workbench/delete-collection-toast';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import { useAutoTagSweep } from '@/hooks/use-auto-tag-sweep';
-import { playSessionFreeze } from '@/lib/audio/foley';
-import { isTactileMotion } from '@/lib/motion/presets';
+import { useProgressiveReveal } from '@/hooks/use-progressive-reveal';
+import { DEAL_IN_MAX_CARDS, isTactileMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
-import {
-  wakeUpCollectionInNewWindow,
-  wakeUpCollectionInTabGroup,
-} from '@/lib/tabs/tab-actions';
 import { isEligibleForAutoTag } from '@/lib/tagging/auto-tagger';
-import { getCuratedCollectionIcon } from '@/lib/themes/collection-icons';
 import {
   type CardDensity,
   type Collection,
@@ -54,7 +49,6 @@ import {
   formatCurrencySummaries,
   summarizePrices,
 } from '@/lib/utils/price-math';
-import { spawnBulkPulseForSelector } from '@/lib/vfx/engine';
 import { useFxStore } from '@/store/fx-store';
 import { useUiStore } from '@/store/ui-store';
 
@@ -116,9 +110,10 @@ export const CollectionSection = memo(function CollectionSection({
       ? s.dragInsertTarget.index
       : null,
   );
-  const { triggerWakeWave } = useFxStore.getState();
   const tactile = isTactileMotion(motionMode);
   const autoTag = useAutoTagSweep(collection.id);
+  // Big grids (e.g. a 48-tab session) mount over a few frames, not all at once.
+  const revealCount = useProgressiveReveal(links.length);
   const untaggedCount = links.filter(isEligibleForAutoTag).length;
 
   const {
@@ -154,7 +149,6 @@ export const CollectionSection = memo(function CollectionSection({
   const colorHex =
     collection.tintColor ?? TAB_GROUP_COLOR_SWATCH[collection.color];
   const viewMode = collection.viewMode ?? 'compact';
-  const CuratedIcon = getCuratedCollectionIcon(collection.icon);
   const tintStyle = collection.tintColor
     ? ({ '--collection-tint': collection.tintColor } as CSSProperties)
     : undefined;
@@ -192,35 +186,15 @@ export const CollectionSection = memo(function CollectionSection({
     summarizePrices(starredLinks, defaultCurrency),
   );
 
-  const runWakeAction = async (mode: 'group' | 'window') => {
-    if (links.length === 0) {
-      toast.info('No links in this collection to open.');
-      return;
-    }
-    playSessionFreeze(soundEffects, motionMode);
-    if (motionMode === 'arcade' && fxDeskJolt) {
-      useFxStore.getState().triggerContainerShake('heavy');
-    }
-    if (tactile && fxAmbientWaves) {
-      triggerWakeWave(collection.id);
-      if (motionMode === 'arcade')
-        spawnBulkPulseForSelector(
-          `[data-collection-id="${CSS.escape(collection.id)}"]`,
-        );
-      await new Promise((resolve) => setTimeout(resolve, 140));
-    }
-    const opened =
-      mode === 'group'
-        ? await wakeUpCollectionInTabGroup(collection, links)
-        : await wakeUpCollectionInNewWindow(links);
-    if (opened > 0) {
-      toast.success(
-        mode === 'group'
-          ? `Opened ${opened} tab${opened === 1 ? '' : 's'} in "${collection.name}" group`
-          : `Opened ${opened} tab${opened === 1 ? '' : 's'} in a new window`,
-      );
-    }
-  };
+  const runWakeAction = (mode: 'group' | 'window') =>
+    wakeCollection(mode, {
+      collection,
+      links,
+      soundEffects,
+      motionMode,
+      fxDeskJolt,
+      fxAmbientWaves,
+    });
   const handleWakeUp = () => runWakeAction('group');
   const handleOpenInNewWindow = () => runWakeAction('window');
 
@@ -269,42 +243,12 @@ export const CollectionSection = memo(function CollectionSection({
                 </button>
               )}
 
-              <button
-                type="button"
-                onClick={handleToggleCollapse}
-                aria-expanded={!isCollapsed}
-                className="group flex min-w-0 items-center gap-2 rounded-control pr-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer"
+              <CollectionTitleButton
+                collection={collection}
+                isCollapsed={isCollapsed}
+                colorHex={colorHex}
+                onToggle={handleToggleCollapse}
               >
-                <span className="text-fg-muted transition-colors group-hover:text-fg">
-                  {isCollapsed ? (
-                    <ChevronRight className="h-4 w-4" />
-                  ) : (
-                    <ChevronDown className="h-4 w-4" />
-                  )}
-                </span>
-                {CuratedIcon ? (
-                  <CuratedIcon
-                    className="h-4 w-4 shrink-0"
-                    style={{ color: colorHex }}
-                    aria-hidden="true"
-                  />
-                ) : collection.icon ? (
-                  <span
-                    className="shrink-0 text-sm leading-none"
-                    aria-hidden="true"
-                  >
-                    {collection.icon}
-                  </span>
-                ) : (
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: colorHex }}
-                    aria-hidden="true"
-                  />
-                )}
-                <h2 className="truncate text-sm font-semibold tracking-tight text-fg">
-                  {collection.name}
-                </h2>
                 <CollectionHeaderBadges
                   collection={collection}
                   linkCount={links.length}
@@ -316,7 +260,7 @@ export const CollectionSection = memo(function CollectionSection({
                   fxAmbientWaves={fxAmbientWaves}
                   onSwitchSpace={onSwitchSpace}
                 />
-              </button>
+              </CollectionTitleButton>
             </div>
 
             <div className="flex shrink-0 items-center gap-1">
@@ -445,7 +389,7 @@ export const CollectionSection = memo(function CollectionSection({
                     wideBoard,
                   )}
                 >
-                  {links.map((link, cardIndex) => (
+                  {links.slice(0, revealCount).map((link, cardIndex) => (
                     <CollectionGridItem
                       key={link.id}
                       link={link}
@@ -461,7 +405,9 @@ export const CollectionSection = memo(function CollectionSection({
                       fxHoverSheen={fxHoverSheen}
                       fxAmbientWaves={fxAmbientWaves}
                       soundEffects={soundEffects}
-                      cascadeActive={isCascading}
+                      cascadeActive={
+                        isCascading && cardIndex < DEAL_IN_MAX_CARDS
+                      }
                       wakeWaveActive={isWaking}
                       hoverPreviews={hoverPreviews}
                       viewMode={viewMode}

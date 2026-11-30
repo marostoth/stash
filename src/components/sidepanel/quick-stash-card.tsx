@@ -1,14 +1,18 @@
-import { BookmarkPlus, Check, Compass, Loader2, Star } from 'lucide-react';
+import { BookmarkPlus, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { LinkFavicon } from '@/components/LinkFavicon';
 import { QuickStashChips } from '@/components/sidepanel/quick-stash-chips';
 import { QuickStashCollectionPicker } from '@/components/sidepanel/quick-stash-collection-picker';
+import {
+  QuickStashHeroRow,
+  QuickStashStatusStrip,
+} from '@/components/sidepanel/quick-stash-hero';
 import { Button } from '@/components/ui/button';
 import { parseSpaceInboxValue } from '@/components/ui/space-grouped-collection-options';
 import { useQuickStashCategorizer } from '@/hooks/use-quick-stash-categorizer';
 import { useQuickStashProduct } from '@/hooks/use-quick-stash-product';
+import { useStampFeedback } from '@/hooks/use-stamp-feedback';
 import {
   playDrop,
   playError,
@@ -62,24 +66,8 @@ export function QuickStashCard({
   const [noteOpen, setNoteOpen] = useState(false);
   const [tagsOpen, setTagsOpen] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [justStamped, setJustStamped] = useState(false);
   const [creatingName, setCreatingName] = useState<string | null>(null);
-  const stampTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (stampTimerRef.current) clearTimeout(stampTimerRef.current);
-    };
-  }, []);
-
-  const triggerStampFeedback = () => {
-    if (stampTimerRef.current) clearTimeout(stampTimerRef.current);
-    setJustStamped(true);
-    stampTimerRef.current = setTimeout(() => {
-      setJustStamped(false);
-      stampTimerRef.current = null;
-    }, 1050);
-  };
+  const { justStamped, triggerStampFeedback } = useStampFeedback();
 
   const userPickedCollectionRef = useRef(false);
   const userEditedNoteRef = useRef(false);
@@ -252,25 +240,8 @@ export function QuickStashCard({
     }
   };
 
-  // Slim single-line status strip (~32px) for loading or chrome:// / New Tab pages
-  if (loadingTab) {
-    return (
-      <div className="flex h-6 items-center gap-2 font-mono text-[11px] text-fg-muted">
-        <Loader2 className="h-3 w-3 shrink-0 animate-spin text-accent" />
-        <span className="truncate">Detecting active tab...</span>
-      </div>
-    );
-  }
-
-  if (!activeTab) {
-    return (
-      <div className="flex h-6 items-center gap-2 text-[11px] text-fg-muted">
-        <Compass className="h-3.5 w-3.5 shrink-0 opacity-70" />
-        <span className="truncate">
-          Browse any website to quick-stash it here
-        </span>
-      </div>
-    );
+  if (loadingTab || !activeTab) {
+    return <QuickStashStatusStrip loading={loadingTab} />;
   }
 
   const domain = extractDomain(activeTab.url);
@@ -309,58 +280,19 @@ export function QuickStashCard({
       )}
 
       {/* Sleek Hero Row + Top-Right Star Toggle */}
-      <div className="flex items-start gap-2.5">
-        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-canvas shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_50%,transparent)]">
-          <LinkFavicon
-            url={activeTab.url}
-            faviconUrl={activeTab.favIconUrl}
-            size="md"
-          />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="line-clamp-2 text-xs font-semibold leading-snug text-fg">
-            {product.titleOverride.trim() || activeTab.title}
-          </div>
-          <div className="mt-1 flex items-center gap-1.5">
-            <span className="truncate font-mono text-[10px] text-fg-muted">
-              {domain}
-            </span>
-            {isAlreadyStashedAnywhere && (
-              <span className="inline-flex shrink-0 items-center gap-0.5 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-[9px] font-medium text-accent">
-                <Check className="h-2.5 w-2.5" />
-                Already stashed
-              </span>
-            )}
-          </div>
-        </div>
-        <button
-          type="button"
-          aria-pressed={starOnSave}
-          aria-label={starOnSave ? 'Unstar link on save' : 'Star link on save'}
-          title={
-            starOnSave ? 'Will save as Starred' : 'Star this link when saving'
-          }
-          onClick={() => {
-            const next = !starOnSave;
-            setStarOnSave(next);
-            if (next) playTagPop(settings.soundEffects, settings.motionMode);
-            else playUncheck(settings.soundEffects);
-          }}
-          className={cn(
-            'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
-            starOnSave
-              ? 'border-accent/55 bg-accent/15 text-accent'
-              : 'border-hairline bg-[var(--stash-card)]/70 text-fg-muted hover:border-border hover:bg-card-hover hover:text-accent',
-          )}
-        >
-          <Star
-            className={cn(
-              'h-3.5 w-3.5',
-              starOnSave && 'fill-accent text-accent',
-            )}
-          />
-        </button>
-      </div>
+      <QuickStashHeroRow
+        activeTab={activeTab}
+        title={product.titleOverride.trim() || activeTab.title}
+        domain={domain}
+        alreadyStashed={isAlreadyStashedAnywhere}
+        starOnSave={starOnSave}
+        onToggleStar={() => {
+          const next = !starOnSave;
+          setStarOnSave(next);
+          if (next) playTagPop(settings.soundEffects, settings.motionMode);
+          else playUncheck(settings.soundEffects);
+        }}
+      />
 
       {/* Custom Radix Collection Picker */}
       <QuickStashCollectionPicker

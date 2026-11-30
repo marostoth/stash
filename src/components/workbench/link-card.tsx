@@ -13,13 +13,12 @@ import {
   resolveLinkCardMotion,
   StarredCardAccents,
   StarShimmerOverlay,
-  showDeletedLinkToast,
   useNeighborJolt,
 } from '@/components/workbench/card-effects';
 import { LinkCardMotionShell } from '@/components/workbench/card-foil-wrapper';
 import { CardNotePopover } from '@/components/workbench/card-note-popover';
 import { DropSparks } from '@/components/workbench/drop-sparks';
-import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
+import { useLinkCardActions } from '@/hooks/use-link-card-actions';
 import {
   isArcadeMotion,
   isTactileMotion,
@@ -28,7 +27,6 @@ import {
   resolveCardInitialPose,
   TACTILE_SPRING,
 } from '@/lib/motion/presets';
-import { stashRepo } from '@/lib/storage/repo';
 import type {
   CardDensity,
   CollectionViewMode,
@@ -38,7 +36,6 @@ import type {
 import { cn } from '@/lib/utils/cn';
 import { HighlightText } from '@/lib/utils/highlight-match';
 import { extractDomain, toSafeHref } from '@/lib/utils/url';
-import { spawnDeleteForElement } from '@/lib/vfx/engine';
 import { useFxStore } from '@/store/fx-store';
 import { useSelectionStore } from '@/store/selection-store';
 import { useUiStore } from '@/store/ui-store';
@@ -93,15 +90,7 @@ export const LinkCard = memo(function LinkCard({
   );
   const searchQuery = useUiStore((s) => s.searchQuery);
   const isStarFlashing = useFxStore((s) => s.starFlashLinkId === link.id);
-  const {
-    triggerStarFlash,
-    triggerVacuumImplosion,
-    recordComboHit,
-    triggerContainerShake,
-  } = useFxStore.getState();
   const isSelected = useSelectionStore((s) => s.selectedIds.includes(link.id));
-  const selectionMode = useSelectionStore((s) => s.selectedIds.length > 0);
-  const { toggleSelect, selectRangeTo } = useSelectionStore.getState();
 
   const [vaporizing, setVaporizing] = useState(false);
   const [cardHovered, setCardHovered] = useState(false);
@@ -159,26 +148,6 @@ export const LinkCard = memo(function LinkCard({
       ? 'gap-1.5 px-3 py-2.5'
       : 'gap-2.5 p-4';
 
-  const handleContextMenu = (event: React.MouseEvent) => {
-    event.preventDefault();
-    openEditLink(link);
-  };
-
-  const handleOpen = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (event.shiftKey) {
-      event.preventDefault();
-      selectRangeTo(link.id);
-      return;
-    }
-    if (event.altKey || selectionMode) {
-      event.preventDefault();
-      toggleSelect(link.id);
-      return;
-    }
-    dismissPreview();
-    void stashRepo.markLinkOpened(link.id);
-  };
-
   const handleBodyPointerEnter = (e: React.PointerEvent<HTMLAnchorElement>) => {
     if (!hoverPreviews || isDragging) return;
     const { top, right, bottom, left, width, height } =
@@ -195,56 +164,22 @@ export const LinkCard = memo(function LinkCard({
     });
   };
 
-  const handleToggleStar = async () => {
-    const nextStarred = !isStarred;
-    const res = await stashRepo.updateLink(link.id, { starred: nextStarred });
-    if (res.ok && nextStarred) {
-      playTagPop(soundEffects, motionMode);
-      if (tactile && fxAmbientWaves) triggerStarFlash(link.id);
-    }
-  };
-
-  const handleToggleChecked = async () => {
-    const nextChecked = !isChecked;
-    const res = await stashRepo.updateLink(link.id, { checked: nextChecked });
-    if (!res.ok) return;
-    if (nextChecked) {
-      playTagPop(soundEffects, motionMode);
-      if (arcade && recordComboHit() >= 5 && fxDeskJolt)
-        triggerContainerShake('combo');
-    } else {
-      playUncheck(soundEffects);
-    }
-  };
-
-  const handleQuickDelete = async () => {
-    if (vaporizing) return;
-    const snapshot: LinkItem = { ...link, tags: [...link.tags] };
-    dismissPreview();
-    playDelete();
-
-    if (motionMode !== 'off') {
-      if (arcade) spawnDeleteForElement(cardMeasureRef.current);
-      setVaporizing(true);
-      if (arcade && fxDeskJolt)
-        triggerVacuumImplosion(link.id, link.collectionId);
-      await new Promise((resolve) =>
-        setTimeout(resolve, motionMode === 'reduced' ? 115 : 145),
-      );
-    }
-
-    const deleted = await stashRepo.deleteLink(snapshot.id);
-    if (!deleted) {
-      setVaporizing(false);
-      return;
-    }
-
-    showDeletedLinkToast(snapshot, {
-      soundEffects,
-      motionMode,
-      fxDeskJolt,
-    });
-  };
+  const {
+    handleContextMenu,
+    handleOpen,
+    handleToggleStar,
+    handleToggleChecked,
+    handleQuickDelete,
+  } = useLinkCardActions({
+    link,
+    motionMode,
+    soundEffects,
+    fxDeskJolt,
+    fxAmbientWaves,
+    cardMeasureRef,
+    vaporizing,
+    setVaporizing,
+  });
 
   const { animate: cardAnimate, transition: cardTransition } =
     resolveLinkCardMotion({

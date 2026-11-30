@@ -35,6 +35,7 @@ import {
   markLinkOpenedInStorage,
   moveLinksToCollectionInStorage,
   moveOrReorderLinkInStorage,
+  setChecklistLineInStorage,
   setLinksCheckedInStorage,
   setLinksStarredInStorage,
   updateLinkInStorage,
@@ -233,6 +234,16 @@ export const stashRepo = {
     ),
   markLinkOpened: (id: string): Promise<void> =>
     withStorageLock(() => markLinkOpenedInStorage(id)),
+  /** Atomic checklist tick on a note body (`note`) or attached `cardNote`. */
+  setChecklistLine: (
+    id: string,
+    field: 'note' | 'cardNote',
+    lineIndex: number,
+    checked: boolean,
+  ): Promise<LinkItem | null> =>
+    withStorageLock(() =>
+      setChecklistLineInStorage(id, field, lineIndex, checked),
+    ),
   setLinksStarred: (
     ids: readonly string[],
     starred: boolean,

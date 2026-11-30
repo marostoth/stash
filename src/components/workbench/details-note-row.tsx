@@ -24,10 +24,7 @@ import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { HighlightText } from '@/lib/utils/highlight-match';
-import {
-  extractNotePreviewText,
-  toggleMarkdownCheckboxLine,
-} from '@/lib/utils/mini-markdown';
+import { extractNotePreviewText } from '@/lib/utils/mini-markdown';
 import { useUiStore } from '@/store/ui-store';
 
 interface DetailsNoteRowProps {
@@ -75,10 +72,9 @@ function DetailsNoteRowView({
   };
 
   const handleToggleChecklist = (lineIndex: number, nextChecked: boolean) => {
-    const updated = toggleMarkdownCheckboxLine(link.note, lineIndex);
     if (nextChecked) playTagPop(soundEffects, motionMode);
     else playUncheck(soundEffects);
-    void stashRepo.updateLink(link.id, { note: updated });
+    void stashRepo.setChecklistLine(link.id, 'note', lineIndex, nextChecked);
   };
 
   const handleDelete = async (event: React.MouseEvent) => {

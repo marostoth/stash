@@ -10,7 +10,8 @@
     "postinstall": "wxt prepare",
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "make:large-library": "node scripts/make-large-library.mjs"
   },
   "dependencies": {
     "@dnd-kit/react": "^0.5.3",

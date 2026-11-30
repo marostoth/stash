@@ -10,7 +10,7 @@ import { playTagPop, playUncheck } from '@/lib/audio/foley';
 import { markOverlayClosed, shouldSkipHoverDelay } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem, MotionMode } from '@/lib/types/stash';
-import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
+import { setMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
 import { isStashPopoverOpen } from '@/lib/utils/popover-guard';
 
 export const CARD_NOTE_POPOVER_WIDTH_PX = 320;
@@ -338,14 +338,29 @@ export function useCardNotePopover({
   };
 
   const handleToggleChecklist = (lineIndex: number, nextChecked: boolean) => {
-    const updated = toggleMarkdownCheckboxLine(draftRef.current, lineIndex);
+    const updated = setMarkdownCheckboxLine(
+      draftRef.current,
+      lineIndex,
+      nextChecked,
+    );
     setDraft(updated);
     if (nextChecked) {
       playTagPop(soundEffects, motionMode);
     } else {
       playUncheck(soundEffects);
     }
-    void stashRepo.updateLink(link.id, { cardNote: updated });
+    if (dirtyRef.current) {
+      // Unsaved typing in this popover: its line numbers may differ from the
+      // stored text, so keep the user's own draft as the source of truth.
+      void stashRepo.updateLink(link.id, { cardNote: updated });
+      return;
+    }
+    void stashRepo.setChecklistLine(
+      link.id,
+      'cardNote',
+      lineIndex,
+      nextChecked,
+    );
   };
 
   const handleClear = async () => {

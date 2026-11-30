@@ -1,47 +1,14 @@
-import {
-  type DragEndEvent,
-  type DragOverEvent,
-  KeyboardSensor,
-  PointerSensor,
-} from '@dnd-kit/react';
+import type { DragEndEvent, DragOverEvent } from '@dnd-kit/react';
 
-export const WORKBENCH_SENSORS = [
-  PointerSensor.configure({
-    activationConstraints: (event, source) => {
-      const defaultFn = PointerSensor.defaults.activationConstraints;
-      if (typeof defaultFn !== 'function') return defaultFn;
-      // Full-card surface handles (e.g. NoteCard & its portaled NoteCardOverlay)
-      // should use the same Distance(5px) / Delay(200ms) activation threshold as
-      // LinkCards rather than @dnd-kit's 0px instant handle activation, so clicks
-      // near action buttons or on collapsed cards never trigger accidental drags.
-      if (source.handle?.hasAttribute('data-dnd-card-surface')) {
-        const surfaceSource = new Proxy(source, {
-          get(target, prop, receiver) {
-            if (prop === 'handle') return undefined;
-            return Reflect.get(target, prop, receiver);
-          },
-        });
-        return defaultFn(event, surfaceSource);
-      }
-      return defaultFn(event, source);
-    },
-    preventActivation: (event, source) => {
-      const { target } = event;
-      if (!(target instanceof Element)) return false;
-      if (target.closest('[data-dnd-no-drag="true"]')) return true;
-      if (target.closest('input, textarea, select')) return true;
-      if (source.handle?.contains(target)) return false;
-      return false;
-    },
-  }),
-  KeyboardSensor,
-];
+export { WORKBENCH_SENSORS } from '@/lib/dnd/workbench-sensors';
 
 import { isSortable } from '@dnd-kit/react/sortable';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 import { getPreferredScrollBehavior } from '@/hooks/use-workbench-shortcuts';
+import { handleSpacePillDrop } from '@/hooks/workbench-space-drop';
 import { playDrop, playError, playPickup } from '@/lib/audio/foley';
+import { runOnCardPaint } from '@/lib/dnd/card-paint';
 import { isDragItemData, isDropTargetData } from '@/lib/dnd/types';
 import { stashRepo } from '@/lib/storage/repo';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
@@ -104,42 +71,7 @@ export function useWorkbenchDnd({
         }
       };
 
-      if (
-        typeof document === 'undefined' ||
-        typeof requestAnimationFrame !== 'function'
-      ) {
-        fireAll(null);
-        return;
-      }
-
-      const selector = `[data-link-id="${CSS.escape(linkId)}"]`;
-
-      if (waitForNewMount) {
-        // Brand-new card (Open Tab stash): fire on the very first painted frame
-        // the card appears in the destination collection (zero dead gap).
-        let attempts = 0;
-        const pollMount = () => {
-          const el = document.querySelector(selector);
-          if (el && el.getBoundingClientRect().width > 0) {
-            fireAll(el);
-            return;
-          }
-          attempts += 1;
-          if (attempts < 15) {
-            requestAnimationFrame(pollMount);
-          } else {
-            fireAll(null);
-          }
-        };
-        requestAnimationFrame(pollMount);
-        return;
-      }
-
-      // Existing card reorder/move: Resting card stays mounted during drag, so fire
-      // on the very next paint frame as @dnd-kit flips isDragging -> false.
-      requestAnimationFrame(() => {
-        fireAll(document.querySelector(selector));
-      });
+      runOnCardPaint(linkId, waitForNewMount, fireAll);
     },
     [
       fxDeskJolt,
@@ -283,83 +215,14 @@ export function useWorkbenchDnd({
 
       // 0. Drop link, open tab, or collection directly onto a Space pill
       if (targetData.kind === 'space-drop') {
-        const { spaceId, spaceName } = targetData;
-
-        if (sourceData.kind === 'collection') {
-          const currentSpaceId =
-            sourceData.collection.spaceId ?? DEFAULT_SPACE_ID;
-          if (currentSpaceId === spaceId) return;
-          void stashRepo
-            .moveCollectionToSpace(sourceData.collection.id, spaceId)
-            .then((moved) => {
-              if (!moved) return;
-              playDrop(soundEffects, motionMode);
-              triggerSpaceSwallow(spaceId, '+1 col');
-              toast.success(`Moved "${moved.name}" to ${spaceName}`, {
-                action: {
-                  label: 'Open Space',
-                  onClick: () => onSwitchSpace(spaceId),
-                },
-              });
-            });
-          return;
-        }
-
-        if (sourceData.kind === 'open-tab') {
-          void (async () => {
-            const inbox = await stashRepo.getOrCreateSpaceInbox(spaceId);
-            const result = await stashRepo.addLink({
-              collectionId: inbox.id,
-              url: sourceData.tab.url,
-              title: sourceData.tab.title,
-              faviconUrl: sourceData.tab.favIconUrl,
-            });
-            if (!result.ok) {
-              playError(soundEffects);
-              toast.info(`Already in ${spaceName} → ${inbox.name}`);
-              return;
-            }
-            playDrop(soundEffects, motionMode);
-            settleLink(result.link.id);
-            triggerSpaceSwallow(spaceId, '+1');
-            toast.success(`Stashed to ${spaceName} → ${inbox.name}`, {
-              action: {
-                label: 'Open Space',
-                onClick: () => onSwitchSpace(spaceId),
-              },
-            });
-            void triggerAutoTagSingleLink(result.link.id);
-          })();
-          return;
-        }
-
-        if (sourceData.kind === 'link') {
-          void (async () => {
-            const inbox = await stashRepo.getOrCreateSpaceInbox(spaceId);
-            if (sourceData.collectionId === inbox.id) return;
-            const result = await stashRepo.moveOrReorderLink(
-              sourceData.link.id,
-              inbox.id,
-            );
-            if (!result.ok && result.reason === 'duplicate') {
-              playError(soundEffects);
-              toast.info(`Already in ${spaceName} → ${inbox.name}`);
-              return;
-            }
-            if (result.ok) {
-              playDrop(soundEffects, motionMode);
-              settleLink(sourceData.link.id);
-              triggerSpaceSwallow(spaceId, '+1');
-              toast.success(`Moved to ${spaceName} → ${inbox.name}`, {
-                action: {
-                  label: 'Open Space',
-                  onClick: () => onSwitchSpace(spaceId),
-                },
-              });
-            }
-          })();
-          return;
-        }
+        handleSpacePillDrop(sourceData, targetData, {
+          soundEffects,
+          motionMode,
+          settleLink,
+          triggerSpaceSwallow,
+          onSwitchSpace,
+        });
+        return;
       }
 
       // 1. Reorder collections vertically within the active Space's slice

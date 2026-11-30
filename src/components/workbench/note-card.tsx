@@ -31,7 +31,6 @@ import type {
 } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { HighlightText } from '@/lib/utils/highlight-match';
-import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
 import { spawnDeleteForElement } from '@/lib/vfx/engine';
 import { useFxStore } from '@/store/fx-store';
 import { useSelectionStore } from '@/store/selection-store';
@@ -184,10 +183,9 @@ export const NoteCard = memo(function NoteCard({
   };
 
   const handleToggleChecklist = (lineIndex: number, nextChecked: boolean) => {
-    const updated = toggleMarkdownCheckboxLine(link.note, lineIndex);
     if (nextChecked) playTagPop(soundEffects, motionMode);
     else playUncheck(soundEffects);
-    void stashRepo.updateLink(link.id, { note: updated });
+    void stashRepo.setChecklistLine(link.id, 'note', lineIndex, nextChecked);
   };
 
   const handleQuickDelete = async (event: React.MouseEvent) => {

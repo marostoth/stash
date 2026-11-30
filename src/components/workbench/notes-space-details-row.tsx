@@ -26,7 +26,6 @@ import type { LinkItem, MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { HighlightText } from '@/lib/utils/highlight-match';
 import { handleMarkdownTextareaKeyDown } from '@/lib/utils/markdown-editor';
-import { toggleMarkdownCheckboxLine } from '@/lib/utils/mini-markdown';
 import { extractDomain, toSafeHref } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
@@ -92,12 +91,13 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
   };
 
   const handleToggleChecklist = (lineIndex: number, nextChecked: boolean) => {
-    const updated = toggleMarkdownCheckboxLine(noteContent, lineIndex);
     if (nextChecked) playTagPop(soundEffects, motionMode);
     else playUncheck(soundEffects);
-    void stashRepo.updateLink(
+    void stashRepo.setChecklistLine(
       item.id,
-      isStandalone ? { note: updated } : { cardNote: updated },
+      isStandalone ? 'note' : 'cardNote',
+      lineIndex,
+      nextChecked,
     );
   };
 

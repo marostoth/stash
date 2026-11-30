@@ -17,6 +17,9 @@ import { cn } from '@/lib/utils/cn';
 import { extractDomain } from '@/lib/utils/url';
 import { useUiStore } from '@/store/ui-store';
 
+/** Rows past this index skip the Save Session sweep animation. */
+const SWEEP_ANIMATED_ROWS = 16;
+
 export interface OpenTabRowProps {
   tab: OpenTabInfo;
   index: number;
@@ -63,7 +66,9 @@ export function OpenTabRow({
             : { x: 0, y: 0, scale: 1, opacity: 1 }
         }
         transition={{
-          duration: 0.22,
+          // Only rows near the top (visible when Save is clicked) animate; the
+          // rest jump instantly so 40+ tabs never animate at once.
+          duration: index < SWEEP_ANIMATED_ROWS ? 0.22 : 0,
           delay: sweeping ? Math.min(index, 10) * 0.022 : 0,
           ease: [0.22, 1, 0.36, 1],
         }}

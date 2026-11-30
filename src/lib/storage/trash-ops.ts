@@ -11,6 +11,10 @@ import {
   type LinkItem,
   type TrashEntry,
 } from '@/lib/types/stash';
+import {
+  upgradeLegacyEmptyUrlLink,
+  upgradeLegacyEmptyUrlLinks,
+} from '@/lib/utils/legacy-links';
 import { findDuplicateLink } from '@/lib/utils/link-duplicates';
 import { insertLinkAtIndexInList, sortByOrder } from '@/lib/utils/ordering';
 
@@ -113,8 +117,13 @@ export async function restoreTrashEntryInStorage(
   entryId: string,
 ): Promise<TrashRestoreResult | null> {
   const entries = await getTrashEntriesInStorage();
-  const target = entries.find((e) => e.id === entryId);
-  if (!target) return null;
+  const found = entries.find((e) => e.id === entryId);
+  if (!found) return null;
+  // Entries trashed by older builds may hold pre-1.26 empty-URL "links".
+  const target: TrashEntry =
+    found.kind === 'link'
+      ? { ...found, link: upgradeLegacyEmptyUrlLink(found.link) }
+      : { ...found, links: upgradeLegacyEmptyUrlLinks(found.links) };
 
   const [spaces, existingCollections, existingLinks] = await Promise.all([
     spacesStorage.getValue(),

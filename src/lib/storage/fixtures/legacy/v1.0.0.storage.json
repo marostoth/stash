@@ -1,0 +1,123 @@
+{
+  "stash_collections": [
+    {
+      "id": "70e83f8a-b785-4c8a-85f1-0d864986c4fa",
+      "name": "Reading",
+      "color": "green",
+      "order": 0,
+      "collapsed": false,
+      "createdAt": "2026-11-30T15:26:10.278Z",
+      "updatedAt": "2026-11-30T15:26:10.278Z"
+    },
+    {
+      "id": "cf5e14bd-3728-4f63-acb3-b1b212f3d4b3",
+      "name": "Tools",
+      "color": "green",
+      "order": 1,
+      "collapsed": false,
+      "createdAt": "2026-11-30T15:26:10.286Z",
+      "updatedAt": "2026-11-30T15:26:10.286Z"
+    },
+    {
+      "id": "ab51f098-ce57-4c8a-8aa4-a00d50eded0a",
+      "name": "Shopping",
+      "color": "green",
+      "order": 2,
+      "collapsed": false,
+      "createdAt": "2026-11-30T15:26:10.286Z",
+      "updatedAt": "2026-11-30T15:26:10.286Z"
+    }
+  ],
+  "stash_links": [
+    {
+      "id": "d54035e8-1a2d-4ee4-9bcd-d7644edf0403",
+      "collectionId": "ab51f098-ce57-4c8a-8aa4-a00d50eded0a",
+      "url": "https://shop.example.com/item/42",
+      "title": "Keyboard",
+      "note": "",
+      "tags": [],
+      "order": 0,
+      "createdAt": "2026-11-30T15:26:10.288Z",
+      "updatedAt": "2026-11-30T15:26:10.288Z"
+    },
+    {
+      "id": "c76be3b3-3638-475f-9877-9583cf639475",
+      "collectionId": "70e83f8a-b785-4c8a-85f1-0d864986c4fa",
+      "url": "https://example.com/article",
+      "title": "Deep Dive",
+      "note": "Great read",
+      "tags": ["dev", "longform"],
+      "order": 0,
+      "createdAt": "2026-11-30T15:26:10.287Z",
+      "updatedAt": "2026-11-30T15:26:10.287Z"
+    },
+    {
+      "id": "3c60f3e7-a986-469f-aeb8-6b2dc7a14bbd",
+      "collectionId": "70e83f8a-b785-4c8a-85f1-0d864986c4fa",
+      "url": "https://wxt.dev/",
+      "title": "WXT",
+      "note": "",
+      "tags": [],
+      "order": 1,
+      "createdAt": "2026-11-30T15:26:10.287Z",
+      "updatedAt": "2026-11-30T15:26:10.287Z"
+    },
+    {
+      "id": "87892a79-5f98-4b09-9128-161e0f6b31ba",
+      "collectionId": "70e83f8a-b785-4c8a-85f1-0d864986c4fa",
+      "url": "",
+      "title": "Todo",
+      "note": "- [ ] one\n- [x] two",
+      "tags": [],
+      "order": 2,
+      "createdAt": "2026-11-30T15:26:10.288Z",
+      "updatedAt": "2026-11-30T15:26:10.288Z"
+    },
+    {
+      "id": "e06607a5-7842-4739-884b-60dfe09dc84f",
+      "collectionId": "cf5e14bd-3728-4f63-acb3-b1b212f3d4b3",
+      "url": "https://github.com/a/b",
+      "title": "Repo",
+      "note": "",
+      "tags": [],
+      "order": 0,
+      "createdAt": "2026-11-30T15:26:10.288Z",
+      "updatedAt": "2026-11-30T15:26:10.288Z"
+    },
+    {
+      "id": "fa39db4d-2162-4d16-bcb7-456c0259a8ab",
+      "collectionId": "cf5e14bd-3728-4f63-acb3-b1b212f3d4b3",
+      "url": "https://docs.example.com",
+      "title": "Docs",
+      "note": "",
+      "tags": [],
+      "order": 1,
+      "createdAt": "2026-11-30T15:26:10.289Z",
+      "updatedAt": "2026-11-30T15:26:10.289Z"
+    }
+  ],
+  "stash_rules": [
+    {
+      "id": "afc811fd-dc6d-48d3-be59-6d5820da74ee",
+      "name": "GitHub",
+      "enabled": true,
+      "priority": 1,
+      "match": {
+        "domainContains": ["github.com"]
+      },
+      "action": {
+        "targetCollectionId": "cf5e14bd-3728-4f63-acb3-b1b212f3d4b3",
+        "addTags": ["code"]
+      }
+    }
+  ],
+  "stash_settings": {
+    "activeThemeId": "clean-light",
+    "openLinkInNewTab": true,
+    "includePinnedInSessions": false,
+    "closeTabOnQuickStash": false,
+    "openTabsSidebarVisible": true,
+    "enableOnDeviceAi": true,
+    "density": "comfortable"
+  }
+}
