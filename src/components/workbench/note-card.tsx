@@ -50,6 +50,11 @@ interface NoteCardProps {
   cascadeActive: boolean;
   viewMode?: CollectionViewMode;
   collectionTint?: string;
+  /**
+   * Notes Space: show as much note text as an attached card note shows, at
+   * the same text size, so both card kinds line up in one grid.
+   */
+  deepPreview?: boolean;
 }
 
 /**
@@ -69,6 +74,7 @@ export const NoteCard = memo(function NoteCard({
   soundEffects,
   cascadeActive,
   viewMode = 'compact',
+  deepPreview = false,
 }: NoteCardProps) {
   const { openEditLink, dismissPreview } = useUiStore.getState();
   const isKeyboardFocused = useUiStore(
@@ -246,11 +252,15 @@ export const NoteCard = memo(function NoteCard({
 
   const displayTitle = link.title.trim() || 'Note';
   const hasBody = link.note.trim().length > 0;
-  const cardPadding = isMicro
-    ? 'px-2.5 py-2'
-    : isCompact
-      ? 'px-3 py-2.5'
-      : 'p-3.5';
+  // Deep preview (Notes Space) copies the attached card-note layout: a header
+  // strip plus a padded body, so both card kinds look the same in one grid.
+  const cardPadding = deepPreview
+    ? ''
+    : isMicro
+      ? 'px-2.5 py-2'
+      : isCompact
+        ? 'px-3 py-2.5'
+        : 'p-3.5';
 
   return (
     <div
@@ -339,15 +349,25 @@ export const NoteCard = memo(function NoteCard({
               arcade={arcade}
             />
 
-            <div className="flex items-center gap-1.5">
+            <div
+              className={cn(
+                'flex items-center gap-1.5',
+                deepPreview &&
+                  'border-b border-hairline/80 bg-panel/65 px-2.5 py-1.5',
+              )}
+            >
               <StickyNote
                 className="h-3.5 w-3.5 shrink-0 text-fg-muted"
                 aria-hidden="true"
               />
               <span
                 className={cn(
-                  'min-w-0 flex-1 truncate font-semibold text-fg',
-                  isMicro ? 'text-xs' : 'text-[13px]',
+                  'min-w-0 flex-1 truncate text-fg',
+                  deepPreview
+                    ? 'text-[11.5px] font-medium'
+                    : isMicro
+                      ? 'text-xs font-semibold'
+                      : 'text-[13px] font-semibold',
                 )}
               >
                 <HighlightText text={displayTitle} query={searchQuery} />
@@ -357,15 +377,26 @@ export const NoteCard = memo(function NoteCard({
             {hasBody && (
               <div
                 className={cn(
-                  'relative mt-1.5 flex-1 overflow-hidden',
-                  isMicro
-                    ? 'max-h-[2.4rem]'
-                    : isCompact
-                      ? 'max-h-[3.4rem]'
-                      : 'max-h-[4.2rem]',
+                  'relative flex-1 overflow-hidden',
+                  // Deep sizes match an attached card note's body exactly.
+                  deepPreview
+                    ? isMicro
+                      ? 'max-h-[4.2rem] px-2.5 py-2'
+                      : isCompact
+                        ? 'max-h-[5.5rem] px-3 py-2'
+                        : 'max-h-[7rem] px-3 py-2.5'
+                    : isMicro
+                      ? 'mt-1.5 max-h-[2.4rem]'
+                      : isCompact
+                        ? 'mt-1.5 max-h-[3.4rem]'
+                        : 'mt-1.5 max-h-[4.2rem]',
                 )}
               >
-                <MiniMarkdown content={link.note} compact interactive={false} />
+                <MiniMarkdown
+                  content={link.note}
+                  compact={!deepPreview}
+                  interactive={false}
+                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[var(--stash-card)] to-transparent"
@@ -374,7 +405,7 @@ export const NoteCard = memo(function NoteCard({
             )}
 
             {!isMicro && visibleTags.length > 0 && (
-              <div className="mt-1.5">
+              <div className={deepPreview ? 'px-3 pb-2' : 'mt-1.5'}>
                 <CardTagsRow
                   visibleTags={visibleTags}
                   hiddenTagCount={hiddenTagCount}

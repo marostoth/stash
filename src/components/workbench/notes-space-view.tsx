@@ -196,6 +196,7 @@ export function NotesSpaceView({
                           fxAmbientWaves={fxAmbientWaves}
                           soundEffects={soundEffects}
                           cascadeActive={false}
+                          deepPreview
                         />
                       ) : (
                         <AttachedNoteCard
