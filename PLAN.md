@@ -239,6 +239,18 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 
 **Done when:** the top bar shares the board's edges and the search is centred on the board; one page gutter; cards line up with headers; corners follow the theme everywhere; one focus ring; muted text ≥ 4.5:1 in all 12 themes; guard tests green; all 4 gates green.
 
+### Calm Board Surface (after J, before H) — Shipped
+Tried on the `try/calm-ui` branch, checked in the web preview, then merged into `master` (`6f8a4d1`). Goal: fewer lines, less green and less code font, so the board looks calmer.
+- [x] **Collection headers:** Names are bigger (`text-heading`, 16 px). No rule line under the header. The link count is plain muted text (`text-ui`).
+- [x] **Header tool drawer:** `src/components/workbench/collection-tools-drawer.tsx`. Add Link, note, view, sort, appearance and ⋯ are joined tiles, like the card action drawer. They unfold from Wake Up toward the title when you point at the header row (`[data-collection-header]`), Tab into them, or open one of their menus. The tile next to Wake Up opens first (20 ms steps, 180 ms in, 120 ms out). Touch screens always show them. Motion Off and reduced motion only fade. CSS lives in `src/styles/animations.css`.
+- [x] **Wake Up:** A plain ghost button at the right edge of the header. No green.
+- [x] **No resting borders:** Space bar and filter chips, the collapse button, and Side Panel link and note rows show a border or background only on hover or when on.
+- [x] **Less code font:** About 185 places in ~70 files changed from `font-mono` to `tabular-nums` (domains, tags, labels, counts). Mono stays on keycaps (`key-chord.tsx`, kbd), the brand text, the Markdown editor, error details, rules and the Shortcuts panel. `eyebrow` labels use the plain font.
+- [x] **Green only for "on":** Count pills are plain text. The Starred filter is green only when on. Cover placeholders (`CoverCardBanner.tsx`) are neutral; a collection tint adds only a faint wash. Favicon tiles have no border.
+- [x] **Note previews:** The note card body fades out with a mask, not a hard cut.
+
+**Still to check in Chrome:** one light theme (Warm Paper) and one Sharp theme (Gruvbox Warm), and Smart Reorganize (needs Chrome's built-in AI).
+
 ### Milestone H (v1.36.0) — Store Promo Video (Remotion)
 - [ ] **Separate `promo/` workspace** with its own `package.json`. It is never in the extension build or zip. It is excluded from the root `tsconfig` and has no ESLint or Prettier (Biome only).
 - [ ] **Real components, demo data:** Scenes render actual Stash components with a fixed demo library fixture, so the video matches the shipped UI. Chrome APIs are replaced with fakes.

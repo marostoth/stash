@@ -244,3 +244,34 @@ run's progress. Built extensions were not affected.
 **Other screens:** Health Check, Triage and Theme Studio now use only the 6 sizes and
 24 / 28 / 32 px controls (fixed: Select All / None 20 → 24 px, backdrop buttons 34 → 32 px).
 Smart Reorganize needs Chrome's built-in AI, so it cannot open in the web preview: not measured.
+
+---
+
+## Calm board surface (2026-12-01)
+
+**Problem:** The board still did not look professional. Measured causes: too many
+lines (a rule under every header, borders on every chip and Side Panel row), green
+used for things that are not "on" (counts, Wake Up, cover placeholders), and the code
+font on plain data (domains, tags, counts, labels).
+
+**Fixed (commit `6f8a4d1`, merged from `try/calm-ui`):**
+
+| Measure | Before | After |
+|---------|--------|-------|
+| Collection name | 14 px | 16 px (`text-heading`) |
+| Rule line under each collection header | yes | no |
+| Header tools at rest | 7 separate icon buttons, always shown | joined tiles, hidden until you point at the header row, Tab in, or open a menu (always shown on touch screens) |
+| Wake Up | green, left of the tools | plain ghost button at the right edge |
+| Places with `font-mono` | ~185 more than needed | only keycaps, brand, Markdown editor, error details, rules, Shortcuts panel |
+| Resting borders on chips and Side Panel rows | yes | none (hover or "on" only) |
+| Green count pills | 4 | 0 (plain muted text) |
+| Cover placeholder | accent gradient | neutral; collection tint is a faint wash |
+| Note preview end | hard cut with a gradient box | soft mask fade |
+
+**Checked in the web preview:** tiles are hidden at rest (opacity 0), stay hidden
+when you point at a card, show when you point at the header row, and show on keyboard
+focus. All 4 gates green (341 tests).
+
+### Not checked yet
+Warm Paper (light) and Gruvbox Warm (Sharp) in Chrome. Smart Reorganize (needs
+Chrome's built-in AI).

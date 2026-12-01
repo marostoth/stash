@@ -1,0 +1,4 @@
+# Always use Unix line endings, on every computer.
+# Without this, Git for Windows (core.autocrlf=true) writes CRLF on checkout
+# and Biome reports every touched file as badly formatted.
+* text=auto eol=lf
