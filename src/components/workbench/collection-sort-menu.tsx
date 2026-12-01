@@ -47,7 +47,7 @@ export function CollectionSortMenu({ collection }: CollectionSortMenuProps) {
             className={cn(
               'h-7 text-fg-muted hover:text-accent',
               isSorted
-                ? 'gap-1 border border-accent/40 bg-accent/12 px-2 font-mono text-meta text-accent hover:bg-accent/18'
+                ? 'gap-1 border border-accent/40 bg-accent/12 px-2 tabular-nums text-meta text-accent hover:bg-accent/18'
                 : 'w-7',
             )}
           >

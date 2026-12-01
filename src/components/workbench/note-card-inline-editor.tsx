@@ -111,7 +111,7 @@ export function NoteCardInlineEditor({
           <button
             type="button"
             onClick={() => setPreviewMode((prev) => !prev)}
-            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-control border border-hairline bg-panel/75 px-1.5 font-mono text-meta text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
+            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-control border border-hairline bg-panel/75 px-1.5 tabular-nums text-meta text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
           >
             {previewMode ? (
               <>
@@ -182,7 +182,7 @@ export function NoteCardInlineEditor({
           <button
             type="button"
             onClick={onOpenFullModal}
-            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 tabular-nums text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
           >
             <SlidersHorizontal className="h-3 w-3" />
             <span>Tags &amp; Move</span>

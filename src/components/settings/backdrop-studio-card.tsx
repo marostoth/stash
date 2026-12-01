@@ -271,7 +271,7 @@ export function BackdropStudioCard({
                   <div className="truncate text-ui font-medium text-fg">
                     {storedWallpaper.filename}
                   </div>
-                  <div className="font-mono text-meta text-fg-muted">
+                  <div className="tabular-nums text-meta text-fg-muted">
                     {Math.max(1, Math.round(storedWallpaper.blob.size / 1024))}{' '}
                     KB local
                   </div>
@@ -320,7 +320,7 @@ export function BackdropStudioCard({
               <label className="space-y-1 text-meta">
                 <div className="flex items-center justify-between text-fg-muted">
                   <span>Dim Overlay</span>
-                  <span className="font-mono text-meta text-fg">
+                  <span className="tabular-nums text-meta text-fg">
                     {dimDraft}%
                   </span>
                 </div>
@@ -343,7 +343,7 @@ export function BackdropStudioCard({
               <label className="space-y-1 text-meta">
                 <div className="flex items-center justify-between text-fg-muted">
                   <span>Blur</span>
-                  <span className="font-mono text-meta text-fg">
+                  <span className="tabular-nums text-meta text-fg">
                     {blurDraft}px
                   </span>
                 </div>

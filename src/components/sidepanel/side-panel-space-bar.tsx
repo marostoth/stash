@@ -70,7 +70,7 @@ export function SidePanelSpaceBar({
           aria-hidden="true"
         />
         <span>All</span>
-        <span className="font-mono text-micro text-fg-muted tabular-nums">
+        <span className="text-micro text-fg-muted tabular-nums">
           {links.length}
         </span>
       </button>
@@ -102,7 +102,7 @@ export function SidePanelSpaceBar({
               aria-hidden="true"
             />
             <span className="max-w-[96px] truncate">{space.name}</span>
-            <span className="font-mono text-micro text-fg-muted tabular-nums">
+            <span className="text-micro text-fg-muted tabular-nums">
               {count}
             </span>
           </button>

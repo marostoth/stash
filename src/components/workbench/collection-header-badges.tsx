@@ -61,24 +61,24 @@ export function CollectionHeaderBadges({
 }: CollectionHeaderBadgesProps) {
   return (
     <>
-      <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-micro text-fg-muted">
+      <span className="shrink-0 text-ui text-fg-muted tabular-nums">
         <RollingNumber value={linkCount} motionMode={motionMode} />
       </span>
       {collection.isSession && (
-        <span className="hidden shrink-0 rounded-pill border border-accent/55 bg-accent/15 px-2 py-0.5 font-mono text-micro font-semibold text-accent sm:inline-block">
+        <span className="hidden shrink-0 rounded-pill border border-accent/55 bg-accent/15 px-2 py-0.5 tabular-nums text-micro font-semibold text-accent sm:inline-block">
           SESSION
         </span>
       )}
       {collection.isAutoInbox && (
         <span
           title="Temporary Space Inbox — auto-removes once empty; rename to keep permanently"
-          className="hidden shrink-0 rounded-pill border border-border bg-canvas px-2 py-0.5 font-mono text-micro text-fg-muted sm:inline-block"
+          className="hidden shrink-0 rounded-pill border border-border bg-canvas px-2 py-0.5 tabular-nums text-micro text-fg-muted sm:inline-block"
         >
           AUTO-CLEANS
         </span>
       )}
       {collectionTotalText && (
-        <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-micro text-fg">
+        <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 tabular-nums text-micro text-fg">
           <RollingCurrency
             value={collectionTotalText}
             motionMode={motionMode}
@@ -87,7 +87,7 @@ export function CollectionHeaderBadges({
         </span>
       )}
       {collectionTotalText && starredCount > 0 && (
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.5 font-mono text-micro text-accent">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.5 tabular-nums text-micro text-accent">
           <Star className="h-2.5 w-2.5 fill-accent" />
           {starredCount}
           {starredTotalText ? ` · ${starredTotalText}` : ''}
@@ -106,7 +106,7 @@ export function CollectionHeaderBadges({
               e.stopPropagation();
               onSwitchSpace(spaceBadge.id);
             }}
-            className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-micro text-fg-muted transition-colors hover:border-accent/50 hover:text-accent cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-border bg-panel px-2 py-0.5 tabular-nums text-micro text-fg-muted transition-colors hover:border-accent/50 hover:text-accent cursor-pointer"
           >
             <Layers className="h-2.5 w-2.5" />
             <span>{spaceBadge.name}</span>
@@ -159,7 +159,7 @@ export function DropSlotPlaceholder({ density }: { density: CardDensity }) {
   return (
     <div
       aria-hidden="true"
-      className={`flex items-center justify-center rounded-card border border-dashed border-accent/45 bg-panel/65 font-mono text-meta text-fg-muted shadow-inner ${heightClass}`}
+      className={`flex items-center justify-center rounded-card border border-dashed border-accent/45 bg-panel/65 tabular-nums text-meta text-fg-muted shadow-inner ${heightClass}`}
     >
       Drop here
     </div>

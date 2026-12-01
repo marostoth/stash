@@ -74,7 +74,7 @@ export function SidePanelNoteRow({
   return (
     <div
       className={cn(
-        'relative w-full min-w-0 overflow-hidden rounded-control border border-hairline bg-[color-mix(in_srgb,var(--stash-card)_93%,var(--stash-accent)_4%)] transition-colors hover:border-border',
+        'relative w-full min-w-0 overflow-hidden rounded-control transition-colors hover:bg-[var(--stash-card-hover)]',
         isStarred && 'border-accent/35',
       )}
     >
@@ -142,7 +142,7 @@ export function SidePanelNoteRow({
                 rows={4}
                 placeholder="Markdown note..."
                 aria-label="Note body"
-                className="w-full resize-none rounded-control border border-hairline bg-[var(--stash-panel)] px-2 py-1.5 font-mono text-meta text-fg focus:border-accent focus:outline-none"
+                className="w-full resize-none rounded-control border border-hairline bg-[var(--stash-panel)] px-2 py-1.5 tabular-nums text-meta text-fg focus:border-accent focus:outline-none"
               />
               <div className="flex justify-end gap-1">
                 <button

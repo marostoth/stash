@@ -352,7 +352,7 @@ export const LinkCard = memo(function LinkCard({
               >
                 <div
                   className={cn(
-                    'flex shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-panel',
+                    'flex shrink-0 items-center justify-center overflow-hidden rounded-control bg-panel',
                     isMicro ? 'h-6 w-6' : 'h-7 w-7',
                   )}
                 >
@@ -380,7 +380,7 @@ export const LinkCard = memo(function LinkCard({
                   >
                     <HighlightText text={link.title} query={searchQuery} />
                   </div>
-                  <div className="mt-0.5 truncate font-mono text-meta text-fg-muted">
+                  <div className="mt-0.5 truncate tabular-nums text-meta text-fg-muted">
                     <HighlightText text={domain} query={searchQuery} />
                   </div>
                 </div>

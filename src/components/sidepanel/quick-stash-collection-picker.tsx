@@ -162,14 +162,14 @@ export function QuickStashCollectionPicker({
       <div className="flex items-center justify-between gap-2">
         <span className="eyebrow text-fg-muted">Collection</span>
         {categorizing ? (
-          <span className="inline-flex items-center gap-1 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-micro text-accent">
+          <span className="inline-flex items-center gap-1 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 tabular-nums text-micro text-accent">
             <Loader2 className="h-2.5 w-2.5 animate-spin" />
             Matching...
           </span>
         ) : suggestion && suggestion.source !== 'none' ? (
           <span
             className={cn(
-              'inline-flex items-center gap-1 rounded-pill border px-1.5 py-0.25 font-mono text-micro',
+              'inline-flex items-center gap-1 rounded-pill border px-1.5 py-0.25 tabular-nums text-micro',
               suggestion.collectionId
                 ? 'border-accent/30 bg-accent/8 text-accent'
                 : 'border-hairline bg-canvas/80 text-fg-muted',
@@ -222,7 +222,7 @@ export function QuickStashCollectionPicker({
 
             <span className="flex shrink-0 items-center gap-1.5">
               {selectedSpaceName && (
-                <span className="max-w-[74px] truncate rounded-inner border border-hairline bg-canvas/80 px-1.5 py-0.25 font-mono text-micro text-fg-muted">
+                <span className="max-w-[74px] truncate rounded-inner border border-hairline bg-canvas/80 px-1.5 py-0.25 tabular-nums text-micro text-fg-muted">
                   {selectedSpaceName}
                 </span>
               )}
@@ -247,7 +247,7 @@ export function QuickStashCollectionPicker({
                 {multiSpace && (
                   <>
                     {groupIdx > 0 && <DropdownMenuSeparator />}
-                    <DropdownMenuLabel className="flex items-center gap-1.5 py-1 font-mono text-meta">
+                    <DropdownMenuLabel className="flex items-center gap-1.5 py-1 tabular-nums text-meta">
                       <SpaceIcon
                         className="h-3 w-3 shrink-0 opacity-75"
                         aria-hidden="true"

@@ -72,7 +72,7 @@ export function TagFilterBar({
             aria-pressed={active}
             onClick={() => toggleSelectedTag(tag)}
             className={cn(
-              'inline-flex h-6 items-center gap-1 rounded-pill border px-2 font-mono text-meta transition-colors cursor-pointer',
+              'inline-flex h-6 items-center gap-1 rounded-pill border px-2 tabular-nums text-meta transition-colors cursor-pointer',
               active
                 ? 'border-accent/65 bg-accent/15 text-accent'
                 : 'border-border/70 bg-panel/60 text-fg-muted hover:border-accent/45 hover:bg-card hover:text-fg',
@@ -95,7 +95,7 @@ export function TagFilterBar({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="inline-flex h-6 items-center rounded-pill border border-dashed border-border/80 px-2 font-mono text-meta text-fg-muted transition-colors hover:border-accent/50 hover:text-fg cursor-pointer"
+          className="inline-flex h-6 items-center rounded-pill border border-dashed border-border/80 px-2 tabular-nums text-meta text-fg-muted transition-colors hover:border-accent/50 hover:text-fg cursor-pointer"
         >
           +{hiddenCount} more
         </button>
@@ -105,7 +105,7 @@ export function TagFilterBar({
         <button
           type="button"
           onClick={() => setExpanded(false)}
-          className="inline-flex h-6 items-center rounded-pill border border-border/75 px-2 font-mono text-meta text-fg-muted transition-colors hover:text-fg cursor-pointer"
+          className="inline-flex h-6 items-center rounded-pill border border-border/75 px-2 tabular-nums text-meta text-fg-muted transition-colors hover:text-fg cursor-pointer"
         >
           Show less
         </button>
@@ -115,7 +115,7 @@ export function TagFilterBar({
         <button
           type="button"
           onClick={clearSelectedTags}
-          className="ml-auto inline-flex h-6 items-center gap-1 rounded-pill border border-accent/40 bg-accent/10 px-2 font-mono text-meta text-accent transition-colors hover:bg-accent/20 cursor-pointer"
+          className="ml-auto inline-flex h-6 items-center gap-1 rounded-pill border border-accent/40 bg-accent/10 px-2 tabular-nums text-meta text-accent transition-colors hover:bg-accent/20 cursor-pointer"
         >
           <X className="h-3 w-3" />
           <span>

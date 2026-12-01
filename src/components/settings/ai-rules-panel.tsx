@@ -99,7 +99,7 @@ export function AiRulesPanel({
 
             {downloadProgress !== null ? (
               <div className="space-y-1">
-                <div className="flex items-center justify-between font-mono text-meta text-fg-muted">
+                <div className="flex items-center justify-between tabular-nums text-meta text-fg-muted">
                   <span>Downloading Chrome Gemini Nano model...</span>
                   <span>{downloadProgress}%</span>
                 </div>

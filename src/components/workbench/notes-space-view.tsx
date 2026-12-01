@@ -150,7 +150,7 @@ export function NotesSpaceView({
                     <h2 className="truncate text-title font-semibold tracking-tight text-fg">
                       {collection.name}
                     </h2>
-                    <span className="rounded-pill border border-hairline bg-panel/80 px-1.5 py-0.25 font-mono text-micro text-fg-muted">
+                    <span className="rounded-pill border border-hairline bg-panel/80 px-1.5 py-0.25 tabular-nums text-micro text-fg-muted">
                       <RollingNumber
                         value={items.length}
                         motionMode={motionMode}
@@ -162,7 +162,7 @@ export function NotesSpaceView({
                     <button
                       type="button"
                       onClick={() => onSelectSpace(spaceId)}
-                      className="stash-pressable inline-flex shrink-0 items-center gap-1 rounded-pill border border-hairline bg-panel/75 px-2 py-0.5 font-mono text-micro text-fg-muted hover:border-accent/45 hover:text-fg cursor-pointer"
+                      className="stash-pressable inline-flex shrink-0 items-center gap-1 rounded-pill border border-hairline bg-panel/75 px-2 py-0.5 tabular-nums text-micro text-fg-muted hover:border-accent/45 hover:text-fg cursor-pointer"
                     >
                       <Layers className="h-2.5 w-2.5 text-accent/80" />
                       <span className="max-w-[120px] truncate">

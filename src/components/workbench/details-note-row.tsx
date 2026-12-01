@@ -146,7 +146,7 @@ function DetailsNoteRowView({
           )}
           {expanded && <span className="flex-1" />}
           {contextLabel && (
-            <span className="hidden shrink-0 rounded-pill border border-hairline bg-canvas/75 px-2 py-0.5 font-mono text-micro text-fg-muted sm:inline-block">
+            <span className="hidden shrink-0 rounded-pill border border-hairline bg-canvas/75 px-2 py-0.5 tabular-nums text-micro text-fg-muted sm:inline-block">
               {contextLabel}
             </span>
           )}
@@ -157,7 +157,7 @@ function DetailsNoteRowView({
             {link.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
-                className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted"
+                className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 tabular-nums text-micro text-fg-muted"
               >
                 #{tag}
               </span>

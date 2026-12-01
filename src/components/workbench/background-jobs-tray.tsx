@@ -94,13 +94,13 @@ function JobTrayCard({
               {job.title}
             </span>
             {pct !== null && !isReady ? (
-              <span className="shrink-0 font-mono text-meta text-accent">
+              <span className="shrink-0 tabular-nums text-meta text-accent">
                 {pct}%
               </span>
             ) : null}
           </div>
           {job.detail ? (
-            <p className="truncate font-mono text-meta text-fg-muted">
+            <p className="truncate tabular-nums text-meta text-fg-muted">
               {job.detail}
             </p>
           ) : null}
@@ -113,7 +113,7 @@ function JobTrayCard({
                 type="button"
                 onClick={handleOpen}
                 className={cn(
-                  'inline-flex h-6 items-center gap-0.5 rounded-control border px-2 font-mono text-meta font-medium transition-colors cursor-pointer',
+                  'inline-flex h-6 items-center gap-0.5 rounded-control border px-2 tabular-nums text-meta font-medium transition-colors cursor-pointer',
                   isReady
                     ? 'border-accent/60 bg-accent/15 text-accent hover:bg-accent/25'
                     : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',

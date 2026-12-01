@@ -286,7 +286,7 @@ export function ThemeStudio({
                   maxLength={7}
                   onChange={(e) => handleHexInputChange(key, e.target.value)}
                   className={cn(
-                    'w-full bg-transparent font-mono text-ui text-fg focus:outline-none',
+                    'w-full bg-transparent tabular-nums text-ui text-fg focus:outline-none',
                     !valid && 'text-danger',
                   )}
                 />
@@ -315,7 +315,7 @@ export function ThemeStudio({
               : 'Low text contrast (< 4.5:1) — consider adjusting Text, Surface, or Canvas.'}
           </span>
         </div>
-        <span className="font-mono text-meta">
+        <span className="tabular-nums text-meta">
           Surface {contrast.textOnSurface.toFixed(1)}:1 · Canvas{' '}
           {contrast.textOnCanvas.toFixed(1)}:1
         </span>

@@ -142,8 +142,7 @@ export function QuickStashChips({
             <span
               className={cn(
                 'truncate',
-                productSummary &&
-                  'font-mono text-micro font-medium tabular-nums',
+                productSummary && 'text-micro font-medium tabular-nums',
               )}
             >
               {extractingProduct
@@ -190,7 +189,7 @@ export function QuickStashChips({
             />
           )}
           {hasTags ? (
-            <span className="flex min-w-0 items-center gap-1 font-mono text-meta">
+            <span className="flex min-w-0 items-center gap-1 tabular-nums text-meta">
               <span className="max-w-[110px] truncate">
                 {parsedTags
                   .slice(0, 2)
@@ -257,7 +256,7 @@ export function QuickStashChips({
                   : 'Comma-separated tags: docs, tools...'
               }
               aria-label="Tags"
-              className="h-7 pr-7 font-mono text-meta"
+              className="h-7 pr-7 tabular-nums text-meta"
             />
             {aiWorking && !tagsRaw && (
               <Loader2 className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 animate-spin text-accent/70" />
@@ -268,7 +267,7 @@ export function QuickStashChips({
               {parsedTags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-pill border border-hairline bg-[var(--stash-card)] px-2 py-0.5 font-mono text-micro text-fg-muted"
+                  className="inline-flex items-center gap-1 rounded-pill border border-hairline bg-[var(--stash-card)] px-2 py-0.5 tabular-nums text-micro text-fg-muted"
                 >
                   <span>#{tag}</span>
                   <button

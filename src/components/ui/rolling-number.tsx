@@ -145,9 +145,7 @@ export function RollingNumber({
   }, [animate, flashOnChange, text, value]);
 
   if (!animate) {
-    return (
-      <span className={cn('font-mono tabular-nums', className)}>{text}</span>
-    );
+    return <span className={cn('tabular-nums', className)}>{text}</span>;
   }
 
   const slots = splitRollingSlots(text);
@@ -157,7 +155,7 @@ export function RollingNumber({
     <span
       ref={rootRef}
       className={cn(
-        'inline-flex items-baseline overflow-hidden font-mono tabular-nums leading-none',
+        'inline-flex items-baseline overflow-hidden tabular-nums leading-none',
         className,
       )}
     >

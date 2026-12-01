@@ -51,7 +51,7 @@
 /*
  * Type scale (Milestone I). Use only these six sizes in components;
  * `src/lib/ui/type-scale.test.ts` fails on any other font size.
- *   micro   10/14  counts, keycaps, price chips (mono)
+ *   micro   10/14  counts, keycaps, price chips
  *   meta    11/16  domains, tags, eyebrow labels
  *   ui      12/16  buttons, menus, descriptions
  *   body    13/20  note text, setting labels
@@ -83,11 +83,11 @@
 
 /* Small capital section label. Callers add weight and color. */
 @utility eyebrow {
-  font-family: var(--stash-font-mono);
+  font-family: var(--stash-font-sans);
   font-size: var(--text-meta);
   line-height: var(--text-meta--line-height);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 @theme inline {

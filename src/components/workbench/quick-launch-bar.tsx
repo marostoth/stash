@@ -171,7 +171,7 @@ export function QuickLaunchBar({
               }}
               aria-expanded={pickerOpen}
               className={cn(
-                'inline-flex h-7 shrink-0 items-center gap-1 rounded-pill border border-dashed px-2.5 font-mono text-meta transition-colors cursor-pointer',
+                'inline-flex h-7 shrink-0 items-center gap-1 rounded-pill border border-dashed px-2.5 tabular-nums text-meta transition-colors cursor-pointer',
                 pickerOpen
                   ? 'border-accent/70 bg-accent/15 text-accent'
                   : 'border-border/80 text-fg-muted hover:border-accent/50 hover:text-fg',

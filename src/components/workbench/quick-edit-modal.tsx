@@ -296,7 +296,7 @@ export function QuickEditModal({
                 placeholder="https://example.com/article"
                 required
                 autoFocus={!isEdit}
-                className="font-mono text-ui"
+                className="tabular-nums text-ui"
               />
               {urlError && <p className="text-ui text-danger">{urlError}</p>}
             </div>
@@ -353,7 +353,7 @@ export function QuickEditModal({
                   : 'Quick note or reminder...'
               }
               rows={isNote ? 6 : 2}
-              className={isNote ? 'font-mono text-ui' : undefined}
+              className={isNote ? 'tabular-nums text-ui' : undefined}
             />
           </div>
 
@@ -375,14 +375,14 @@ export function QuickEditModal({
                 setTagsTouched(true);
               }}
               placeholder="docs, hardware, reference"
-              className="font-mono text-ui"
+              className="tabular-nums text-ui"
             />
             {parsedTags.length > 0 && (
               <div className="flex flex-wrap gap-1 pt-0.5">
                 {parsedTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-pill border border-border bg-card px-2 py-0.5 font-mono text-micro text-fg-muted"
+                    className="rounded-pill border border-border bg-card px-2 py-0.5 tabular-nums text-micro text-fg-muted"
                   >
                     #{tag}
                   </span>

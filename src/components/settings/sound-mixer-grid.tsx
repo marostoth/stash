@@ -30,7 +30,7 @@ function ModeScopeTag({ scope }: { scope: SoundModeScope }) {
   return (
     <span
       className={cn(
-        'shrink-0 rounded-pill border px-1.5 py-0.25 font-mono text-micro leading-tight',
+        'shrink-0 rounded-pill border px-1.5 py-0.25 tabular-nums text-micro leading-tight',
         scope === 'arcade-only'
           ? 'border-accent/45 bg-accent/10 text-accent'
           : 'border-hairline bg-panel text-fg-muted',
@@ -160,14 +160,14 @@ export function SoundMixerGrid({
               type="button"
               disabled={disabledAudio}
               onClick={handleResetAll}
-              className="inline-flex h-5 items-center gap-1 rounded-pill border border-hairline bg-panel px-2 font-mono text-micro text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-5 items-center gap-1 rounded-pill border border-hairline bg-panel px-2 tabular-nums text-micro text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
             >
               <RotateCcw className="h-2.5 w-2.5" />
               <span>Reset</span>
             </button>
           )}
         </div>
-        <div className="flex items-center gap-2 font-mono text-meta text-fg-muted">
+        <div className="flex items-center gap-2 tabular-nums text-meta text-fg-muted">
           <span>Previewing in {modeLabel}</span>
           <span>·</span>
           <span>Arcade+ = boosted in Arcade</span>
@@ -245,7 +245,7 @@ export function SoundMixerGrid({
                                 : `Mute ${slot.label}`
                             }
                             className={cn(
-                              'inline-flex shrink-0 items-center gap-0.5 rounded-inner px-1 py-0.5 font-mono text-micro tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
+                              'inline-flex shrink-0 items-center gap-0.5 rounded-inner px-1 py-0.5 text-micro tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
                               isMuted
                                 ? 'text-fg-muted/80 hover:text-fg'
                                 : vol < 100

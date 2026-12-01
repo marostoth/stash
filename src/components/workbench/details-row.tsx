@@ -279,7 +279,7 @@ function DetailsRowView({
       {/* 4. Context (Store when grouped by Collection, Collection when grouped by Store) */}
       <span
         title={resolvedContext}
-        className="truncate font-mono text-meta text-fg-muted"
+        className="truncate tabular-nums text-meta text-fg-muted"
       >
         {resolvedContext}
       </span>
@@ -289,7 +289,7 @@ function DetailsRowView({
         {visibleTags.map((tag) => (
           <span
             key={tag}
-            className="truncate rounded-pill border border-border bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted"
+            className="truncate rounded-pill border border-border bg-panel px-1.5 py-0.25 tabular-nums text-micro text-fg-muted"
           >
             #{tag}
           </span>

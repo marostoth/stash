@@ -384,7 +384,7 @@ export function DetailsView({
       {(showPriceColumn && spaceTotalText) || allLinks.length > 0 ? (
         <footer
           className={cn(
-            'grid items-center gap-3.5 rounded-card border border-border bg-panel/90 px-3 py-2 font-mono text-meta',
+            'grid items-center gap-3.5 rounded-card border border-border bg-panel/90 px-3 py-2 tabular-nums text-meta',
             gridTemplateClass,
           )}
         >

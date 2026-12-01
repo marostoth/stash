@@ -141,7 +141,7 @@ export const OpenTabRow = memo(function OpenTabRow({
                   {tab.title}
                 </span>
               </div>
-              <div className="truncate font-mono text-meta text-fg-muted">
+              <div className="truncate tabular-nums text-meta text-fg-muted">
                 {domain}
               </div>
             </div>

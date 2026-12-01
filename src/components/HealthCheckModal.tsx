@@ -262,7 +262,7 @@ export function HealthCheckModal({
             </div>
 
             {!hasPermission && !scanning ? (
-              <span className="font-mono text-meta text-fg-muted">
+              <span className="tabular-nums text-meta text-fg-muted">
                 Requires opt-in site access to ping saved URLs
               </span>
             ) : null}
@@ -299,7 +299,7 @@ export function HealthCheckModal({
               className="mt-3 flex items-start gap-2 rounded-control border border-danger/45 bg-danger/10 px-3 py-2 text-ui text-danger"
             >
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              <span className="font-mono text-meta leading-relaxed">
+              <span className="tabular-nums text-meta leading-relaxed">
                 {scanError}
               </span>
             </div>
@@ -326,7 +326,7 @@ export function HealthCheckModal({
           ) : null}
 
           {hasScanned && !scanning ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-card border border-border bg-canvas px-3.5 py-2 font-mono text-meta text-fg-muted">
+            <div className="flex flex-wrap items-center gap-2 rounded-card border border-border bg-canvas px-3.5 py-2 tabular-nums text-meta text-fg-muted">
               <span className="text-fg">
                 Scanned <strong>{scannedTotal}</strong>
               </span>
@@ -418,7 +418,7 @@ export function HealthCheckModal({
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border bg-panel px-5 py-3">
-          <div className="flex items-center gap-2 font-mono text-meta text-fg-muted">
+          <div className="flex items-center gap-2 tabular-nums text-meta text-fg-muted">
             <span>
               {selectedIds.size} selected
               {hasScanned ? ` · ${totalFindings} flagged` : ''}

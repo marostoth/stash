@@ -209,7 +209,7 @@ export function DragGhost({
               <StickyNote className="h-3.5 w-3.5" />
             </div>
           ) : (
-            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-panel font-mono text-ui font-semibold text-accent">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-panel tabular-nums text-ui font-semibold text-accent">
               {faviconUrl ? (
                 <img
                   src={faviconUrl}
@@ -232,7 +232,7 @@ export function DragGhost({
               className={
                 isNote
                   ? 'mt-1 line-clamp-1 text-meta text-fg-muted'
-                  : 'mt-1 truncate font-mono text-meta text-fg-muted'
+                  : 'mt-1 truncate tabular-nums text-meta text-fg-muted'
               }
             >
               {subtitle}
@@ -240,7 +240,7 @@ export function DragGhost({
           </div>
         </div>
         {tags.length > 0 && (
-          <div className="truncate font-mono text-meta text-fg-muted">
+          <div className="truncate tabular-nums text-meta text-fg-muted">
             {tags.join(' · ')}
           </div>
         )}

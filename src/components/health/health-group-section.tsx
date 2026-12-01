@@ -86,14 +86,14 @@ export function HealthGroupSection({
           <span className="text-ui font-semibold text-fg">{title}</span>
           <span
             className={cn(
-              'rounded-pill border px-1.5 py-0.5 font-mono text-micro',
+              'rounded-pill border px-1.5 py-0.5 tabular-nums text-micro',
               badgeClass,
             )}
           >
             {rows.length}
           </span>
           {selectedCount > 0 ? (
-            <span className="font-mono text-meta text-fg-muted">
+            <span className="tabular-nums text-meta text-fg-muted">
               ({selectedCount} selected)
             </span>
           ) : null}
@@ -103,7 +103,7 @@ export function HealthGroupSection({
           <button
             type="button"
             onClick={() => onSelectAll(rowIds)}
-            className="inline-flex h-6 items-center rounded-control px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            className="inline-flex h-6 items-center rounded-control px-1.5 tabular-nums text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
           >
             Select All
           </button>
@@ -111,7 +111,7 @@ export function HealthGroupSection({
           <button
             type="button"
             onClick={() => onSelectNone(rowIds)}
-            className="inline-flex h-6 items-center rounded-control px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            className="inline-flex h-6 items-center rounded-control px-1.5 tabular-nums text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
           >
             None
           </button>
@@ -149,7 +149,7 @@ export function HealthGroupSection({
                       {link.title}
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 text-meta text-fg-muted">
-                      <span className="truncate font-mono text-meta">
+                      <span className="truncate tabular-nums text-meta">
                         {extractDomain(link.url)}
                       </span>
                       <span className="rounded-pill border border-border bg-panel px-1.5 py-0.25 text-micro text-fg-muted">
@@ -160,7 +160,7 @@ export function HealthGroupSection({
 
                   <span
                     className={cn(
-                      'shrink-0 rounded-pill border px-2 py-0.5 font-mono text-micro',
+                      'shrink-0 rounded-pill border px-2 py-0.5 tabular-nums text-micro',
                       reasonPillClass,
                     )}
                   >

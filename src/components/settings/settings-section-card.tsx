@@ -69,7 +69,7 @@ export function SettingsSectionCard({
           {badge ? (
             <span
               className={cn(
-                'rounded-pill border px-2 py-0.5 font-mono text-micro uppercase',
+                'rounded-pill border px-2 py-0.5 tabular-nums text-micro uppercase',
                 BADGE_TONE_CLASS[badge.tone ?? 'neutral'],
               )}
             >

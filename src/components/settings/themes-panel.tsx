@@ -227,10 +227,10 @@ export function ThemesPanel({
               setImportError(null);
             }}
             placeholder='stash-theme:eyJ2IjoxLC...  or  {"name":"My Theme","colors":{...}}'
-            className="w-full rounded-control border border-border bg-panel px-2.5 py-2 font-mono text-meta text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none"
+            className="w-full rounded-control border border-border bg-panel px-2.5 py-2 tabular-nums text-meta text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none"
           />
           {importError ? (
-            <p className="font-mono text-meta text-danger">{importError}</p>
+            <p className="tabular-nums text-meta text-danger">{importError}</p>
           ) : null}
           <div className="flex items-center justify-end gap-2">
             <Button
@@ -289,7 +289,7 @@ export function ThemesPanel({
                 aria-selected={selected}
                 onClick={() => setModeFilter(tab.id)}
                 className={cn(
-                  'rounded-inner px-2.5 py-1 font-mono text-meta font-medium transition-colors cursor-pointer',
+                  'rounded-inner px-2.5 py-1 tabular-nums text-meta font-medium transition-colors cursor-pointer',
                   selected
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',
@@ -301,7 +301,7 @@ export function ThemesPanel({
           })}
         </div>
         {!editingTheme && (
-          <span className="font-mono text-meta text-fg-muted">
+          <span className="tabular-nums text-meta text-fg-muted">
             Hover any theme for live preview
           </span>
         )}
@@ -361,19 +361,19 @@ export function ThemesPanel({
                         {theme.name}
                       </span>
                       {!theme.isBuiltIn ? (
-                        <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-micro uppercase text-accent">
+                        <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 tabular-nums text-micro uppercase text-accent">
                           custom
                         </span>
                       ) : null}
                     </div>
-                    <div className="font-mono text-meta text-fg-muted">
+                    <div className="tabular-nums text-meta text-fg-muted">
                       {describeTheme(theme)}
                     </div>
                   </div>
                 </div>
 
                 {isActive ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-accent/45 bg-accent/15 px-2 py-0.5 font-mono text-micro text-accent">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-accent/45 bg-accent/15 px-2 py-0.5 tabular-nums text-micro text-accent">
                     <Check className="h-3 w-3" />
                     Active
                   </span>

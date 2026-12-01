@@ -217,7 +217,7 @@ export function TrashCard() {
                     <div className="truncate text-body font-medium text-fg">
                       {title}
                     </div>
-                    <div className="mt-0.5 truncate font-mono text-meta text-fg-muted">
+                    <div className="mt-0.5 truncate tabular-nums text-meta text-fg-muted">
                       {subtitle} · {formatRelativeAge(entry.deletedAt)}
                     </div>
                   </div>

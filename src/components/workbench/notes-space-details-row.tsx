@@ -175,7 +175,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   <HighlightText text={displayTitle} query={searchQuery} />
                 </span>
                 {domain && (
-                  <span className="hidden shrink-0 font-mono text-meta text-fg-muted sm:inline">
+                  <span className="hidden shrink-0 tabular-nums text-meta text-fg-muted sm:inline">
                     {domain}
                   </span>
                 )}
@@ -188,7 +188,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
               {item.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted"
+                  className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 tabular-nums text-micro text-fg-muted"
                 >
                   #{tag}
                 </span>
@@ -341,7 +341,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
               className="w-full resize-y rounded-control border border-border bg-panel px-2.5 py-2 text-ui leading-relaxed text-fg outline-none focus:border-accent"
             />
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-meta text-fg-muted">
+              <span className="tabular-nums text-meta text-fg-muted">
                 Ctrl+Enter to save · Esc to cancel
               </span>
               <div className="flex items-center gap-1.5">

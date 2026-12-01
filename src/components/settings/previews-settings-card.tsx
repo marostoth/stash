@@ -145,7 +145,7 @@ export function PreviewsSettingsCard({
       </div>
 
       {lastError ? (
-        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 font-mono text-meta text-danger">
+        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 tabular-nums text-meta text-danger">
           Chrome error: {lastError}
         </p>
       ) : null}

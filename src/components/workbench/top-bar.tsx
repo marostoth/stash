@@ -81,7 +81,7 @@ export function TopBar({
               STASH
             </span>
             {totalLinks > 0 && (
-              <span className="hidden rounded-pill border border-border bg-canvas px-2 py-0.5 font-mono text-micro text-fg-muted md:inline-block">
+              <span className="hidden tabular-nums text-ui text-fg-muted md:inline-block">
                 <RollingNumber
                   value={totalLinks}
                   motionMode={settings.motionMode}

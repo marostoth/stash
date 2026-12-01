@@ -66,7 +66,7 @@ export function TriageModal({
         {/* Bulk Override Bar */}
         {!wf.analyzing && wf.rows.length > 0 && (
           <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-control border border-border bg-canvas px-3 py-2">
-            <span className="font-mono text-meta text-fg-muted">
+            <span className="tabular-nums text-meta text-fg-muted">
               Override all ({wf.rows.length}):
             </span>
             <div className="flex flex-1 items-center justify-end gap-2">

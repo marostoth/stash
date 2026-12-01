@@ -52,7 +52,7 @@ export function CollectionTitleButton({
           aria-hidden="true"
         />
       )}
-      <h2 className="truncate text-title font-semibold tracking-tight text-fg">
+      <h2 className="truncate text-heading font-semibold tracking-tight text-fg">
         {collection.name}
       </h2>
       {children}

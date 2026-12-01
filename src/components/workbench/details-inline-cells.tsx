@@ -290,14 +290,14 @@ export function InlinePriceCell({
           placeholder="0.00"
           aria-label={`Edit unit price (${resolvedCurrency}) for ${link.title}`}
           title={`Unit price in ${resolvedCurrency} (Enter to save, Esc to cancel)`}
-          className="h-6 w-[84px] rounded-inner border border-accent/65 bg-canvas px-1.5 text-right font-mono text-meta tabular-nums text-fg placeholder:text-fg-muted focus:outline-none focus:ring-1 focus:ring-accent/50"
+          className="h-6 w-[84px] rounded-inner border border-accent/65 bg-canvas px-1.5 text-right text-meta tabular-nums text-fg placeholder:text-fg-muted focus:outline-none focus:ring-1 focus:ring-accent/50"
         />
       </div>
     );
   }
 
   return (
-    <div className="flex items-center justify-end font-mono text-meta tabular-nums">
+    <div className="flex items-center justify-end text-meta tabular-nums">
       <Tip
         label={
           linePrice !== undefined
@@ -325,7 +325,7 @@ export function InlinePriceCell({
                       : `Price up ${formatPrice(priceDelta.amount, resolvedCurrency)} (was ${formatPrice(product.previousPrice, resolvedCurrency)})`
                   }
                   className={cn(
-                    'hidden shrink-0 items-center rounded-inner px-1 py-0.25 font-mono text-micro font-semibold leading-none sm:inline-flex',
+                    'hidden shrink-0 items-center rounded-inner px-1 py-0.25 tabular-nums text-micro font-semibold leading-none sm:inline-flex',
                     priceDelta.direction === 'down'
                       ? 'border border-accent/35 bg-accent/15 text-accent'
                       : 'border border-danger/35 bg-danger/15 text-danger',
@@ -435,7 +435,7 @@ export function InlineQtyCell({
     <div className="flex items-center justify-center">
       {hasPrice ? (
         <div
-          className="inline-flex items-center rounded-inner border border-border bg-panel/90 font-mono text-micro"
+          className="inline-flex items-center rounded-inner border border-border bg-panel/90 tabular-nums text-micro"
           title="Order quantity"
         >
           <button
@@ -460,7 +460,7 @@ export function InlineQtyCell({
           </button>
         </div>
       ) : (
-        <span className="font-mono text-meta text-fg-muted/40">—</span>
+        <span className="tabular-nums text-meta text-fg-muted/40">—</span>
       )}
     </div>
   );

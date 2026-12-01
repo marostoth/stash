@@ -213,7 +213,7 @@ export function BulkActionBar({
           }
           className="fixed bottom-5 left-1/2 z-40 flex max-w-[94vw] -translate-x-1/2 flex-wrap items-center gap-1.5 rounded-card border border-accent/60 bg-panel/95 px-3 py-2 shadow-2xl backdrop-blur-md"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent px-2 py-0.5 font-mono text-meta font-semibold text-accent-fg tabular-nums">
+          <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent px-2 py-0.5 text-meta font-semibold text-accent-fg tabular-nums">
             {count} selected
           </span>
 
@@ -259,7 +259,7 @@ export function BulkActionBar({
                 onChange={(e) => setTagDraft(e.target.value)}
                 placeholder="tag1, tag2..."
                 autoFocus
-                className="h-7 w-28 font-mono text-meta"
+                className="h-7 w-28 tabular-nums text-meta"
               />
               <Button
                 type="submit"

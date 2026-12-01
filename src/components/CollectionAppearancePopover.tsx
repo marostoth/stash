@@ -179,7 +179,7 @@ export function CollectionAppearancePopover({
                 <button
                   type="button"
                   onClick={() => handleSetTint(null)}
-                  className="inline-flex items-center gap-1 font-mono text-meta text-fg-muted hover:text-fg cursor-pointer"
+                  className="inline-flex items-center gap-1 tabular-nums text-meta text-fg-muted hover:text-fg cursor-pointer"
                 >
                   <RotateCcw className="h-2.5 w-2.5" />
                   None
@@ -193,7 +193,7 @@ export function CollectionAppearancePopover({
                   type="button"
                   onClick={() => handleSetTint(null)}
                   className={cn(
-                    'flex h-6 w-6 items-center justify-center rounded-full border bg-canvas font-mono text-meta text-fg-muted cursor-pointer',
+                    'flex h-6 w-6 items-center justify-center rounded-full border bg-canvas tabular-nums text-meta text-fg-muted cursor-pointer',
                     !collection.tintColor
                       ? 'border-accent ring-2 ring-accent/40'
                       : 'border-border',
@@ -234,7 +234,7 @@ export function CollectionAppearancePopover({
                   onChange={(e) => handleSetTint(e.target.value)}
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />
-                <span className="font-mono text-meta text-fg-muted">+</span>
+                <span className="tabular-nums text-meta text-fg-muted">+</span>
               </label>
             </div>
           </div>
@@ -252,7 +252,7 @@ export function CollectionAppearancePopover({
                     setEmojiDraft('');
                     handleSetIcon(null);
                   }}
-                  className="inline-flex items-center gap-1 font-mono text-meta text-fg-muted hover:text-fg cursor-pointer"
+                  className="inline-flex items-center gap-1 tabular-nums text-meta text-fg-muted hover:text-fg cursor-pointer"
                 >
                   <RotateCcw className="h-2.5 w-2.5" />
                   Reset
@@ -293,7 +293,7 @@ export function CollectionAppearancePopover({
             </div>
 
             {filteredIcons.length === 0 ? (
-              <p className="py-3 text-center font-mono text-meta text-fg-muted">
+              <p className="py-3 text-center tabular-nums text-meta text-fg-muted">
                 No icons match &ldquo;{iconQuery.trim()}&rdquo;
               </p>
             ) : (
@@ -325,7 +325,7 @@ export function CollectionAppearancePopover({
             )}
 
             <div className="flex items-center gap-2 pt-0.5">
-              <span className="shrink-0 font-mono text-meta text-fg-muted">
+              <span className="shrink-0 tabular-nums text-meta text-fg-muted">
                 Or emoji:
               </span>
               <Input

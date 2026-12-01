@@ -233,7 +233,7 @@ export function CustomAudioCard({
                             {slot.modeScope !== 'all' && (
                               <span
                                 className={cn(
-                                  'rounded-pill border px-1.5 py-0.25 font-mono text-micro',
+                                  'rounded-pill border px-1.5 py-0.25 tabular-nums text-micro',
                                   slot.modeScope === 'arcade-only'
                                     ? 'border-accent/45 bg-accent/10 text-accent'
                                     : 'border-hairline bg-panel text-fg-muted',
@@ -245,7 +245,7 @@ export function CustomAudioCard({
                               </span>
                             )}
                             {clip && (
-                              <span className="truncate rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.25 font-mono text-micro text-accent">
+                              <span className="truncate rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.25 tabular-nums text-micro text-accent">
                                 {clip.name} ·{' '}
                                 {Math.max(1, Math.round(clip.sizeBytes / 1024))}{' '}
                                 KB

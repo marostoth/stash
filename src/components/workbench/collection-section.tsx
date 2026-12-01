@@ -27,6 +27,7 @@ import {
 import { CollectionMotionShell } from '@/components/workbench/collection-motion-shell';
 import { CollectionSortMenu } from '@/components/workbench/collection-sort-menu';
 import { CollectionTitleButton } from '@/components/workbench/collection-title-button';
+import { CollectionToolsDrawer } from '@/components/workbench/collection-tools-drawer';
 import { wakeCollection } from '@/components/workbench/collection-wake';
 import { deleteCollectionWithUndo } from '@/components/workbench/delete-collection-toast';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
@@ -233,8 +234,9 @@ export const CollectionSection = memo(function CollectionSection({
         >
           {/* Collection Header */}
           <div
+            data-collection-header=""
             className={cn(
-              'relative flex items-center justify-between gap-2 border-b border-hairline pb-2.5 transition-transform duration-150',
+              'relative flex items-center justify-between gap-2 transition-transform duration-150',
               isDropTarget && tactile && '-translate-y-0.5',
             )}
           >
@@ -281,6 +283,83 @@ export const CollectionSection = memo(function CollectionSection({
             </div>
 
             <div className="flex shrink-0 items-center gap-1">
+              {/* Tools unfold like the card action drawer. They sit first, so
+                  Wake Up and the AI buttons keep the right edge. */}
+              <CollectionToolsDrawer
+                label={`Tools for ${collection.name}`}
+                animated={tactile}
+              >
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => openCreateLink(collection.id, 'link')}
+                  className="h-7 gap-1 px-2 text-ui text-fg-muted hover:text-fg"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Add Link</span>
+                </Button>
+
+                <Tip label="Add standalone Markdown note">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => openCreateLink(collection.id, 'note')}
+                    aria-label={`Add note to ${collection.name}`}
+                    data-tour="standalone-notes"
+                    className="h-7 w-7 text-fg-muted hover:text-accent"
+                  >
+                    <StickyNote className="h-3.5 w-3.5" />
+                  </Button>
+                </Tip>
+
+                <Tip
+                  label={
+                    viewMode === 'cover'
+                      ? 'Cover view active (click for Compact)'
+                      : 'Compact view active (click for Visual Cover view)'
+                  }
+                >
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={handleToggleViewMode}
+                    aria-label={`Switch ${collection.name} to ${viewMode === 'cover' ? 'compact' : 'visual cover'} view`}
+                    className={cn(
+                      'h-7 w-7 text-fg-muted hover:text-accent',
+                      viewMode === 'cover' && 'bg-accent/15 text-accent',
+                    )}
+                  >
+                    {viewMode === 'cover' ? (
+                      <ImageIcon className="h-3.5 w-3.5" />
+                    ) : (
+                      <LayoutGrid className="h-3.5 w-3.5" />
+                    )}
+                  </Button>
+                </Tip>
+
+                <CollectionSortMenu collection={collection} />
+
+                <CollectionAppearancePopover
+                  collection={collection}
+                  sampleLinkTitles={links.slice(0, 5).map((l) => l.title)}
+                />
+
+                <CollectionActionsMenu
+                  collectionName={collection.name}
+                  hasLinks={links.length > 0}
+                  otherSpaces={otherSpaces}
+                  onAddLink={() => openCreateLink(collection.id)}
+                  onWakeUp={() => void handleWakeUp()}
+                  onOpenInNewWindow={() => void handleOpenInNewWindow()}
+                  onSelectLinks={handleSelectLinks}
+                  onEditCollection={() => openEditCollection(collection)}
+                  onMoveToSpace={(targetSpace) =>
+                    void handleMoveToSpace(targetSpace)
+                  }
+                  onDeleteCollection={() => void handleDeleteCollection()}
+                />
+              </CollectionToolsDrawer>
+
               {autoTag.running ? (
                 <InlineProgressPill
                   label={`Tagging ${autoTag.progress?.current ?? 1} / ${autoTag.progress?.total ?? untaggedCount}...`}
@@ -323,86 +402,16 @@ export const CollectionSection = memo(function CollectionSection({
               {links.some((l) => !isNoteItem(l)) && (
                 <Tip label="Open all links in a Chrome Tab Group">
                   <Button
-                    variant="secondary"
+                    variant="ghost"
                     size="sm"
                     onClick={() => void handleWakeUp()}
-                    className="h-7 gap-1 border-fg-muted/30 px-2 text-ui text-fg hover:border-accent/50"
+                    className="h-7 gap-1 px-2 text-ui text-fg-muted hover:text-fg"
                   >
                     <span>Wake Up</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Button>
                 </Tip>
               )}
-
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => openCreateLink(collection.id, 'link')}
-                className="h-7 gap-1 px-2 text-ui text-fg/85 hover:text-fg"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Add Link</span>
-              </Button>
-
-              <Tip label="Add standalone Markdown note">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => openCreateLink(collection.id, 'note')}
-                  aria-label={`Add note to ${collection.name}`}
-                  data-tour="standalone-notes"
-                  className="h-7 w-7 text-fg-muted hover:text-accent"
-                >
-                  <StickyNote className="h-3.5 w-3.5" />
-                </Button>
-              </Tip>
-
-              <Tip
-                label={
-                  viewMode === 'cover'
-                    ? 'Cover view active (click for Compact)'
-                    : 'Compact view active (click for Visual Cover view)'
-                }
-              >
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={handleToggleViewMode}
-                  aria-label={`Switch ${collection.name} to ${viewMode === 'cover' ? 'compact' : 'visual cover'} view`}
-                  className={cn(
-                    'h-7 w-7 text-fg-muted hover:text-accent',
-                    viewMode === 'cover' && 'bg-accent/15 text-accent',
-                  )}
-                >
-                  {viewMode === 'cover' ? (
-                    <ImageIcon className="h-3.5 w-3.5" />
-                  ) : (
-                    <LayoutGrid className="h-3.5 w-3.5" />
-                  )}
-                </Button>
-              </Tip>
-
-              <CollectionSortMenu collection={collection} />
-
-              <CollectionAppearancePopover
-                collection={collection}
-                sampleLinkTitles={links.slice(0, 5).map((l) => l.title)}
-              />
-
-              <CollectionActionsMenu
-                collectionName={collection.name}
-                hasLinks={links.length > 0}
-                otherSpaces={otherSpaces}
-                onAddLink={() => openCreateLink(collection.id)}
-                onWakeUp={() => void handleWakeUp()}
-                onOpenInNewWindow={() => void handleOpenInNewWindow()}
-                onSelectLinks={handleSelectLinks}
-                onEditCollection={() => openEditCollection(collection)}
-                onMoveToSpace={(targetSpace) =>
-                  void handleMoveToSpace(targetSpace)
-                }
-                onDeleteCollection={() => void handleDeleteCollection()}
-              />
             </div>
           </div>
 

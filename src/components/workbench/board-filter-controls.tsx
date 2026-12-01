@@ -30,8 +30,8 @@ export function boardChipClass(active: boolean): string {
   return cn(
     'stash-pressable inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium cursor-pointer',
     active
-      ? 'border-accent/55 bg-accent/12 text-accent'
-      : 'border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg',
+      ? 'border-transparent bg-accent/12 text-accent'
+      : 'border-transparent text-fg-muted hover:bg-card hover:text-fg',
   );
 }
 
@@ -76,11 +76,16 @@ export function BoardFilterControls({
             }
             className={boardChipClass(starredOnly)}
           >
-            <Star className="h-3.5 w-3.5 shrink-0 fill-accent text-accent" />
+            <Star
+              className={cn(
+                'h-3.5 w-3.5 shrink-0',
+                starredOnly && 'fill-accent text-accent',
+              )}
+            />
             <span className="hidden xl:inline">Starred</span>
-            <span className="font-mono">{starredCount}</span>
+            <span className="tabular-nums">{starredCount}</span>
             {starredSubtotal && (
-              <span className="hidden font-mono text-accent lg:inline">
+              <span className="hidden tabular-nums lg:inline">
                 · {starredSubtotal}
               </span>
             )}

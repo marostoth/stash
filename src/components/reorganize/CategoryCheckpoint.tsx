@@ -137,7 +137,7 @@ function CategoryIconPickerButton({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="py-2 text-center font-mono text-meta text-fg-muted">
+            <p className="py-2 text-center tabular-nums text-meta text-fg-muted">
               No matching icons
             </p>
           ) : (
@@ -196,7 +196,7 @@ export function CategoryCheckpoint({
         <p className="text-ui text-fg-muted">
           Review, rename, pick icons, or trim Gemini Nano&apos;s proposed
           buckets before sorting. Unmatched links safely route to{' '}
-          <span className="font-mono text-fg">Uncategorized</span>.
+          <span className="tabular-nums text-fg">Uncategorized</span>.
         </p>
 
         <div className="flex items-center gap-2">

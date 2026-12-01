@@ -159,7 +159,7 @@ export function TopBarAppActions({
           )}
         >
           <PanelRight className="h-4 w-4" />
-          <span className="font-mono text-meta">{openTabsCount}</span>
+          <span className="tabular-nums text-meta">{openTabsCount}</span>
         </Button>
       </Tip>
 

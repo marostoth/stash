@@ -217,12 +217,12 @@ export function EffectsSoundCard({
                     </span>
                     <div className="flex items-center gap-1.5">
                       {pack.badge ? (
-                        <span className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted">
+                        <span className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 tabular-nums text-micro text-fg-muted">
                           {pack.badge}
                         </span>
                       ) : null}
                       {active ? (
-                        <span className="rounded-pill border border-accent/40 bg-accent/10 px-1.5 py-0.25 font-mono text-micro text-accent">
+                        <span className="rounded-pill border border-accent/40 bg-accent/10 px-1.5 py-0.25 tabular-nums text-micro text-accent">
                           Active
                         </span>
                       ) : null}
@@ -246,7 +246,7 @@ export function EffectsSoundCard({
         >
           <div className="flex items-center justify-between">
             <span className="text-body font-medium text-fg">Effect volume</span>
-            <span className="font-mono text-ui font-medium text-fg tabular-nums">
+            <span className="text-ui font-medium text-fg tabular-nums">
               {volumeDraft}%
             </span>
           </div>

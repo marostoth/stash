@@ -157,7 +157,7 @@ export function OpenTabsSidebar({
               Open Tabs
             </h2>
             <span
-              className="shrink-0 rounded-pill border border-border bg-canvas px-1.5 py-0.5 font-mono text-micro text-fg-muted"
+              className="shrink-0 tabular-nums text-ui text-fg-muted"
               title={
                 pinnedTabs.length > 0
                   ? `${regularTabs.length} regular + ${pinnedTabs.length} pinned`
@@ -296,7 +296,7 @@ export function OpenTabsSidebar({
       </div>
 
       {/* Hint Footer */}
-      <div className="border-t border-hairline px-3.5 py-2 font-mono text-meta text-fg-muted">
+      <div className="border-t border-hairline px-3.5 py-2 tabular-nums text-meta text-fg-muted">
         Drag any tab onto a collection
       </div>
     </aside>

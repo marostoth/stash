@@ -178,7 +178,7 @@ export function LinkPreviewPopover({
                 onLoad={remeasure}
                 className="h-full w-full object-cover object-top"
               />
-              <span className="absolute right-2 top-2 rounded-pill border border-border bg-panel/85 px-1.5 py-0.5 font-mono text-micro uppercase tracking-wider text-accent backdrop-blur-xs">
+              <span className="absolute right-2 top-2 rounded-pill border border-border bg-panel/85 px-1.5 py-0.5 tabular-nums text-micro uppercase tracking-wider text-accent backdrop-blur-xs">
                 Snapshot
               </span>
             </div>
@@ -202,7 +202,7 @@ export function LinkPreviewPopover({
               <div className="text-ui font-semibold leading-snug text-fg">
                 {activePreview.title || entry?.ogTitle}
               </div>
-              <div className="break-all font-mono text-meta leading-tight text-fg-muted line-clamp-2">
+              <div className="break-all tabular-nums text-meta leading-tight text-fg-muted line-clamp-2">
                 {activePreview.url}
               </div>
             </div>
@@ -224,7 +224,7 @@ export function LinkPreviewPopover({
                 {activePreview.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-pill border border-border bg-canvas px-2 py-0.5 font-mono text-micro text-fg-muted"
+                    className="rounded-pill border border-border bg-canvas px-2 py-0.5 tabular-nums text-micro text-fg-muted"
                   >
                     #{tag}
                   </span>
@@ -233,7 +233,7 @@ export function LinkPreviewPopover({
             )}
 
             {!showScreenshot && !showOgImage && !entry?.ogDescription && (
-              <div className="font-mono text-meta text-fg-muted">
+              <div className="tabular-nums text-meta text-fg-muted">
                 {extractDomain(activePreview.url)}
               </div>
             )}

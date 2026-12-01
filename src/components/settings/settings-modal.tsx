@@ -265,7 +265,7 @@ export function SettingsModal({
                         {badgeCount !== null ? (
                           <span
                             className={cn(
-                              'rounded-pill border px-1.5 py-0.25 font-mono text-micro',
+                              'rounded-pill border px-1.5 py-0.25 tabular-nums text-micro',
                               active
                                 ? 'border-hairline bg-panel text-fg'
                                 : 'border-border bg-panel text-fg-muted',
@@ -284,12 +284,12 @@ export function SettingsModal({
 
           {/* Anchored Left-Rail Footer (desktop) */}
           <div className="hidden items-center justify-between gap-2 border-t border-border/80 px-4 py-3 md:flex">
-            <span className="font-mono text-meta text-fg-muted">
+            <span className="tabular-nums text-meta text-fg-muted">
               {versionLabel}
             </span>
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-pill border px-2 py-0.5 font-mono text-micro',
+                'inline-flex items-center gap-1.5 rounded-pill border px-2 py-0.5 tabular-nums text-micro',
                 nanoPill.pillClass,
               )}
               title={`Chrome Gemini Nano status: ${nanoStatus}`}

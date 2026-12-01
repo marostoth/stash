@@ -202,7 +202,7 @@ export function DetailsCollectionSection({
               <span className="truncate text-ui font-semibold text-fg">
                 {collection.name}
               </span>
-              <span className="font-mono text-meta text-fg-muted">
+              <span className="tabular-nums text-meta text-fg-muted">
                 <RollingNumber
                   value={sortedLinks.length}
                   format={(n) => `(${n})`}
@@ -214,13 +214,13 @@ export function DetailsCollectionSection({
             {collection.isAutoInbox && (
               <span
                 title="Temporary Space Inbox — auto-removes once empty; rename to keep permanently"
-                className="hidden rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg-muted sm:inline-block"
+                className="hidden rounded-pill border border-border bg-canvas px-2 py-0.25 tabular-nums text-micro text-fg-muted sm:inline-block"
               >
                 AUTO-CLEANS
               </span>
             )}
             {isCollapsed && totalText && (
-              <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg">
+              <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 tabular-nums text-micro text-fg">
                 <span>Total</span>
                 <RollingCurrency
                   value={totalText}
@@ -230,7 +230,7 @@ export function DetailsCollectionSection({
               </span>
             )}
             {totalText && colStarred.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 font-mono text-micro text-accent">
+              <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 tabular-nums text-micro text-accent">
                 <Star className="h-2.5 w-2.5 fill-accent" />
                 {colStarred.length}
                 {starredText ? ` · ${starredText}` : ''}
@@ -240,7 +240,7 @@ export function DetailsCollectionSection({
               <button
                 type="button"
                 onClick={() => onSwitchSpace(outsideSpace.id)}
-                className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg-muted hover:border-accent/50 hover:text-accent cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 tabular-nums text-micro text-fg-muted hover:border-accent/50 hover:text-accent cursor-pointer"
               >
                 <Layers className="h-2.5 w-2.5" />
                 {outsideSpace.name}
@@ -324,7 +324,7 @@ export function DetailsCollectionSection({
                     )}
                   </div>
                 ) : (
-                  <div className="px-3 py-3 text-center font-mono text-meta text-fg-muted">
+                  <div className="px-3 py-3 text-center tabular-nums text-meta text-fg-muted">
                     All {sortedLinks.length} item
                     {sortedLinks.length === 1 ? '' : 's'} checked off ✓
                   </div>
@@ -332,7 +332,7 @@ export function DetailsCollectionSection({
                 {showPriceColumn && totalText && (
                   <div
                     className={cn(
-                      'grid items-center gap-3.5 border-t border-hairline bg-panel/45 px-3 py-1.5 font-mono text-meta',
+                      'grid items-center gap-3.5 border-t border-hairline bg-panel/45 px-3 py-1.5 tabular-nums text-meta',
                       gridTemplateClass,
                     )}
                   >

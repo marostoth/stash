@@ -83,7 +83,7 @@ export function SidePanelHeader({
           <span className="font-mono text-meta font-semibold tracking-[0.16em] text-fg">
             STASH
           </span>
-          <span className="rounded-pill border border-hairline bg-canvas/80 px-1.5 py-0.5 font-mono text-micro text-fg-muted tabular-nums">
+          <span className="text-ui text-fg-muted tabular-nums">
             {totalLinks}
           </span>
         </div>

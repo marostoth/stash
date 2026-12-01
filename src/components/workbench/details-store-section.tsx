@@ -270,13 +270,13 @@ export function DetailsStoreSection({
           <span className="text-ui font-semibold text-fg">
             {group.storeName}
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-meta text-fg-muted">
+          <span className="inline-flex items-center gap-1 tabular-nums text-meta text-fg-muted">
             <span>·</span>
             <RollingNumber value={group.items.length} motionMode={motionMode} />
             <span>item{group.items.length === 1 ? '' : 's'}</span>
           </span>
           {collapsed && group.totalText && (
-            <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg">
+            <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 tabular-nums text-micro text-fg">
               <span>Total</span>
               <RollingCurrency
                 value={group.totalText}
@@ -286,7 +286,7 @@ export function DetailsStoreSection({
             </span>
           )}
           {group.starredItems.length > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 font-mono text-micro text-accent">
+            <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 tabular-nums text-micro text-accent">
               <Star className="h-2.5 w-2.5 fill-accent" />
               {group.starredItems.length}
               {group.starredTotalText ? ` (${group.starredTotalText})` : ''}
@@ -366,7 +366,7 @@ export function DetailsStoreSection({
               )}
             </div>
           ) : (
-            <div className="px-3 py-3 text-center font-mono text-meta text-fg-muted">
+            <div className="px-3 py-3 text-center tabular-nums text-meta text-fg-muted">
               All {group.items.length} item{group.items.length === 1 ? '' : 's'}{' '}
               checked off ✓
             </div>
@@ -374,7 +374,7 @@ export function DetailsStoreSection({
           {showPriceColumn && group.totalText && (
             <div
               className={cn(
-                'grid items-center gap-3.5 border-t border-border/80 bg-panel/45 px-3 py-1.5 font-mono text-meta',
+                'grid items-center gap-3.5 border-t border-border/80 bg-panel/45 px-3 py-1.5 tabular-nums text-meta',
                 gridTemplateClass,
               )}
             >

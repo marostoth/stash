@@ -106,8 +106,8 @@ export function SpaceBarControls({
             className={cn(
               'stash-pressable inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium cursor-pointer',
               hideChecked
-                ? 'border-accent/55 bg-accent/12 text-accent'
-                : 'border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg',
+                ? 'border-transparent bg-accent/12 text-accent'
+                : 'border-transparent text-fg-muted hover:bg-card hover:text-fg',
             )}
           >
             {hideChecked ? (
@@ -211,10 +211,10 @@ export function SpaceBarControls({
             type="button"
             onClick={onToggleAllCollapsed}
             aria-label={`${state.collapseActionLabel} collections`}
-            className="stash-pressable inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg cursor-pointer"
+            className="stash-pressable inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control text-fg-muted hover:bg-card hover:text-fg cursor-pointer"
           >
             {allCollapsed ? (
-              <ChevronsUpDown className="h-3.5 w-3.5 text-accent" />
+              <ChevronsUpDown className="h-3.5 w-3.5" />
             ) : (
               <ChevronsDownUp className="h-3.5 w-3.5" />
             )}

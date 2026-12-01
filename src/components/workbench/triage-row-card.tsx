@@ -76,35 +76,35 @@ export function TriageRowCard({
           >
             {link.title}
           </div>
-          <div className="truncate font-mono text-meta text-fg-muted">
+          <div className="truncate tabular-nums text-meta text-fg-muted">
             {extractDomain(link.url)}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1">
             {isMarkedDelete ? (
-              <span className="rounded-pill border border-danger/40 bg-danger/10 px-1.5 py-0.5 font-mono text-micro text-danger">
+              <span className="rounded-pill border border-danger/40 bg-danger/10 px-1.5 py-0.5 tabular-nums text-micro text-danger">
                 Will delete
               </span>
             ) : (
               <>
                 {suggestion.source === 'rule' && (
-                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-mono text-micro text-accent">
+                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 tabular-nums text-micro text-accent">
                     Rule: {suggestion.matchedRuleName}
                   </span>
                 )}
                 {suggestion.source === 'nano' && (
-                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-mono text-micro text-accent">
+                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 tabular-nums text-micro text-accent">
                     On-Device AI
                   </span>
                 )}
                 {isNewDest && (
-                  <span className="rounded-pill border border-accent/40 bg-panel px-1.5 py-0.5 font-mono text-micro text-accent">
+                  <span className="rounded-pill border border-accent/40 bg-panel px-1.5 py-0.5 tabular-nums text-micro text-accent">
                     New category
                   </span>
                 )}
                 {suggestion.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-pill border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted"
+                    className="rounded-pill border border-border bg-panel px-1.5 py-0.5 tabular-nums text-micro text-fg-muted"
                   >
                     #{tag}
                   </span>

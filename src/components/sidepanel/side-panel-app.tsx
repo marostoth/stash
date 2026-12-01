@@ -347,7 +347,7 @@ export function SidePanelApp() {
                     aria-pressed={active}
                     onClick={() => setSelectedTag(active ? null : tag)}
                     className={cn(
-                      'inline-flex h-6 shrink-0 items-center rounded-pill border px-2 font-mono text-micro transition-colors cursor-pointer',
+                      'inline-flex h-6 shrink-0 items-center rounded-pill border px-2 tabular-nums text-micro transition-colors cursor-pointer',
                       active
                         ? 'border-accent/55 bg-accent/15 text-accent'
                         : 'border-hairline bg-[var(--stash-panel)]/75 text-fg-muted hover:border-border hover:text-fg',

@@ -69,9 +69,9 @@ export function SidePanelLinkRow({
   return (
     <div
       className={cn(
-        'group/row relative flex w-full min-w-0 items-center overflow-hidden rounded-control border border-hairline bg-[var(--stash-card)] shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_4%,transparent)] transition-[background-color,border-color,transform,opacity] duration-150 hover:border-border hover:bg-[var(--stash-card-hover)]',
+        'group/row relative flex w-full min-w-0 items-center overflow-hidden rounded-control transition-[background-color,transform,opacity] duration-150 hover:bg-[var(--stash-card-hover)]',
         tactile && 'hover:-translate-y-[1px]',
-        isStarred && !isChecked && 'border-accent/30 bg-accent/[0.04]',
+
         isChecked && 'opacity-60 hover:opacity-90',
       )}
     >
@@ -90,7 +90,7 @@ export function SidePanelLinkRow({
         className="flex w-full min-w-0 flex-1 items-center gap-2.5 overflow-hidden rounded-control px-2.5 py-2 focus-inset"
       >
         {/* Recessed 24x24 Favicon Tile */}
-        <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-inner border border-hairline bg-canvas shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_45%,transparent)]">
+        <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-inner bg-canvas">
           <LinkFavicon url={link.url} faviconUrl={link.faviconUrl} size="sm" />
         </div>
 
@@ -106,7 +106,7 @@ export function SidePanelLinkRow({
           >
             <HighlightText text={link.title} query={searchQuery} />
           </div>
-          <div className="mt-0.5 block truncate font-mono text-meta text-fg-muted">
+          <div className="mt-0.5 block truncate tabular-nums text-meta text-fg-muted">
             {link.product?.store ? link.product.store : domain}
             {subtitleExtra ? ` · ${subtitleExtra}` : ''}
           </div>
@@ -116,7 +116,7 @@ export function SidePanelLinkRow({
         {formattedPrice && (
           <div
             className={cn(
-              'inline-flex shrink-0 items-center gap-1 rounded-pill border px-1.5 py-0.5 font-mono text-micro font-medium tabular-nums transition-opacity group-focus-within/row:opacity-0 group-hover/row:opacity-0',
+              'inline-flex shrink-0 items-center gap-1 rounded-pill border px-1.5 py-0.5 text-micro font-medium tabular-nums transition-opacity group-focus-within/row:opacity-0 group-hover/row:opacity-0',
               priceDelta?.direction === 'down'
                 ? 'border-accent/45 bg-accent/12 text-accent'
                 : priceDelta?.direction === 'up'

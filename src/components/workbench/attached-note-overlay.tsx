@@ -436,7 +436,7 @@ export function AttachedNoteOverlay({
                           className="min-h-[96px] w-full resize-none rounded-control border border-hairline bg-canvas/80 px-2.5 py-2 text-ui leading-relaxed text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                         />
                         <div className="flex items-center justify-between gap-2 pt-0.5">
-                          <span className="font-mono text-meta text-fg-muted">
+                          <span className="tabular-nums text-meta text-fg-muted">
                             Cmd/Ctrl+Enter · Esc cancel
                           </span>
                           <div className="flex items-center gap-1">

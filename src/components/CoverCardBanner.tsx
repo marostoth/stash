@@ -51,13 +51,14 @@ export function CoverCardBanner({
   }, [url]);
 
   const activeImageSrc = !imageFailed ? (blobUrl ?? ogImageUrl) : null;
-  const tintBase = collectionTint || 'var(--stash-accent)';
+  // Neutral by default; a collection tint adds only a faint wash.
+  const tintBase = collectionTint || 'var(--stash-text)';
 
   return (
     <div
-      className="relative h-[100px] w-full shrink-0 overflow-hidden border-b border-border/70"
+      className="relative h-[100px] w-full shrink-0 overflow-hidden border-b border-hairline"
       style={{
-        backgroundImage: `linear-gradient(135deg, color-mix(in srgb, ${tintBase} 20%, var(--stash-panel)) 0%, color-mix(in srgb, ${tintBase} 6%, var(--stash-canvas)) 100%)`,
+        backgroundImage: `linear-gradient(135deg, color-mix(in srgb, ${tintBase} 7%, var(--stash-panel)) 0%, var(--stash-canvas) 100%)`,
       }}
     >
       {activeImageSrc ? (
@@ -71,7 +72,7 @@ export function CoverCardBanner({
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
-          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-card border border-border/80 bg-panel/90 shadow-sm">
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-card bg-panel shadow-sm">
             <LinkFavicon url={url} faviconUrl={faviconUrl} size="lg" />
           </div>
         </div>

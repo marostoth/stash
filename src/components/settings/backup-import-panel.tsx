@@ -242,7 +242,7 @@ export function BackupImportPanel({
           headerAction={
             <span
               className={cn(
-                'rounded-pill border px-2 py-0.5 font-mono text-micro',
+                'rounded-pill border px-2 py-0.5 tabular-nums text-micro',
                 staleness.isStale
                   ? 'border-warning/40 bg-warning/15 text-warning'
                   : 'border-border bg-panel text-fg-muted',
@@ -299,7 +299,7 @@ export function BackupImportPanel({
               <div className="text-ui font-medium text-fg">
                 Ready to import backup:
               </div>
-              <div className="font-mono text-meta text-fg-muted">
+              <div className="tabular-nums text-meta text-fg-muted">
                 {pendingBundle.collections.length} collections ·{' '}
                 {pendingBundle.links.length} links ·{' '}
                 {pendingBundle.rules.length} rules ·{' '}
@@ -466,7 +466,7 @@ export function BackupImportPanel({
           </div>
 
           <div className="space-y-1.5 border-t border-border/60 pt-3">
-            <p className="font-mono text-meta text-fg-muted">
+            <p className="tabular-nums text-meta text-fg-muted">
               1. Export JSON → 2. Copy Prompt → 3. Drop both into Gemini/Claude
               → 4. Import (Replace).
             </p>

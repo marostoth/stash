@@ -109,7 +109,7 @@ export function ScopeStep({
             <span className="eyebrow font-semibold text-fg-muted">
               Choose Collections to Reorganize
             </span>
-            <div className="flex items-center gap-1.5 font-mono text-meta">
+            <div className="flex items-center gap-1.5 tabular-nums text-meta">
               <button
                 type="button"
                 onClick={onSelectAllCollections}
@@ -156,7 +156,7 @@ export function ScopeStep({
                         {col.name}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-micro text-fg-muted">
+                    <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 tabular-nums text-micro text-fg-muted">
                       {count} {count === 1 ? 'link' : 'links'}
                     </span>
                   </label>

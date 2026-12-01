@@ -86,7 +86,7 @@ function DroppableSpacePill({
               animate={{ y: -26, opacity: [0, 1, 1, 0], scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.88, ease: 'easeOut' }}
-              className="pointer-events-none absolute left-1/2 top-0 z-30 -translate-x-1/2 rounded-pill bg-accent px-1.5 py-0.25 font-mono text-micro font-bold text-accent-fg shadow-md"
+              className="pointer-events-none absolute left-1/2 top-0 z-30 -translate-x-1/2 rounded-pill bg-accent px-1.5 py-0.25 tabular-nums text-micro font-bold text-accent-fg shadow-md"
             >
               {swallowedSpace.label}
             </motion.span>
@@ -141,7 +141,7 @@ function DroppableSpacePill({
               aria-hidden="true"
             />
             <span className="max-w-[140px] truncate">{space.name}</span>
-            <span className="font-mono text-meta text-fg-muted">
+            <span className="tabular-nums text-meta text-fg-muted">
               <RollingNumber value={colCount} motionMode={motionMode} />
             </span>
           </button>
@@ -379,7 +379,7 @@ export function SpaceBar({
                       aria-hidden="true"
                     />
                     <span>Notes</span>
-                    <span className="font-mono text-meta text-fg-muted">
+                    <span className="tabular-nums text-meta text-fg-muted">
                       <RollingNumber
                         value={notesCount}
                         motionMode={motionMode}

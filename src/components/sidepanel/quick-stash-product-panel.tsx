@@ -75,7 +75,7 @@ export function QuickStashProductPanel({
                     createProductFormDraft(undefined, defaultCurrency),
                   )
                 }
-                className="inline-flex h-6 items-center gap-1 rounded-inner px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+                className="inline-flex h-6 items-center gap-1 rounded-inner px-1.5 tabular-nums text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
               >
                 <RotateCcw className="h-2.5 w-2.5" />
                 <span>Clear</span>
@@ -86,7 +86,7 @@ export function QuickStashProductPanel({
             type="button"
             disabled={extracting}
             onClick={onExtract}
-            className="inline-flex h-6 items-center gap-1 rounded-inner border border-hairline bg-[var(--stash-card)] px-2 font-mono text-micro text-fg-muted transition-colors hover:border-accent/45 hover:text-accent disabled:opacity-50 cursor-pointer"
+            className="inline-flex h-6 items-center gap-1 rounded-inner border border-hairline bg-[var(--stash-card)] px-2 tabular-nums text-micro text-fg-muted transition-colors hover:border-accent/45 hover:text-accent disabled:opacity-50 cursor-pointer"
           >
             {extracting ? (
               <Loader2 className="h-2.5 w-2.5 animate-spin text-accent" />
@@ -104,7 +104,9 @@ export function QuickStashProductPanel({
         </div>
       </div>
 
-      {notice && <p className="font-mono text-meta text-warning">{notice}</p>}
+      {notice && (
+        <p className="tabular-nums text-meta text-warning">{notice}</p>
+      )}
 
       {/* Store + Currency Segmented Switcher */}
       <div className="grid grid-cols-[1fr_auto] items-end gap-2">
@@ -139,7 +141,7 @@ export function QuickStashProductPanel({
                     aria-pressed={selected}
                     onClick={() => updateManual({ currency: code })}
                     className={cn(
-                      'inline-flex h-5.5 items-center justify-center rounded-inner px-2 font-mono text-micro font-medium transition-colors cursor-pointer',
+                      'inline-flex h-5.5 items-center justify-center rounded-inner px-2 tabular-nums text-micro font-medium transition-colors cursor-pointer',
                       selected
                         ? 'bg-elevated text-accent shadow-xs'
                         : 'text-fg-muted hover:text-fg',
@@ -171,7 +173,7 @@ export function QuickStashProductPanel({
             value={draft.priceRaw}
             onChange={(e) => updateManual({ priceRaw: e.target.value })}
             placeholder="0.00"
-            className="h-7 font-mono text-ui tabular-nums"
+            className="h-7 text-ui tabular-nums"
           />
         </div>
 
@@ -187,7 +189,7 @@ export function QuickStashProductPanel({
             >
               <Minus className="h-2.5 w-2.5" />
             </button>
-            <span className="min-w-[22px] text-center font-mono text-meta text-fg tabular-nums">
+            <span className="min-w-[22px] text-center text-meta text-fg tabular-nums">
               {qty}
             </span>
             <button
@@ -204,7 +206,7 @@ export function QuickStashProductPanel({
         <div className="flex h-7 items-center gap-1.5 rounded-control border border-hairline bg-[var(--stash-panel)] px-2">
           <label
             htmlFor="sp-product-estimate"
-            className="font-mono text-meta text-fg-muted select-none cursor-pointer"
+            className="tabular-nums text-meta text-fg-muted select-none cursor-pointer"
           >
             Est.
           </label>

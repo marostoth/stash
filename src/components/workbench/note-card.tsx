@@ -374,7 +374,8 @@ export const NoteCard = memo(function NoteCard({
             {hasBody && (
               <div
                 className={cn(
-                  'relative flex-1 overflow-hidden',
+                  // A soft fade (not a hard cut) shows the note goes on.
+                  'relative flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,black_50%,transparent)]',
                   // Deep sizes match an attached card note's body exactly.
                   deepPreview
                     ? isMicro
@@ -393,10 +394,6 @@ export const NoteCard = memo(function NoteCard({
                   content={link.note}
                   compact={!deepPreview}
                   interactive={false}
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[var(--stash-card)] to-transparent"
                 />
               </div>
             )}

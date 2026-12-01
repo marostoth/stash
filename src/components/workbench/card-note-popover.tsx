@@ -176,7 +176,7 @@ export function CardNotePopover({
                         <button
                           type="button"
                           onClick={handleToggleTab}
-                          className="inline-flex h-6 items-center gap-1 rounded-control border border-hairline bg-card/80 px-1.5 font-mono text-meta text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
+                          className="inline-flex h-6 items-center gap-1 rounded-control border border-hairline bg-card/80 px-1.5 tabular-nums text-meta text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
                         >
                           {tab === 'edit' ? (
                             <>
@@ -247,7 +247,7 @@ export function CardNotePopover({
                         aria-label="Card note Markdown text"
                         className="min-h-[96px] w-full resize-none rounded-control border border-hairline bg-canvas/75 px-2.5 py-2 text-ui leading-relaxed text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                       />
-                      <p className="font-mono text-meta text-fg-muted">
+                      <p className="tabular-nums text-meta text-fg-muted">
                         Markdown &amp; - [ ] checklists supported
                       </p>
                     </div>
@@ -268,7 +268,7 @@ export function CardNotePopover({
                       </button>
                     )}
                     {tab === 'edit' && (
-                      <span className="font-mono text-meta text-fg-muted">
+                      <span className="tabular-nums text-meta text-fg-muted">
                         Cmd/Ctrl+Enter
                       </span>
                     )}

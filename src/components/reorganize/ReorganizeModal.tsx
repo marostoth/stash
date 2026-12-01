@@ -57,7 +57,7 @@ export function ReorganizeModal({
             <Sparkles className="h-4 w-4 text-accent" />
             <DialogTitle>Smart Reorganize (On-Device AI)</DialogTitle>
             {activeSpace && (
-              <span className="rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-micro text-accent">
+              <span className="rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.5 tabular-nums text-micro text-accent">
                 Reorganizing Space: {activeSpace.name}
               </span>
             )}
@@ -75,7 +75,7 @@ export function ReorganizeModal({
             <span
               key={item.id}
               className={cn(
-                'rounded-pill border px-2.5 py-0.5 font-mono text-micro uppercase tracking-wide',
+                'rounded-pill border px-2.5 py-0.5 tabular-nums text-micro uppercase tracking-wide',
                 wf.step === item.id
                   ? 'border-accent bg-accent/15 text-accent'
                   : 'border-border bg-canvas text-fg-muted',

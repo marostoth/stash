@@ -69,13 +69,13 @@ export function AiActivityPanel({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-ui font-semibold text-fg">{title}</span>
               {showElapsed && elapsedSec > 0 ? (
-                <span className="rounded-pill border border-border bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted">
+                <span className="rounded-pill border border-border bg-panel px-1.5 py-0.25 tabular-nums text-micro text-fg-muted">
                   {elapsedSec}s
                 </span>
               ) : null}
             </div>
             {subtitle ? (
-              <p className="truncate font-mono text-meta text-fg-muted">
+              <p className="truncate tabular-nums text-meta text-fg-muted">
                 {subtitle}
               </p>
             ) : null}
@@ -84,7 +84,7 @@ export function AiActivityPanel({
 
         <div className="flex shrink-0 items-center gap-2">
           {hasDeterminate ? (
-            <span className="font-mono text-meta font-medium text-accent">
+            <span className="tabular-nums text-meta font-medium text-accent">
               {pct}%
             </span>
           ) : (
@@ -175,7 +175,7 @@ export function InlineProgressPill({
       role="status"
       aria-live="polite"
       className={cn(
-        'relative inline-flex h-7 items-center gap-1.5 overflow-hidden rounded-control border border-accent/45 bg-panel px-2 font-mono text-meta text-fg',
+        'relative inline-flex h-7 items-center gap-1.5 overflow-hidden rounded-control border border-accent/45 bg-panel px-2 tabular-nums text-meta text-fg',
         className,
       )}
     >

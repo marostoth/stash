@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils/cn';
 export function QuickStashStatusStrip({ loading }: { loading: boolean }) {
   if (loading) {
     return (
-      <div className="flex h-6 items-center gap-2 font-mono text-meta text-fg-muted">
+      <div className="flex h-6 items-center gap-2 tabular-nums text-meta text-fg-muted">
         <Loader2 className="h-3 w-3 shrink-0 animate-spin text-accent" />
         <span className="truncate">Detecting active tab...</span>
       </div>
@@ -56,11 +56,11 @@ export function QuickStashHeroRow({
           {title}
         </div>
         <div className="mt-1 flex items-center gap-1.5">
-          <span className="truncate font-mono text-meta text-fg-muted">
+          <span className="truncate tabular-nums text-meta text-fg-muted">
             {domain}
           </span>
           {alreadyStashed && (
-            <span className="inline-flex shrink-0 items-center gap-0.5 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-micro font-medium text-accent">
+            <span className="inline-flex shrink-0 items-center gap-0.5 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 tabular-nums text-micro font-medium text-accent">
               <Check className="h-2.5 w-2.5" />
               Already stashed
             </span>

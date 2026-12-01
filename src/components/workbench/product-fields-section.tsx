@@ -119,7 +119,7 @@ export function ProductFieldsSection({
           <span>Product &amp; Price</span>
         </span>
         {showSourceBadge && (draft.priceRaw || draft.spec || draft.store) ? (
-          <span className="rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg-muted">
+          <span className="rounded-pill border border-border bg-canvas px-2 py-0.25 tabular-nums text-micro text-fg-muted">
             {SOURCE_BADGE_LABEL[draft.source]}
           </span>
         ) : null}
@@ -187,7 +187,9 @@ export function ProductFieldsSection({
                 onChange={(e) => updateManual({ priceRaw: e.target.value })}
                 placeholder="16.99"
                 className={
-                  compact ? 'h-7 font-mono text-ui' : 'h-8 font-mono text-ui'
+                  compact
+                    ? 'h-7 tabular-nums text-ui'
+                    : 'h-8 tabular-nums text-ui'
                 }
               />
             </div>
@@ -195,7 +197,7 @@ export function ProductFieldsSection({
             <div className="flex h-8 items-center gap-2 rounded-control border border-border bg-canvas px-2.5">
               <label
                 htmlFor="product-estimate"
-                className="font-mono text-meta text-fg-muted select-none cursor-pointer"
+                className="tabular-nums text-meta text-fg-muted select-none cursor-pointer"
               >
                 Est. (~)
               </label>

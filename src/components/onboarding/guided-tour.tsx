@@ -195,7 +195,7 @@ export function GuidedTour({ motionMode, onClose }: GuidedTourProps) {
         className="rounded-card border border-border bg-panel p-4 text-fg shadow-2xl"
       >
         <div className="flex items-center justify-between gap-2 text-meta text-fg-muted">
-          <span className="font-mono tabular-nums">
+          <span className="tabular-nums">
             {index === 0 ? 'Welcome to Stash · ' : ''}
             {index + 1} of {steps.length}
           </span>
