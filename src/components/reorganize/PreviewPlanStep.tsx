@@ -72,7 +72,7 @@ export function PreviewPlanStep({
   return (
     <div className="space-y-3">
       {/* Compact Summary Strip */}
-      <div className="flex flex-wrap items-center gap-2 rounded-card border border-accent/35 bg-accent/10 px-3.5 py-2.5 font-mono text-[11px] text-fg">
+      <div className="flex flex-wrap items-center gap-2 rounded-card border border-accent/35 bg-accent/10 px-3.5 py-2.5 font-mono text-meta text-fg">
         <span>
           <strong>{summary.movedLinks}</strong> links →{' '}
           <strong>{summary.targetCollectionsCount}</strong> collections
@@ -117,11 +117,11 @@ export function PreviewPlanStep({
                     <ChevronDown className="h-3.5 w-3.5 text-fg-muted" />
                   )}
                   <FolderTree className="h-3.5 w-3.5 text-accent" />
-                  <span className="text-xs font-semibold text-fg">
+                  <span className="text-ui font-semibold text-fg">
                     {categoryName}
                   </span>
                 </span>
-                <span className="rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-[10px] text-fg-muted">
+                <span className="rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-micro text-fg-muted">
                   {items.length}
                 </span>
               </button>
@@ -134,10 +134,10 @@ export function PreviewPlanStep({
                       className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-xs font-medium text-fg">
+                        <div className="truncate text-ui font-medium text-fg">
                           {link.title}
                         </div>
-                        <div className="truncate font-mono text-[10px] text-fg-muted">
+                        <div className="truncate font-mono text-meta text-fg-muted">
                           {extractDomain(link.url)}
                         </div>
                       </div>
@@ -150,7 +150,7 @@ export function PreviewPlanStep({
                         onChange={(e) =>
                           onOverrideAssignment(link.id, e.target.value)
                         }
-                        className="h-7 w-44 shrink-0 text-[11px]"
+                        className="h-7 w-44 shrink-0 text-meta"
                       >
                         {targetCategoryOptions.map((option) => (
                           <option key={option} value={option}>

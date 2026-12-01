@@ -156,7 +156,7 @@ export function CollectionAppearancePopover({
       {open ? (
         <div className="absolute right-0 top-full z-40 mt-1.5 w-76 space-y-3 rounded-card border border-border bg-panel p-3.5 shadow-xl">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-fg-muted">
+            <span className="eyebrow font-semibold text-fg-muted">
               Collection Appearance
             </span>
             <button
@@ -172,14 +172,14 @@ export function CollectionAppearancePopover({
           {/* Background Tint Swatches */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium text-fg">
+              <span className="text-meta font-medium text-fg">
                 Background Tint
               </span>
               {collection.tintColor ? (
                 <button
                   type="button"
                   onClick={() => handleSetTint(null)}
-                  className="inline-flex items-center gap-1 font-mono text-[10px] text-fg-muted hover:text-fg cursor-pointer"
+                  className="inline-flex items-center gap-1 font-mono text-meta text-fg-muted hover:text-fg cursor-pointer"
                 >
                   <RotateCcw className="h-2.5 w-2.5" />
                   None
@@ -193,7 +193,7 @@ export function CollectionAppearancePopover({
                   type="button"
                   onClick={() => handleSetTint(null)}
                   className={cn(
-                    'flex h-6 w-6 items-center justify-center rounded-full border bg-canvas font-mono text-[10px] text-fg-muted cursor-pointer',
+                    'flex h-6 w-6 items-center justify-center rounded-full border bg-canvas font-mono text-meta text-fg-muted cursor-pointer',
                     !collection.tintColor
                       ? 'border-accent ring-2 ring-accent/40'
                       : 'border-border',
@@ -234,7 +234,7 @@ export function CollectionAppearancePopover({
                   onChange={(e) => handleSetTint(e.target.value)}
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />
-                <span className="font-mono text-[10px] text-fg-muted">+</span>
+                <span className="font-mono text-meta text-fg-muted">+</span>
               </label>
             </div>
           </div>
@@ -242,7 +242,7 @@ export function CollectionAppearancePopover({
           {/* Searchable Curated Lucide Icons + AI Suggest + 1-char Emoji */}
           <div className="space-y-2 border-t border-border pt-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium text-fg">
+              <span className="text-meta font-medium text-fg">
                 Collection Icon
               </span>
               {collection.icon ? (
@@ -252,7 +252,7 @@ export function CollectionAppearancePopover({
                     setEmojiDraft('');
                     handleSetIcon(null);
                   }}
-                  className="inline-flex items-center gap-1 font-mono text-[10px] text-fg-muted hover:text-fg cursor-pointer"
+                  className="inline-flex items-center gap-1 font-mono text-meta text-fg-muted hover:text-fg cursor-pointer"
                 >
                   <RotateCcw className="h-2.5 w-2.5" />
                   Reset
@@ -268,7 +268,7 @@ export function CollectionAppearancePopover({
                   onChange={(e) => setIconQuery(e.target.value)}
                   placeholder="Search icons..."
                   aria-label="Search collection icons"
-                  className="h-7 pl-6.5 pr-2 text-[11px]"
+                  className="h-7 pl-6.5 pr-2 text-meta"
                 />
               </div>
 
@@ -279,7 +279,7 @@ export function CollectionAppearancePopover({
                     size="sm"
                     disabled={suggesting}
                     onClick={() => void handleSuggestWithAi()}
-                    className="h-7 shrink-0 gap-1 px-2 text-[10px]"
+                    className="h-7 shrink-0 gap-1 px-2 text-meta"
                   >
                     {suggesting ? (
                       <Loader2 className="h-3 w-3 animate-spin text-accent" />
@@ -293,7 +293,7 @@ export function CollectionAppearancePopover({
             </div>
 
             {filteredIcons.length === 0 ? (
-              <p className="py-3 text-center font-mono text-[10px] text-fg-muted">
+              <p className="py-3 text-center font-mono text-meta text-fg-muted">
                 No icons match &ldquo;{iconQuery.trim()}&rdquo;
               </p>
             ) : (
@@ -325,7 +325,7 @@ export function CollectionAppearancePopover({
             )}
 
             <div className="flex items-center gap-2 pt-0.5">
-              <span className="shrink-0 font-mono text-[10px] text-fg-muted">
+              <span className="shrink-0 font-mono text-meta text-fg-muted">
                 Or emoji:
               </span>
               <Input
@@ -333,7 +333,7 @@ export function CollectionAppearancePopover({
                 onChange={(e) => handleEmojiChange(e.target.value)}
                 placeholder="🔥"
                 aria-label="Custom single emoji icon"
-                className="h-7 w-16 text-center text-sm"
+                className="h-7 w-16 text-center text-title"
               />
             </div>
           </div>

@@ -9,8 +9,8 @@ function Keycap({ children, size }: { children: string; size: KeySize }) {
       className={cn(
         'inline-flex items-center justify-center rounded border border-border/90 bg-panel font-mono leading-tight text-fg shadow-[inset_0_-1px_0_rgba(0,0,0,0.35)]',
         size === 'md'
-          ? 'min-w-[24px] px-2 py-0.5 text-[11px]'
-          : 'min-w-[18px] px-1 py-px text-[10px]',
+          ? 'min-w-[24px] px-2 py-0.5 text-meta'
+          : 'min-w-[18px] px-1 py-px text-meta',
       )}
     >
       {children}
@@ -40,9 +40,7 @@ export function KeyChord({
       {keyedTokens.map((entry, idx) => (
         <Fragment key={entry.key}>
           {idx > 0 && joiner !== ' ' ? (
-            <span className="font-mono text-[10px] text-fg-muted">
-              {joiner}
-            </span>
+            <span className="font-mono text-meta text-fg-muted">{joiner}</span>
           ) : null}
           <Keycap size={size}>{entry.token}</Keycap>
         </Fragment>

@@ -72,11 +72,11 @@ export function ScopeStep({
               : 'border-border bg-canvas hover:border-fg-muted/40',
           )}
         >
-          <div className="flex items-center gap-2 text-xs font-semibold text-fg">
+          <div className="flex items-center gap-2 text-ui font-semibold text-fg">
             <FolderKanban className="h-3.5 w-3.5 text-accent" />
             Selected Collection(s) Only
           </div>
-          <p className="text-[11px] leading-relaxed text-fg-muted">
+          <p className="text-meta leading-relaxed text-fg-muted">
             Target messy folders like Imported Bookmarks while leaving curated
             collections untouched.
           </p>
@@ -92,11 +92,11 @@ export function ScopeStep({
               : 'border-border bg-canvas hover:border-fg-muted/40',
           )}
         >
-          <div className="flex items-center gap-2 text-xs font-semibold text-fg">
+          <div className="flex items-center gap-2 text-ui font-semibold text-fg">
             <Layers className="h-3.5 w-3.5 text-accent" />
             Entire Library (Fresh Start)
           </div>
-          <p className="text-[11px] leading-relaxed text-fg-muted">
+          <p className="text-meta leading-relaxed text-fg-muted">
             Re-evaluate all {totalLinksCount} saved links across every
             collection into clean high-level categories.
           </p>
@@ -106,10 +106,10 @@ export function ScopeStep({
       {mode === 'collections' ? (
         <div className="rounded-card border border-border bg-canvas">
           <div className="flex items-center justify-between border-b border-border px-3.5 py-2">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-fg-muted">
+            <span className="eyebrow font-semibold text-fg-muted">
               Choose Collections to Reorganize
             </span>
-            <div className="flex items-center gap-1.5 font-mono text-[10px]">
+            <div className="flex items-center gap-1.5 font-mono text-meta">
               <button
                 type="button"
                 onClick={onSelectAllCollections}
@@ -130,7 +130,7 @@ export function ScopeStep({
 
           <div className="max-h-48 divide-y divide-border/60 overflow-y-auto">
             {collections.length === 0 ? (
-              <p className="px-3.5 py-4 text-xs text-fg-muted">
+              <p className="px-3.5 py-4 text-ui text-fg-muted">
                 No collections available yet.
               </p>
             ) : (
@@ -141,7 +141,7 @@ export function ScopeStep({
                   <label
                     key={col.id}
                     className={cn(
-                      'flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2 text-xs transition-colors',
+                      'flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2 text-ui transition-colors',
                       checked ? 'bg-accent/5' : 'hover:bg-panel/40',
                     )}
                   >
@@ -156,7 +156,7 @@ export function ScopeStep({
                         {col.name}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-[10px] text-fg-muted">
+                    <span className="shrink-0 rounded-pill border border-border bg-panel px-2 py-0.5 font-mono text-micro text-fg-muted">
                       {count} {count === 1 ? 'link' : 'links'}
                     </span>
                   </label>
@@ -168,7 +168,7 @@ export function ScopeStep({
       ) : null}
 
       <div className="space-y-2 rounded-card border border-border bg-canvas p-3.5">
-        <label className="flex cursor-pointer items-center justify-between gap-3 text-xs text-fg">
+        <label className="flex cursor-pointer items-center justify-between gap-3 text-ui text-fg">
           <span>Remove source collections that become empty</span>
           <input
             type="checkbox"
@@ -179,7 +179,7 @@ export function ScopeStep({
         </label>
 
         {mode === 'collections' ? (
-          <label className="flex cursor-pointer items-center justify-between gap-3 text-xs text-fg">
+          <label className="flex cursor-pointer items-center justify-between gap-3 text-ui text-fg">
             <span>Allow untouched existing collections as valid targets</span>
             <input
               type="checkbox"
@@ -192,7 +192,7 @@ export function ScopeStep({
       </div>
 
       {!nanoReady ? (
-        <p className="rounded-control border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
+        <p className="rounded-control border border-warning/40 bg-warning/10 px-3 py-2 text-ui text-warning">
           Chrome&apos;s on-device Gemini Nano model is not ready yet. Open
           Settings → General &amp; AI to check availability or download the
           model.
@@ -200,7 +200,7 @@ export function ScopeStep({
       ) : null}
 
       {errorMessage ? (
-        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
+        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 text-ui text-danger">
           {errorMessage}
         </p>
       ) : null}

@@ -199,10 +199,10 @@ export function DetailsCollectionSection({
                   style={{ backgroundColor: colorHex }}
                 />
               )}
-              <span className="truncate text-xs font-semibold text-fg">
+              <span className="truncate text-ui font-semibold text-fg">
                 {collection.name}
               </span>
-              <span className="font-mono text-[10px] text-fg-muted">
+              <span className="font-mono text-meta text-fg-muted">
                 <RollingNumber
                   value={sortedLinks.length}
                   format={(n) => `(${n})`}
@@ -214,13 +214,13 @@ export function DetailsCollectionSection({
             {collection.isAutoInbox && (
               <span
                 title="Temporary Space Inbox — auto-removes once empty; rename to keep permanently"
-                className="hidden rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg-muted sm:inline-block"
+                className="hidden rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg-muted sm:inline-block"
               >
                 AUTO-CLEANS
               </span>
             )}
             {isCollapsed && totalText && (
-              <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg">
+              <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg">
                 <span>Total</span>
                 <RollingCurrency
                   value={totalText}
@@ -230,7 +230,7 @@ export function DetailsCollectionSection({
               </span>
             )}
             {totalText && colStarred.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 font-mono text-[10px] text-accent">
+              <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 font-mono text-micro text-accent">
                 <Star className="h-2.5 w-2.5 fill-accent" />
                 {colStarred.length}
                 {starredText ? ` · ${starredText}` : ''}
@@ -240,7 +240,7 @@ export function DetailsCollectionSection({
               <button
                 type="button"
                 onClick={() => onSwitchSpace(outsideSpace.id)}
-                className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg-muted hover:border-accent/50 hover:text-accent cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg-muted hover:border-accent/50 hover:text-accent cursor-pointer"
               >
                 <Layers className="h-2.5 w-2.5" />
                 {outsideSpace.name}
@@ -271,7 +271,7 @@ export function DetailsCollectionSection({
                 variant="ghost"
                 size="sm"
                 onClick={() => onWakeCollection(collection, sortedLinks)}
-                className="h-7 gap-1 px-2 text-[11px]"
+                className="h-7 gap-1 px-2 text-meta"
               >
                 <span>Wake Up</span>
                 <ArrowUpRight className="h-3 w-3 text-accent" />
@@ -281,7 +281,7 @@ export function DetailsCollectionSection({
               variant="ghost"
               size="sm"
               onClick={() => onAddLink(collection.id)}
-              className="h-7 gap-1 px-2 text-[11px]"
+              className="h-7 gap-1 px-2 text-meta"
             >
               <Plus className="h-3 w-3" />
               <span>Add</span>
@@ -324,7 +324,7 @@ export function DetailsCollectionSection({
                     )}
                   </div>
                 ) : (
-                  <div className="px-3 py-3 text-center font-mono text-[11px] text-fg-muted">
+                  <div className="px-3 py-3 text-center font-mono text-meta text-fg-muted">
                     All {sortedLinks.length} item
                     {sortedLinks.length === 1 ? '' : 's'} checked off ✓
                   </div>
@@ -332,7 +332,7 @@ export function DetailsCollectionSection({
                 {showPriceColumn && totalText && (
                   <div
                     className={cn(
-                      'grid items-center gap-3.5 border-t border-hairline bg-panel/45 px-3 py-1.5 font-mono text-[11px]',
+                      'grid items-center gap-3.5 border-t border-hairline bg-panel/45 px-3 py-1.5 font-mono text-meta',
                       gridTemplateClass,
                     )}
                   >
@@ -341,7 +341,7 @@ export function DetailsCollectionSection({
                       className="col-span-5 max-lg:col-span-4 max-md:col-span-3"
                     />
                     <div className="col-span-2 flex items-center justify-end gap-2 whitespace-nowrap">
-                      <span className="text-[10px] uppercase tracking-wider text-fg-muted">
+                      <span className="eyebrow text-fg-muted">
                         {checkedCount > 0 ? 'Remaining' : 'Subtotal'}
                       </span>
                       <strong className="font-semibold text-fg tabular-nums">
@@ -356,7 +356,7 @@ export function DetailsCollectionSection({
                         />
                       </strong>
                       {checkedCount > 0 && (
-                        <span className="hidden text-[10px] text-fg-muted sm:inline">
+                        <span className="hidden text-meta text-fg-muted sm:inline">
                           / {totalText}
                         </span>
                       )}
@@ -366,7 +366,7 @@ export function DetailsCollectionSection({
                 )}
               </>
             ) : (
-              <div className="px-3 py-4 text-center text-xs text-fg-muted">
+              <div className="px-3 py-4 text-center text-ui text-fg-muted">
                 No links in this collection yet — drop a row or tab here.
               </div>
             )}

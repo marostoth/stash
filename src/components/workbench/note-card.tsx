@@ -362,12 +362,9 @@ export const NoteCard = memo(function NoteCard({
               />
               <span
                 className={cn(
-                  'min-w-0 flex-1 truncate text-fg',
-                  deepPreview
-                    ? 'text-[11.5px] font-medium'
-                    : isMicro
-                      ? 'text-xs font-semibold'
-                      : 'text-[13px] font-semibold',
+                  // Same title style as link cards, on the board and in the Notes Space.
+                  'min-w-0 flex-1 truncate font-medium text-fg',
+                  isMicro ? 'text-body' : 'text-title',
                 )}
               >
                 <HighlightText text={displayTitle} query={searchQuery} />

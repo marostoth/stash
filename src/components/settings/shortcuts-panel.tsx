@@ -81,7 +81,7 @@ export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3 rounded-card border border-border/70 bg-card/60 px-4 py-3">
-        <p className="text-[13px] text-fg-muted">
+        <p className="text-body text-fg-muted">
           New to Stash? The guided tour shows where the main features live.
         </p>
         <Button
@@ -104,7 +104,7 @@ export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
             variant="secondary"
             size="sm"
             onClick={handleOpenChromeShortcuts}
-            className="h-7 gap-1.5 px-2.5 text-[11px]"
+            className="h-7 gap-1.5 px-2.5 text-meta"
           >
             <span>Customize in Chrome</span>
             <ExternalLink className="h-3 w-3 text-accent" />
@@ -113,7 +113,7 @@ export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
       >
         <div className="divide-y divide-border/55">
           {!loaded ? (
-            <div className="py-2 font-mono text-[11px] text-fg-muted">
+            <div className="py-2 font-mono text-meta text-fg-muted">
               Loading Chrome shortcuts...
             </div>
           ) : (
@@ -125,7 +125,7 @@ export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
                   className="flex items-center justify-between gap-4 py-2.5 first:pt-0.5 last:pb-0.5"
                 >
                   <div className="min-w-0">
-                    <div className="text-[13px] font-medium text-fg">
+                    <div className="text-body font-medium text-fg">
                       {cmd.description}
                     </div>
                   </div>
@@ -133,7 +133,7 @@ export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
                     {tokens.length > 0 ? (
                       <KeyChord tokens={tokens} joiner="+" />
                     ) : (
-                      <span className="rounded-pill border border-warning/40 bg-warning/15 px-2 py-0.5 font-mono text-[10px] text-warning">
+                      <span className="rounded-pill border border-warning/40 bg-warning/15 px-2 py-0.5 font-mono text-micro text-warning">
                         Unassigned
                       </span>
                     )}
@@ -159,11 +159,11 @@ export function ShortcutsPanel({ settingsOpen }: ShortcutsPanelProps) {
                 key={item.id}
                 className="flex flex-wrap items-center justify-between gap-4 py-2.5 first:pt-0.5 last:pb-0.5"
               >
-                <span className="text-[13px] text-fg">{item.label}</span>
+                <span className="text-body text-fg">{item.label}</span>
                 <span className="inline-flex shrink-0 items-center gap-1.5">
                   <KeyChord tokens={item.keys} joiner={item.joiner ?? '+'} />
                   {item.qualifier ? (
-                    <span className="font-mono text-[10px] text-fg-muted">
+                    <span className="font-mono text-meta text-fg-muted">
                       ({item.qualifier})
                     </span>
                   ) : null}

@@ -136,17 +136,17 @@ function DetailsNoteRowView({
             <ChevronRight className="h-3.5 w-3.5 shrink-0 text-fg-muted" />
           )}
           <StickyNote className="h-3.5 w-3.5 shrink-0 text-accent" />
-          <span className="max-w-[220px] shrink-0 truncate text-xs font-semibold text-fg">
+          <span className="max-w-[220px] shrink-0 truncate text-ui font-semibold text-fg">
             <HighlightText text={displayTitle} query={searchQuery} />
           </span>
           {!expanded && previewLine && (
-            <span className="min-w-0 flex-1 truncate text-xs text-fg-muted">
+            <span className="min-w-0 flex-1 truncate text-ui text-fg-muted">
               <HighlightText text={previewLine} query={searchQuery} />
             </span>
           )}
           {expanded && <span className="flex-1" />}
           {contextLabel && (
-            <span className="hidden shrink-0 rounded-pill border border-hairline bg-canvas/75 px-2 py-0.5 font-mono text-[10px] text-fg-muted sm:inline-block">
+            <span className="hidden shrink-0 rounded-pill border border-hairline bg-canvas/75 px-2 py-0.5 font-mono text-micro text-fg-muted sm:inline-block">
               {contextLabel}
             </span>
           )}
@@ -157,7 +157,7 @@ function DetailsNoteRowView({
             {link.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
-                className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-[10px] text-fg-muted"
+                className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted"
               >
                 #{tag}
               </span>
@@ -217,7 +217,7 @@ function DetailsNoteRowView({
               onToggleCheckbox={handleToggleChecklist}
             />
           ) : (
-            <p className="text-xs italic text-fg-muted">Empty note.</p>
+            <p className="text-ui italic text-fg-muted">Empty note.</p>
           )}
         </div>
       </SmoothCollapse>

@@ -145,13 +145,13 @@ export function PreviewsSettingsCard({
       </div>
 
       {lastError ? (
-        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 font-mono text-[11px] text-danger">
+        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 font-mono text-meta text-danger">
           Chrome error: {lastError}
         </p>
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
-        <span className="text-xs text-fg-muted">
+        <span className="text-ui text-fg-muted">
           {cacheCount === 0
             ? 'No cached page snapshots stored locally.'
             : `${cacheCount} cached snapshot${cacheCount === 1 ? '' : 's'} stored in local IndexedDB.`}

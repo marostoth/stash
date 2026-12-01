@@ -6,10 +6,12 @@
  *   (none)  demo library, tour already done
  *   ?tour   demo library, guided tour starts like on a first install
  *   ?empty  empty library, like a first install before any links
+ *   ?panel  the Side Panel (400px wide), with a web page as the active tab
  */
 import './fake-chrome';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { SidePanelApp } from '@/components/sidepanel/side-panel-app';
 import { StashErrorBoundary } from '@/components/ui/error-boundary';
 import { TipProvider } from '@/components/ui/tooltip';
 import { Workbench } from '@/components/workbench/workbench';
@@ -48,13 +50,31 @@ async function start(): Promise<void> {
   await seedStorage();
   const rootElement = document.getElementById('root');
   if (!rootElement) return;
+  const panel = new URLSearchParams(window.location.search).has('panel');
   createRoot(rootElement).render(
     <StrictMode>
-      <StashErrorBoundary scope="Stash">
-        <TipProvider>
-          <Workbench />
-        </TipProvider>
-      </StashErrorBoundary>
+      {panel ? (
+        // Chrome's Side Panel is about 400px wide by default.
+        <div
+          style={{
+            width: 400,
+            height: '100vh',
+            borderRight: '1px solid #262b34',
+          }}
+        >
+          <StashErrorBoundary scope="Stash Side Panel" compact>
+            <TipProvider>
+              <SidePanelApp />
+            </TipProvider>
+          </StashErrorBoundary>
+        </div>
+      ) : (
+        <StashErrorBoundary scope="Stash">
+          <TipProvider>
+            <Workbench />
+          </TipProvider>
+        </StashErrorBoundary>
+      )}
     </StrictMode>,
   );
 }

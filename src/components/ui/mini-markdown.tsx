@@ -102,8 +102,8 @@ export function MiniMarkdown({
       className={cn(
         'text-fg/90 break-words',
         compact
-          ? 'space-y-1.5 text-[11.5px] leading-snug'
-          : 'space-y-2 text-xs leading-relaxed',
+          ? 'space-y-1.5 text-ui leading-snug'
+          : 'space-y-2 text-body leading-relaxed',
         className,
       )}
     >
@@ -112,13 +112,13 @@ export function MiniMarkdown({
           const headingClass =
             block.level === 1
               ? compact
-                ? 'text-[14px] font-bold tracking-tight text-fg'
-                : 'text-[15px] font-bold tracking-tight text-fg'
+                ? 'text-title font-bold tracking-tight text-fg'
+                : 'text-heading font-bold tracking-tight text-fg'
               : block.level === 2
                 ? compact
-                  ? 'text-[12.5px] font-semibold text-fg'
-                  : 'text-[13.5px] font-semibold text-fg'
-                : 'font-mono text-[10.5px] font-semibold uppercase tracking-wider text-fg-muted';
+                  ? 'text-ui font-semibold text-fg'
+                  : 'text-body font-semibold text-fg'
+                : 'eyebrow font-semibold text-fg-muted';
 
           return (
             <div key={`h-${block.lineIndex}`} className={headingClass}>
@@ -140,7 +140,7 @@ export function MiniMarkdown({
           return (
             <pre
               key={`cb-${block.lineIndex}`}
-              className="overflow-x-auto rounded-control border border-hairline bg-canvas/85 px-2.5 py-1.5 font-mono text-[10.5px] leading-relaxed text-fg"
+              className="overflow-x-auto rounded-control border border-hairline bg-canvas/85 px-2.5 py-1.5 font-mono text-meta leading-relaxed text-fg"
             >
               <code>{block.code}</code>
             </pre>
@@ -237,7 +237,7 @@ export function MiniMarkdown({
               key={`ol-${block.items[0]?.lineIndex ?? 0}`}
               start={block.items[0]?.number ?? 1}
               className={cn(
-                'list-decimal pl-4 marker:font-mono marker:text-[10px] marker:text-fg-muted/80',
+                'list-decimal pl-4 marker:font-mono marker:text-meta marker:text-fg-muted/80',
                 compact ? 'space-y-0.5' : 'space-y-1',
               )}
             >

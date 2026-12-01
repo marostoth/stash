@@ -20,6 +20,7 @@ import { triggerFileDownload } from '@/lib/import-export/chrome-bookmarks';
 import { stashRepo } from '@/lib/storage/repo';
 import {
   buildThemeFromCoreTokens,
+  describeTheme,
   extractCoreThemeColors,
   inferCardRadiusPreset,
 } from '@/lib/themes/presets';
@@ -182,7 +183,7 @@ export function ThemesPanel({
               setImportOpen((prev) => !prev);
               setImportError(null);
             }}
-            className="h-7 gap-1.5 px-2.5 text-[11px]"
+            className="h-7 gap-1.5 px-2.5 text-meta"
           >
             <Upload className="h-3 w-3 text-accent" />
             Import Theme Code
@@ -192,7 +193,7 @@ export function ThemesPanel({
               variant="secondary"
               size="sm"
               onClick={() => fileInputRef.current?.click()}
-              className="h-7 gap-1.5 px-2.5 text-[11px]"
+              className="h-7 gap-1.5 px-2.5 text-meta"
             >
               <FileJson className="h-3 w-3 text-fg-muted" />
               Import .json
@@ -213,7 +214,7 @@ export function ThemesPanel({
         <div className="space-y-2 rounded-card border border-accent/40 bg-panel/60 p-3.5">
           <label
             htmlFor="theme-share-paste"
-            className="block font-mono text-[10px] uppercase tracking-wider text-fg-muted"
+            className="eyebrow block text-fg-muted"
           >
             Paste Theme Share Code or JSON
           </label>
@@ -226,10 +227,10 @@ export function ThemesPanel({
               setImportError(null);
             }}
             placeholder='stash-theme:eyJ2IjoxLC...  or  {"name":"My Theme","colors":{...}}'
-            className="w-full rounded-control border border-border bg-panel px-2.5 py-2 font-mono text-[11px] text-fg placeholder:text-fg-muted/60 focus:border-accent focus:outline-none"
+            className="w-full rounded-control border border-border bg-panel px-2.5 py-2 font-mono text-meta text-fg placeholder:text-fg-muted/60 focus:border-accent focus:outline-none"
           />
           {importError ? (
-            <p className="font-mono text-[11px] text-danger">{importError}</p>
+            <p className="font-mono text-meta text-danger">{importError}</p>
           ) : null}
           <div className="flex items-center justify-end gap-2">
             <Button
@@ -288,7 +289,7 @@ export function ThemesPanel({
                 aria-selected={selected}
                 onClick={() => setModeFilter(tab.id)}
                 className={cn(
-                  'rounded-[calc(var(--stash-radius-control)-2px)] px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer',
+                  'rounded-[calc(var(--stash-radius-control)-2px)] px-2.5 py-1 font-mono text-meta font-medium transition-colors cursor-pointer',
                   selected
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',
@@ -300,7 +301,7 @@ export function ThemesPanel({
           })}
         </div>
         {!editingTheme && (
-          <span className="font-mono text-[10px] text-fg-muted">
+          <span className="font-mono text-meta text-fg-muted">
             Hover any theme for live preview
           </span>
         )}
@@ -316,7 +317,6 @@ export function ThemesPanel({
           const isPreviewing = !isActive && previewThemeId === theme.id;
           const isEditing = editingTheme?.id === theme.id;
           const core = extractCoreThemeColors(theme);
-          const backdropLabel = theme.backdropStyle ?? 'flat';
 
           return (
             <div
@@ -357,23 +357,23 @@ export function ThemesPanel({
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate text-xs font-semibold text-fg">
+                      <span className="truncate text-ui font-semibold text-fg">
                         {theme.name}
                       </span>
                       {!theme.isBuiltIn ? (
-                        <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-[9px] uppercase text-accent">
+                        <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-micro uppercase text-accent">
                           custom
                         </span>
                       ) : null}
                     </div>
-                    <div className="font-mono text-[10px] text-fg-muted">
-                      {theme.mode} · {backdropLabel} · {theme.radius.card}
+                    <div className="font-mono text-meta text-fg-muted">
+                      {describeTheme(theme)}
                     </div>
                   </div>
                 </div>
 
                 {isActive ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-accent/45 bg-accent/15 px-2 py-0.5 font-mono text-[10px] text-accent">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-pill border border-accent/45 bg-accent/15 px-2 py-0.5 font-mono text-micro text-accent">
                     <Check className="h-3 w-3" />
                     Active
                   </span>
@@ -382,7 +382,7 @@ export function ThemesPanel({
                     variant="secondary"
                     size="sm"
                     onClick={() => handleApply(theme.id)}
-                    className="h-6 shrink-0 px-2 text-[11px]"
+                    className="h-6 shrink-0 px-2 text-meta"
                   >
                     <Palette className="h-3 w-3" />
                     Apply
@@ -396,7 +396,7 @@ export function ThemesPanel({
                     variant="ghost"
                     size="sm"
                     onClick={() => void handleDuplicateAndCustomize(theme)}
-                    className="h-6 gap-1 px-2 text-[11px] text-fg-muted hover:text-accent"
+                    className="h-6 gap-1 px-2 text-meta text-fg-muted hover:text-accent"
                   >
                     <Sparkles className="h-3 w-3" />
                     Duplicate &amp; Customize
@@ -409,7 +409,7 @@ export function ThemesPanel({
                         handleApply(theme.id);
                         setEditingThemeId(theme.id);
                       }}
-                      className="h-6 gap-1 px-2 text-[11px] text-fg-muted hover:text-fg"
+                      className="h-6 gap-1 px-2 text-meta text-fg-muted hover:text-fg"
                     >
                       <Pencil className="h-3 w-3" />
                       Edit

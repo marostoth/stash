@@ -4,7 +4,7 @@ import type * as React from 'react';
 import { cn } from '@/lib/utils/cn';
 
 const buttonVariants = cva(
-  'stash-pressable inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-control text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none',
+  'stash-pressable inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-control text-title font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none',
   {
     variants: {
       variant: {
@@ -15,9 +15,12 @@ const buttonVariants = cva(
           'bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25',
       },
       size: {
-        sm: 'h-8 px-2.5 text-xs',
-        md: 'h-9 px-3.5 text-sm',
+        // Three control heights only: 24 (icon-sm), 28 (xs), 32 (sm, md, icon).
+        xs: 'h-7 px-2 text-ui',
+        sm: 'h-8 px-2.5 text-ui',
+        md: 'h-8 px-3.5 text-title',
         icon: 'h-8 w-8 p-0',
+        'icon-sm': 'h-6 w-6 p-0',
       },
     },
     defaultVariants: {

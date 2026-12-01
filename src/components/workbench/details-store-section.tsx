@@ -151,7 +151,7 @@ function StoreClearStarredButton({
       onKeyDown={(e) => {
         if (e.key === 'Escape') disarm();
       }}
-      className="h-7 gap-1 px-2 text-[11px]"
+      className="h-7 gap-1 px-2 text-meta"
     >
       <X className="h-3 w-3" />
       <span>{armed ? `Unstar ${starredLinks.length}?` : 'Clear Starred'}</span>
@@ -267,16 +267,16 @@ export function DetailsStoreSection({
             <ChevronDown className="h-4 w-4 text-fg-muted" />
           )}
           <Store className="h-3.5 w-3.5 text-accent" />
-          <span className="text-xs font-semibold text-fg">
+          <span className="text-ui font-semibold text-fg">
             {group.storeName}
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-fg-muted">
+          <span className="inline-flex items-center gap-1 font-mono text-meta text-fg-muted">
             <span>·</span>
             <RollingNumber value={group.items.length} motionMode={motionMode} />
             <span>item{group.items.length === 1 ? '' : 's'}</span>
           </span>
           {collapsed && group.totalText && (
-            <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg">
+            <span className="inline-flex items-center gap-1 rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg">
               <span>Total</span>
               <RollingCurrency
                 value={group.totalText}
@@ -286,7 +286,7 @@ export function DetailsStoreSection({
             </span>
           )}
           {group.starredItems.length > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 font-mono text-[10px] text-accent">
+            <span className="inline-flex items-center gap-1 rounded-pill border border-accent/45 bg-accent/12 px-2 py-0.25 font-mono text-micro text-accent">
               <Star className="h-2.5 w-2.5 fill-accent" />
               {group.starredItems.length}
               {group.starredTotalText ? ` (${group.starredTotalText})` : ''}
@@ -313,7 +313,7 @@ export function DetailsStoreSection({
                 variant="secondary"
                 size="sm"
                 onClick={onOpenStoreStarred}
-                className="h-7 gap-1 border-accent/45 px-2 text-[11px] text-accent hover:bg-accent/10"
+                className="h-7 gap-1 border-accent/45 px-2 text-meta text-accent hover:bg-accent/10"
               >
                 <span>Open Starred ({group.starredItems.length})</span>
                 <ArrowUpRight className="h-3 w-3" />
@@ -366,7 +366,7 @@ export function DetailsStoreSection({
               )}
             </div>
           ) : (
-            <div className="px-3 py-3 text-center font-mono text-[11px] text-fg-muted">
+            <div className="px-3 py-3 text-center font-mono text-meta text-fg-muted">
               All {group.items.length} item{group.items.length === 1 ? '' : 's'}{' '}
               checked off ✓
             </div>
@@ -374,7 +374,7 @@ export function DetailsStoreSection({
           {showPriceColumn && group.totalText && (
             <div
               className={cn(
-                'grid items-center gap-3.5 border-t border-border/80 bg-panel/45 px-3 py-1.5 font-mono text-[11px]',
+                'grid items-center gap-3.5 border-t border-border/80 bg-panel/45 px-3 py-1.5 font-mono text-meta',
                 gridTemplateClass,
               )}
             >
@@ -383,7 +383,7 @@ export function DetailsStoreSection({
                 className="col-span-5 max-lg:col-span-4 max-md:col-span-3"
               />
               <div className="col-span-2 flex items-center justify-end gap-2 whitespace-nowrap">
-                <span className="text-[10px] uppercase tracking-wider text-fg-muted">
+                <span className="eyebrow text-fg-muted">
                   {checkedCount > 0 ? 'Remaining' : 'Subtotal'}
                 </span>
                 <strong className="font-semibold text-fg tabular-nums">
@@ -398,7 +398,7 @@ export function DetailsStoreSection({
                   />
                 </strong>
                 {checkedCount > 0 && (
-                  <span className="hidden text-[10px] text-fg-muted sm:inline">
+                  <span className="hidden text-meta text-fg-muted sm:inline">
                     / {group.totalText}
                   </span>
                 )}

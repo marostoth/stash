@@ -149,12 +149,19 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
         void stashRepo.setActiveSpaceId(trimmed).catch(() => undefined);
       }
     }
+    const leaving = get().activeSpaceId !== trimmed;
+    // The hovered card unmounts on a Space switch, so its pointer-leave never
+    // fires: close any pending or open link preview here instead.
+    if (leaving) clearPreviewTimer();
     set((state) => ({
       activeSpaceId: trimmed,
       selectedTags: [],
       keyboardFocusedLinkId: null,
       revealedLinkId: // Locate reveal lasts only while staying in that Space
         state.activeSpaceId === trimmed ? state.revealedLinkId : null,
+      ...(leaving
+        ? { hoveredPreviewCandidate: null, activePreview: null }
+        : {}),
     }));
   },
   setNotesViewMode: (notesViewMode) => set({ notesViewMode }),

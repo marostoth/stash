@@ -66,7 +66,7 @@ export function TriageModal({
         {/* Bulk Override Bar */}
         {!wf.analyzing && wf.rows.length > 0 && (
           <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-control border border-border bg-canvas px-3 py-2">
-            <span className="font-mono text-[11px] text-fg-muted">
+            <span className="font-mono text-meta text-fg-muted">
               Override all ({wf.rows.length}):
             </span>
             <div className="flex flex-1 items-center justify-end gap-2">
@@ -74,7 +74,7 @@ export function TriageModal({
                 aria-label="Override destination for all links"
                 value={wf.bulkDestination}
                 onChange={(e) => wf.setBulkDestination(e.target.value)}
-                className="h-8 max-w-[230px] text-xs"
+                className="h-8 max-w-[230px] text-ui"
               >
                 <option value="">Keep in session</option>
                 <option value={TRIAGE_DELETE_SENTINEL}>
@@ -94,7 +94,7 @@ export function TriageModal({
                 variant="secondary"
                 size="sm"
                 onClick={wf.handleApplyBulkOverride}
-                className="h-8 shrink-0 text-xs"
+                className="h-8 shrink-0 text-ui"
               >
                 Apply to All
               </Button>
@@ -126,7 +126,7 @@ export function TriageModal({
               />
             </div>
           ) : wf.rows.length === 0 ? (
-            <div className="py-10 text-center text-xs text-fg-muted">
+            <div className="py-10 text-center text-ui text-fg-muted">
               This session has no links to categorize.
             </div>
           ) : (
@@ -157,7 +157,7 @@ export function TriageModal({
         </div>
 
         <DialogFooter className="mt-4 shrink-0 flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-fg-muted select-none">
+          <label className="flex cursor-pointer items-center gap-2 text-ui text-fg-muted select-none">
             <input
               type="checkbox"
               checked={wf.deleteEmptySession}

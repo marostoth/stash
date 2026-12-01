@@ -54,11 +54,11 @@ export function SettingsSectionCard({
             {icon}
           </span>
           <div className="min-w-0">
-            <h3 className="text-[13px] font-semibold tracking-tight text-fg">
+            <h3 className="text-title font-semibold tracking-tight text-fg">
               {title}
             </h3>
             {subtitle ? (
-              <p className="mt-0.5 text-xs leading-relaxed text-fg-muted">
+              <p className="mt-0.5 text-ui leading-relaxed text-fg-muted">
                 {subtitle}
               </p>
             ) : null}
@@ -69,7 +69,7 @@ export function SettingsSectionCard({
           {badge ? (
             <span
               className={cn(
-                'rounded-pill border px-2 py-0.5 font-mono text-[10px] uppercase',
+                'rounded-pill border px-2 py-0.5 font-mono text-micro uppercase',
                 BADGE_TONE_CLASS[badge.tone ?? 'neutral'],
               )}
             >
@@ -94,10 +94,7 @@ export function SettingsGroupHeading({
 }) {
   return (
     <div
-      className={cn(
-        'px-0.5 font-mono text-[10px] font-medium uppercase tracking-widest text-fg-muted/85',
-        className,
-      )}
+      className={cn('eyebrow px-0.5 font-medium text-fg-muted/85', className)}
     >
       {children}
     </div>
@@ -126,9 +123,9 @@ export function SettingsToggleRow({
   return (
     <div className="flex items-center justify-between gap-4 py-2.5 first:pt-0.5 last:pb-0.5">
       <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer select-none">
-        <div className="text-[13px] font-medium text-fg">{label}</div>
+        <div className="text-body font-medium text-fg">{label}</div>
         {hint ? (
-          <div className="mt-0.5 text-xs leading-relaxed text-fg-muted">
+          <div className="mt-0.5 text-ui leading-relaxed text-fg-muted">
             {hint}
           </div>
         ) : null}
@@ -165,17 +162,17 @@ export function SettingsControlRow({
         {htmlFor ? (
           <label
             htmlFor={htmlFor}
-            className="block text-[13px] font-medium text-fg select-none"
+            className="block text-body font-medium text-fg select-none"
           >
             {label}
           </label>
         ) : (
-          <div className="text-[13px] font-medium text-fg select-none">
+          <div className="text-body font-medium text-fg select-none">
             {label}
           </div>
         )}
         {hint ? (
-          <div className="mt-0.5 text-xs leading-relaxed text-fg-muted">
+          <div className="mt-0.5 text-ui leading-relaxed text-fg-muted">
             {hint}
           </div>
         ) : null}

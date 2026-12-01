@@ -144,11 +144,11 @@ export function TopBar({
               <path d="M15 11.5v3M13.5 13h3" />
             </svg>
           </div>
-          <span className="font-mono text-sm font-semibold tracking-[0.14em] text-fg">
+          <span className="font-mono text-title font-semibold tracking-[0.14em] text-fg">
             STASH
           </span>
           {totalLinks > 0 && (
-            <span className="hidden rounded-pill border border-border bg-canvas px-2 py-0.5 font-mono text-[10px] text-fg-muted md:inline-block">
+            <span className="hidden rounded-pill border border-border bg-canvas px-2 py-0.5 font-mono text-micro text-fg-muted md:inline-block">
               <RollingNumber
                 value={totalLinks}
                 motionMode={settings.motionMode}
@@ -172,7 +172,7 @@ export function TopBar({
               onPointerDown={() => showFeatureTipOnce('live-search')}
               placeholder="Search links, tags, notes..."
               aria-label="Search links, tags, and notes"
-              className="h-8 w-full rounded-control border border-border bg-canvas pl-8 pr-16 text-xs text-fg placeholder:text-fg-muted/75 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
+              className="h-8 w-full rounded-control border border-border bg-canvas pl-8 pr-16 text-ui text-fg placeholder:text-fg-muted/75 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
             />
             {searchQuery ? (
               <button
@@ -187,7 +187,7 @@ export function TopBar({
                 <X className="h-3.5 w-3.5" />
               </button>
             ) : (
-              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-[10px] text-fg-muted">
+              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted">
                 Ctrl+K
               </kbd>
             )}
@@ -211,7 +211,7 @@ export function TopBar({
                     : 'Search across all Spaces'
                 }
                 className={cn(
-                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-ui font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
                   searchAllSpaces
                     ? 'border-accent/65 bg-accent/15 text-accent'
                     : 'border-border bg-canvas text-fg-muted/80 hover:border-accent/45 hover:text-fg',
@@ -242,7 +242,7 @@ export function TopBar({
                     : `Filter to ${starredCount} starred link${starredCount === 1 ? '' : 's'}`
                 }
                 className={cn(
-                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-ui font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
                   starredOnly
                     ? 'border-accent/65 bg-accent/15 text-accent'
                     : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
@@ -250,9 +250,9 @@ export function TopBar({
               >
                 <Star className="h-3.5 w-3.5 fill-accent text-accent" />
                 <span className="hidden sm:inline">Starred</span>
-                <span className="font-mono text-[11px]">{starredCount}</span>
+                <span className="font-mono text-meta">{starredCount}</span>
                 {starredSubtotal && (
-                  <span className="hidden font-mono text-[11px] text-accent md:inline">
+                  <span className="hidden font-mono text-meta text-accent md:inline">
                     · {starredSubtotal}
                   </span>
                 )}
@@ -269,7 +269,7 @@ export function TopBar({
                     type="button"
                     aria-label={`Smart filter view (${SMART_FILTER_LABELS[smartFilter]})`}
                     className={cn(
-                      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border px-2.5 text-ui font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
                       smartFilter !== 'all'
                         ? 'border-accent/65 bg-accent/15 text-accent'
                         : 'border-border bg-canvas text-fg-muted hover:border-accent/45 hover:text-fg',
@@ -416,7 +416,7 @@ export function TopBar({
               )}
             >
               <PanelRight className="h-3.5 w-3.5" />
-              <span className="hidden font-mono text-[11px] sm:inline">
+              <span className="hidden font-mono text-meta sm:inline">
                 {openTabsCount}
               </span>
             </Button>

@@ -179,19 +179,19 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={cn(
-                      'text-[13px] font-semibold',
+                      'text-body font-semibold',
                       active ? 'text-accent' : 'text-fg',
                     )}
                   >
                     {opt.label}
                   </span>
                   {opt.badge ? (
-                    <span className="rounded-pill border border-accent/40 bg-accent/10 px-1.5 py-0.25 font-mono text-[9px] text-accent">
+                    <span className="rounded-pill border border-accent/40 bg-accent/10 px-1.5 py-0.25 font-mono text-micro text-accent">
                       {opt.badge}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-fg-muted">
+                <p className="mt-1 text-ui leading-relaxed text-fg-muted">
                   {opt.description}
                 </p>
               </button>
@@ -234,7 +234,7 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={cn(
-                      'text-[13px] font-semibold',
+                      'text-body font-semibold',
                       active ? 'text-accent' : 'text-fg',
                     )}
                   >
@@ -257,7 +257,7 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
                     />
                   </span>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-fg-muted">
+                <p className="mt-1 text-ui leading-relaxed text-fg-muted">
                   {opt.description}
                 </p>
               </button>
@@ -308,14 +308,14 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
                 }
                 className="relative z-[1] flex items-center gap-2.5 rounded-card border border-border bg-card px-3 py-2.5 shadow-sm"
               >
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-border bg-panel font-mono text-xs font-semibold text-accent">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-border bg-panel font-mono text-ui font-semibold text-accent">
                   S
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-medium text-fg">
+                  <div className="truncate text-ui font-medium text-fg">
                     Impact Preview
                   </div>
-                  <div className="truncate font-mono text-[10px] text-fg-muted">
+                  <div className="truncate font-mono text-meta text-fg-muted">
                     {arcade
                       ? describeDropLayers(dropDust, dropFissures)
                       : `${settings.motionMode} mode`}
@@ -356,7 +356,7 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
               Preview Impact
             </Button>
             {arcade ? (
-              <span className="font-mono text-[10px] text-fg-muted">
+              <span className="font-mono text-meta text-fg-muted">
                 {activeLayerCount === 2
                   ? 'Shockwave, ember dust & ground fracture layered on every drop'
                   : activeLayerCount === 1
@@ -364,7 +364,7 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
                     : 'Enable either layer above to add canvas drop effects'}
               </span>
             ) : (
-              <span className="text-[10px] text-fg-muted">
+              <span className="text-meta text-fg-muted">
                 Switch to Arcade above for full impact effects
               </span>
             )}

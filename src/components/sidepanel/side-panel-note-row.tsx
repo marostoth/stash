@@ -98,7 +98,7 @@ export function SidePanelNoteRow({
         />
         <div className="min-w-0 flex-1 overflow-hidden">
           <div className="flex items-center gap-1">
-            <span className="min-w-0 flex-1 truncate text-xs font-semibold leading-tight text-fg">
+            <span className="min-w-0 flex-1 truncate text-ui font-semibold leading-tight text-fg">
               <HighlightText text={displayTitle} query={searchQuery} />
             </span>
             {expanded ? (
@@ -108,7 +108,7 @@ export function SidePanelNoteRow({
             )}
           </div>
           {!expanded && previewText && (
-            <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-fg-muted">
+            <p className="mt-0.5 line-clamp-2 text-meta leading-snug text-fg-muted">
               <HighlightText text={previewText} query={searchQuery} />
             </p>
           )}
@@ -125,7 +125,7 @@ export function SidePanelNoteRow({
                 onChange={(e) => setDraftTitle(e.target.value)}
                 placeholder="Note title (optional)"
                 aria-label="Note title"
-                className="h-7 w-full rounded-control border border-hairline bg-[var(--stash-panel)] px-2 text-xs font-medium text-fg focus:border-accent focus:outline-none"
+                className="h-7 w-full rounded-control border border-hairline bg-[var(--stash-panel)] px-2 text-ui font-medium text-fg focus:border-accent focus:outline-none"
               />
               <textarea
                 value={draftBody}
@@ -142,20 +142,20 @@ export function SidePanelNoteRow({
                 rows={4}
                 placeholder="Markdown note..."
                 aria-label="Note body"
-                className="w-full resize-none rounded-control border border-hairline bg-[var(--stash-panel)] px-2 py-1.5 font-mono text-[11px] text-fg focus:border-accent focus:outline-none"
+                className="w-full resize-none rounded-control border border-hairline bg-[var(--stash-panel)] px-2 py-1.5 font-mono text-meta text-fg focus:border-accent focus:outline-none"
               />
               <div className="flex justify-end gap-1">
                 <button
                   type="button"
                   onClick={() => setEditing(false)}
-                  className="inline-flex h-6 items-center rounded px-2 text-[11px] text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
+                  className="inline-flex h-6 items-center rounded px-2 text-meta text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleSaveEdit()}
-                  className="inline-flex h-6 items-center rounded border border-accent/50 bg-accent/15 px-2 text-[11px] font-medium text-accent hover:bg-accent/25 cursor-pointer"
+                  className="inline-flex h-6 items-center rounded border border-accent/50 bg-accent/15 px-2 text-meta font-medium text-accent hover:bg-accent/25 cursor-pointer"
                 >
                   Save
                 </button>
@@ -170,14 +170,14 @@ export function SidePanelNoteRow({
                   onToggleCheckbox={handleToggleChecklist}
                 />
               ) : (
-                <p className="text-[11px] italic text-fg-muted">Empty note.</p>
+                <p className="text-meta italic text-fg-muted">Empty note.</p>
               )}
 
               <div className="flex items-center justify-end gap-1 border-t border-hairline/60 pt-1.5">
                 <button
                   type="button"
                   onClick={handleStartEdit}
-                  className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-[10px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+                  className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
                 >
                   <Pencil className="h-2.5 w-2.5" />
                   <span>Edit</span>

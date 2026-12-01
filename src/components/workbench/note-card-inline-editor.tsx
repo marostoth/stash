@@ -103,7 +103,7 @@ export function NoteCardInlineEditor({
           }}
           placeholder="Note heading..."
           aria-label="Note title"
-          className="min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-fg placeholder:font-normal placeholder:text-fg-muted/65 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-body font-semibold text-fg placeholder:font-normal placeholder:text-fg-muted/65 focus:outline-none"
         />
         <Tip
           label={previewMode ? 'Back to editor' : 'Preview rendered Markdown'}
@@ -111,7 +111,7 @@ export function NoteCardInlineEditor({
           <button
             type="button"
             onClick={() => setPreviewMode((prev) => !prev)}
-            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-control border border-hairline bg-panel/75 px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
+            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-control border border-hairline bg-panel/75 px-1.5 font-mono text-meta text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
           >
             {previewMode ? (
               <>
@@ -133,7 +133,7 @@ export function NoteCardInlineEditor({
           {body.trim().length > 0 ? (
             <MiniMarkdown content={body} compact interactive={false} />
           ) : (
-            <p className="text-xs italic text-fg-muted">
+            <p className="text-ui italic text-fg-muted">
               Nothing to preview yet.
             </p>
           )}
@@ -172,7 +172,7 @@ export function NoteCardInlineEditor({
             }}
             placeholder="Write Markdown, - [ ] checklists, 1. lists, or > quotes..."
             aria-label="Note Markdown body"
-            className="min-h-[112px] w-full resize-none rounded-control bg-canvas/55 px-2 py-1.5 text-xs leading-relaxed text-fg placeholder:text-fg-muted/65 focus:bg-canvas/75 focus:outline-none focus:ring-1 focus:ring-border"
+            className="min-h-[112px] w-full resize-none rounded-control bg-canvas/55 px-2 py-1.5 text-ui leading-relaxed text-fg placeholder:text-fg-muted/65 focus:bg-canvas/75 focus:outline-none focus:ring-1 focus:ring-border"
           />
         </>
       )}
@@ -182,7 +182,7 @@ export function NoteCardInlineEditor({
           <button
             type="button"
             onClick={onOpenFullModal}
-            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
           >
             <SlidersHorizontal className="h-3 w-3" />
             <span>Tags &amp; Move</span>
@@ -193,7 +193,7 @@ export function NoteCardInlineEditor({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex h-6 items-center gap-1 rounded-control px-2 text-[11px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+            className="inline-flex h-6 items-center gap-1 rounded-control px-2 text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
           >
             <X className="h-3 w-3" />
             <span>Cancel</span>
@@ -201,7 +201,7 @@ export function NoteCardInlineEditor({
           <Tip label="Save note" keys={['Ctrl+Enter']}>
             <button
               type="submit"
-              className="inline-flex h-6 items-center gap-1 rounded-control border border-accent/55 bg-accent/15 px-2.5 text-[11px] font-medium text-accent transition-colors hover:bg-accent/25 cursor-pointer"
+              className="inline-flex h-6 items-center gap-1 rounded-control border border-accent/55 bg-accent/15 px-2.5 text-meta font-medium text-accent transition-colors hover:bg-accent/25 cursor-pointer"
             >
               <Check className="h-3 w-3" />
               <span>Save</span>

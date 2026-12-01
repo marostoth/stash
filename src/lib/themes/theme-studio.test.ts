@@ -7,6 +7,7 @@ import {
 } from '@/lib/themes/contrast';
 import {
   AMBER_PHOSPHOR_THEME,
+  describeTheme,
   MIDNIGHT_INDIGO_THEME,
   WARM_PAPER_THEME,
 } from '@/lib/themes/presets';
@@ -153,5 +154,23 @@ describe('themes/share', () => {
       });
       expect(report.passesAA).toBe(true);
     }
+  });
+});
+
+describe('describeTheme', () => {
+  it('uses plain words for mode, backdrop and corner shape', () => {
+    expect(
+      describeTheme({
+        mode: 'dark',
+        backdropStyle: 'ambient-glow',
+        radius: { card: '6px', control: '6px', pill: '9999px' },
+      }),
+    ).toBe('Dark · Ambient Glow · Standard');
+    expect(
+      describeTheme({
+        mode: 'light',
+        radius: { card: '14px', control: '10px', pill: '9999px' },
+      }),
+    ).toBe('Light · Flat · Rounded');
   });
 });

@@ -74,7 +74,7 @@ export function DialogTitle({
   return (
     <DialogPrimitive.Title
       className={cn(
-        'text-base font-semibold tracking-tight text-fg',
+        'text-heading font-semibold tracking-tight text-fg',
         className,
       )}
       {...props}
@@ -88,7 +88,7 @@ export function DialogDescription({
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
-      className={cn('text-xs text-fg-muted', className)}
+      className={cn('text-ui text-fg-muted', className)}
       {...props}
     />
   );

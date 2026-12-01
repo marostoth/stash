@@ -116,7 +116,7 @@ function CategoryIconPickerButton({
                 placeholder="Search icons..."
                 aria-label="Search icons"
                 autoFocus
-                className="h-7 pl-6.5 pr-2 text-[11px]"
+                className="h-7 pl-6.5 pr-2 text-meta"
               />
             </div>
             {iconKey ? (
@@ -137,7 +137,7 @@ function CategoryIconPickerButton({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="py-2 text-center font-mono text-[10px] text-fg-muted">
+            <p className="py-2 text-center font-mono text-meta text-fg-muted">
               No matching icons
             </p>
           ) : (
@@ -193,7 +193,7 @@ export function CategoryCheckpoint({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-fg-muted">
+        <p className="text-ui text-fg-muted">
           Review, rename, pick icons, or trim Gemini Nano&apos;s proposed
           buckets before sorting. Unmatched links safely route to{' '}
           <span className="font-mono text-fg">Uncategorized</span>.
@@ -226,7 +226,7 @@ export function CategoryCheckpoint({
       </div>
 
       {errorMessage ? (
-        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
+        <p className="rounded-control border border-danger/40 bg-danger/10 px-3 py-2 text-ui text-danger">
           {errorMessage}
         </p>
       ) : null}
@@ -262,7 +262,7 @@ export function CategoryCheckpoint({
                 onChange={(e) =>
                   onUpdateCategory(cat.id, { name: e.target.value })
                 }
-                className="h-8 text-xs font-medium"
+                className="h-8 text-ui font-medium"
               />
               <Input
                 value={cat.description}
@@ -272,7 +272,7 @@ export function CategoryCheckpoint({
                 onChange={(e) =>
                   onUpdateCategory(cat.id, { description: e.target.value })
                 }
-                className="h-8 text-xs text-fg-muted"
+                className="h-8 text-ui text-fg-muted"
               />
               <Tip label="Remove category">
                 <button

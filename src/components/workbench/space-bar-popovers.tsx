@@ -56,7 +56,7 @@ export function CreateSpacePopover({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Space name (e.g. Reorders, Work, Homelab)..."
-          className="h-8 w-56 text-xs"
+          className="h-8 w-56 text-ui"
           autoFocus
           required
         />
@@ -177,14 +177,14 @@ export function EditSpacePopover({
             onChange={(e) => setName(e.target.value)}
             aria-label="Space name"
             placeholder="Space name"
-            className="h-8 w-48 text-xs"
+            className="h-8 w-48 text-ui"
             autoFocus
             required
           />
           <div className="flex items-center gap-1.5">
             <label
               htmlFor="space-density-override"
-              className="font-mono text-[10px] uppercase text-fg-muted"
+              className="eyebrow text-fg-muted"
             >
               Density
             </label>
@@ -192,7 +192,7 @@ export function EditSpacePopover({
               id="space-density-override"
               value={density}
               onChange={(e) => setDensity(e.target.value)}
-              className="h-8 w-36 text-xs"
+              className="h-8 w-36 text-ui"
             >
               <option value="">Default</option>
               <option value="micro">Micro</option>
@@ -205,7 +205,7 @@ export function EditSpacePopover({
             onChange={(e) => setIconQuery(e.target.value)}
             placeholder="Filter icons..."
             aria-label="Filter space icons"
-            className="h-8 w-36 text-xs"
+            className="h-8 w-36 text-ui"
           />
           <div className="ml-auto flex items-center gap-1.5">
             {canDelete && (
@@ -213,7 +213,7 @@ export function EditSpacePopover({
                 variant="danger"
                 size="sm"
                 onClick={() => void handleDeleteClick()}
-                className="h-8 text-xs"
+                className="h-8 text-ui"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 {confirmDelete

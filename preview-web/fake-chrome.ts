@@ -84,7 +84,12 @@ function setActive(tabId: number): void {
 }
 
 reindex();
-setActive(CURRENT_TAB_ID);
+// Side Panel preview (?panel): the active tab is a normal web page, as when
+// the user opens the panel while reading a site.
+const panelMode = new URLSearchParams(globalThis.location?.search ?? '').has(
+  'panel',
+);
+setActive(panelMode ? (tabs[1]?.id ?? CURRENT_TAB_ID) : CURRENT_TAB_ID);
 
 const tabEvents = {
   onCreated: createEvent(),
@@ -100,7 +105,14 @@ const copy = (tab: PreviewTab): PreviewTab => ({ ...tab });
 
 const fakeTabs = {
   ...tabEvents,
-  query: async () => tabs.map(copy),
+  query: async (filter: { active?: boolean; pinned?: boolean } = {}) =>
+    tabs
+      .filter(
+        (t) =>
+          (filter.active === undefined || t.active === filter.active) &&
+          (filter.pinned === undefined || t.pinned === filter.pinned),
+      )
+      .map(copy),
   get: async (tabId: number) => {
     const tab = tabs.find((t) => t.id === tabId);
     if (!tab) throw new Error(`No tab with id: ${tabId}.`);

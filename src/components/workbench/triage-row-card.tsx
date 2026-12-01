@@ -70,41 +70,41 @@ export function TriageRowCard({
         <div className="min-w-0 flex-1">
           <div
             className={cn(
-              'truncate text-xs font-medium',
+              'truncate text-ui font-medium',
               isMarkedDelete ? 'text-fg-muted line-through' : 'text-fg',
             )}
           >
             {link.title}
           </div>
-          <div className="truncate font-mono text-[10px] text-fg-muted">
+          <div className="truncate font-mono text-meta text-fg-muted">
             {extractDomain(link.url)}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1">
             {isMarkedDelete ? (
-              <span className="rounded-pill border border-danger/40 bg-danger/10 px-1.5 py-0.5 font-mono text-[10px] text-danger">
+              <span className="rounded-pill border border-danger/40 bg-danger/10 px-1.5 py-0.5 font-mono text-micro text-danger">
                 Will delete
               </span>
             ) : (
               <>
                 {suggestion.source === 'rule' && (
-                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-accent">
+                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-mono text-micro text-accent">
                     Rule: {suggestion.matchedRuleName}
                   </span>
                 )}
                 {suggestion.source === 'nano' && (
-                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-accent">
+                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-mono text-micro text-accent">
                     On-Device AI
                   </span>
                 )}
                 {isNewDest && (
-                  <span className="rounded-pill border border-accent/40 bg-panel px-1.5 py-0.5 font-mono text-[10px] text-accent">
+                  <span className="rounded-pill border border-accent/40 bg-panel px-1.5 py-0.5 font-mono text-micro text-accent">
                     New category
                   </span>
                 )}
                 {suggestion.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-pill border border-border bg-panel px-1.5 py-0.5 font-mono text-[10px] text-fg-muted"
+                    className="rounded-pill border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted"
                   >
                     #{tag}
                   </span>
@@ -130,7 +130,7 @@ export function TriageRowCard({
                 }
               }}
               placeholder="Category name..."
-              className="h-8 text-xs"
+              className="h-8 text-ui"
               autoFocus
             />
             <Button
@@ -159,7 +159,7 @@ export function TriageRowCard({
               value={destination}
               onChange={(e) => onChangeDestination(e.target.value)}
               className={cn(
-                'h-8 min-w-0 flex-1 text-xs',
+                'h-8 min-w-0 flex-1 text-ui',
                 isMarkedDelete && 'border-danger/45 text-danger',
               )}
             >

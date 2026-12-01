@@ -194,7 +194,7 @@ export function GuidedTour({ motionMode, onClose }: GuidedTourProps) {
         style={{ position: 'absolute', width: cardWidth }}
         className="rounded-card border border-border bg-panel p-4 text-fg shadow-2xl"
       >
-        <div className="flex items-center justify-between gap-2 text-[11px] text-fg-muted">
+        <div className="flex items-center justify-between gap-2 text-meta text-fg-muted">
           <span className="font-mono tabular-nums">
             {index === 0 ? 'Welcome to Stash · ' : ''}
             {index + 1} of {steps.length}
@@ -202,17 +202,17 @@ export function GuidedTour({ motionMode, onClose }: GuidedTourProps) {
           <button
             type="button"
             onClick={() => onClose(false)}
-            className="rounded-control px-1.5 py-0.5 hover:bg-card hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 cursor-pointer"
+            className="inline-flex h-6 items-center rounded-control px-1.5 hover:bg-card hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 cursor-pointer"
           >
             Skip tour
           </button>
         </div>
-        <h2 id="stash-tour-title" className="mt-2 text-sm font-semibold">
+        <h2 id="stash-tour-title" className="mt-2 text-title font-semibold">
           {step.title}
         </h2>
         <p
           id="stash-tour-body"
-          className="mt-1.5 text-[13px] leading-relaxed text-fg-muted"
+          className="mt-1.5 text-body leading-relaxed text-fg-muted"
         >
           {step.body}
         </p>

@@ -148,11 +148,11 @@ export function OpenTabsSidebar({
         <div className="flex items-center justify-between gap-1.5">
           <div className="flex min-w-0 items-center gap-1.5">
             <Layers className="h-3.5 w-3.5 shrink-0 text-accent" />
-            <h2 className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-fg">
+            <h2 className="eyebrow truncate font-semibold text-fg">
               Open Tabs
             </h2>
             <span
-              className="shrink-0 rounded-pill border border-border bg-canvas px-1.5 py-0.5 font-mono text-[10px] text-fg-muted"
+              className="shrink-0 rounded-pill border border-border bg-canvas px-1.5 py-0.5 font-mono text-micro text-fg-muted"
               title={
                 pinnedTabs.length > 0
                   ? `${regularTabs.length} regular + ${pinnedTabs.length} pinned`
@@ -183,7 +183,7 @@ export function OpenTabsSidebar({
               size="sm"
               disabled={saving || eligibleTabs.length === 0}
               onClick={() => void handleSaveSession(false)}
-              className="w-full px-2 text-xs"
+              className="w-full px-2 text-ui"
             >
               {saving ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -202,7 +202,7 @@ export function OpenTabsSidebar({
               size="sm"
               disabled={saving || eligibleTabs.length === 0}
               onClick={() => void handleSaveSession(true)}
-              className="w-full px-2 text-xs"
+              className="w-full px-2 text-ui"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
               Save &amp; Close
@@ -210,7 +210,7 @@ export function OpenTabsSidebar({
           </Tip>
         </div>
 
-        <label className="flex cursor-pointer items-center gap-2 text-[11px] text-fg-muted select-none hover:text-fg">
+        <label className="flex cursor-pointer items-center gap-2 text-meta text-fg-muted select-none hover:text-fg">
           <input
             type="checkbox"
             checked={settings.includePinnedInSessions}
@@ -227,7 +227,7 @@ export function OpenTabsSidebar({
         className="flex-1 space-y-3 overflow-y-auto p-2.5"
       >
         {tabs.length === 0 ? (
-          <div className="rounded-card border border-dashed border-border px-3 py-6 text-center text-xs text-fg-muted">
+          <div className="rounded-card border border-dashed border-border px-3 py-6 text-center text-ui text-fg-muted">
             No other web tabs open in this window. Open a few sites to drag or
             save a session.
           </div>
@@ -235,7 +235,7 @@ export function OpenTabsSidebar({
           <>
             {pinnedTabs.length > 0 && (
               <div className="space-y-1">
-                <div className="flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                <div className="eyebrow flex items-center justify-between px-2 text-fg-muted">
                   <span className="flex items-center gap-1">
                     <Pin className="h-2.5 w-2.5" />
                     Pinned
@@ -264,7 +264,7 @@ export function OpenTabsSidebar({
             {regularTabs.length > 0 && (
               <div className="space-y-1">
                 {pinnedTabs.length > 0 && (
-                  <div className="px-2 pt-1 font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                  <div className="eyebrow px-2 pt-1 text-fg-muted">
                     Tabs ({regularTabs.length})
                   </div>
                 )}
@@ -291,7 +291,7 @@ export function OpenTabsSidebar({
       </div>
 
       {/* Hint Footer */}
-      <div className="border-t border-hairline px-3.5 py-2 font-mono text-[10px] text-fg-muted">
+      <div className="border-t border-hairline px-3.5 py-2 font-mono text-meta text-fg-muted">
         Drag any tab onto a collection
       </div>
     </aside>

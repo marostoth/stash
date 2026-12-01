@@ -126,7 +126,7 @@ export function QuickStashChips({
             aria-expanded={productOpen}
             disabled={extractingProduct}
             className={cn(
-              'inline-flex h-6.5 max-w-full items-center gap-1.5 rounded-pill border px-2.5 text-[11px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:opacity-60',
+              'inline-flex h-7 max-w-full items-center gap-1.5 rounded-pill border px-2.5 text-meta font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:opacity-60',
               productOpen
                 ? 'border-accent/70 bg-accent/20 text-fg'
                 : productSummary
@@ -143,7 +143,7 @@ export function QuickStashChips({
               className={cn(
                 'truncate',
                 productSummary &&
-                  'font-mono text-[10px] font-medium tabular-nums',
+                  'font-mono text-micro font-medium tabular-nums',
               )}
             >
               {extractingProduct
@@ -171,7 +171,7 @@ export function QuickStashChips({
           onClick={onToggleTagsOpen}
           aria-expanded={tagsOpen}
           className={cn(
-            'inline-flex h-6.5 max-w-full items-center gap-1 rounded-pill border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35',
+            'inline-flex h-7 max-w-full items-center gap-1 rounded-pill border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35',
             tagsOpen
               ? 'border-accent/55 bg-accent/12 text-fg'
               : hasTags
@@ -190,7 +190,7 @@ export function QuickStashChips({
             />
           )}
           {hasTags ? (
-            <span className="flex min-w-0 items-center gap-1 font-mono text-[10px]">
+            <span className="flex min-w-0 items-center gap-1 font-mono text-meta">
               <span className="max-w-[110px] truncate">
                 {parsedTags
                   .slice(0, 2)
@@ -212,7 +212,7 @@ export function QuickStashChips({
           onClick={onToggleNoteOpen}
           aria-expanded={noteOpen}
           className={cn(
-            'inline-flex h-6.5 max-w-full items-center gap-1 rounded-pill border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35',
+            'inline-flex h-7 max-w-full items-center gap-1 rounded-pill border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35',
             noteOpen
               ? 'border-accent/55 bg-accent/12 text-fg'
               : hasNote
@@ -257,7 +257,7 @@ export function QuickStashChips({
                   : 'Comma-separated tags: docs, tools...'
               }
               aria-label="Tags"
-              className="h-7 pr-7 font-mono text-[11px]"
+              className="h-7 pr-7 font-mono text-meta"
             />
             {aiWorking && !tagsRaw && (
               <Loader2 className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 animate-spin text-accent/70" />
@@ -268,7 +268,7 @@ export function QuickStashChips({
               {parsedTags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-pill border border-hairline bg-[var(--stash-card)] px-2 py-0.5 font-mono text-[10px] text-fg-muted"
+                  className="inline-flex items-center gap-1 rounded-pill border border-hairline bg-[var(--stash-card)] px-2 py-0.5 font-mono text-micro text-fg-muted"
                 >
                   <span>#{tag}</span>
                   <button
@@ -298,7 +298,7 @@ export function QuickStashChips({
                 : 'Why I saved this... (optional)'
             }
             aria-label="Why I saved this"
-            className="h-7 pr-7 text-xs"
+            className="h-7 pr-7 text-ui"
           />
           {aiWorking && !note ? (
             <Loader2 className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 animate-spin text-accent/70" />

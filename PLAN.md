@@ -139,7 +139,7 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 
 ---
 
-## Discoverability Roadmap (v1.31.0 – v1.34.0)
+## Discoverability Roadmap (v1.31.0 – v1.35.0)
 
 **Why:** Many Stash features are hidden behind hover, right-click, modifier clicks, or shortcuts (`Space` peek, `Alt`/`Shift+Click` multi-select, right-click Quick Edit, `1–9` Space switch, `is:starred`, omnibox `s`, `Alt+Shift+S/D`, dragging from Open Tabs, inline Details editing, Notes Space Locate). Tooltips are plain browser `title=` text (126 places): slow, unstyled, and without shortcut keys. The only onboarding is the empty-library welcome screen.
 
@@ -165,7 +165,55 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 - [x] **What's New:** The first New Tab after an update shows one toast with catalog entries whose `since` is newer than the old version, plus a "Take the tour" button.
 - [x] **Tests:** State repair, version compare, What's New range, steps and tips use real catalog ids, tips claimed once across tabs, install/update handling, card placement.
 
-### Milestone H (v1.34.0) — Store Promo Video (Remotion)
+### Milestone I (v1.34.0) — Type & Size System (do before H)
+**Why:** `UI-AUDIT.md` (2026-11-30, measured in the web preview). The fonts are not shipped, so Stash looks different on every computer. The code uses 15 font sizes (~200 uses under 11 px) and buttons come in 9 heights. H films the UI, so this goes first. The look stays: same themes, colors and layout. Only the numbers become a system.
+
+- [x] **I1 — Ship the fonts:** Inter (normal + italic) and JetBrains Mono, Fontsource variable v5.3.0, Latin + Latin Extended, are vendored in `src/assets/fonts/` with their OFL licences. `src/styles/fonts.css` declares them under the exact theme names (`Inter`, `JetBrains Mono`), so built-in and saved custom themes use them with no migration. About 330 KB, no network. Toasts (sonner) now use the Stash font too. README has a Credits section.
+- [x] **I2 — Two bugs:**
+  - **(A)** Uppercase rows lose capitals on their buttons (Shopping table: "Item", "Store", "Price"). Fixed with `button, select { text-transform: inherit; }` in the base layer. Checked: only the 3 sort headers changed.
+  - **(D)** A link preview stays open after a Space switch by number key. `setActiveSpaceId` (`src/store/ui-store.ts`) now clears the preview and its timer when the Space changes (`src/store/ui-store.test.ts`).
+- [x] **I3 — Type tokens:** In `globals.css` `@theme`, define 6 steps with built-in line heights. No color token uses these names.
+
+  | Token | Size / line | Use |
+  |-------|-------------|-----|
+  | `text-micro` | 10 / 14 | counts, keycaps, price chips (mono) |
+  | `text-meta` | 11 / 16 | domains, tags, eyebrow labels |
+  | `text-ui` | 12 / 16 | buttons, menus, descriptions |
+  | `text-body` | 13 / 20 | note text, setting labels |
+  | `text-title` | 14 / 20 | card, collection and settings-card titles |
+  | `text-heading` | 16 / 24 | dialog and panel headings |
+
+  Keep `text-xl` for the empty-state hero only. Keep `0.9em` in inline code (relative on purpose). `cn()` teaches tailwind-merge the six names (`TYPE_SCALE`); without that it read `text-meta` as a color and dropped it next to `text-fg-muted` (tested in `cn.test.ts`).
+- [x] **I4 — Size codemod:** A script in the scratchpad (not committed) maps every `text-[Npx]`, `text-xs/sm/base` to the nearest token:
+  - ≤ 10 → `micro`
+  - 10.5–11.5 → `meta`
+  - 12–12.5 and `xs` → `ui`
+  - 13–13.5 → `body`
+  - 14 and `sm` → `title`
+  - 15–16 and `base` → `heading`
+
+  Then do a hand pass: readable text that lands on `micro` moves up to `meta` (for example the Open Tabs domains and the "Drag any tab" hint). Only counts, keycaps and chips stay at 10 px. Result: 578 sizes mapped in 89 files; 119 readable 10 px texts lifted to 11 px; 80 chips, counts and keycaps stay at 10 px.
+- [x] **I5 — One look per role:**
+  - **(B) Link card:** Drop the 2-line `min-h` on titles. Push tags to the bottom (`mt-auto`), so cards keep equal height without a gap under short titles. Line the site icon up with the first title line. Done: icon and first line centres now match exactly; short cards are 16 px shorter.
+  - **(C) Note titles:** One style on the board, in the Notes Space and in the Details view: `text-title font-medium`, like link titles (`text-body` in Micro density). Note body text: 12 px in cards, 13 px in the full note view.
+  - **(E) One `eyebrow` utility:** `text-meta`, mono, uppercase, one tracking value, muted. Used in all 42 label places (Settings, Open Tabs, menus, Details header, Side Panel, Theme Studio, notes headings).
+  - **(F) Settings:** Card headings use `text-title font-semibold`; row labels use `text-body font-medium`.
+  - **(G)** Domains are `text-meta` everywhere.
+  - **(J)** Theme cards say "Dark · Ambient Glow · Standard" (`describeTheme`, tested) instead of "dark · ambient-glow · 6px".
+- [x] **I6 — Control heights:** 3 heights: 24 px (icon buttons), 28 px (toolbar and menu rows, Space pills), 32 px (main buttons, inputs, top bar). `<Button>` got `xs` (28) and `icon-sm` (24); `md` and `<Input>` went from 36 to 32 px. Fixed: Settings nav rows (36 → 32), Notes Space card buttons and the Space edit button (20 → 24), Side Panel chips (26 → 28, 22 → 24), Skip tour (20 → 24). Left on purpose: small widgets inside table rows and chips (qty steppers, done checkboxes, mute chips, segmented-control segments).
+- [x] **I7 — Narrow screens (H):** Card grids now pick columns from the board width (`@container` on the board, `@min-[…]` steps in `resolveCollectionGridClass`), not the window, so the Open Tabs sidebar no longer squeezes them: 1024 px → 2 columns of 326 px (was 3 cramped); 1440 and 1920 px unchanged (3 and 4). The Space bar has no scroll line; its edges fade while pills are hidden, and the mouse wheel scrolls it sideways (`use-horizontal-scroll-strip.ts`).
+- [x] **I8 — Guard test:** `src/lib/ui/type-scale.test.ts` reads every source file (`import.meta.glob`) and fails on `text-[Npx]` or `text-xs/sm/base/lg`. Proven to fail on a planted bad size.
+- [x] **I9 — Check in the web preview:** Added `?panel` to `pnpm preview:web` to show the Side Panel. It was not covered by the audit. Measure every screen again, at 1024, 1440 and 1920 px:
+  - board, Details and Notes Space;
+  - Settings (all tabs) and menus;
+  - tooltips and the tour;
+  - Side Panel, and one light theme.
+
+  `UI-AUDIT.md` has the before/after numbers. Fake `tabs.query` now honours `active`/`pinned`, and `?panel` makes a web page the active tab.
+
+**Done when:** at most 6 font sizes and 3 control heights on screen, no text under 10 px, the same fonts on every computer, A and D fixed, and all 4 gates green.
+
+### Milestone H (v1.35.0) — Store Promo Video (Remotion)
 - [ ] **Separate `promo/` workspace** with its own `package.json`. It is never in the extension build or zip. It is excluded from the root `tsconfig` and has no ESLint or Prettier (Biome only).
 - [ ] **Real components, demo data:** Scenes render actual Stash components with a fixed demo library fixture, so the video matches the shipped UI. Chrome APIs are replaced with fakes.
 - [ ] **Script from the catalog:** Scene order and captions come from Feature Catalog entries marked for the promo. There is no voice-over; captions only.

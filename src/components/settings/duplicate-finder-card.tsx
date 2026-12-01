@@ -106,9 +106,9 @@ export function DuplicateFinderCard({
             {duplicateGroups.map((group) => (
               <div
                 key={group.normalizedUrl}
-                className="rounded-control border border-border/80 bg-panel/80 p-2 text-xs"
+                className="rounded-control border border-border/80 bg-panel/80 p-2 text-ui"
               >
-                <div className="mb-1.5 truncate font-mono text-[10px] text-fg-muted">
+                <div className="mb-1.5 truncate font-mono text-meta text-fg-muted">
                   {extractDomain(group.displayUrl)} · {group.entries.length}{' '}
                   copies
                 </div>
@@ -122,12 +122,12 @@ export function DuplicateFinderCard({
                         <div className="truncate font-medium text-fg">
                           {entry.link.title}
                         </div>
-                        <div className="truncate font-mono text-[10px] text-fg-muted">
+                        <div className="truncate font-mono text-meta text-fg-muted">
                           {entry.spaceName} → {entry.collectionName}
                         </div>
                       </div>
                       {entry.recommendedKeep ? (
-                        <span className="shrink-0 rounded-pill border border-accent/45 bg-accent/12 px-1.5 py-0.25 font-mono text-[9px] text-accent">
+                        <span className="shrink-0 rounded-pill border border-accent/45 bg-accent/12 px-1.5 py-0.25 font-mono text-micro text-accent">
                           Keep
                         </span>
                       ) : (
@@ -135,7 +135,7 @@ export function DuplicateFinderCard({
                           variant="ghost"
                           size="sm"
                           onClick={() => void handleRemoveIds([entry.link.id])}
-                          className="h-6 px-1.5 text-[10px] text-danger hover:bg-danger/15 hover:text-danger"
+                          className="h-6 px-1.5 text-meta text-danger hover:bg-danger/15 hover:text-danger"
                         >
                           Remove
                         </Button>

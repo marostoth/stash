@@ -264,7 +264,7 @@ export function SidePanelApp() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search saved links..."
                 aria-label="Search saved links"
-                className="h-8 w-full rounded-control border border-hairline bg-[var(--stash-panel)] pl-8 pr-7 text-xs text-fg shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_35%,transparent)] placeholder:text-fg-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
+                className="h-8 w-full rounded-control border border-hairline bg-[var(--stash-panel)] pl-8 pr-7 text-ui text-fg shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_35%,transparent)] placeholder:text-fg-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
               />
               {searchQuery ? (
                 <button
@@ -276,7 +276,7 @@ export function SidePanelApp() {
                   <X className="h-3.5 w-3.5" />
                 </button>
               ) : (
-                <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-hairline bg-canvas/75 px-1 py-0.25 font-mono text-[9px] text-fg-muted">
+                <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-hairline bg-canvas/75 px-1 py-0.25 font-mono text-micro text-fg-muted">
                   /
                 </kbd>
               )}
@@ -347,7 +347,7 @@ export function SidePanelApp() {
                     aria-pressed={active}
                     onClick={() => setSelectedTag(active ? null : tag)}
                     className={cn(
-                      'inline-flex h-5.5 shrink-0 items-center rounded-pill border px-2 font-mono text-[10px] transition-colors cursor-pointer',
+                      'inline-flex h-6 shrink-0 items-center rounded-pill border px-2 font-mono text-micro transition-colors cursor-pointer',
                       active
                         ? 'border-accent/55 bg-accent/15 text-accent'
                         : 'border-hairline bg-[var(--stash-panel)]/75 text-fg-muted hover:border-border hover:text-fg',

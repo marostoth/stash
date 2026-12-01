@@ -86,7 +86,7 @@ export function EmptyState() {
         <h1 className="text-xl font-semibold tracking-tight text-fg">
           Welcome to Stash
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-fg-muted">
+        <p className="mx-auto mt-2 max-w-md text-title leading-relaxed text-fg-muted">
           A fast, local-first workbench for your bookmarks and working links.
           Import your existing browser bookmarks or start fresh with your first
           collection.
@@ -117,7 +117,7 @@ export function EmptyState() {
             type="button"
             disabled={importing}
             onClick={() => htmlInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 text-xs text-fg-muted transition-colors hover:text-accent cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-ui text-fg-muted transition-colors hover:text-accent cursor-pointer"
           >
             <FileCode2 className="h-3.5 w-3.5" />
             Upload .html bookmarks
@@ -133,7 +133,7 @@ export function EmptyState() {
           <button
             type="button"
             onClick={() => void handleSeedStarters()}
-            className="inline-flex items-center gap-1.5 text-xs text-fg-muted transition-colors hover:text-accent cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-ui text-fg-muted transition-colors hover:text-accent cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Seed 3 starter collections

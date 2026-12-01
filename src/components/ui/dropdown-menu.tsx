@@ -30,10 +30,7 @@ export function DropdownMenuLabel({
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
   return (
     <DropdownMenuPrimitive.Label
-      className={cn(
-        'px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-fg-muted',
-        className,
-      )}
+      className={cn('eyebrow px-2 py-1.5 font-medium text-fg-muted', className)}
       {...props}
     />
   );
@@ -46,7 +43,7 @@ export function DropdownMenuItem({
   return (
     <DropdownMenuPrimitive.Item
       className={cn(
-        'relative flex cursor-pointer select-none items-center gap-2 rounded-control px-2.5 py-1.5 text-xs text-fg outline-none transition-colors focus:bg-card-hover data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        'relative flex cursor-pointer select-none items-center gap-2 rounded-control px-2.5 py-1.5 text-ui text-fg outline-none transition-colors focus:bg-card-hover data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className,
       )}
       {...props}

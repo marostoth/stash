@@ -86,12 +86,12 @@ export class StashErrorBoundary extends Component<
               <AlertTriangle className="h-4.5 w-4.5" />
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="text-sm font-semibold text-fg">
+              <h1 className="text-title font-semibold text-fg">
                 {scope
                   ? `${scope} hit an unexpected error`
                   : 'Stash hit an unexpected error'}
               </h1>
-              <p className="mt-1 text-xs leading-relaxed text-fg-muted">
+              <p className="mt-1 text-ui leading-relaxed text-fg-muted">
                 Your saved spaces, collections, and links are still safely
                 stored in local browser storage. Reload to recover, or export a
                 JSON backup directly from storage right now.
@@ -99,11 +99,11 @@ export class StashErrorBoundary extends Component<
             </div>
           </div>
 
-          <details className="mt-3.5 rounded-control border border-border bg-canvas/70 px-3 py-2 text-[11px] text-fg-muted">
-            <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wider text-fg-muted hover:text-fg select-none">
+          <details className="mt-3.5 rounded-control border border-border bg-canvas/70 px-3 py-2 text-meta text-fg-muted">
+            <summary className="eyebrow cursor-pointer text-fg-muted hover:text-fg select-none">
               Technical details
             </summary>
-            <p className="mt-2 break-words font-mono text-[11px] text-danger">
+            <p className="mt-2 break-words font-mono text-meta text-danger">
               {error.name}: {errorMessage}
             </p>
           </details>
@@ -112,7 +112,7 @@ export class StashErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex h-8 items-center gap-1.5 rounded-control bg-accent px-3 text-xs font-medium text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-control bg-accent px-3 text-ui font-medium text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               {onReset ? 'Close & Recover' : 'Reload Stash'}
@@ -122,7 +122,7 @@ export class StashErrorBoundary extends Component<
               type="button"
               onClick={() => void this.handlePanicExport()}
               disabled={exporting}
-              className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-card px-3 text-xs font-medium text-fg transition-colors hover:border-accent/50 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-card px-3 text-ui font-medium text-fg transition-colors hover:border-accent/50 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:opacity-50 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5 text-accent" />
               {exporting ? 'Exporting...' : 'Export JSON Backup'}
@@ -133,8 +133,8 @@ export class StashErrorBoundary extends Component<
             <p
               className={
                 exportOutcome.ok
-                  ? 'mt-3 font-mono text-[11px] text-accent'
-                  : 'mt-3 font-mono text-[11px] text-danger'
+                  ? 'mt-3 font-mono text-meta text-accent'
+                  : 'mt-3 font-mono text-meta text-danger'
               }
             >
               {exportOutcome.ok

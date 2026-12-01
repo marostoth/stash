@@ -199,7 +199,7 @@ function DetailsRowView({
         }
       }}
       className={cn(
-        'group relative grid min-h-[42px] items-center gap-3.5 border-b border-hairline px-3.5 py-1.5 text-xs transition-colors last:border-b-0 hover:bg-card-hover/80',
+        'group relative grid min-h-[42px] items-center gap-3.5 border-b border-hairline px-3.5 py-1.5 text-ui transition-colors last:border-b-0 hover:bg-card-hover/80',
         gridTemplateClass,
         isSelected && 'bg-accent/[0.14] ring-1 ring-inset ring-accent/75',
         isChecked && !isLocated && 'opacity-60 hover:opacity-90',
@@ -279,7 +279,7 @@ function DetailsRowView({
       {/* 4. Context (Store when grouped by Collection, Collection when grouped by Store) */}
       <span
         title={resolvedContext}
-        className="truncate font-mono text-[11px] text-fg-muted"
+        className="truncate font-mono text-meta text-fg-muted"
       >
         {resolvedContext}
       </span>
@@ -289,7 +289,7 @@ function DetailsRowView({
         {visibleTags.map((tag) => (
           <span
             key={tag}
-            className="truncate rounded-pill border border-border bg-panel px-1.5 py-0.25 font-mono text-[10px] text-fg-muted"
+            className="truncate rounded-pill border border-border bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted"
           >
             #{tag}
           </span>

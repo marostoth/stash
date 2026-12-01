@@ -98,7 +98,7 @@ export function SidePanelLinkRow({
         <div className="min-w-0 flex-1 overflow-hidden">
           <div
             className={cn(
-              'block truncate text-xs font-medium leading-tight',
+              'block truncate text-ui font-medium leading-tight',
               isChecked
                 ? 'text-fg-muted line-through decoration-fg-muted/70'
                 : 'text-fg',
@@ -106,7 +106,7 @@ export function SidePanelLinkRow({
           >
             <HighlightText text={link.title} query={searchQuery} />
           </div>
-          <div className="mt-0.5 block truncate font-mono text-[10px] text-fg-muted">
+          <div className="mt-0.5 block truncate font-mono text-meta text-fg-muted">
             {link.product?.store ? link.product.store : domain}
             {subtitleExtra ? ` · ${subtitleExtra}` : ''}
           </div>
@@ -116,7 +116,7 @@ export function SidePanelLinkRow({
         {formattedPrice && (
           <div
             className={cn(
-              'inline-flex shrink-0 items-center gap-1 rounded-pill border px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums transition-opacity group-focus-within/row:opacity-0 group-hover/row:opacity-0',
+              'inline-flex shrink-0 items-center gap-1 rounded-pill border px-1.5 py-0.5 font-mono text-micro font-medium tabular-nums transition-opacity group-focus-within/row:opacity-0 group-hover/row:opacity-0',
               priceDelta?.direction === 'down'
                 ? 'border-accent/45 bg-accent/12 text-accent'
                 : priceDelta?.direction === 'up'

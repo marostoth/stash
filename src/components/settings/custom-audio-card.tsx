@@ -214,7 +214,7 @@ export function CustomAudioCard({
             );
             return (
               <div key={group.id} className="space-y-1.5">
-                <div className="px-0.5 font-mono text-[10px] font-medium uppercase tracking-widest text-fg-muted/85">
+                <div className="eyebrow px-0.5 font-medium text-fg-muted/85">
                   {group.title}
                 </div>
                 <div className="divide-y divide-hairline rounded-control border border-hairline bg-panel/45">
@@ -223,17 +223,17 @@ export function CustomAudioCard({
                     return (
                       <div
                         key={slot.id}
-                        className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
+                        className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-ui"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-[13px] font-medium text-fg">
+                            <span className="text-body font-medium text-fg">
                               {slot.label}
                             </span>
                             {slot.modeScope !== 'all' && (
                               <span
                                 className={cn(
-                                  'rounded-pill border px-1.5 py-0.25 font-mono text-[9px]',
+                                  'rounded-pill border px-1.5 py-0.25 font-mono text-micro',
                                   slot.modeScope === 'arcade-only'
                                     ? 'border-accent/45 bg-accent/10 text-accent'
                                     : 'border-hairline bg-panel text-fg-muted',
@@ -245,14 +245,14 @@ export function CustomAudioCard({
                               </span>
                             )}
                             {clip && (
-                              <span className="truncate rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.25 font-mono text-[10px] text-accent">
+                              <span className="truncate rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.25 font-mono text-micro text-accent">
                                 {clip.name} ·{' '}
                                 {Math.max(1, Math.round(clip.sizeBytes / 1024))}{' '}
                                 KB
                               </span>
                             )}
                           </div>
-                          <div className="mt-0.5 truncate text-[11px] text-fg-muted">
+                          <div className="mt-0.5 truncate text-meta text-fg-muted">
                             {slot.hint}
                           </div>
                         </div>
@@ -276,7 +276,7 @@ export function CustomAudioCard({
                             variant="secondary"
                             size="sm"
                             onClick={() => handleOpenPicker(slot.id)}
-                            className="h-7 gap-1 px-2 text-[11px]"
+                            className="h-7 gap-1 px-2 text-meta"
                           >
                             <Upload className="h-3 w-3" />
                             <span>{clip ? 'Replace' : 'Upload'}</span>
@@ -312,7 +312,7 @@ export function CustomAudioCard({
               variant="ghost"
               size="sm"
               onClick={() => void handleClearAll()}
-              className="h-7 gap-1 px-2 text-[11px] text-danger hover:bg-danger/10 hover:text-danger"
+              className="h-7 gap-1 px-2 text-meta text-danger hover:bg-danger/10 hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
               Reset All Custom Clips

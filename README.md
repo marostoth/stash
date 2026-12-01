@@ -34,3 +34,12 @@ pnpm zip          # Package Chrome Web Store zip into .output/
 ```
 
 Load `.output/chrome-mv3` as an unpacked extension at `chrome://extensions` (with **Developer mode** enabled).
+
+## Credits
+
+Stash ships two open-source fonts, bundled locally (no network requests):
+
+- **Inter** by Rasmus Andersson and the Inter Project Authors, SIL Open Font License 1.1 (`src/assets/fonts/OFL-Inter.txt`).
+- **JetBrains Mono** by JetBrains, SIL Open Font License 1.1 (`src/assets/fonts/OFL-JetBrains-Mono.txt`).
+
+Both come from the Fontsource variable builds (v5.3.0), Latin and Latin Extended subsets.

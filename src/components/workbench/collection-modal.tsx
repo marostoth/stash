@@ -130,7 +130,7 @@ export function CollectionModal({
           <div className="space-y-1.5">
             <label
               htmlFor="collection-name"
-              className="block text-xs font-medium text-fg"
+              className="block text-ui font-medium text-fg"
             >
               Name
             </label>
@@ -147,7 +147,7 @@ export function CollectionModal({
           <div className="space-y-1.5">
             <label
               htmlFor="collection-desc"
-              className="block text-xs font-medium text-fg"
+              className="block text-ui font-medium text-fg"
             >
               Description{' '}
               <span className="font-normal text-fg-muted">(optional)</span>
@@ -164,7 +164,7 @@ export function CollectionModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="collection-space"
-                className="block text-xs font-medium text-fg"
+                className="block text-ui font-medium text-fg"
               >
                 Space
               </label>
@@ -183,7 +183,7 @@ export function CollectionModal({
           )}
 
           <div className="space-y-2">
-            <span className="block text-xs font-medium text-fg">
+            <span className="block text-ui font-medium text-fg">
               Tab Group Color
             </span>
             <div className="flex flex-wrap items-center gap-2">

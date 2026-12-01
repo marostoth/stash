@@ -262,7 +262,7 @@ export function HealthCheckModal({
             </div>
 
             {!hasPermission && !scanning ? (
-              <span className="font-mono text-[10px] text-fg-muted">
+              <span className="font-mono text-meta text-fg-muted">
                 Requires opt-in site access to ping saved URLs
               </span>
             ) : null}
@@ -296,10 +296,10 @@ export function HealthCheckModal({
           {scanError ? (
             <div
               role="alert"
-              className="mt-3 flex items-start gap-2 rounded-control border border-danger/45 bg-danger/10 px-3 py-2 text-xs text-danger"
+              className="mt-3 flex items-start gap-2 rounded-control border border-danger/45 bg-danger/10 px-3 py-2 text-ui text-danger"
             >
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              <span className="font-mono text-[11px] leading-relaxed">
+              <span className="font-mono text-meta leading-relaxed">
                 {scanError}
               </span>
             </div>
@@ -308,7 +308,7 @@ export function HealthCheckModal({
 
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
           {!hasScanned && !scanning ? (
-            <div className="rounded-card border border-border bg-canvas px-4 py-3 text-xs text-fg-muted">
+            <div className="rounded-card border border-border bg-canvas px-4 py-3 text-ui text-fg-muted">
               Click <strong className="text-fg">Scan Library</strong> to check
               all {links.length} saved links in batches of 5. Nothing is deleted
               automatically—you review every result and get an 8-second Undo
@@ -320,13 +320,13 @@ export function HealthCheckModal({
           ) : null}
 
           {hasScanned && wasCanceled ? (
-            <div className="rounded-control border border-warning/35 bg-warning/10 px-3 py-2 text-xs text-warning">
+            <div className="rounded-control border border-warning/35 bg-warning/10 px-3 py-2 text-ui text-warning">
               Scan canceled early — showing partial results collected so far.
             </div>
           ) : null}
 
           {hasScanned && !scanning ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-card border border-border bg-canvas px-3.5 py-2 font-mono text-[11px] text-fg-muted">
+            <div className="flex flex-wrap items-center gap-2 rounded-card border border-border bg-canvas px-3.5 py-2 font-mono text-meta text-fg-muted">
               <span className="text-fg">
                 Scanned <strong>{scannedTotal}</strong>
               </span>
@@ -350,10 +350,10 @@ export function HealthCheckModal({
           {hasScanned && !scanning && totalFindings === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-card border border-accent/35 bg-canvas px-6 py-10 text-center">
               <CheckCircle2 className="mb-2.5 h-8 w-8 text-accent" />
-              <p className="text-sm font-semibold text-fg">
+              <p className="text-title font-semibold text-fg">
                 Your library looks clean!
               </p>
-              <p className="mt-1 text-xs text-fg-muted">
+              <p className="mt-1 text-ui text-fg-muted">
                 No confirmed dead links, redirects, duplicates, or clutter were
                 found across {links.length} saved links.
               </p>
@@ -418,7 +418,7 @@ export function HealthCheckModal({
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border bg-panel px-5 py-3">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-fg-muted">
+          <div className="flex items-center gap-2 font-mono text-meta text-fg-muted">
             <span>
               {selectedIds.size} selected
               {hasScanned ? ` · ${totalFindings} flagged` : ''}

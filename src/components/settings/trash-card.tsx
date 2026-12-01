@@ -165,7 +165,7 @@ export function TrashCard() {
                 if (emptyArmed) disarmEmpty();
               }}
               className={cn(
-                'h-7 gap-1 px-2 text-[11px] text-danger hover:bg-danger/10 hover:text-danger',
+                'h-7 gap-1 px-2 text-meta text-danger hover:bg-danger/10 hover:text-danger',
                 emptyArmed &&
                   'border border-danger/60 bg-danger/15 font-medium',
               )}
@@ -180,7 +180,7 @@ export function TrashCard() {
       }
     >
       {entries.length === 0 ? (
-        <p className="text-xs text-fg-muted">No recently deleted items.</p>
+        <p className="text-ui text-fg-muted">No recently deleted items.</p>
       ) : (
         <div className="max-h-64 divide-y divide-border/60 overflow-y-auto rounded-control border border-border/80 bg-panel/45">
           {entries.map((entry) => {
@@ -201,7 +201,7 @@ export function TrashCard() {
             return (
               <div
                 key={entry.id}
-                className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-ui"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border bg-panel text-fg-muted">
@@ -214,10 +214,10 @@ export function TrashCard() {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-medium text-fg">
+                    <div className="truncate text-body font-medium text-fg">
                       {title}
                     </div>
-                    <div className="mt-0.5 truncate font-mono text-[10px] text-fg-muted">
+                    <div className="mt-0.5 truncate font-mono text-meta text-fg-muted">
                       {subtitle} · {formatRelativeAge(entry.deletedAt)}
                     </div>
                   </div>
@@ -230,7 +230,7 @@ export function TrashCard() {
                     size="sm"
                     disabled={anyBusy}
                     onClick={() => void handleRestore(entry)}
-                    className="h-7 gap-1 px-2 text-[11px]"
+                    className="h-7 gap-1 px-2 text-meta"
                   >
                     <RotateCcw className="h-3 w-3 text-accent" />
                     <span>Restore</span>

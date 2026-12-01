@@ -107,7 +107,7 @@ export function ProductFieldsSection({
         type="button"
         onClick={onToggleExpanded}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-medium text-fg hover:bg-panel/80 cursor-pointer rounded-control"
+        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-ui font-medium text-fg hover:bg-panel/80 cursor-pointer rounded-control"
       >
         <span className="flex items-center gap-1.5">
           {expanded ? (
@@ -119,7 +119,7 @@ export function ProductFieldsSection({
           <span>Product &amp; Price</span>
         </span>
         {showSourceBadge && (draft.priceRaw || draft.spec || draft.store) ? (
-          <span className="rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-[10px] text-fg-muted">
+          <span className="rounded-pill border border-border bg-canvas px-2 py-0.25 font-mono text-micro text-fg-muted">
             {SOURCE_BADGE_LABEL[draft.source]}
           </span>
         ) : null}
@@ -131,7 +131,7 @@ export function ProductFieldsSection({
             <div className="space-y-1">
               <label
                 htmlFor="product-store"
-                className="block font-mono text-[10px] uppercase text-fg-muted"
+                className="eyebrow block text-fg-muted"
               >
                 Store
               </label>
@@ -140,14 +140,14 @@ export function ProductFieldsSection({
                 value={draft.store}
                 onChange={(e) => updateManual({ store: e.target.value })}
                 placeholder="Amazon UK, Bambu Lab..."
-                className={compact ? 'h-7 text-xs' : 'h-8 text-xs'}
+                className={compact ? 'h-7 text-ui' : 'h-8 text-ui'}
               />
             </div>
 
             <div className="space-y-1">
               <label
                 htmlFor="product-currency"
-                className="block font-mono text-[10px] uppercase text-fg-muted"
+                className="eyebrow block text-fg-muted"
               >
                 Currency
               </label>
@@ -159,7 +159,7 @@ export function ProductFieldsSection({
                     : 'GBP'
                 }
                 onChange={(e) => updateManual({ currency: e.target.value })}
-                className={compact ? 'h-7 text-xs' : 'h-8 text-xs'}
+                className={compact ? 'h-7 text-ui' : 'h-8 text-ui'}
               >
                 {COMMON_CURRENCIES.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -174,7 +174,7 @@ export function ProductFieldsSection({
             <div className="flex-1 space-y-1">
               <label
                 htmlFor="product-price"
-                className="block font-mono text-[10px] uppercase text-fg-muted"
+                className="eyebrow block text-fg-muted"
               >
                 Price
               </label>
@@ -187,7 +187,7 @@ export function ProductFieldsSection({
                 onChange={(e) => updateManual({ priceRaw: e.target.value })}
                 placeholder="16.99"
                 className={
-                  compact ? 'h-7 font-mono text-xs' : 'h-8 font-mono text-xs'
+                  compact ? 'h-7 font-mono text-ui' : 'h-8 font-mono text-ui'
                 }
               />
             </div>
@@ -195,7 +195,7 @@ export function ProductFieldsSection({
             <div className="flex h-8 items-center gap-2 rounded-control border border-border bg-canvas px-2.5">
               <label
                 htmlFor="product-estimate"
-                className="font-mono text-[10px] text-fg-muted select-none cursor-pointer"
+                className="font-mono text-meta text-fg-muted select-none cursor-pointer"
               >
                 Est. (~)
               </label>
@@ -212,7 +212,7 @@ export function ProductFieldsSection({
           <div className="space-y-1">
             <label
               htmlFor="product-spec"
-              className="block font-mono text-[10px] uppercase text-fg-muted"
+              className="eyebrow block text-fg-muted"
             >
               Spec / Variant
             </label>
@@ -221,7 +221,7 @@ export function ProductFieldsSection({
               value={draft.spec}
               onChange={(e) => updateManual({ spec: e.target.value })}
               placeholder="1kg · Matte Black PLA, 100pk · M3x8..."
-              className={compact ? 'h-7 text-xs' : 'h-8 text-xs'}
+              className={compact ? 'h-7 text-ui' : 'h-8 text-ui'}
             />
           </div>
         </div>

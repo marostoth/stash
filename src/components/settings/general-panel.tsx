@@ -78,7 +78,7 @@ export function GeneralPanel({ settings, settingsOpen }: GeneralPanelProps) {
                     density: e.target.value as CardDensity,
                   })
                 }
-                className="h-8 w-40 text-xs"
+                className="h-8 w-40 text-ui"
               >
                 <option value="micro">Micro</option>
                 <option value="compact">Compact</option>
@@ -100,7 +100,7 @@ export function GeneralPanel({ settings, settingsOpen }: GeneralPanelProps) {
                     boardWidth: e.target.value as BoardWidthMode,
                   })
                 }
-                className="h-8 w-40 text-xs"
+                className="h-8 w-40 text-ui"
               >
                 <option value="standard">Standard</option>
                 <option value="wide">Ultrawide</option>
@@ -187,7 +187,7 @@ export function GeneralPanel({ settings, settingsOpen }: GeneralPanelProps) {
                     defaultCurrency: e.target.value,
                   })
                 }
-                className="h-8 w-40 text-xs"
+                className="h-8 w-40 text-ui"
               >
                 {COMMON_CURRENCIES.map((currency) => (
                   <option key={currency.code} value={currency.code}>

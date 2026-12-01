@@ -128,7 +128,7 @@ export function DetailsView({
   const renderTableHeader = () => (
     <div
       className={cn(
-        'grid items-center gap-3.5 border-b border-border bg-panel/85 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-fg-muted select-none',
+        'eyebrow grid items-center gap-3.5 border-b border-border bg-panel/85 px-3 py-1.5 text-fg-muted select-none',
         gridTemplateClass,
       )}
     >
@@ -384,7 +384,7 @@ export function DetailsView({
       {(showPriceColumn && spaceTotalText) || allLinks.length > 0 ? (
         <footer
           className={cn(
-            'grid items-center gap-3.5 rounded-card border border-border bg-panel/90 px-3 py-2 font-mono text-[11px]',
+            'grid items-center gap-3.5 rounded-card border border-border bg-panel/90 px-3 py-2 font-mono text-meta',
             gridTemplateClass,
           )}
         >
@@ -395,7 +395,7 @@ export function DetailsView({
               onBuildText={buildSpaceExportText}
             />
             {checkedAll.length > 0 && (
-              <div className="inline-flex items-center gap-1.5 rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] text-accent">
+              <div className="inline-flex items-center gap-1.5 rounded-pill border border-accent/40 bg-accent/10 px-2 py-0.5 text-micro text-accent">
                 <Check className="h-3 w-3" />
                 <span>{checkedAll.length} done</span>
                 <Tip label="Uncheck all items in this Space">
@@ -403,7 +403,7 @@ export function DetailsView({
                     variant="ghost"
                     size="sm"
                     onClick={() => void handleUncheckAll()}
-                    className="h-4 gap-0.5 px-1 text-[10px] text-accent hover:bg-accent/15 hover:text-accent"
+                    className="h-4 gap-0.5 px-1 text-meta text-accent hover:bg-accent/15 hover:text-accent"
                   >
                     <RotateCcw className="h-2.5 w-2.5" />
                     <span>Reset</span>
@@ -431,7 +431,7 @@ export function DetailsView({
               </div>
             )}
             {unpricedCount > 0 && showPriceColumn && (
-              <span className="text-[10px] text-fg-muted/85">
+              <span className="text-meta text-fg-muted/85">
                 + {unpricedCount} unpriced
               </span>
             )}
@@ -439,7 +439,7 @@ export function DetailsView({
 
           {showPriceColumn && spaceTotalText && (
             <div className="col-span-2 flex items-center justify-end gap-2 whitespace-nowrap">
-              <span className="text-[10px] uppercase tracking-wider text-fg-muted">
+              <span className="eyebrow text-fg-muted">
                 {checkedAll.length > 0 ? 'Remaining' : 'Space Total'}
               </span>
               <strong className="font-semibold text-fg tabular-nums">
@@ -454,7 +454,7 @@ export function DetailsView({
                 />
               </strong>
               {checkedAll.length > 0 && (
-                <span className="hidden text-[10px] text-fg-muted sm:inline">
+                <span className="hidden text-meta text-fg-muted sm:inline">
                   / {spaceTotalText}
                 </span>
               )}

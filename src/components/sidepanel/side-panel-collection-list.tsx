@@ -151,7 +151,7 @@ export function SidePanelCollectionList({
 
   if (groups.length === 0) {
     return (
-      <div className="space-y-2.5 rounded-card border border-dashed border-hairline bg-[var(--stash-panel)]/45 px-4 py-8 text-center text-xs text-fg-muted">
+      <div className="space-y-2.5 rounded-card border border-dashed border-hairline bg-[var(--stash-panel)]/45 px-4 py-8 text-center text-ui text-fg-muted">
         <p>
           {isFiltering
             ? searchQuery.trim()
@@ -163,7 +163,7 @@ export function SidePanelCollectionList({
           <button
             type="button"
             onClick={onClearFilters}
-            className="rounded-pill border border-border bg-[var(--stash-card)] px-3 py-1 font-mono text-[10px] text-accent transition-colors hover:border-accent/50 cursor-pointer"
+            className="rounded-pill border border-border bg-[var(--stash-card)] px-3 py-1 font-mono text-meta text-accent transition-colors hover:border-accent/50 cursor-pointer"
           >
             Clear filters
           </button>
@@ -212,7 +212,7 @@ export function SidePanelCollectionList({
                 type="button"
                 onClick={() => onToggleCollection(collection.id, expanded)}
                 aria-expanded={expanded}
-                className="flex min-w-0 flex-1 items-center gap-1.5 rounded-control px-1 py-0.5 text-left text-xs font-semibold tracking-tight text-fg transition-colors hover:bg-[var(--stash-card)]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 cursor-pointer"
+                className="flex min-w-0 flex-1 items-center gap-1.5 rounded-control px-1 py-0.5 text-left text-ui font-semibold tracking-tight text-fg transition-colors hover:bg-[var(--stash-card)]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 cursor-pointer"
               >
                 {expanded ? (
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-fg-muted" />
@@ -233,7 +233,7 @@ export function SidePanelCollectionList({
                       style={{ color: colorHex }}
                     />
                   ) : collection.icon ? (
-                    <span className="text-[11px] leading-none">
+                    <span className="text-meta leading-none">
                       {collection.icon}
                     </span>
                   ) : (
@@ -247,7 +247,7 @@ export function SidePanelCollectionList({
                 <span className="truncate">{collection.name}</span>
 
                 {sortMeta && (
-                  <span className="shrink-0 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-[9px] font-normal text-accent">
+                  <span className="shrink-0 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-micro font-normal text-accent">
                     {sortMeta.shortLabel}
                   </span>
                 )}
@@ -264,7 +264,7 @@ export function SidePanelCollectionList({
                         void handleWakeUp(e, collection, colLinks)
                       }
                       aria-label={`Wake Up ${collection.name}`}
-                      className="inline-flex h-6 items-center gap-0.5 rounded-control border border-transparent px-1.5 font-mono text-[10px] font-medium text-fg-muted opacity-0 transition-[opacity,background-color,border-color,color] hover:border-accent/40 hover:bg-[var(--stash-card)] hover:text-accent group-hover/hdr:opacity-100 focus-visible:opacity-100 cursor-pointer"
+                      className="inline-flex h-6 items-center gap-0.5 rounded-control border border-transparent px-1.5 font-mono text-meta font-medium text-fg-muted opacity-0 transition-[opacity,background-color,border-color,color] hover:border-accent/40 hover:bg-[var(--stash-card)] hover:text-accent group-hover/hdr:opacity-100 focus-visible:opacity-100 cursor-pointer"
                     >
                       <span className="hidden min-[360px]:inline">Wake Up</span>
                       <ArrowUpRight className="h-3 w-3" />
@@ -274,7 +274,7 @@ export function SidePanelCollectionList({
                 {subtotalText && (
                   <span
                     title={`Collection subtotal: ${subtotalText}`}
-                    className="max-w-[92px] truncate rounded-pill border border-hairline bg-canvas/75 px-1.5 py-0.25 font-mono text-[10px] text-fg-muted tabular-nums"
+                    className="max-w-[92px] truncate rounded-pill border border-hairline bg-canvas/75 px-1.5 py-0.25 font-mono text-micro text-fg-muted tabular-nums"
                   >
                     <RollingNumber
                       value={parseRollingNumericValue(subtotalText)}
@@ -283,7 +283,7 @@ export function SidePanelCollectionList({
                     />
                   </span>
                 )}
-                <span className="rounded-pill border border-hairline bg-canvas/75 px-1.5 py-0.25 font-mono text-[10px] text-fg-muted tabular-nums">
+                <span className="rounded-pill border border-hairline bg-canvas/75 px-1.5 py-0.25 font-mono text-micro text-fg-muted tabular-nums">
                   <RollingNumber
                     value={colLinks.length}
                     motionMode={motionMode}

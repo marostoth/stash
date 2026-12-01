@@ -297,7 +297,7 @@ export const CollectionSection = memo(function CollectionSection({
                       variant="ghost"
                       size="sm"
                       onClick={() => void autoTag.start()}
-                      className="h-7 gap-1 px-2 text-xs text-fg/80 hover:text-accent"
+                      className="h-7 gap-1 px-2 text-ui text-fg/80 hover:text-accent"
                     >
                       <Tag className="h-3.5 w-3.5" />
                       <span className="hidden md:inline">Auto-Tag</span>
@@ -312,7 +312,7 @@ export const CollectionSection = memo(function CollectionSection({
                     variant="secondary"
                     size="sm"
                     onClick={() => openTriage(collection.id)}
-                    className="h-7 gap-1 border-accent/45 px-2 text-xs text-accent hover:bg-accent/10"
+                    className="h-7 gap-1 border-accent/45 px-2 text-ui text-accent hover:bg-accent/10"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>Auto-Categorize</span>
@@ -326,7 +326,7 @@ export const CollectionSection = memo(function CollectionSection({
                     variant="secondary"
                     size="sm"
                     onClick={() => void handleWakeUp()}
-                    className="h-7 gap-1 border-fg-muted/30 px-2 text-xs text-fg hover:border-accent/50"
+                    className="h-7 gap-1 border-fg-muted/30 px-2 text-ui text-fg hover:border-accent/50"
                   >
                     <span>Wake Up</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
@@ -338,7 +338,7 @@ export const CollectionSection = memo(function CollectionSection({
                 variant="ghost"
                 size="sm"
                 onClick={() => openCreateLink(collection.id, 'link')}
-                className="h-7 gap-1 px-2 text-xs text-fg/85 hover:text-fg"
+                className="h-7 gap-1 px-2 text-ui text-fg/85 hover:text-fg"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Add Link</span>

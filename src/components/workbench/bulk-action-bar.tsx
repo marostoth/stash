@@ -213,7 +213,7 @@ export function BulkActionBar({
           }
           className="fixed bottom-5 left-1/2 z-40 flex max-w-[94vw] -translate-x-1/2 flex-wrap items-center gap-1.5 rounded-card border border-accent/60 bg-panel/95 px-3 py-2 shadow-2xl backdrop-blur-md"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent px-2 py-0.5 font-mono text-[11px] font-semibold text-accent-fg tabular-nums">
+          <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent px-2 py-0.5 font-mono text-meta font-semibold text-accent-fg tabular-nums">
             {count} selected
           </span>
 
@@ -222,7 +222,7 @@ export function BulkActionBar({
               variant="ghost"
               size="sm"
               onClick={() => selectAll(visibleLinkIds)}
-              className="h-7 px-2 text-[11px] text-fg-muted hover:text-fg"
+              className="h-7 px-2 text-meta text-fg-muted hover:text-fg"
             >
               All ({visibleLinkIds.length})
             </Button>
@@ -237,7 +237,7 @@ export function BulkActionBar({
               aria-label="Move selected links to collection"
               value={moveTarget}
               onChange={(e) => void handleBulkMove(e.target.value)}
-              className="h-7 w-36 pl-7 pr-2 text-[11px]"
+              className="h-7 w-36 pl-7 pr-2 text-meta"
             >
               <option value="">Move to...</option>
               <SpaceGroupedCollectionOptions
@@ -259,13 +259,13 @@ export function BulkActionBar({
                 onChange={(e) => setTagDraft(e.target.value)}
                 placeholder="tag1, tag2..."
                 autoFocus
-                className="h-7 w-28 font-mono text-[11px]"
+                className="h-7 w-28 font-mono text-meta"
               />
               <Button
                 type="submit"
                 variant="primary"
                 size="sm"
-                className="h-7 px-2 text-[11px]"
+                className="h-7 px-2 text-meta"
               >
                 Add
               </Button>
@@ -275,7 +275,7 @@ export function BulkActionBar({
               variant="secondary"
               size="sm"
               onClick={() => setTagInputOpen(true)}
-              className="h-7 gap-1 px-2 text-[11px]"
+              className="h-7 gap-1 px-2 text-meta"
             >
               <Tag className="h-3 w-3" />
               <span>Tag</span>
@@ -286,7 +286,7 @@ export function BulkActionBar({
             variant="secondary"
             size="sm"
             onClick={() => void handleBulkStar()}
-            className="h-7 gap-1 px-2 text-[11px]"
+            className="h-7 gap-1 px-2 text-meta"
           >
             <Star
               className={
@@ -300,7 +300,7 @@ export function BulkActionBar({
             variant="secondary"
             size="sm"
             onClick={() => void handleBulkCheck()}
-            className="h-7 gap-1 px-2 text-[11px]"
+            className="h-7 gap-1 px-2 text-meta"
           >
             <Check className="h-3 w-3 text-accent" />
             <span>{allChecked ? 'Uncheck' : 'Done'}</span>
@@ -310,7 +310,7 @@ export function BulkActionBar({
             variant="secondary"
             size="sm"
             onClick={() => void handleBulkOpen()}
-            className="h-7 gap-1 px-2 text-[11px]"
+            className="h-7 gap-1 px-2 text-meta"
           >
             <ExternalLink className="h-3 w-3" />
             <span className="hidden sm:inline">Open</span>
@@ -320,7 +320,7 @@ export function BulkActionBar({
             variant="danger"
             size="sm"
             onClick={() => void handleBulkDelete()}
-            className="h-7 gap-1 px-2 text-[11px]"
+            className="h-7 gap-1 px-2 text-meta"
           >
             <Trash2 className="h-3 w-3" />
             <span className="hidden sm:inline">Delete</span>

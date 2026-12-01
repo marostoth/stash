@@ -153,7 +153,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                 className="h-3.5 w-3.5 shrink-0 text-accent"
                 aria-hidden="true"
               />
-              <span className="truncate text-xs font-semibold text-fg">
+              <span className="truncate text-ui font-semibold text-fg">
                 <HighlightText text={displayTitle} query={searchQuery} />
               </span>
             </>
@@ -171,11 +171,11 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   faviconUrl={item.faviconUrl}
                   size="sm"
                 />
-                <span className="truncate text-xs font-medium text-fg">
+                <span className="truncate text-ui font-medium text-fg">
                   <HighlightText text={displayTitle} query={searchQuery} />
                 </span>
                 {domain && (
-                  <span className="hidden shrink-0 font-mono text-[10px] text-fg-muted/85 sm:inline">
+                  <span className="hidden shrink-0 font-mono text-meta text-fg-muted/85 sm:inline">
                     {domain}
                   </span>
                 )}
@@ -188,7 +188,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
               {item.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-[10px] text-fg-muted"
+                  className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted"
                 >
                   #{tag}
                 </span>
@@ -311,7 +311,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   }
                 }}
                 placeholder="Note title..."
-                className="w-full rounded-control border border-border bg-panel px-2.5 py-1 text-xs font-semibold text-fg outline-none focus:border-accent"
+                className="w-full rounded-control border border-border bg-panel px-2.5 py-1 text-ui font-semibold text-fg outline-none focus:border-accent"
               />
             )}
             <MiniMarkdownToolbar
@@ -338,17 +338,17 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                 handleMarkdownTextareaKeyDown(e, draftBody, setDraftBody);
               }}
               placeholder="Write a note (Markdown supported)..."
-              className="w-full resize-y rounded-control border border-border bg-panel px-2.5 py-2 text-xs leading-relaxed text-fg outline-none focus:border-accent"
+              className="w-full resize-y rounded-control border border-border bg-panel px-2.5 py-2 text-ui leading-relaxed text-fg outline-none focus:border-accent"
             />
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] text-fg-muted">
+              <span className="font-mono text-meta text-fg-muted">
                 Ctrl+Enter to save · Esc to cancel
               </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setEditing(false)}
-                  className="stash-pressable inline-flex h-6 items-center gap-1 rounded-control border border-border bg-panel px-2 text-[11px] text-fg-muted hover:text-fg cursor-pointer"
+                  className="stash-pressable inline-flex h-6 items-center gap-1 rounded-control border border-border bg-panel px-2 text-meta text-fg-muted hover:text-fg cursor-pointer"
                 >
                   <X className="h-3 w-3" />
                   Cancel
@@ -356,7 +356,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                 <button
                   type="button"
                   onClick={() => void handleSave()}
-                  className="stash-pressable inline-flex h-6 items-center gap-1 rounded-control bg-accent px-2.5 text-[11px] font-medium text-accent-fg cursor-pointer"
+                  className="stash-pressable inline-flex h-6 items-center gap-1 rounded-control bg-accent px-2.5 text-meta font-medium text-accent-fg cursor-pointer"
                 >
                   <Check className="h-3 w-3" />
                   Save
@@ -370,7 +370,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
             onToggleCheckbox={handleToggleChecklist}
           />
         ) : (
-          <p className="text-xs italic text-fg-muted">Empty note.</p>
+          <p className="text-ui italic text-fg-muted">Empty note.</p>
         )}
       </div>
     </div>

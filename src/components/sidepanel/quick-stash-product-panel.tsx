@@ -64,9 +64,7 @@ export function QuickStashProductPanel({
     <div className="space-y-2 rounded-control border border-hairline bg-canvas/65 p-2.5">
       {/* Drawer Header: Re-detect + Clear */}
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-          Product &amp; Price
-        </span>
+        <span className="eyebrow text-fg-muted">Product &amp; Price</span>
         <div className="flex items-center gap-1">
           {hasAnyValue && (
             <Tip label="Clear product fields">
@@ -77,7 +75,7 @@ export function QuickStashProductPanel({
                     createProductFormDraft(undefined, defaultCurrency),
                   )
                 }
-                className="inline-flex h-6 items-center gap-1 rounded px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+                className="inline-flex h-6 items-center gap-1 rounded px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
               >
                 <RotateCcw className="h-2.5 w-2.5" />
                 <span>Clear</span>
@@ -88,7 +86,7 @@ export function QuickStashProductPanel({
             type="button"
             disabled={extracting}
             onClick={onExtract}
-            className="inline-flex h-6 items-center gap-1 rounded border border-hairline bg-[var(--stash-card)] px-2 font-mono text-[10px] text-fg-muted transition-colors hover:border-accent/45 hover:text-accent disabled:opacity-50 cursor-pointer"
+            className="inline-flex h-6 items-center gap-1 rounded border border-hairline bg-[var(--stash-card)] px-2 font-mono text-micro text-fg-muted transition-colors hover:border-accent/45 hover:text-accent disabled:opacity-50 cursor-pointer"
           >
             {extracting ? (
               <Loader2 className="h-2.5 w-2.5 animate-spin text-accent" />
@@ -106,14 +104,14 @@ export function QuickStashProductPanel({
         </div>
       </div>
 
-      {notice && <p className="font-mono text-[10px] text-warning">{notice}</p>}
+      {notice && <p className="font-mono text-meta text-warning">{notice}</p>}
 
       {/* Store + Currency Segmented Switcher */}
       <div className="grid grid-cols-[1fr_auto] items-end gap-2">
         <div className="min-w-0 space-y-1">
           <label
             htmlFor="sp-product-store"
-            className="block font-mono text-[9px] uppercase tracking-wider text-fg-muted"
+            className="eyebrow block text-fg-muted"
           >
             Retailer
           </label>
@@ -122,14 +120,12 @@ export function QuickStashProductPanel({
             value={draft.store}
             onChange={(e) => updateManual({ store: e.target.value })}
             placeholder="Halfords, Amazon..."
-            className="h-7 text-xs"
+            className="h-7 text-ui"
           />
         </div>
 
         <div className="space-y-1">
-          <span className="block font-mono text-[9px] uppercase tracking-wider text-fg-muted">
-            Currency
-          </span>
+          <span className="eyebrow block text-fg-muted">Currency</span>
           <fieldset
             aria-label="Currency"
             className="m-0 inline-flex h-7 items-center rounded-control border border-hairline bg-[var(--stash-panel)] p-0.5"
@@ -143,7 +139,7 @@ export function QuickStashProductPanel({
                     aria-pressed={selected}
                     onClick={() => updateManual({ currency: code })}
                     className={cn(
-                      'inline-flex h-5.5 items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 font-mono text-[10px] font-medium transition-colors cursor-pointer',
+                      'inline-flex h-5.5 items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 font-mono text-micro font-medium transition-colors cursor-pointer',
                       selected
                         ? 'bg-elevated text-accent shadow-xs'
                         : 'text-fg-muted hover:text-fg',
@@ -163,7 +159,7 @@ export function QuickStashProductPanel({
         <div className="min-w-[96px] flex-1 space-y-1">
           <label
             htmlFor="sp-product-price"
-            className="block font-mono text-[9px] uppercase tracking-wider text-fg-muted"
+            className="eyebrow block text-fg-muted"
           >
             Unit Price
           </label>
@@ -175,14 +171,12 @@ export function QuickStashProductPanel({
             value={draft.priceRaw}
             onChange={(e) => updateManual({ priceRaw: e.target.value })}
             placeholder="0.00"
-            className="h-7 font-mono text-xs tabular-nums"
+            className="h-7 font-mono text-ui tabular-nums"
           />
         </div>
 
         <div className="space-y-1">
-          <span className="block font-mono text-[9px] uppercase tracking-wider text-fg-muted">
-            Qty
-          </span>
+          <span className="eyebrow block text-fg-muted">Qty</span>
           <div className="inline-flex h-7 items-center rounded-control border border-hairline bg-[var(--stash-panel)]">
             <button
               type="button"
@@ -193,7 +187,7 @@ export function QuickStashProductPanel({
             >
               <Minus className="h-2.5 w-2.5" />
             </button>
-            <span className="min-w-[22px] text-center font-mono text-[11px] text-fg tabular-nums">
+            <span className="min-w-[22px] text-center font-mono text-meta text-fg tabular-nums">
               {qty}
             </span>
             <button
@@ -210,7 +204,7 @@ export function QuickStashProductPanel({
         <div className="flex h-7 items-center gap-1.5 rounded-control border border-hairline bg-[var(--stash-panel)] px-2">
           <label
             htmlFor="sp-product-estimate"
-            className="font-mono text-[10px] text-fg-muted select-none cursor-pointer"
+            className="font-mono text-meta text-fg-muted select-none cursor-pointer"
           >
             Est.
           </label>
@@ -228,7 +222,7 @@ export function QuickStashProductPanel({
       <div className="space-y-1">
         <label
           htmlFor="sp-product-spec"
-          className="block font-mono text-[9px] uppercase tracking-wider text-fg-muted"
+          className="eyebrow block text-fg-muted"
         >
           Spec / Variant
         </label>
@@ -237,7 +231,7 @@ export function QuickStashProductPanel({
           value={draft.spec}
           onChange={(e) => updateManual({ spec: e.target.value })}
           placeholder="e.g. 5L · 5W-30 · Black"
-          className="h-7 text-xs"
+          className="h-7 text-ui"
         />
       </div>
     </div>

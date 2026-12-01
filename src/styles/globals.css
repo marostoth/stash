@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./animations.css";
 
 :root {
@@ -43,6 +44,40 @@
     Consolas, monospace;
 }
 
+/*
+ * Type scale (Milestone I). Use only these six sizes in components;
+ * `src/lib/ui/type-scale.test.ts` fails on any other font size.
+ *   micro   10/14  counts, keycaps, price chips (mono)
+ *   meta    11/16  domains, tags, eyebrow labels
+ *   ui      12/16  buttons, menus, descriptions
+ *   body    13/20  note text, setting labels
+ *   title   14/20  card, collection and settings-card titles
+ *   heading 16/24  dialog and panel headings
+ */
+@theme {
+  --text-micro: 10px;
+  --text-micro--line-height: 14px;
+  --text-meta: 11px;
+  --text-meta--line-height: 16px;
+  --text-ui: 12px;
+  --text-ui--line-height: 16px;
+  --text-body: 13px;
+  --text-body--line-height: 20px;
+  --text-title: 14px;
+  --text-title--line-height: 20px;
+  --text-heading: 16px;
+  --text-heading--line-height: 24px;
+}
+
+/* Small capital section label. Callers add weight and color. */
+@utility eyebrow {
+  font-family: var(--stash-font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 @theme inline {
   --color-canvas: var(--stash-canvas);
   --color-panel: var(--stash-panel);
@@ -80,6 +115,13 @@
     font-family: var(--stash-font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Browsers reset text-transform on form controls, so an `uppercase` row
+     would show its sortable header buttons in mixed case. */
+  button,
+  select {
+    text-transform: inherit;
   }
 
   ::selection {
@@ -259,4 +301,32 @@ html[data-theme-mode="dark"][data-backdrop="vignette"] .stash-backdrop {
     color-mix(in srgb, var(--collection-tint) 22%, var(--stash-hairline));
   border-top: 2px solid
     color-mix(in srgb, var(--collection-tint) 68%, transparent);
+}
+
+/* Horizontal pill strips (Space bar): no scrollbar line; the edges fade while
+   more pills are hidden (`data-fade-*` set by useHorizontalScrollStrip). */
+.stash-scroll-strip {
+  scrollbar-width: none;
+  --strip-fade-start: 0px;
+  --strip-fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--strip-fade-start),
+    #000 calc(100% - var(--strip-fade-end)),
+    transparent 100%
+  );
+}
+
+.stash-scroll-strip[data-fade-start="true"] {
+  --strip-fade-start: 24px;
+}
+
+.stash-scroll-strip[data-fade-end="true"] {
+  --strip-fade-end: 24px;
+}
+
+/* Toasts (sonner) ship their own system font stack: use the Stash fonts. */
+[data-sonner-toaster] {
+  font-family: var(--stash-font-sans);
 }

@@ -64,14 +64,14 @@ export function NotesSpaceView({
     return (
       <div className="mx-auto flex max-w-md flex-col items-center justify-center rounded-card border border-border bg-panel px-6 py-12 text-center">
         <SearchX className="mb-3 h-7 w-7 text-fg-muted" />
-        <p className="text-sm font-medium text-fg">
+        <p className="text-title font-medium text-fg">
           {starredOnly && !trimmed
             ? 'No starred notes yet'
             : trimmed
               ? `No notes match "${trimmed}"`
               : 'No notes match the active filters'}
         </p>
-        <p className="mt-1 text-xs text-fg-muted">
+        <p className="mt-1 text-ui text-fg-muted">
           Search matches standalone note content, attached link notes, parent
           titles, domains, and collection names.
         </p>
@@ -135,7 +135,7 @@ export function NotesSpaceView({
                       />
                     ) : collection.icon ? (
                       <span
-                        className="shrink-0 text-sm leading-none"
+                        className="shrink-0 text-title leading-none"
                         aria-hidden="true"
                       >
                         {collection.icon}
@@ -147,10 +147,10 @@ export function NotesSpaceView({
                         aria-hidden="true"
                       />
                     )}
-                    <h2 className="truncate text-sm font-semibold tracking-tight text-fg">
+                    <h2 className="truncate text-title font-semibold tracking-tight text-fg">
                       {collection.name}
                     </h2>
-                    <span className="rounded-pill border border-hairline bg-panel/80 px-1.5 py-0.25 font-mono text-[10px] text-fg-muted">
+                    <span className="rounded-pill border border-hairline bg-panel/80 px-1.5 py-0.25 font-mono text-micro text-fg-muted">
                       <RollingNumber
                         value={items.length}
                         motionMode={motionMode}
@@ -162,7 +162,7 @@ export function NotesSpaceView({
                     <button
                       type="button"
                       onClick={() => onSelectSpace(spaceId)}
-                      className="stash-pressable inline-flex shrink-0 items-center gap-1 rounded-pill border border-hairline bg-panel/75 px-2 py-0.5 font-mono text-[10px] text-fg-muted hover:border-accent/45 hover:text-fg cursor-pointer"
+                      className="stash-pressable inline-flex shrink-0 items-center gap-1 rounded-pill border border-hairline bg-panel/75 px-2 py-0.5 font-mono text-micro text-fg-muted hover:border-accent/45 hover:text-fg cursor-pointer"
                     >
                       <Layers className="h-2.5 w-2.5 text-accent/80" />
                       <span className="max-w-[120px] truncate">

@@ -115,7 +115,7 @@ export function QuickLaunchBar({
       >
         <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
           <span
-            className="inline-flex shrink-0 items-center gap-1 pr-1 font-mono text-[10px] uppercase tracking-wider text-fg-muted/85"
+            className="eyebrow inline-flex shrink-0 items-center gap-1 pr-1 text-fg-muted/85"
             title={
               usingCustomPins
                 ? 'Pinned Quick Launch sites'
@@ -137,7 +137,7 @@ export function QuickLaunchBar({
                   target={openInNewTab ? '_blank' : '_self'}
                   rel={openInNewTab ? 'noopener noreferrer' : undefined}
                   onClick={() => void stashRepo.markLinkOpened(link.id)}
-                  className="inline-flex h-7 max-w-[160px] items-center gap-1.5 px-2.5 text-[11px] font-medium text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-pill"
+                  className="inline-flex h-7 max-w-[160px] items-center gap-1.5 px-2.5 text-meta font-medium text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-pill"
                 >
                   <LinkFavicon
                     url={link.url}
@@ -171,7 +171,7 @@ export function QuickLaunchBar({
               }}
               aria-expanded={pickerOpen}
               className={cn(
-                'inline-flex h-7 shrink-0 items-center gap-1 rounded-pill border border-dashed px-2.5 font-mono text-[10px] transition-colors cursor-pointer',
+                'inline-flex h-7 shrink-0 items-center gap-1 rounded-pill border border-dashed px-2.5 font-mono text-meta transition-colors cursor-pointer',
                 pickerOpen
                   ? 'border-accent/70 bg-accent/15 text-accent'
                   : 'border-border/80 text-fg-muted hover:border-accent/50 hover:text-fg',
@@ -195,7 +195,7 @@ export function QuickLaunchBar({
               value={pickerQuery}
               onChange={(e) => setPickerQuery(e.target.value)}
               placeholder="Search links to pin..."
-              className="h-7 w-full rounded-control border border-border bg-canvas pl-7 pr-2 text-xs text-fg placeholder:text-fg-muted/70 focus:border-accent focus:outline-none"
+              className="h-7 w-full rounded-control border border-border bg-canvas pl-7 pr-2 text-ui text-fg placeholder:text-fg-muted/70 focus:border-accent focus:outline-none"
             />
           </div>
           <div className="max-h-56 space-y-0.5 overflow-y-auto">
@@ -207,7 +207,7 @@ export function QuickLaunchBar({
                   type="button"
                   onClick={() => void handleTogglePin(link)}
                   className={cn(
-                    'flex w-full items-center gap-2 rounded-control px-2 py-1.5 text-left text-xs transition-colors cursor-pointer',
+                    'flex w-full items-center gap-2 rounded-control px-2 py-1.5 text-left text-ui transition-colors cursor-pointer',
                     pinned
                       ? 'bg-accent/12 text-fg'
                       : 'text-fg-muted hover:bg-card hover:text-fg',
@@ -228,7 +228,7 @@ export function QuickLaunchBar({
               );
             })}
             {pickerCandidates.length === 0 && (
-              <p className="py-3 text-center text-[11px] text-fg-muted">
+              <p className="py-3 text-center text-meta text-fg-muted">
                 No matching links
               </p>
             )}

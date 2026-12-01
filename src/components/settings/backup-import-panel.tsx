@@ -242,7 +242,7 @@ export function BackupImportPanel({
           headerAction={
             <span
               className={cn(
-                'rounded-pill border px-2 py-0.5 font-mono text-[10px]',
+                'rounded-pill border px-2 py-0.5 font-mono text-micro',
                 staleness.isStale
                   ? 'border-warning/40 bg-warning/15 text-warning'
                   : 'border-border bg-panel text-fg-muted',
@@ -288,7 +288,7 @@ export function BackupImportPanel({
             />
           </div>
 
-          <p className="text-xs leading-relaxed text-fg-muted">
+          <p className="text-ui leading-relaxed text-fg-muted">
             JSON backups stay compact by excluding locally uploaded wallpaper
             images and custom audio clips (re-upload them on a new device if
             needed).
@@ -296,10 +296,10 @@ export function BackupImportPanel({
 
           {pendingBundle && (
             <div className="space-y-2.5 rounded-control border border-accent/45 bg-panel p-3.5">
-              <div className="text-xs font-medium text-fg">
+              <div className="text-ui font-medium text-fg">
                 Ready to import backup:
               </div>
-              <div className="font-mono text-[11px] text-fg-muted">
+              <div className="font-mono text-meta text-fg-muted">
                 {pendingBundle.collections.length} collections ·{' '}
                 {pendingBundle.links.length} links ·{' '}
                 {pendingBundle.rules.length} rules ·{' '}
@@ -309,7 +309,7 @@ export function BackupImportPanel({
                 linkCount,
                 pendingBundle.links.length,
               ) && (
-                <p className="rounded-control border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-xs text-warning">
+                <p className="rounded-control border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-ui text-warning">
                   This backup has {pendingBundle.links.length} links vs. your
                   current {linkCount} links — check that an AI tool didn&apos;t
                   truncate the file before replacing.
@@ -401,7 +401,7 @@ export function BackupImportPanel({
               className="hidden"
             />
           </div>
-          <p className="text-xs leading-relaxed text-fg-muted">
+          <p className="text-ui leading-relaxed text-fg-muted">
             Direct Chrome import requests optional bookmarks permission on
             click. HTML import supports standard Netscape HTML exports from
             Chrome, Edge, Firefox, and other bookmark managers.
@@ -427,7 +427,7 @@ export function BackupImportPanel({
                 aria-pressed={promptMode === 'audit'}
                 onClick={() => setPromptMode('audit')}
                 className={cn(
-                  'rounded-[calc(var(--stash-radius-control)-2px)] px-3 py-1 text-xs font-medium transition-colors cursor-pointer',
+                  'rounded-[calc(var(--stash-radius-control)-2px)] px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
                   promptMode === 'audit'
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',
@@ -440,7 +440,7 @@ export function BackupImportPanel({
                 aria-pressed={promptMode === 'reorganize'}
                 onClick={() => setPromptMode('reorganize')}
                 className={cn(
-                  'rounded-[calc(var(--stash-radius-control)-2px)] px-3 py-1 text-xs font-medium transition-colors cursor-pointer',
+                  'rounded-[calc(var(--stash-radius-control)-2px)] px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
                   promptMode === 'reorganize'
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',
@@ -466,11 +466,11 @@ export function BackupImportPanel({
           </div>
 
           <div className="space-y-1.5 border-t border-border/60 pt-3">
-            <p className="font-mono text-[11px] text-fg-muted">
+            <p className="font-mono text-meta text-fg-muted">
               1. Export JSON → 2. Copy Prompt → 3. Drop both into Gemini/Claude
               → 4. Import (Replace).
             </p>
-            <p className="text-xs text-fg-muted/90">
+            <p className="text-ui text-fg-muted/90">
               Tip: Remove any private or internal URLs from your exported JSON
               before uploading it to an external LLM.
             </p>

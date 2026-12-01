@@ -282,7 +282,7 @@ export function QuickEditModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="link-url"
-                className="block text-xs font-medium text-fg"
+                className="block text-ui font-medium text-fg"
               >
                 URL
               </label>
@@ -296,16 +296,16 @@ export function QuickEditModal({
                 placeholder="https://example.com/article"
                 required
                 autoFocus={!isEdit}
-                className="font-mono text-xs"
+                className="font-mono text-ui"
               />
-              {urlError && <p className="text-xs text-danger">{urlError}</p>}
+              {urlError && <p className="text-ui text-danger">{urlError}</p>}
             </div>
           )}
 
           <div className="space-y-1.5">
             <label
               htmlFor="link-title"
-              className="block text-xs font-medium text-fg"
+              className="block text-ui font-medium text-fg"
             >
               Title{' '}
               <span className="font-normal text-fg-muted">
@@ -326,7 +326,7 @@ export function QuickEditModal({
           <div className="space-y-1.5">
             <label
               htmlFor="link-note"
-              className="block text-xs font-medium text-fg"
+              className="block text-ui font-medium text-fg"
             >
               {isNote ? 'Note (Markdown supported)' : 'Why I saved this'}
             </label>
@@ -353,14 +353,14 @@ export function QuickEditModal({
                   : 'Quick note or reminder...'
               }
               rows={isNote ? 6 : 2}
-              className={isNote ? 'font-mono text-xs' : undefined}
+              className={isNote ? 'font-mono text-ui' : undefined}
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="link-tags"
-              className="block text-xs font-medium text-fg"
+              className="block text-ui font-medium text-fg"
             >
               Tags{' '}
               <span className="font-normal text-fg-muted">
@@ -375,14 +375,14 @@ export function QuickEditModal({
                 setTagsTouched(true);
               }}
               placeholder="docs, hardware, reference"
-              className="font-mono text-xs"
+              className="font-mono text-ui"
             />
             {parsedTags.length > 0 && (
               <div className="flex flex-wrap gap-1 pt-0.5">
                 {parsedTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-pill border border-border bg-card px-2 py-0.5 font-mono text-[10px] text-fg-muted"
+                    className="rounded-pill border border-border bg-card px-2 py-0.5 font-mono text-micro text-fg-muted"
                   >
                     #{tag}
                   </span>
@@ -394,7 +394,7 @@ export function QuickEditModal({
           <div className="space-y-1.5">
             <label
               htmlFor="link-collection"
-              className="block text-xs font-medium text-fg"
+              className="block text-ui font-medium text-fg"
             >
               Collection
             </label>

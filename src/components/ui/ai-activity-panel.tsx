@@ -67,15 +67,15 @@ export function AiActivityPanel({
           </div>
           <div className="min-w-0 space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-fg">{title}</span>
+              <span className="text-ui font-semibold text-fg">{title}</span>
               {showElapsed && elapsedSec > 0 ? (
-                <span className="rounded-pill border border-border bg-panel px-1.5 py-0.25 font-mono text-[10px] text-fg-muted">
+                <span className="rounded-pill border border-border bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted">
                   {elapsedSec}s
                 </span>
               ) : null}
             </div>
             {subtitle ? (
-              <p className="truncate font-mono text-[11px] text-fg-muted">
+              <p className="truncate font-mono text-meta text-fg-muted">
                 {subtitle}
               </p>
             ) : null}
@@ -84,7 +84,7 @@ export function AiActivityPanel({
 
         <div className="flex shrink-0 items-center gap-2">
           {hasDeterminate ? (
-            <span className="font-mono text-[11px] font-medium text-accent">
+            <span className="font-mono text-meta font-medium text-accent">
               {pct}%
             </span>
           ) : (
@@ -96,7 +96,7 @@ export function AiActivityPanel({
                 variant="ghost"
                 size="sm"
                 onClick={onMinimize}
-                className="h-7 gap-1 px-2 text-[11px] text-fg-muted hover:text-fg"
+                className="h-7 gap-1 px-2 text-meta text-fg-muted hover:text-fg"
               >
                 <Minimize2 className="h-3 w-3" />
                 Minimize
@@ -108,7 +108,7 @@ export function AiActivityPanel({
               variant="ghost"
               size="sm"
               onClick={onCancel}
-              className="h-7 gap-1 px-2 text-[11px] text-fg-muted hover:text-danger"
+              className="h-7 gap-1 px-2 text-meta text-fg-muted hover:text-danger"
             >
               <X className="h-3 w-3" />
               {cancelLabel}
@@ -175,7 +175,7 @@ export function InlineProgressPill({
       role="status"
       aria-live="polite"
       className={cn(
-        'relative inline-flex h-7 items-center gap-1.5 overflow-hidden rounded-control border border-accent/45 bg-panel px-2 font-mono text-[11px] text-fg',
+        'relative inline-flex h-7 items-center gap-1.5 overflow-hidden rounded-control border border-accent/45 bg-panel px-2 font-mono text-meta text-fg',
         className,
       )}
     >
@@ -186,7 +186,7 @@ export function InlineProgressPill({
           type="button"
           onClick={onCancel}
           aria-label="Cancel operation"
-          className="inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[10px] text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
+          className="inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-meta text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
         >
           <X className="h-3 w-3" />
           Cancel

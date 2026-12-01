@@ -126,7 +126,7 @@ export function InlineSpecCell({ link, specOrNote }: InlineSpecCellProps) {
           }}
           placeholder="Add spec or note..."
           aria-label={`Edit spec or note for ${link.title}`}
-          className="h-6 w-full rounded border border-accent/65 bg-canvas px-1.5 text-[11px] text-fg placeholder:text-fg-muted/60 focus:outline-none focus:ring-1 focus:ring-accent/50"
+          className="h-6 w-full rounded border border-accent/65 bg-canvas px-1.5 text-meta text-fg placeholder:text-fg-muted/60 focus:outline-none focus:ring-1 focus:ring-accent/50"
         />
       </div>
     );
@@ -144,7 +144,7 @@ export function InlineSpecCell({ link, specOrNote }: InlineSpecCellProps) {
         type="button"
         onClick={startEditing}
         aria-label={`Edit spec or note for ${link.title}`}
-        className="hidden min-w-0 w-full truncate rounded px-1.5 py-0.5 -mx-1.5 text-left text-[11px] text-fg-muted transition-colors hover:bg-panel/90 hover:text-fg cursor-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60 md:block"
+        className="hidden min-w-0 w-full truncate rounded px-1.5 py-0.5 -mx-1.5 text-left text-meta text-fg-muted transition-colors hover:bg-panel/90 hover:text-fg cursor-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60 md:block"
       >
         {specOrNote || '—'}
       </button>
@@ -290,14 +290,14 @@ export function InlinePriceCell({
           placeholder="0.00"
           aria-label={`Edit unit price (${resolvedCurrency}) for ${link.title}`}
           title={`Unit price in ${resolvedCurrency} (Enter to save, Esc to cancel)`}
-          className="h-6 w-[84px] rounded border border-accent/65 bg-canvas px-1.5 text-right font-mono text-[11px] tabular-nums text-fg placeholder:text-fg-muted/60 focus:outline-none focus:ring-1 focus:ring-accent/50"
+          className="h-6 w-[84px] rounded border border-accent/65 bg-canvas px-1.5 text-right font-mono text-meta tabular-nums text-fg placeholder:text-fg-muted/60 focus:outline-none focus:ring-1 focus:ring-accent/50"
         />
       </div>
     );
   }
 
   return (
-    <div className="flex items-center justify-end font-mono text-[11px] tabular-nums">
+    <div className="flex items-center justify-end font-mono text-meta tabular-nums">
       <Tip
         label={
           linePrice !== undefined
@@ -325,7 +325,7 @@ export function InlinePriceCell({
                       : `Price up ${formatPrice(priceDelta.amount, resolvedCurrency)} (was ${formatPrice(product.previousPrice, resolvedCurrency)})`
                   }
                   className={cn(
-                    'hidden shrink-0 items-center rounded px-1 py-0.25 font-mono text-[9px] font-semibold leading-none sm:inline-flex',
+                    'hidden shrink-0 items-center rounded px-1 py-0.25 font-mono text-micro font-semibold leading-none sm:inline-flex',
                     priceDelta.direction === 'down'
                       ? 'border border-accent/35 bg-accent/15 text-accent'
                       : 'border border-danger/35 bg-danger/15 text-danger',
@@ -407,7 +407,7 @@ export function CopyListButton({
         variant="ghost"
         size="sm"
         onClick={() => void handleCopy()}
-        className="h-7 gap-1 px-2 text-[11px] text-fg-muted hover:text-fg"
+        className="h-7 gap-1 px-2 text-meta text-fg-muted hover:text-fg"
       >
         {copied ? (
           <Check className="h-3 w-3 text-accent" />
@@ -435,7 +435,7 @@ export function InlineQtyCell({
     <div className="flex items-center justify-center">
       {hasPrice ? (
         <div
-          className="inline-flex items-center rounded border border-border bg-panel/90 font-mono text-[10px]"
+          className="inline-flex items-center rounded border border-border bg-panel/90 font-mono text-micro"
           title="Order quantity"
         >
           <button
@@ -460,7 +460,7 @@ export function InlineQtyCell({
           </button>
         </div>
       ) : (
-        <span className="font-mono text-[11px] text-fg-muted/40">—</span>
+        <span className="font-mono text-meta text-fg-muted/40">—</span>
       )}
     </div>
   );

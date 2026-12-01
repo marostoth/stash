@@ -197,7 +197,7 @@ export function ThemeStudio({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
         <div className="flex items-center gap-2">
           <Palette className="h-4 w-4 text-accent" />
-          <h3 className="text-xs font-semibold text-fg">
+          <h3 className="text-ui font-semibold text-fg">
             Theme Studio — Live Preview
           </h3>
         </div>
@@ -206,7 +206,7 @@ export function ThemeStudio({
             variant="secondary"
             size="sm"
             onClick={() => void handleCopyShareCode()}
-            className="h-7 gap-1 px-2 text-[11px]"
+            className="h-7 gap-1 px-2 text-meta"
           >
             {copied ? (
               <Check className="h-3 w-3 text-accent" />
@@ -223,7 +223,7 @@ export function ThemeStudio({
                 cancelPendingSave();
                 void onDelete(theme);
               }}
-              className="h-7 gap-1 px-2 text-[11px] hover:text-danger"
+              className="h-7 gap-1 px-2 text-meta hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
               Delete
@@ -246,10 +246,7 @@ export function ThemeStudio({
 
       {/* Theme Name */}
       <div className="space-y-1">
-        <label
-          htmlFor="theme-studio-name"
-          className="font-mono text-[10px] uppercase tracking-wider text-fg-muted"
-        >
+        <label htmlFor="theme-studio-name" className="eyebrow text-fg-muted">
           Theme Name
         </label>
         <Input
@@ -258,7 +255,7 @@ export function ThemeStudio({
           maxLength={48}
           onChange={(e) => handleNameChange(e.target.value)}
           placeholder="My Custom Theme"
-          className="h-8 text-xs"
+          className="h-8 text-ui"
         />
       </div>
 
@@ -279,7 +276,7 @@ export function ThemeStudio({
                 className="h-7 w-7 shrink-0 cursor-pointer rounded border border-border bg-transparent p-0"
               />
               <div className="min-w-0 flex-1 space-y-0.5">
-                <div className="text-[10px] font-medium text-fg-muted">
+                <div className="text-meta font-medium text-fg-muted">
                   {label}
                 </div>
                 <input
@@ -289,7 +286,7 @@ export function ThemeStudio({
                   maxLength={7}
                   onChange={(e) => handleHexInputChange(key, e.target.value)}
                   className={cn(
-                    'w-full bg-transparent font-mono text-xs text-fg focus:outline-none',
+                    'w-full bg-transparent font-mono text-ui text-fg focus:outline-none',
                     !valid && 'text-danger',
                   )}
                 />
@@ -302,7 +299,7 @@ export function ThemeStudio({
       {/* WCAG Contrast Readout */}
       <div
         className={cn(
-          'flex flex-wrap items-center justify-between gap-2 rounded-control border px-3 py-2 text-[11px]',
+          'flex flex-wrap items-center justify-between gap-2 rounded-control border px-3 py-2 text-meta',
           contrast.passesAA
             ? 'border-border bg-panel/50 text-fg-muted'
             : 'border-warning/45 bg-warning/10 text-warning',
@@ -318,7 +315,7 @@ export function ThemeStudio({
               : 'Low text contrast (< 4.5:1) — consider adjusting Text, Surface, or Canvas.'}
           </span>
         </div>
-        <span className="font-mono text-[10px]">
+        <span className="font-mono text-meta">
           Surface {contrast.textOnSurface.toFixed(1)}:1 · Canvas{' '}
           {contrast.textOnCanvas.toFixed(1)}:1
         </span>
@@ -327,9 +324,7 @@ export function ThemeStudio({
       {/* Card Radius + Backdrop Style */}
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-            Card Radius
-          </div>
+          <div className="eyebrow text-fg-muted">Card Radius</div>
           <div className="grid grid-cols-3 gap-1 rounded-control border border-border bg-panel p-1">
             {RADIUS_ORDER.map((preset) => (
               <button
@@ -337,7 +332,7 @@ export function ThemeStudio({
                 type="button"
                 onClick={() => handleRadiusChange(preset)}
                 className={cn(
-                  'rounded-control px-2 py-1 text-xs font-medium transition-colors cursor-pointer',
+                  'rounded-control px-2 py-1 text-ui font-medium transition-colors cursor-pointer',
                   cardRadius === preset
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',
@@ -350,9 +345,7 @@ export function ThemeStudio({
         </div>
 
         <div className="space-y-1.5">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-            Backdrop Style
-          </div>
+          <div className="eyebrow text-fg-muted">Backdrop Style</div>
           <div className="grid grid-cols-2 gap-1 rounded-control border border-border bg-panel p-1">
             {BACKDROP_STYLE_OPTIONS.map((opt) => (
               <button
@@ -360,7 +353,7 @@ export function ThemeStudio({
                 type="button"
                 onClick={() => handleBackdropChange(opt.id)}
                 className={cn(
-                  'rounded-control px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer',
+                  'rounded-control px-2 py-1 text-meta font-medium transition-colors cursor-pointer',
                   backdropStyle === opt.id
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',

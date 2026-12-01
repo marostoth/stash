@@ -105,7 +105,10 @@ export function WorkbenchBoard({
     <div className="px-5 py-7 sm:px-8 sm:py-8">
       <div
         className={
-          wideBoard ? 'mx-auto max-w-[1720px]' : 'mx-auto max-w-[1320px]'
+          // `@container`: card grids pick columns from this width.
+          wideBoard
+            ? '@container mx-auto max-w-[1720px]'
+            : '@container mx-auto max-w-[1320px]'
         }
       >
         {!isNotesSpaceActive &&

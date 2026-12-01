@@ -42,25 +42,25 @@ const HEADING_OPTIONS: ReadonlyArray<{
     action: 'h1',
     badge: 'H1',
     label: 'Heading 1',
-    previewClass: 'text-[13px] font-bold text-fg',
+    previewClass: 'text-body font-bold text-fg',
   },
   {
     action: 'h2',
     badge: 'H2',
     label: 'Heading 2',
-    previewClass: 'text-xs font-semibold text-fg',
+    previewClass: 'text-ui font-semibold text-fg',
   },
   {
     action: 'h3',
     badge: 'H3',
     label: 'Heading 3',
-    previewClass: 'font-mono text-[10px] font-semibold uppercase text-fg-muted',
+    previewClass: 'eyebrow font-semibold text-fg-muted',
   },
   {
     action: 'normal',
     badge: '¶',
     label: 'Normal text',
-    previewClass: 'text-xs font-normal text-fg-muted',
+    previewClass: 'text-ui font-normal text-fg-muted',
   },
 ];
 
@@ -219,7 +219,7 @@ export function MiniMarkdownToolbar({
                 }}
                 className="flex w-full items-center gap-2 rounded-control px-2 py-1 text-left transition-colors hover:bg-card-hover cursor-pointer"
               >
-                <span className="w-5 shrink-0 font-mono text-[10px] text-fg-muted">
+                <span className="w-5 shrink-0 font-mono text-meta text-fg-muted">
                   {opt.badge}
                 </span>
                 <span className={opt.previewClass}>{opt.label}</span>
@@ -284,13 +284,13 @@ export function MiniMarkdownToolbar({
                   e.stopPropagation();
                   handleAction(action);
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded-control px-2 py-1 text-left text-xs text-fg transition-colors hover:bg-card-hover cursor-pointer"
+                className="flex w-full items-center justify-between gap-2 rounded-control px-2 py-1 text-left text-ui text-fg transition-colors hover:bg-card-hover cursor-pointer"
               >
                 <span className="flex items-center gap-2">
                   <Icon className="h-3.5 w-3.5 shrink-0 text-fg-muted" />
                   <span>{label}</span>
                 </span>
-                <span className="font-mono text-[10px] text-fg-muted">
+                <span className="font-mono text-meta text-fg-muted">
                   {syntax}
                 </span>
               </button>
@@ -336,13 +336,13 @@ export function MiniMarkdownToolbar({
                   e.stopPropagation();
                   handleAction(action);
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded-control px-2 py-1 text-left text-xs text-fg transition-colors hover:bg-card-hover cursor-pointer"
+                className="flex w-full items-center justify-between gap-2 rounded-control px-2 py-1 text-left text-ui text-fg transition-colors hover:bg-card-hover cursor-pointer"
               >
                 <span className="flex items-center gap-2">
                   <Icon className="h-3.5 w-3.5 shrink-0 text-fg-muted" />
                   <span>{label}</span>
                 </span>
-                <span className="font-mono text-[10px] text-fg-muted">
+                <span className="font-mono text-meta text-fg-muted">
                   {syntax}
                 </span>
               </button>

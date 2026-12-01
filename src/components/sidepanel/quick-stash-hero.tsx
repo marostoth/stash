@@ -8,14 +8,14 @@ import { cn } from '@/lib/utils/cn';
 export function QuickStashStatusStrip({ loading }: { loading: boolean }) {
   if (loading) {
     return (
-      <div className="flex h-6 items-center gap-2 font-mono text-[11px] text-fg-muted">
+      <div className="flex h-6 items-center gap-2 font-mono text-meta text-fg-muted">
         <Loader2 className="h-3 w-3 shrink-0 animate-spin text-accent" />
         <span className="truncate">Detecting active tab...</span>
       </div>
     );
   }
   return (
-    <div className="flex h-6 items-center gap-2 text-[11px] text-fg-muted">
+    <div className="flex h-6 items-center gap-2 text-meta text-fg-muted">
       <Compass className="h-3.5 w-3.5 shrink-0 opacity-70" />
       <span className="truncate">
         Browse any website to quick-stash it here
@@ -52,15 +52,15 @@ export function QuickStashHeroRow({
         />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="line-clamp-2 text-xs font-semibold leading-snug text-fg">
+        <div className="line-clamp-2 text-ui font-semibold leading-snug text-fg">
           {title}
         </div>
         <div className="mt-1 flex items-center gap-1.5">
-          <span className="truncate font-mono text-[10px] text-fg-muted">
+          <span className="truncate font-mono text-meta text-fg-muted">
             {domain}
           </span>
           {alreadyStashed && (
-            <span className="inline-flex shrink-0 items-center gap-0.5 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-[9px] font-medium text-accent">
+            <span className="inline-flex shrink-0 items-center gap-0.5 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-micro font-medium text-accent">
               <Check className="h-2.5 w-2.5" />
               Already stashed
             </span>

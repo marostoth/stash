@@ -70,7 +70,7 @@ function CollectionGlyph({ collection }: { collection: Collection }) {
   }
   if (collection.icon) {
     return (
-      <span className="shrink-0 text-xs leading-none" aria-hidden="true">
+      <span className="shrink-0 text-ui leading-none" aria-hidden="true">
         {collection.icon}
       </span>
     );
@@ -160,18 +160,16 @@ export function QuickStashCollectionPicker({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-          Collection
-        </span>
+        <span className="eyebrow text-fg-muted">Collection</span>
         {categorizing ? (
-          <span className="inline-flex items-center gap-1 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-[10px] text-accent">
+          <span className="inline-flex items-center gap-1 rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.25 font-mono text-micro text-accent">
             <Loader2 className="h-2.5 w-2.5 animate-spin" />
             Matching...
           </span>
         ) : suggestion && suggestion.source !== 'none' ? (
           <span
             className={cn(
-              'inline-flex items-center gap-1 rounded-pill border px-1.5 py-0.25 font-mono text-[10px]',
+              'inline-flex items-center gap-1 rounded-pill border px-1.5 py-0.25 font-mono text-micro',
               suggestion.collectionId
                 ? 'border-accent/30 bg-accent/8 text-accent'
                 : 'border-hairline bg-canvas/80 text-fg-muted',
@@ -195,7 +193,7 @@ export function QuickStashCollectionPicker({
             type="button"
             aria-label="Target collection"
             className={cn(
-              'flex h-8 w-full min-w-0 items-center justify-between gap-2 rounded-control border bg-[var(--stash-card)] px-2.5 text-left text-xs text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_6%,transparent)] transition-colors hover:border-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 cursor-pointer',
+              'flex h-8 w-full min-w-0 items-center justify-between gap-2 rounded-control border bg-[var(--stash-card)] px-2.5 text-left text-ui text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_6%,transparent)] transition-colors hover:border-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 cursor-pointer',
               categorizing ? 'border-accent/45 text-fg-muted' : 'border-border',
             )}
           >
@@ -224,7 +222,7 @@ export function QuickStashCollectionPicker({
 
             <span className="flex shrink-0 items-center gap-1.5">
               {selectedSpaceName && (
-                <span className="max-w-[74px] truncate rounded border border-hairline bg-canvas/80 px-1.5 py-0.25 font-mono text-[9px] text-fg-muted">
+                <span className="max-w-[74px] truncate rounded border border-hairline bg-canvas/80 px-1.5 py-0.25 font-mono text-micro text-fg-muted">
                   {selectedSpaceName}
                 </span>
               )}
@@ -249,7 +247,7 @@ export function QuickStashCollectionPicker({
                 {multiSpace && (
                   <>
                     {groupIdx > 0 && <DropdownMenuSeparator />}
-                    <DropdownMenuLabel className="flex items-center gap-1.5 py-1 font-mono text-[10px]">
+                    <DropdownMenuLabel className="flex items-center gap-1.5 py-1 font-mono text-meta">
                       <SpaceIcon
                         className="h-3 w-3 shrink-0 opacity-75"
                         aria-hidden="true"
@@ -341,14 +339,14 @@ export function QuickStashCollectionPicker({
             }}
             placeholder="New collection name..."
             aria-label="New collection name"
-            className="h-7 flex-1 text-xs"
+            className="h-7 flex-1 text-ui"
             autoFocus
           />
           <button
             type="button"
             disabled={!creatingName.trim()}
             onClick={() => onCreateCollection(creatingName)}
-            className="inline-flex h-7 shrink-0 items-center rounded-control border border-border bg-elevated px-2.5 text-[11px] font-medium text-fg transition-colors hover:border-accent/50 hover:text-accent disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+            className="inline-flex h-7 shrink-0 items-center rounded-control border border-border bg-elevated px-2.5 text-meta font-medium text-fg transition-colors hover:border-accent/50 hover:text-accent disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             Add
           </button>

@@ -97,7 +97,7 @@ export function Tip({
             sideOffset={6}
             collisionPadding={8}
             onEscapeKeyDown={(event) => markTooltipEscape(event)}
-            className="stash-tooltip pointer-events-none z-[300] max-w-[260px] select-none whitespace-pre-line [overflow-wrap:anywhere] rounded-control border border-border bg-panel px-2 py-1 text-[11.5px] leading-snug text-fg shadow-lg"
+            className="stash-tooltip pointer-events-none z-[300] max-w-[260px] select-none whitespace-pre-line [overflow-wrap:anywhere] rounded-control border border-border bg-panel px-2 py-1 text-meta leading-snug text-fg shadow-lg"
           >
             <span className="inline-flex items-center gap-2">
               <span>{label}</span>

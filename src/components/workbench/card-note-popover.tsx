@@ -154,7 +154,7 @@ export function CardNotePopover({
                 <div className="flex items-center justify-between gap-2 rounded-t-card border-b border-hairline bg-canvas/55 px-3 py-2">
                   <div className="flex min-w-0 items-center gap-1.5">
                     <StickyNote className="h-3.5 w-3.5 shrink-0 text-accent" />
-                    <span className="truncate font-mono text-[10px] font-medium uppercase tracking-wider text-fg-muted">
+                    <span className="eyebrow truncate font-medium text-fg-muted">
                       Card Note
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export function CardNotePopover({
                         <button
                           type="button"
                           onClick={handleToggleTab}
-                          className="inline-flex h-6 items-center gap-1 rounded-control border border-hairline bg-card/80 px-1.5 font-mono text-[10px] text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
+                          className="inline-flex h-6 items-center gap-1 rounded-control border border-hairline bg-card/80 px-1.5 font-mono text-meta text-fg-muted transition-colors hover:border-border hover:text-fg cursor-pointer"
                         >
                           {tab === 'edit' ? (
                             <>
@@ -245,9 +245,9 @@ export function CardNotePopover({
                         }}
                         placeholder="Write detailed notes, snippets, or - [ ] checklists..."
                         aria-label="Card note Markdown text"
-                        className="min-h-[96px] w-full resize-none rounded-control border border-hairline bg-canvas/75 px-2.5 py-2 text-xs leading-relaxed text-fg placeholder:text-fg-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                        className="min-h-[96px] w-full resize-none rounded-control border border-hairline bg-canvas/75 px-2.5 py-2 text-ui leading-relaxed text-fg placeholder:text-fg-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                       />
-                      <p className="font-mono text-[9.5px] text-fg-muted/80">
+                      <p className="font-mono text-meta text-fg-muted/80">
                         Markdown &amp; - [ ] checklists supported
                       </p>
                     </div>
@@ -261,14 +261,14 @@ export function CardNotePopover({
                       <button
                         type="button"
                         onClick={() => void handleClear()}
-                        className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-[11px] text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+                        className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-meta text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
                       >
                         <Trash2 className="h-3 w-3" />
                         <span>Clear</span>
                       </button>
                     )}
                     {tab === 'edit' && (
-                      <span className="font-mono text-[9px] text-fg-muted/80">
+                      <span className="font-mono text-meta text-fg-muted/80">
                         Cmd/Ctrl+Enter
                       </span>
                     )}
@@ -277,7 +277,7 @@ export function CardNotePopover({
                   <button
                     type="button"
                     onClick={() => void persistAndClose(draftRef.current)}
-                    className="inline-flex h-6 items-center rounded-control border border-accent/50 bg-accent/14 px-2.5 text-[11px] font-medium text-accent transition-colors hover:bg-accent/22 cursor-pointer"
+                    className="inline-flex h-6 items-center rounded-control border border-accent/50 bg-accent/14 px-2.5 text-meta font-medium text-accent transition-colors hover:bg-accent/22 cursor-pointer"
                   >
                     {tab === 'edit' ? 'Save' : 'Done'}
                   </button>

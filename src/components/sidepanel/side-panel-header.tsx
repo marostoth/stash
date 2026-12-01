@@ -80,10 +80,10 @@ export function SidePanelHeader({
           >
             <span className="h-2 w-2 rounded-[2px] bg-accent" />
           </div>
-          <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-fg">
+          <span className="font-mono text-meta font-semibold tracking-[0.16em] text-fg">
             STASH
           </span>
-          <span className="rounded-pill border border-hairline bg-canvas/80 px-1.5 py-0.5 font-mono text-[10px] text-fg-muted tabular-nums">
+          <span className="rounded-pill border border-hairline bg-canvas/80 px-1.5 py-0.5 font-mono text-micro text-fg-muted tabular-nums">
             {totalLinks}
           </span>
         </div>
@@ -101,7 +101,7 @@ export function SidePanelHeader({
               aria-expanded={creatingCollection}
               aria-label="New collection"
               className={cn(
-                'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
                 creatingCollection
                   ? 'border-accent/45 bg-elevated text-fg'
                   : 'border-hairline bg-[var(--stash-card)]/65 text-fg-muted hover:border-border hover:bg-card-hover hover:text-fg',
@@ -130,7 +130,7 @@ export function SidePanelHeader({
                     : 'Expand Quick Stash drawer'
                 }
                 className={cn(
-                  'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
                   captureExpanded
                     ? 'border-accent/40 bg-accent/10 text-accent hover:border-accent/55'
                     : 'border-hairline bg-[var(--stash-card)]/65 text-fg-muted hover:border-border hover:bg-card-hover hover:text-fg',
@@ -159,7 +159,7 @@ export function SidePanelHeader({
               type="button"
               onClick={onOpenBoard}
               aria-label="Open Stash New Tab workbench"
-              className="inline-flex h-7 items-center gap-1 rounded-control border border-hairline bg-[var(--stash-card)]/65 px-2 text-[11px] font-medium text-fg-muted transition-colors hover:border-border hover:bg-card-hover hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              className="inline-flex h-7 items-center gap-1 rounded-control border border-hairline bg-[var(--stash-card)]/65 px-2 text-meta font-medium text-fg-muted transition-colors hover:border-border hover:bg-card-hover hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
             >
               <span className="hidden min-[345px]:inline">Board</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -186,13 +186,13 @@ export function SidePanelHeader({
             }}
             placeholder="New collection name..."
             aria-label="New collection name"
-            className="h-7 flex-1 text-xs"
+            className="h-7 flex-1 text-ui"
             autoFocus
           />
           <button
             type="submit"
             disabled={!collectionName.trim() || submitting}
-            className="inline-flex h-7 shrink-0 items-center rounded-control border border-border bg-elevated px-2.5 text-[11px] font-medium text-fg transition-colors hover:border-accent/50 hover:text-accent disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+            className="inline-flex h-7 shrink-0 items-center rounded-control border border-border bg-elevated px-2.5 text-meta font-medium text-fg transition-colors hover:border-accent/50 hover:text-accent disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             Create
           </button>

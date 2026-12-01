@@ -205,7 +205,7 @@ export function SettingsModal({
         {/* Left Navigation Rail (collapses to horizontal strip on < md) */}
         <aside className="flex shrink-0 flex-col border-b border-border bg-canvas/60 md:w-[232px] md:border-b-0 md:border-r">
           <div className="flex h-[68px] shrink-0 items-center border-b border-border/80 px-5 pr-12 md:pr-5">
-            <DialogTitle className="text-[15px] font-semibold tracking-tight text-fg">
+            <DialogTitle className="text-heading font-semibold tracking-tight text-fg">
               Stash Settings
             </DialogTitle>
             <DialogDescription className="sr-only">
@@ -225,7 +225,7 @@ export function SettingsModal({
                   key={group}
                   className="flex shrink-0 items-center gap-1 md:flex-col md:items-stretch md:gap-0.5"
                 >
-                  <div className="hidden px-2.5 pb-1 font-mono text-[10px] font-medium uppercase tracking-widest text-fg-muted/75 md:block">
+                  <div className="eyebrow hidden px-2.5 pb-1 font-medium text-fg-muted/75 md:block">
                     {group}
                   </div>
                   {items.map(({ id, label, Icon }) => {
@@ -241,7 +241,7 @@ export function SettingsModal({
                         onClick={() => setActiveTab(id)}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'stash-pressable relative flex shrink-0 items-center justify-between gap-2 rounded-control px-2.5 py-2 text-left text-[13px] font-medium cursor-pointer md:w-full',
+                          'stash-pressable relative flex h-8 shrink-0 items-center justify-between gap-2 rounded-control px-2.5 text-left text-body font-medium cursor-pointer md:w-full',
                           active
                             ? 'bg-elevated text-fg'
                             : 'text-fg-muted hover:bg-card/70 hover:text-fg',
@@ -265,7 +265,7 @@ export function SettingsModal({
                         {badgeCount !== null ? (
                           <span
                             className={cn(
-                              'rounded-pill border px-1.5 py-0.25 font-mono text-[10px]',
+                              'rounded-pill border px-1.5 py-0.25 font-mono text-micro',
                               active
                                 ? 'border-hairline bg-panel text-fg'
                                 : 'border-border bg-panel text-fg-muted',
@@ -284,12 +284,12 @@ export function SettingsModal({
 
           {/* Anchored Left-Rail Footer (desktop) */}
           <div className="hidden items-center justify-between gap-2 border-t border-border/80 px-4 py-3 md:flex">
-            <span className="font-mono text-[10px] text-fg-muted">
+            <span className="font-mono text-meta text-fg-muted">
               {versionLabel}
             </span>
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-pill border px-2 py-0.5 font-mono text-[10px]',
+                'inline-flex items-center gap-1.5 rounded-pill border px-2 py-0.5 font-mono text-micro',
                 nanoPill.pillClass,
               )}
               title={`Chrome Gemini Nano status: ${nanoStatus}`}
@@ -313,10 +313,10 @@ export function SettingsModal({
                 </div>
               ) : null}
               <div className="min-w-0">
-                <h2 className="truncate text-[15px] font-semibold tracking-tight text-fg">
+                <h2 className="truncate text-heading font-semibold tracking-tight text-fg">
                   {currentNav.label}
                 </h2>
-                <p className="truncate text-xs text-fg-muted">
+                <p className="truncate text-ui text-fg-muted">
                   {currentNav.description}
                 </p>
               </div>

@@ -139,7 +139,7 @@ export function LibraryToolsPanel({
                   current={autoIconJob.progress?.current ?? 0}
                   total={autoIconJob.progress?.total ?? missingIconCount}
                   onCancel={() => cancelJob('auto-icon')}
-                  className="h-8 px-2.5 text-xs"
+                  className="h-8 px-2.5 text-ui"
                 />
               ) : (
                 <Tip
@@ -184,7 +184,7 @@ export function LibraryToolsPanel({
                   current={autoTagAll.progress?.current ?? 1}
                   total={autoTagAll.progress?.total ?? untaggedCount}
                   onCancel={autoTagAll.cancel}
-                  className="h-8 px-2.5 text-xs"
+                  className="h-8 px-2.5 text-ui"
                 />
               ) : (
                 <Tip
@@ -212,7 +212,7 @@ export function LibraryToolsPanel({
           </SettingsSectionCard>
         </div>
 
-        <p className="px-0.5 text-xs text-fg-muted">
+        <p className="px-0.5 text-ui text-fg-muted">
           Running sweeps continue in the bottom-right activity tray if you close
           Settings.
           {!nanoReady

@@ -56,7 +56,7 @@ export function SidePanelSpaceBar({
         aria-selected={allActive}
         onClick={() => onSelectSpace(SIDE_PANEL_ALL_SPACES)}
         className={cn(
-          'inline-flex h-6.5 shrink-0 items-center gap-1.5 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+          'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
           allActive
             ? 'border-accent/45 bg-[var(--stash-card)] text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_8%,transparent)]'
             : 'border-transparent bg-transparent text-fg-muted hover:border-hairline hover:bg-[var(--stash-card)]/60 hover:text-fg',
@@ -70,7 +70,7 @@ export function SidePanelSpaceBar({
           aria-hidden="true"
         />
         <span>All</span>
-        <span className="font-mono text-[10px] text-fg-muted tabular-nums">
+        <span className="font-mono text-micro text-fg-muted tabular-nums">
           {links.length}
         </span>
       </button>
@@ -88,7 +88,7 @@ export function SidePanelSpaceBar({
             aria-selected={active}
             onClick={() => onSelectSpace(space.id)}
             className={cn(
-              'inline-flex h-6.5 shrink-0 items-center gap-1.5 rounded-control border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+              'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
               active
                 ? 'border-accent/45 bg-[var(--stash-card)] text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_8%,transparent)]'
                 : 'border-transparent bg-transparent text-fg-muted hover:border-hairline hover:bg-[var(--stash-card)]/60 hover:text-fg',
@@ -102,7 +102,7 @@ export function SidePanelSpaceBar({
               aria-hidden="true"
             />
             <span className="max-w-[96px] truncate">{space.name}</span>
-            <span className="font-mono text-[10px] text-fg-muted tabular-nums">
+            <span className="font-mono text-micro text-fg-muted tabular-nums">
               {count}
             </span>
           </button>

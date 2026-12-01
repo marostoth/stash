@@ -49,6 +49,19 @@ export function inferCardRadiusPreset(cardRadiusCss: string): CardRadiusPreset {
   return 'standard';
 }
 
+/** Plain-words theme summary for theme cards, e.g. "Dark · Ambient Glow · Rounded". */
+export function describeTheme(
+  theme: Pick<ThemeDefinition, 'mode' | 'backdropStyle' | 'radius'>,
+): string {
+  const mode = theme.mode === 'light' ? 'Light' : 'Dark';
+  const backdrop =
+    BACKDROP_STYLE_OPTIONS.find((o) => o.id === (theme.backdropStyle ?? 'flat'))
+      ?.label ?? 'Flat';
+  const shape =
+    CARD_RADIUS_PRESETS[inferCardRadiusPreset(theme.radius.card)].label;
+  return `${mode} · ${backdrop} · ${shape}`;
+}
+
 export function extractCoreThemeColors(
   theme: ThemeDefinition,
 ): CoreThemeColors {

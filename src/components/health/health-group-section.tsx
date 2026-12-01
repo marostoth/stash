@@ -83,17 +83,17 @@ export function HealthGroupSection({
             <ChevronRight className="h-3.5 w-3.5 shrink-0 text-fg-muted" />
           )}
           {icon}
-          <span className="text-xs font-semibold text-fg">{title}</span>
+          <span className="text-ui font-semibold text-fg">{title}</span>
           <span
             className={cn(
-              'rounded-pill border px-1.5 py-0.5 font-mono text-[10px]',
+              'rounded-pill border px-1.5 py-0.5 font-mono text-micro',
               badgeClass,
             )}
           >
             {rows.length}
           </span>
           {selectedCount > 0 ? (
-            <span className="font-mono text-[10px] text-fg-muted">
+            <span className="font-mono text-meta text-fg-muted">
               ({selectedCount} selected)
             </span>
           ) : null}
@@ -103,7 +103,7 @@ export function HealthGroupSection({
           <button
             type="button"
             onClick={() => onSelectAll(rowIds)}
-            className="rounded-control px-1.5 py-0.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            className="rounded-control px-1.5 py-0.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
           >
             Select All
           </button>
@@ -111,7 +111,7 @@ export function HealthGroupSection({
           <button
             type="button"
             onClick={() => onSelectNone(rowIds)}
-            className="rounded-control px-1.5 py-0.5 font-mono text-[10px] text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            className="rounded-control px-1.5 py-0.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
           >
             None
           </button>
@@ -120,7 +120,7 @@ export function HealthGroupSection({
 
       {expanded ? (
         <div className="border-t border-border">
-          <p className="border-b border-border/60 bg-panel/40 px-3.5 py-1.5 text-[11px] text-fg-muted">
+          <p className="border-b border-border/60 bg-panel/40 px-3.5 py-1.5 text-meta text-fg-muted">
             {description}
           </p>
           <ul className="divide-y divide-border/60">
@@ -145,14 +145,14 @@ export function HealthGroupSection({
                   <HealthRowFavicon link={link} />
 
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-medium text-fg">
+                    <div className="truncate text-ui font-medium text-fg">
                       {link.title}
                     </div>
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-fg-muted">
-                      <span className="truncate font-mono text-[10px]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-meta text-fg-muted">
+                      <span className="truncate font-mono text-meta">
                         {extractDomain(link.url)}
                       </span>
-                      <span className="rounded-pill border border-border bg-panel px-1.5 py-0.25 text-[10px] text-fg-muted">
+                      <span className="rounded-pill border border-border bg-panel px-1.5 py-0.25 text-micro text-fg-muted">
                         {collectionName}
                       </span>
                     </div>
@@ -160,7 +160,7 @@ export function HealthGroupSection({
 
                   <span
                     className={cn(
-                      'shrink-0 rounded-pill border px-2 py-0.5 font-mono text-[10px]',
+                      'shrink-0 rounded-pill border px-2 py-0.5 font-mono text-micro',
                       reasonPillClass,
                     )}
                   >

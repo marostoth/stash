@@ -349,7 +349,7 @@ export const LinkCard = memo(function LinkCard({
               >
                 <div
                   className={cn(
-                    'mt-0.5 flex shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-panel',
+                    'flex shrink-0 items-center justify-center overflow-hidden rounded-control border border-hairline bg-panel',
                     isMicro ? 'h-6 w-6' : 'h-7 w-7',
                   )}
                 >
@@ -360,33 +360,31 @@ export const LinkCard = memo(function LinkCard({
                   />
                 </div>
 
-                <div className="min-w-0 flex-1">
+                {/* Top padding centres the first 20px title line on the icon box. */}
+                <div
+                  className={cn('min-w-0 flex-1', isMicro ? 'pt-0.5' : 'pt-1')}
+                >
                   <div
                     className={cn(
-                      'font-medium leading-snug',
+                      'font-medium',
                       isChecked
                         ? 'text-fg-muted line-through decoration-fg-muted/70'
                         : 'text-fg',
                       isMicro
-                        ? 'truncate text-[13px]'
-                        : 'line-clamp-2 min-h-[2.35rem] text-sm',
+                        ? 'truncate text-body'
+                        : 'line-clamp-2 text-title',
                     )}
                   >
                     <HighlightText text={link.title} query={searchQuery} />
                   </div>
-                  <div
-                    className={cn(
-                      'mt-1 truncate font-mono text-fg-muted',
-                      isMicro ? 'text-[10px]' : 'text-[11px]',
-                    )}
-                  >
+                  <div className="mt-0.5 truncate font-mono text-meta text-fg-muted">
                     <HighlightText text={domain} query={searchQuery} />
                   </div>
                 </div>
               </div>
 
               {showNote && (
-                <p className="line-clamp-1 text-xs text-fg-muted">
+                <p className="line-clamp-1 text-ui text-fg-muted">
                   <HighlightText text={link.note} query={searchQuery} />
                 </p>
               )}

@@ -42,10 +42,10 @@ export function SoundsPanel({ settings }: SoundsPanelProps) {
               <VolumeX className="h-3.5 w-3.5" />
             </div>
             <div className="min-w-0">
-              <div className="text-[13px] font-semibold text-fg">
+              <div className="text-body font-semibold text-fg">
                 Sound effects are unavailable in Off mode
               </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-fg-muted">
+              <p className="mt-0.5 text-ui leading-relaxed text-fg-muted">
                 The default Off preset keeps Stash instant and completely
                 silent. Switch Motion &amp; FX to Reduced, Tactile, or Arcade to
                 enable sound packs and custom audio.
@@ -57,7 +57,7 @@ export function SoundsPanel({ settings }: SoundsPanelProps) {
             variant="secondary"
             size="sm"
             onClick={handleUnlockSounds}
-            className="h-8 shrink-0 gap-1.5 px-3 text-xs"
+            className="h-8 shrink-0 gap-1.5 px-3 text-ui"
           >
             <Zap className="h-3.5 w-3.5 text-accent" />
             <span>Enable Tactile + Sounds</span>

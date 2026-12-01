@@ -144,7 +144,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
             size="sm"
             onClick={openCreateForm}
             disabled={collections.length === 0}
-            className="h-7 shrink-0 px-2.5 text-[11px]"
+            className="h-7 shrink-0 px-2.5 text-meta"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Rule
@@ -153,7 +153,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
       }
     >
       {collections.length === 0 && (
-        <div className="rounded-card border border-dashed border-border bg-panel/40 px-4 py-5 text-center text-xs text-fg-muted">
+        <div className="rounded-card border border-dashed border-border bg-panel/40 px-4 py-5 text-center text-ui text-fg-muted">
           Create at least one collection first so rules have a destination.
         </div>
       )}
@@ -163,7 +163,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
           onSubmit={(e) => void handleSaveRule(e)}
           className="space-y-3 rounded-card border border-accent/40 bg-panel/60 p-4"
         >
-          <div className="text-xs font-semibold text-fg">
+          <div className="text-ui font-semibold text-fg">
             {editingRuleId ? 'Edit Rule' : 'New Auto-Categorization Rule'}
           </div>
 
@@ -171,7 +171,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
             <div className="space-y-1">
               <label
                 htmlFor="rule-name"
-                className="block text-[11px] font-medium text-fg"
+                className="block text-meta font-medium text-fg"
               >
                 Rule Name
               </label>
@@ -180,14 +180,14 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. GitHub -> Dev"
-                className="h-8 text-xs"
+                className="h-8 text-ui"
               />
             </div>
 
             <div className="space-y-1">
               <label
                 htmlFor="rule-collection"
-                className="block text-[11px] font-medium text-fg"
+                className="block text-meta font-medium text-fg"
               >
                 Target Collection
               </label>
@@ -195,7 +195,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                 id="rule-collection"
                 value={targetCollectionId}
                 onChange={(e) => setTargetCollectionId(e.target.value)}
-                className="h-8 text-xs"
+                className="h-8 text-ui"
                 required
               >
                 {collections.map((col) => (
@@ -211,7 +211,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
             <div className="space-y-1">
               <label
                 htmlFor="rule-domains"
-                className="block text-[11px] font-medium text-fg"
+                className="block text-meta font-medium text-fg"
               >
                 Domain contains{' '}
                 <span className="font-normal text-fg-muted">
@@ -226,14 +226,14 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                   setFormError(null);
                 }}
                 placeholder="github.com, printables.com"
-                className="h-8 font-mono text-xs"
+                className="h-8 font-mono text-ui"
               />
             </div>
 
             <div className="space-y-1">
               <label
                 htmlFor="rule-keywords"
-                className="block text-[11px] font-medium text-fg"
+                className="block text-meta font-medium text-fg"
               >
                 Title keywords{' '}
                 <span className="font-normal text-fg-muted">
@@ -248,7 +248,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                   setFormError(null);
                 }}
                 placeholder="esp32, tutorial, recipe"
-                className="h-8 text-xs"
+                className="h-8 text-ui"
               />
             </div>
           </div>
@@ -257,7 +257,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
             <div className="space-y-1">
               <label
                 htmlFor="rule-url"
-                className="block text-[11px] font-medium text-fg"
+                className="block text-meta font-medium text-fg"
               >
                 URL contains{' '}
                 <span className="font-normal text-fg-muted">(optional)</span>
@@ -270,14 +270,14 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                   setFormError(null);
                 }}
                 placeholder="/docs/, /wiki/"
-                className="h-8 font-mono text-xs"
+                className="h-8 font-mono text-ui"
               />
             </div>
 
             <div className="space-y-1">
               <label
                 htmlFor="rule-tags"
-                className="block text-[11px] font-medium text-fg"
+                className="block text-meta font-medium text-fg"
               >
                 Default tags{' '}
                 <span className="font-normal text-fg-muted">(optional)</span>
@@ -287,12 +287,12 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                 value={tagsRaw}
                 onChange={(e) => setTagsRaw(e.target.value)}
                 placeholder="dev, reference"
-                className="h-8 font-mono text-xs"
+                className="h-8 font-mono text-ui"
               />
             </div>
           </div>
 
-          {formError && <p className="text-xs text-danger">{formError}</p>}
+          {formError && <p className="text-ui text-danger">{formError}</p>}
 
           <div className="flex items-center justify-end gap-2 pt-1">
             <Button
@@ -316,7 +316,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
       {rules.length === 0 ? (
         !formOpen &&
         collections.length > 0 && (
-          <div className="rounded-card border border-dashed border-border bg-canvas/60 px-4 py-6 text-center text-xs text-fg-muted">
+          <div className="rounded-card border border-dashed border-border bg-canvas/60 px-4 py-6 text-center text-ui text-fg-muted">
             No rules yet. Add a rule like{' '}
             <span className="font-mono text-fg">github.com</span> to instantly
             suggest a collection in the Side Panel and Auto-Triage.
@@ -342,7 +342,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
               >
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-[10px] text-fg-muted">
+                    <span className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted">
                       #{index + 1}
                     </span>
                     <Switch
@@ -350,11 +350,11 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                       onCheckedChange={() => handleToggleRule(rule)}
                       aria-label={`Enable rule ${rule.name}`}
                     />
-                    <span className="text-xs font-medium text-fg">
+                    <span className="text-ui font-medium text-fg">
                       {rule.name}
                     </span>
                     <ArrowRight className="h-3 w-3 text-fg-muted" />
-                    <span className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-panel px-2 py-0.5 text-[11px] text-fg">
+                    <span className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-panel px-2 py-0.5 text-meta text-fg">
                       <span
                         className="h-2 w-2 rounded-full"
                         style={{
@@ -371,7 +371,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                     {criteria.map((c) => (
                       <span
                         key={c}
-                        className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-[10px] text-fg-muted"
+                        className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted"
                       >
                         {c}
                       </span>
@@ -379,7 +379,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                     {(rule.action.addTags ?? []).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-pill border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-accent"
+                        className="rounded-pill border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-micro text-accent"
                       >
                         #{tag}
                       </span>

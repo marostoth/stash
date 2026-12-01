@@ -42,7 +42,7 @@ export function CollectionTitleButton({
           aria-hidden="true"
         />
       ) : collection.icon ? (
-        <span className="shrink-0 text-sm leading-none" aria-hidden="true">
+        <span className="shrink-0 text-title leading-none" aria-hidden="true">
           {collection.icon}
         </span>
       ) : (
@@ -52,7 +52,7 @@ export function CollectionTitleButton({
           aria-hidden="true"
         />
       )}
-      <h2 className="truncate text-sm font-semibold tracking-tight text-fg">
+      <h2 className="truncate text-title font-semibold tracking-tight text-fg">
         {collection.name}
       </h2>
       {children}

@@ -30,7 +30,7 @@ function ModeScopeTag({ scope }: { scope: SoundModeScope }) {
   return (
     <span
       className={cn(
-        'shrink-0 rounded-pill border px-1.5 py-0.25 font-mono text-[8.5px] leading-tight',
+        'shrink-0 rounded-pill border px-1.5 py-0.25 font-mono text-micro leading-tight',
         scope === 'arcade-only'
           ? 'border-accent/45 bg-accent/10 text-accent'
           : 'border-hairline bg-panel text-fg-muted',
@@ -152,7 +152,7 @@ export function SoundMixerGrid({
     <div className="space-y-3 border-t border-hairline pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-fg-muted">
+          <div className="eyebrow font-medium text-fg-muted">
             Audition &amp; Per-Sound Levels (8 Sounds)
           </div>
           {hasCustomLevels && (
@@ -160,14 +160,14 @@ export function SoundMixerGrid({
               type="button"
               disabled={disabledAudio}
               onClick={handleResetAll}
-              className="inline-flex h-5 items-center gap-1 rounded-pill border border-hairline bg-panel px-2 font-mono text-[9.5px] text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-5 items-center gap-1 rounded-pill border border-hairline bg-panel px-2 font-mono text-micro text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
             >
               <RotateCcw className="h-2.5 w-2.5" />
               <span>Reset</span>
             </button>
           )}
         </div>
-        <div className="flex items-center gap-2 font-mono text-[10px] text-fg-muted">
+        <div className="flex items-center gap-2 font-mono text-meta text-fg-muted">
           <span>Previewing in {modeLabel}</span>
           <span>·</span>
           <span>Arcade+ = boosted in Arcade</span>
@@ -184,7 +184,7 @@ export function SoundMixerGrid({
               key={group.id}
               className="space-y-2 rounded-control border border-hairline bg-panel/45 p-2.5"
             >
-              <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-fg-muted">
+              <div className="eyebrow font-medium text-fg-muted">
                 {group.title}
               </div>
               <div className="flex flex-col gap-2">
@@ -217,7 +217,7 @@ export function SoundMixerGrid({
                             disabled={disabledAudio}
                             onClick={() => onAudition(slot.id)}
                             className={cn(
-                              'flex min-w-0 flex-1 items-center gap-1.5 text-left text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:text-accent cursor-pointer disabled:cursor-not-allowed',
+                              'flex min-w-0 flex-1 items-center gap-1.5 text-left text-meta font-medium transition-colors focus-visible:outline-none focus-visible:text-accent cursor-pointer disabled:cursor-not-allowed',
                               isMuted
                                 ? 'text-fg-muted line-through decoration-fg-muted/60'
                                 : 'text-fg',
@@ -245,7 +245,7 @@ export function SoundMixerGrid({
                                 : `Mute ${slot.label}`
                             }
                             className={cn(
-                              'inline-flex shrink-0 items-center gap-0.5 rounded px-1 py-0.5 font-mono text-[9.5px] tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
+                              'inline-flex shrink-0 items-center gap-0.5 rounded px-1 py-0.5 font-mono text-micro tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
                               isMuted
                                 ? 'text-fg-muted/80 hover:text-fg'
                                 : vol < 100

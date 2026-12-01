@@ -187,9 +187,7 @@ export function EffectsSoundCard({
             !settings.soundEffects && 'pointer-events-none opacity-50',
           )}
         >
-          <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-fg-muted">
-            Sound Pack
-          </div>
+          <div className="eyebrow font-medium text-fg-muted">Sound Pack</div>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {SOUND_PACK_OPTIONS.map((pack) => {
               const active = activePack === pack.id;
@@ -208,7 +206,7 @@ export function EffectsSoundCard({
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 text-[13px] font-semibold text-fg">
+                    <span className="flex items-center gap-2 text-body font-semibold text-fg">
                       {active && (
                         <span
                           aria-hidden="true"
@@ -219,18 +217,18 @@ export function EffectsSoundCard({
                     </span>
                     <div className="flex items-center gap-1.5">
                       {pack.badge ? (
-                        <span className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-[9px] text-fg-muted">
+                        <span className="rounded-pill border border-hairline bg-panel px-1.5 py-0.25 font-mono text-micro text-fg-muted">
                           {pack.badge}
                         </span>
                       ) : null}
                       {active ? (
-                        <span className="rounded-pill border border-accent/40 bg-accent/10 px-1.5 py-0.25 font-mono text-[9px] text-accent">
+                        <span className="rounded-pill border border-accent/40 bg-accent/10 px-1.5 py-0.25 font-mono text-micro text-accent">
                           Active
                         </span>
                       ) : null}
                     </div>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-fg-muted">
+                  <p className="mt-1 text-ui leading-relaxed text-fg-muted">
                     {pack.description}
                   </p>
                 </button>
@@ -242,15 +240,13 @@ export function EffectsSoundCard({
         {/* Volume Slider */}
         <label
           className={cn(
-            'block space-y-2 border-t border-hairline pt-4 text-xs',
+            'block space-y-2 border-t border-hairline pt-4 text-ui',
             !settings.soundEffects && 'opacity-50',
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-medium text-fg">
-              Effect volume
-            </span>
-            <span className="font-mono text-xs font-medium text-fg tabular-nums">
+            <span className="text-body font-medium text-fg">Effect volume</span>
+            <span className="font-mono text-ui font-medium text-fg tabular-nums">
               {volumeDraft}%
             </span>
           </div>

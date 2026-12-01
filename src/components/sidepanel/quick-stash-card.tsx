@@ -352,7 +352,7 @@ export function QuickStashCard({
 
       {/* Compact Footer — Sole High-Contrast Primary CTA */}
       <div className="flex items-center justify-between gap-2 border-t border-hairline pt-2">
-        <label className="flex min-w-0 cursor-pointer items-center gap-1.5 text-[11px] text-fg-muted select-none transition-colors hover:text-fg">
+        <label className="flex min-w-0 cursor-pointer items-center gap-1.5 text-meta text-fg-muted select-none transition-colors hover:text-fg">
           <input
             type="checkbox"
             checked={settings.closeTabOnQuickStash}

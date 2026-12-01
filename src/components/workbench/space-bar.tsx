@@ -11,6 +11,7 @@ import {
   CreateSpacePopover,
   EditSpacePopover,
 } from '@/components/workbench/space-bar-popovers';
+import { useHorizontalScrollStrip } from '@/hooks/use-horizontal-scroll-strip';
 import { isTactileMotion } from '@/lib/motion/presets';
 import { isVirtualNotesSpace, NOTES_SPACE_ID } from '@/lib/notes/notes-space';
 import { stashRepo } from '@/lib/storage/repo';
@@ -85,7 +86,7 @@ function DroppableSpacePill({
               animate={{ y: -26, opacity: [0, 1, 1, 0], scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.88, ease: 'easeOut' }}
-              className="pointer-events-none absolute left-1/2 top-0 z-30 -translate-x-1/2 rounded-pill bg-accent px-1.5 py-0.25 font-mono text-[10px] font-bold text-accent-fg shadow-md"
+              className="pointer-events-none absolute left-1/2 top-0 z-30 -translate-x-1/2 rounded-pill bg-accent px-1.5 py-0.25 font-mono text-micro font-bold text-accent-fg shadow-md"
             >
               {swallowedSpace.label}
             </motion.span>
@@ -124,7 +125,7 @@ function DroppableSpacePill({
             onClick={onSelect}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'stash-pressable inline-flex h-7 items-center gap-1.5 px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-control',
+              'stash-pressable inline-flex h-7 items-center gap-1.5 px-2.5 text-ui font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-control',
               isActive && 'pr-1.5',
             )}
           >
@@ -140,7 +141,7 @@ function DroppableSpacePill({
               aria-hidden="true"
             />
             <span className="max-w-[140px] truncate">{space.name}</span>
-            <span className="font-mono text-[10px] text-fg-muted/85">
+            <span className="font-mono text-meta text-fg-muted/85">
               <RollingNumber value={colCount} motionMode={motionMode} />
             </span>
           </button>
@@ -152,7 +153,7 @@ function DroppableSpacePill({
               type="button"
               onClick={onToggleEdit}
               aria-label={`Edit ${space.name} space`}
-              className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+              className="mr-0.5 inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
             >
               <SlidersHorizontal className="h-3 w-3" />
             </button>
@@ -206,6 +207,7 @@ export function SpaceBar({
   const [creating, setCreating] = useState(false);
   const [editingSpaceId, setEditingSpaceId] = useState<string | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
+  const pillStripRef = useHorizontalScrollStrip<HTMLDivElement>();
 
   const collectionCountBySpace = useMemo(() => {
     const counts = new Map<string, number>();
@@ -315,8 +317,9 @@ export function SpaceBar({
           )}
         >
           <div
+            ref={pillStripRef}
             data-tour="spaces"
-            className="flex min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden py-2.5"
+            className="stash-scroll-strip flex min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden py-2.5"
           >
             {spaces.map((space, idx) => (
               <DroppableSpacePill
@@ -363,7 +366,7 @@ export function SpaceBar({
                       onSelectSpace(NOTES_SPACE_ID);
                     }}
                     aria-current={isNotesActive ? 'page' : undefined}
-                    className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-xs font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                    className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-ui font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                   >
                     <StickyNote
                       className={cn(
@@ -373,7 +376,7 @@ export function SpaceBar({
                       aria-hidden="true"
                     />
                     <span>Notes</span>
-                    <span className="font-mono text-[10px] text-fg-muted/85">
+                    <span className="font-mono text-meta text-fg-muted/85">
                       <RollingNumber
                         value={notesCount}
                         motionMode={motionMode}
@@ -397,7 +400,7 @@ export function SpaceBar({
                 setCreating((prev) => !prev);
               }}
               className={cn(
-                'stash-pressable ml-1 inline-flex h-7 shrink-0 items-center gap-1 rounded-control border border-dashed px-2 text-[11px] font-medium cursor-pointer',
+                'stash-pressable ml-1 inline-flex h-7 shrink-0 items-center gap-1 rounded-control border border-dashed px-2 text-meta font-medium cursor-pointer',
                 creating
                   ? 'border-border bg-elevated text-fg'
                   : 'border-hairline text-fg-muted hover:border-border hover:text-fg',

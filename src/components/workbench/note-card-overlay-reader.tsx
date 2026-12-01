@@ -58,7 +58,7 @@ export function NoteCardOverlayReader({
           <span
             className={cn(
               'min-w-0 flex-1 truncate font-semibold text-fg',
-              isMicro ? 'text-xs' : 'text-[13px]',
+              isMicro ? 'text-ui' : 'text-body',
             )}
           >
             <HighlightText text={displayTitle} query={searchQuery} />
@@ -144,7 +144,7 @@ export function NoteCardOverlayReader({
               e.stopPropagation();
               onStartInlineEdit();
             }}
-            className="text-left text-xs italic text-fg-muted transition-colors hover:text-fg cursor-pointer"
+            className="text-left text-ui italic text-fg-muted transition-colors hover:text-fg cursor-pointer"
           >
             Empty note — click to write Markdown or checklists.
           </button>
@@ -156,7 +156,7 @@ export function NoteCardOverlayReader({
           {link.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-pill border border-hairline bg-[var(--stash-panel)] px-1.5 py-0.25 font-mono text-[10px] text-fg-muted"
+              className="rounded-pill border border-hairline bg-[var(--stash-panel)] px-1.5 py-0.25 font-mono text-micro text-fg-muted"
             >
               #{tag}
             </span>

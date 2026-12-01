@@ -169,10 +169,10 @@ export function BackdropStudioCard({
       {/* 1. Quick Canvas Backdrop Override */}
       <div className="space-y-2.5">
         <div>
-          <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-fg-muted">
+          <div className="eyebrow font-medium text-fg-muted">
             Canvas Texture
           </div>
-          <p className="mt-0.5 text-xs text-fg-muted">
+          <p className="mt-0.5 text-ui text-fg-muted">
             Override the background texture on any built-in or custom theme.
           </p>
         </div>
@@ -183,7 +183,7 @@ export function BackdropStudioCard({
               type="button"
               onClick={() => handleBackdropOverride('theme')}
               className={cn(
-                'rounded-control border px-2.5 py-2 text-left text-xs font-medium transition-colors cursor-pointer',
+                'rounded-control border px-2.5 py-2 text-left text-ui font-medium transition-colors cursor-pointer',
                 settings.backdropOverride === 'theme'
                   ? 'border-accent/70 bg-accent/15 text-accent'
                   : 'border-border/80 bg-panel/60 text-fg-muted hover:border-border hover:text-fg',
@@ -199,7 +199,7 @@ export function BackdropStudioCard({
               type="button"
               onClick={() => handleBackdropOverride(opt.id)}
               className={cn(
-                'rounded-control border px-2.5 py-2 text-left text-xs font-medium transition-colors cursor-pointer',
+                'rounded-control border px-2.5 py-2 text-left text-ui font-medium transition-colors cursor-pointer',
                 settings.backdropOverride === opt.id
                   ? 'border-accent/70 bg-accent/15 text-accent'
                   : 'border-border/80 bg-panel/60 text-fg-muted hover:border-border hover:text-fg',
@@ -217,11 +217,11 @@ export function BackdropStudioCard({
           <div>
             <div className="flex items-center gap-1.5">
               <ImageIcon className="h-3.5 w-3.5 text-accent" />
-              <h3 className="text-[13px] font-semibold text-fg">
+              <h3 className="text-body font-semibold text-fg">
                 Local Wallpaper
               </h3>
             </div>
-            <p className="mt-0.5 text-xs text-fg-muted">
+            <p className="mt-0.5 text-ui text-fg-muted">
               Saved locally in your browser (never uploaded or included in JSON
               backups).
             </p>
@@ -233,7 +233,7 @@ export function BackdropStudioCard({
               size="sm"
               disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="h-7 gap-1.5 px-2.5 text-[11px]"
+              className="h-7 gap-1.5 px-2.5 text-meta"
             >
               {uploading ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -268,10 +268,10 @@ export function BackdropStudioCard({
                   />
                 ) : null}
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-medium text-fg">
+                  <div className="truncate text-ui font-medium text-fg">
                     {storedWallpaper.filename}
                   </div>
-                  <div className="font-mono text-[10px] text-fg-muted">
+                  <div className="font-mono text-meta text-fg-muted">
                     {Math.max(1, Math.round(storedWallpaper.blob.size / 1024))}{' '}
                     KB local
                   </div>
@@ -282,7 +282,7 @@ export function BackdropStudioCard({
                 <div className="flex items-center gap-1.5">
                   <label
                     htmlFor="settings-wallpaper-show"
-                    className="cursor-pointer text-[11px] text-fg select-none"
+                    className="cursor-pointer text-meta text-fg select-none"
                   >
                     Show
                   </label>
@@ -302,7 +302,7 @@ export function BackdropStudioCard({
                     variant="ghost"
                     size="sm"
                     onClick={() => void handleRemoveWallpaper()}
-                    className="h-7 gap-1 px-2 text-[11px] hover:text-danger"
+                    className="h-7 gap-1 px-2 text-meta hover:text-danger"
                   >
                     <Trash2 className="h-3 w-3" />
                     Remove
@@ -317,10 +317,10 @@ export function BackdropStudioCard({
                 !settings.wallpaperEnabled && 'opacity-50',
               )}
             >
-              <label className="space-y-1 text-[11px]">
+              <label className="space-y-1 text-meta">
                 <div className="flex items-center justify-between text-fg-muted">
                   <span>Dim Overlay</span>
-                  <span className="font-mono text-[10px] text-fg">
+                  <span className="font-mono text-meta text-fg">
                     {dimDraft}%
                   </span>
                 </div>
@@ -340,10 +340,10 @@ export function BackdropStudioCard({
                 />
               </label>
 
-              <label className="space-y-1 text-[11px]">
+              <label className="space-y-1 text-meta">
                 <div className="flex items-center justify-between text-fg-muted">
                   <span>Blur</span>
-                  <span className="font-mono text-[10px] text-fg">
+                  <span className="font-mono text-meta text-fg">
                     {blurDraft}px
                   </span>
                 </div>
