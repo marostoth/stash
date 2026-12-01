@@ -1,26 +1,20 @@
 import {
   Bookmark,
-  Check,
-  Copy,
   Download,
   FileCode2,
   FolderSync,
   Loader2,
-  Sparkles,
   Upload,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { AiAuditCard } from '@/components/settings/ai-audit-card';
 import {
   SettingsGroupHeading,
   SettingsSectionCard,
 } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
 import { Tip } from '@/components/ui/tooltip';
-import {
-  type AiAuditPromptMode,
-  buildAiAuditPrompt,
-} from '@/lib/import-export/ai-audit-prompt';
 import {
   getBackupStaleness,
   isLikelyTruncatedBackup,
@@ -62,7 +56,6 @@ export function BackupImportPanel({
 }: BackupImportPanelProps) {
   const jsonInputRef = useRef<HTMLInputElement | null>(null);
   const htmlInputRef = useRef<HTMLInputElement | null>(null);
-  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [pendingBundle, setPendingBundle] = useState<StashExportBundle | null>(
     null,
@@ -70,17 +63,7 @@ export function BackupImportPanel({
   const [busyAction, setBusyAction] = useState<
     'merge' | 'replace' | 'chrome' | 'html' | null
   >(null);
-  const [promptMode, setPromptMode] = useState<AiAuditPromptMode>('audit');
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
   const busy = busyAction !== null;
-
-  useEffect(() => {
-    return () => {
-      if (copiedTimerRef.current) {
-        clearTimeout(copiedTimerRef.current);
-      }
-    };
-  }, []);
 
   const staleness = getBackupStaleness(settings.lastBackupAt, linkCount);
 
@@ -114,28 +97,6 @@ export function BackupImportPanel({
     }
   };
 
-  const handleCopyAuditPrompt = async () => {
-    const prompt = buildAiAuditPrompt(promptMode, {
-      linkCount,
-      collectionCount,
-      spaces,
-    });
-    try {
-      await navigator.clipboard.writeText(prompt);
-      setCopiedPrompt(true);
-      if (copiedTimerRef.current) {
-        clearTimeout(copiedTimerRef.current);
-      }
-      copiedTimerRef.current = setTimeout(() => {
-        setCopiedPrompt(false);
-        copiedTimerRef.current = null;
-      }, 2200);
-      toast.success('AI audit prompt copied to clipboard');
-    } catch {
-      toast.error('Could not access clipboard.');
-    }
-  };
-
   const handleSelectBackupFile = async (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
@@ -164,9 +125,23 @@ export function BackupImportPanel({
       const stats = await stashRepo.restoreBundle(pendingBundle, mode);
       setPendingBundle(null);
       if (mode === 'replace') {
-        toast.success(
-          `Restored ${stats.addedCollections} collections and ${stats.addedLinks} links.`,
+        // Say what was dropped, so a bad AI-edited file cannot lose items quietly.
+        const skippedRules = Math.max(
+          0,
+          pendingBundle.rules.length - stats.addedRules,
         );
+        const skipped = [
+          stats.skippedLinks > 0 ? `${stats.skippedLinks} links` : '',
+          skippedRules > 0 ? `${skippedRules} rules` : '',
+        ].filter(Boolean);
+        const message = `Restored ${stats.addedCollections} collections and ${stats.addedLinks} links.`;
+        if (skipped.length > 0) {
+          toast.warning(
+            `${message} Skipped ${skipped.join(' and ')} (duplicate or missing collection).`,
+          );
+        } else {
+          toast.success(message);
+        }
       } else {
         toast.success(
           `Merged +${stats.addedCollections} collections, +${stats.addedLinks} links (${stats.skippedLinks} duplicates skipped).`,
@@ -409,74 +384,11 @@ export function BackupImportPanel({
         </SettingsSectionCard>
       </div>
 
-      {/* Group 3: External AI Workflow */}
-      <div className="space-y-3">
-        <SettingsGroupHeading>External AI Workflow</SettingsGroupHeading>
-        <SettingsSectionCard
-          icon={<Sparkles className="h-4 w-4" />}
-          title="AI Library Audit (External LLM)"
-          subtitle="Use Gemini, Claude, or ChatGPT to audit dead links, modernize outdated tools, or rebalance your collections without breaking Stash's schema."
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <fieldset
-              aria-label="AI audit prompt mode"
-              className="inline-flex rounded-control border border-border bg-panel p-0.5"
-            >
-              <button
-                type="button"
-                aria-pressed={promptMode === 'audit'}
-                onClick={() => setPromptMode('audit')}
-                className={cn(
-                  'rounded-inner px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
-                  promptMode === 'audit'
-                    ? 'bg-accent text-accent-fg'
-                    : 'text-fg-muted hover:text-fg',
-                )}
-              >
-                Full Audit &amp; Modernize
-              </button>
-              <button
-                type="button"
-                aria-pressed={promptMode === 'reorganize'}
-                onClick={() => setPromptMode('reorganize')}
-                className={cn(
-                  'rounded-inner px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
-                  promptMode === 'reorganize'
-                    ? 'bg-accent text-accent-fg'
-                    : 'text-fg-muted hover:text-fg',
-                )}
-              >
-                Reorganize Only
-              </button>
-            </fieldset>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => void handleCopyAuditPrompt()}
-              className="gap-1.5 border-accent/45 text-accent hover:bg-accent/10"
-            >
-              {copiedPrompt ? (
-                <Check className="h-3.5 w-3.5" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
-              {copiedPrompt ? 'Copied!' : 'Copy AI Audit Prompt'}
-            </Button>
-          </div>
-
-          <div className="space-y-1.5 border-t border-border/60 pt-3">
-            <p className="tabular-nums text-meta text-fg-muted">
-              1. Export JSON → 2. Copy Prompt → 3. Drop both into Gemini/Claude
-              → 4. Import (Replace).
-            </p>
-            <p className="text-ui text-fg-muted">
-              Tip: Remove any private or internal URLs from your exported JSON
-              before uploading it to an external LLM.
-            </p>
-          </div>
-        </SettingsSectionCard>
-      </div>
+      <AiAuditCard
+        spaces={spaces}
+        linkCount={linkCount}
+        collectionCount={collectionCount}
+      />
     </div>
   );
 }

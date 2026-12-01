@@ -71,7 +71,7 @@ describe('buildAiAuditPrompt', () => {
     );
     expect(prompt).not.toContain('#tags');
     expect(prompt).toContain(
-      'consistent lowercase kebab-case tags (1–3 per link, no leading #)',
+      'consistent lowercase kebab-case tags (1–3 new tags for links that have none, no leading #; keep existing tags)',
     );
     expect(prompt).toContain('do NOT delete any bookmark');
     expect(prompt).toContain('NEVER strip functional query parameters');
@@ -112,6 +112,34 @@ describe('buildAiAuditPrompt', () => {
       expect(maxDepth).toBe(1);
       expect(prompt).toContain('"spaces"');
       expect(prompt).toContain('collection.spaceId');
+    }
+  });
+
+  it('keeps the "spaces" array with a single Space, so Replace does not reset it to a default Space', () => {
+    for (const spaces of [undefined, sampleSpaces.slice(0, 1)]) {
+      const prompt = buildAiAuditPrompt('audit', {
+        linkCount: 12,
+        collectionCount: 3,
+        spaces,
+      });
+      expect(prompt).toContain('`"exportedAt"` (ISO-8601 string), `"spaces"`');
+      expect(prompt).toContain(
+        'Copy the top-level `"spaces"` array byte-for-byte verbatim (do NOT drop it)',
+      );
+    }
+  });
+
+  it('retargets sorting rules instead of dropping them, and never trims existing tags', () => {
+    for (const mode of ['audit', 'reorganize'] as const) {
+      const prompt = buildAiAuditPrompt(mode, {
+        linkCount: 12,
+        collectionCount: 3,
+      });
+      expect(prompt).toContain('NEVER delete a rule');
+      expect(prompt).toContain('`action.targetCollectionId`');
+      expect(prompt).not.toContain('Copy `"rules"`');
+      expect(prompt).toContain('Keep every existing tag on every link');
+      expect(prompt).not.toContain('max 3 per link');
     }
   });
 });
