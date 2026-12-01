@@ -99,7 +99,7 @@ export function CardNotePopover({
           onMouseDown={(e) => e.stopPropagation()}
           onClick={handleToggleOpen}
           className={cn(
-            'absolute right-2 bottom-2 z-[14] inline-flex h-6 w-6 items-center justify-center rounded-control border transition-[opacity,background-color,border-color,color] duration-150 cursor-pointer focus-visible:opacity-100 focus-visible:pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
+            'absolute right-2 bottom-2 z-[14] inline-flex h-6 w-6 items-center justify-center rounded-control border transition-[opacity,background-color,border-color,color] duration-150 cursor-pointer focus-visible:opacity-100 focus-visible:pointer-events-auto',
             open
               ? 'pointer-events-auto opacity-100 border-accent/70 bg-accent/20 text-accent'
               : hasCardNote
@@ -245,9 +245,9 @@ export function CardNotePopover({
                         }}
                         placeholder="Write detailed notes, snippets, or - [ ] checklists..."
                         aria-label="Card note Markdown text"
-                        className="min-h-[96px] w-full resize-none rounded-control border border-hairline bg-canvas/75 px-2.5 py-2 text-ui leading-relaxed text-fg placeholder:text-fg-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                        className="min-h-[96px] w-full resize-none rounded-control border border-hairline bg-canvas/75 px-2.5 py-2 text-ui leading-relaxed text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                       />
-                      <p className="font-mono text-meta text-fg-muted/80">
+                      <p className="font-mono text-meta text-fg-muted">
                         Markdown &amp; - [ ] checklists supported
                       </p>
                     </div>
@@ -268,7 +268,7 @@ export function CardNotePopover({
                       </button>
                     )}
                     {tab === 'edit' && (
-                      <span className="font-mono text-meta text-fg-muted/80">
+                      <span className="font-mono text-meta text-fg-muted">
                         Cmd/Ctrl+Enter
                       </span>
                     )}

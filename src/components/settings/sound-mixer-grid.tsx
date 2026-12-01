@@ -217,7 +217,7 @@ export function SoundMixerGrid({
                             disabled={disabledAudio}
                             onClick={() => onAudition(slot.id)}
                             className={cn(
-                              'flex min-w-0 flex-1 items-center gap-1.5 text-left text-meta font-medium transition-colors focus-visible:outline-none focus-visible:text-accent cursor-pointer disabled:cursor-not-allowed',
+                              'flex min-w-0 flex-1 items-center gap-1.5 text-left text-meta font-medium transition-colors focus-visible:text-accent cursor-pointer disabled:cursor-not-allowed',
                               isMuted
                                 ? 'text-fg-muted line-through decoration-fg-muted/60'
                                 : 'text-fg',
@@ -245,7 +245,7 @@ export function SoundMixerGrid({
                                 : `Mute ${slot.label}`
                             }
                             className={cn(
-                              'inline-flex shrink-0 items-center gap-0.5 rounded px-1 py-0.5 font-mono text-micro tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
+                              'inline-flex shrink-0 items-center gap-0.5 rounded-inner px-1 py-0.5 font-mono text-micro tabular-nums transition-colors hover:bg-card-hover cursor-pointer disabled:cursor-not-allowed',
                               isMuted
                                 ? 'text-fg-muted/80 hover:text-fg'
                                 : vol < 100

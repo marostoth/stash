@@ -78,7 +78,7 @@ export function QuickStashHeroRow({
           aria-label={starOnSave ? 'Unstar link on save' : 'Star link on save'}
           onClick={onToggleStar}
           className={cn(
-            'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+            'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer',
             starOnSave
               ? 'border-accent/55 bg-accent/15 text-accent'
               : 'border-hairline bg-[var(--stash-card)]/70 text-fg-muted hover:border-border hover:bg-card-hover hover:text-accent',

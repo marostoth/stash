@@ -126,7 +126,7 @@ export function QuickStashChips({
             aria-expanded={productOpen}
             disabled={extractingProduct}
             className={cn(
-              'inline-flex h-7 max-w-full items-center gap-1.5 rounded-pill border px-2.5 text-meta font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:opacity-60',
+              'inline-flex h-7 max-w-full items-center gap-1.5 rounded-pill border px-2.5 text-meta font-semibold transition-colors cursor-pointer disabled:opacity-60',
               productOpen
                 ? 'border-accent/70 bg-accent/20 text-fg'
                 : productSummary
@@ -171,7 +171,7 @@ export function QuickStashChips({
           onClick={onToggleTagsOpen}
           aria-expanded={tagsOpen}
           className={cn(
-            'inline-flex h-7 max-w-full items-center gap-1 rounded-pill border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35',
+            'inline-flex h-7 max-w-full items-center gap-1 rounded-pill border px-2 text-meta font-medium transition-colors cursor-pointer',
             tagsOpen
               ? 'border-accent/55 bg-accent/12 text-fg'
               : hasTags
@@ -212,7 +212,7 @@ export function QuickStashChips({
           onClick={onToggleNoteOpen}
           aria-expanded={noteOpen}
           className={cn(
-            'inline-flex h-7 max-w-full items-center gap-1 rounded-pill border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35',
+            'inline-flex h-7 max-w-full items-center gap-1 rounded-pill border px-2 text-meta font-medium transition-colors cursor-pointer',
             noteOpen
               ? 'border-accent/55 bg-accent/12 text-fg'
               : hasNote

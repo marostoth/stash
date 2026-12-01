@@ -339,8 +339,8 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
               }}
               className="hidden w-24 shrink-0 rounded-card border border-border/75 bg-card/75 px-2.5 py-2.5 opacity-80 sm:block"
             >
-              <div className="h-2 w-12 rounded bg-fg/20" />
-              <div className="mt-1.5 h-1.5 w-16 rounded bg-fg-muted/20" />
+              <div className="h-2 w-12 rounded-inner bg-fg/20" />
+              <div className="mt-1.5 h-1.5 w-16 rounded-inner bg-fg-muted/20" />
             </motion.div>
           </div>
 

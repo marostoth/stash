@@ -342,7 +342,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
               >
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted">
+                    <span className="rounded-inner border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted">
                       #{index + 1}
                     </span>
                     <Switch
@@ -371,7 +371,7 @@ export function RulesManager({ rules, collections }: RulesManagerProps) {
                     {criteria.map((c) => (
                       <span
                         key={c}
-                        className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted"
+                        className="rounded-inner border border-border bg-panel px-1.5 py-0.5 font-mono text-micro text-fg-muted"
                       >
                         {c}
                       </span>

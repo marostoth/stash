@@ -115,7 +115,7 @@ export function QuickLaunchBar({
       >
         <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
           <span
-            className="eyebrow inline-flex shrink-0 items-center gap-1 pr-1 text-fg-muted/85"
+            className="eyebrow inline-flex shrink-0 items-center gap-1 pr-1 text-fg-muted"
             title={
               usingCustomPins
                 ? 'Pinned Quick Launch sites'
@@ -137,7 +137,7 @@ export function QuickLaunchBar({
                   target={openInNewTab ? '_blank' : '_self'}
                   rel={openInNewTab ? 'noopener noreferrer' : undefined}
                   onClick={() => void stashRepo.markLinkOpened(link.id)}
-                  className="inline-flex h-7 max-w-[160px] items-center gap-1.5 px-2.5 text-meta font-medium text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-pill"
+                  className="inline-flex h-7 max-w-[160px] items-center gap-1.5 px-2.5 text-meta font-medium text-fg hover:text-accent rounded-pill"
                 >
                   <LinkFavicon
                     url={link.url}
@@ -195,7 +195,7 @@ export function QuickLaunchBar({
               value={pickerQuery}
               onChange={(e) => setPickerQuery(e.target.value)}
               placeholder="Search links to pin..."
-              className="h-7 w-full rounded-control border border-border bg-canvas pl-7 pr-2 text-ui text-fg placeholder:text-fg-muted/70 focus:border-accent focus:outline-none"
+              className="h-7 w-full rounded-control border border-border bg-canvas pl-7 pr-2 text-ui text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none"
             />
           </div>
           <div className="max-h-56 space-y-0.5 overflow-y-auto">

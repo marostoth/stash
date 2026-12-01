@@ -139,7 +139,7 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 
 ---
 
-## Discoverability Roadmap (v1.31.0 – v1.35.0)
+## Discoverability Roadmap (v1.31.0 – v1.36.0)
 
 **Why:** Many Stash features are hidden behind hover, right-click, modifier clicks, or shortcuts (`Space` peek, `Alt`/`Shift+Click` multi-select, right-click Quick Edit, `1–9` Space switch, `is:starred`, omnibox `s`, `Alt+Shift+S/D`, dragging from Open Tabs, inline Details editing, Notes Space Locate). Tooltips are plain browser `title=` text (126 places): slow, unstyled, and without shortcut keys. The only onboarding is the empty-library welcome screen.
 
@@ -213,7 +213,33 @@ Execute **one milestone at a time**. At the end of each milestone, run all four 
 
 **Done when:** at most 6 font sizes and 3 control heights on screen, no text under 10 px, the same fonts on every computer, A and D fixed, and all 4 gates green.
 
-### Milestone H (v1.35.0) — Store Promo Video (Remotion)
+### Milestone J (v1.35.0) — Layout, Shape & Contrast (do before H)
+**Why:** `UI-AUDIT.md` → "Layout, white space, shape & contrast" (2026-12-01). The top bar is on a different grid from the board, and its search is small and off-centre. Page edges, corners and focus rings each come in several versions. Muted text is under 4.5:1 in 6 of 12 themes. H films the UI, so this goes first. Same idea as I: the look stays, the numbers become a system.
+
+- [x] **J1 — Top bar:**
+  - **Same edges as the board:** 32 px page gutter (`sm:px-8`), like the Space bar and board. Split the bar like the page below: a board zone and, while Open Tabs is shown, a zone exactly as wide as the sidebar. The actions sit in the sidebar zone, so their right edge and the sidebar share a line.
+  - **Search is the main thing:** Centre the search on the board zone, not the window. It grows with the board: `flex-1`, at least 320 px, at most 560 px.
+  - **Board filters move to the board toolbar:** Starred and Smart Views go to the right end of the Space bar row, next to Hide done and Grid / Details (they filter the board, like Hide done). "All Spaces" becomes a small scope toggle inside the search field, before the `Ctrl+K` keycap. Update the Feature Catalog entries and tour targets that point at them.
+  - **One action style:** "+ Collection" stays the only accent button. Theme, Open Tabs and Settings become the same 32 px ghost buttons. One gap (8 px) in every group.
+  - Check at 1024, 1440 and 1920 px, with the sidebar open and closed, and in the Notes Space (no Smart Views there).
+  - Done: `top-bar.tsx` (board zone), `top-bar-app-actions.tsx` (theme, Open Tabs, Settings), `board-filter-controls.tsx` (Starred, Views in the Space bar), `src/lib/ui/layout.ts` (shared sidebar width). Both zones use `scrollbar-gutter: stable`, so the centres match to the pixel. With the sidebar closed, the app buttons join the board zone.
+- [x] **J2 — White space:**
+  - Cards line up with the collection header and Space pills: remove the 2 px grid inset (`collection-section.tsx:411`); keep room for the hover lift and focus ring another way (for example a negative margin on the wrapper).
+  - Open Tabs sidebar: one inner padding (14 px) for header, list and footer.
+  - One gap between collections: 40 px on the board, in the Notes Space and in the skeleton.
+  - Spacing scale: checked the rare steps one by one. All are deliberate (`py-0.25` on count chips, `pl-7` room for input icons, `pr-14` room for the Settings close button), so they stay.
+- [x] **J3 — Corners:** Done: 98 places moved to theme tokens. Plan: Add a theme token `--stash-radius-inner` (`rounded-inner`), derived from the control radius, for small parts inside controls (keycaps, checkboxes, inline chips, icon boxes). Map the ~100 plain `rounded` / `rounded-sm` / `rounded-[Npx]` to `rounded-inner`, `rounded-control` or `rounded-card`. `rounded-full` stays only for dots, avatars, switches and round icons. Check one Sharp and one Soft theme.
+- [x] **J4 — One focus ring:** Done: 138 per-component ring classes removed; `focus-inset` utility for rows inside clipped lists. After the Chrome check: link cards and Open Tabs rows had 2–3 Tab stops (dnd-kit wrapper, motion card box, link). Now one each (`tabIndex={-1}` on the wrapper and motion box); arrow keys still move between cards; note cards keep one stop with a rounded ring. Plan: One keyboard focus style in the base layer: `:focus-visible` gives a 2 px accent outline with a 2 px offset. Remove the per-component `focus-visible:ring-*` mixes. Menu items keep their own highlight (no double ring). Text inputs keep `focus:border-accent` plus one soft ring. Tab through the top bar, a card, a menu, Settings and the Side Panel.
+- [x] **J5 — Contrast:** Done: `buildThemeFromCoreTokens` picks the muted mix per theme (`pickMutedTextPercent`, from 58% up until 4.5:1 on canvas, card and panel), so custom themes get it too. Clean Light muted `#5B6B80`, Midnight Indigo accent `#7C80F4` (dark text on it), Warm Paper accent `#AD4D2B`. 26 readable texts lost their extra fade. Plan: In the 6 themes listed in the audit, raise muted text to ≥ 4.5:1 on canvas, card and panel. Fix accent text in Midnight Indigo and Warm Paper (≥ 4.5:1 on card and canvas, and text on accent buttons ≥ 4.5:1). Keep each theme's character: change lightness only, not hue. Readable text stops using `text-fg-muted/NN`; opacity stays only for disabled and decorative parts.
+- [x] **J6 — Measure the rest:** Theme Studio editor, Health Check, Triage, Reorganize, at 1024 and 1440 px. Fix type, size, space and corner problems found there in the same way. Fixed: Health Check Select All / None (20 → 24 px), backdrop buttons (34 → 32 px). Smart Reorganize needs Chrome AI and cannot open in the web preview. Also fixed: Triage showed "no links" on first open in dev mode (React runs effects twice; the second run cancelled the first) in `use-triage-workflow.ts`.
+- [x] **J7 — Guard tests:** Done: `src/lib/ui/shape-focus.test.ts` (proven to fail on a planted file) and `src/lib/themes/contrast.test.ts` (all 12 themes). Plan:
+  - Extend the source guard (`src/lib/ui/type-scale.test.ts`, or a sibling): no plain `rounded` / `rounded-sm|md|lg` / `rounded-[…]`, no `focus-visible:ring-`, no banned spacing steps.
+  - Theme contrast test: every built-in theme meets the J5 ratios. It resolves the `color-mix(in srgb, …)` values the presets use.
+- [x] **J8 — Check in the web preview:** Measure again at 1024, 1440 and 1920 px: board, Notes Space, Details, Settings, Side Panel, one light and one dark theme. Add before/after numbers to `UI-AUDIT.md`.
+
+**Done when:** the top bar shares the board's edges and the search is centred on the board; one page gutter; cards line up with headers; corners follow the theme everywhere; one focus ring; muted text ≥ 4.5:1 in all 12 themes; guard tests green; all 4 gates green.
+
+### Milestone H (v1.36.0) — Store Promo Video (Remotion)
 - [ ] **Separate `promo/` workspace** with its own `package.json`. It is never in the extension build or zip. It is excluded from the root `tsconfig` and has no ESLint or Prettier (Biome only).
 - [ ] **Real components, demo data:** Scenes render actual Stash components with a fixed demo library fixture, so the video matches the shipped UI. Chrome APIs are replaced with fakes.
 - [ ] **Script from the catalog:** Scene order and captions come from Feature Catalog entries marked for the promo. There is no voice-over; captions only.

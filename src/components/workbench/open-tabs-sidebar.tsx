@@ -14,6 +14,8 @@ import {
 } from '@/lib/tabs/session-filter';
 import { closeTabs } from '@/lib/tabs/tab-actions';
 import type { Collection, StashSettings } from '@/lib/types/stash';
+import { OPEN_TABS_SIDEBAR_WIDTH_CLASS } from '@/lib/ui/layout';
+import { cn } from '@/lib/utils/cn';
 import { spawnBulkPulseForSelector } from '@/lib/vfx/engine';
 import { useFxStore } from '@/store/fx-store';
 import { useOpenTabsStore } from '@/store/open-tabs-store';
@@ -132,7 +134,10 @@ export function OpenTabsSidebar({
     <aside
       data-stash-sidebar="open-tabs"
       aria-label="Open tabs"
-      className="relative flex w-[280px] shrink-0 flex-col overflow-hidden border-l border-hairline bg-panel/70"
+      className={cn(
+        'relative flex shrink-0 flex-col overflow-hidden border-l border-hairline bg-panel/70',
+        OPEN_TABS_SIDEBAR_WIDTH_CLASS,
+      )}
     >
       {arcade && settings.fxAmbientWaves !== false && sidebarSweepSeq > 0 && (
         <div
@@ -215,7 +220,7 @@ export function OpenTabsSidebar({
             type="checkbox"
             checked={settings.includePinnedInSessions}
             onChange={handleToggleIncludePinned}
-            className="h-3.5 w-3.5 rounded border-border accent-[var(--stash-accent)] cursor-pointer"
+            className="h-3.5 w-3.5 rounded-inner border-border accent-[var(--stash-accent)] cursor-pointer"
           />
           <span>Include pinned tabs</span>
         </label>
@@ -224,7 +229,7 @@ export function OpenTabsSidebar({
       {/* Scrollable Tabs List */}
       <div
         onScroll={dismissPreview}
-        className="flex-1 space-y-3 overflow-y-auto p-2.5"
+        className="flex-1 space-y-3 overflow-y-auto p-3.5"
       >
         {tabs.length === 0 ? (
           <div className="rounded-card border border-dashed border-border px-3 py-6 text-center text-ui text-fg-muted">

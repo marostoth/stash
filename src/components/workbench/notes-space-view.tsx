@@ -90,7 +90,7 @@ export function NotesSpaceView({
   const gridClass = resolveCollectionGridClass(density, 'compact', wideBoard);
 
   return (
-    <div className="space-y-9">
+    <div className="space-y-10">
       {snapshot.groups.map((group) => {
         const { collection, spaceId, spaceName, items } = group;
         const isCollapsed =
@@ -118,7 +118,7 @@ export function NotesSpaceView({
                     type="button"
                     onClick={() => onToggleGroupCollapse(collection.id)}
                     aria-expanded={!isCollapsed}
-                    className="group flex min-w-0 items-center gap-2 rounded-control pr-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer"
+                    className="group flex min-w-0 items-center gap-2 rounded-control pr-1.5 text-left cursor-pointer"
                   >
                     <span className="text-fg-muted transition-colors group-hover:text-fg">
                       {isCollapsed ? (

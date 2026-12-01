@@ -273,7 +273,7 @@ export function ThemeStudio({
                 aria-label={`${label} color picker`}
                 value={core[key]}
                 onChange={(e) => handlePickerChange(key, e.target.value)}
-                className="h-7 w-7 shrink-0 cursor-pointer rounded border border-border bg-transparent p-0"
+                className="h-7 w-7 shrink-0 cursor-pointer rounded-inner border border-border bg-transparent p-0"
               />
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="text-meta font-medium text-fg-muted">

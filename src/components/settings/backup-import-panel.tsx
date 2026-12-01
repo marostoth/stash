@@ -427,7 +427,7 @@ export function BackupImportPanel({
                 aria-pressed={promptMode === 'audit'}
                 onClick={() => setPromptMode('audit')}
                 className={cn(
-                  'rounded-[calc(var(--stash-radius-control)-2px)] px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
+                  'rounded-inner px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
                   promptMode === 'audit'
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',
@@ -440,7 +440,7 @@ export function BackupImportPanel({
                 aria-pressed={promptMode === 'reorganize'}
                 onClick={() => setPromptMode('reorganize')}
                 className={cn(
-                  'rounded-[calc(var(--stash-radius-control)-2px)] px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
+                  'rounded-inner px-3 py-1 text-ui font-medium transition-colors cursor-pointer',
                   promptMode === 'reorganize'
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',
@@ -470,7 +470,7 @@ export function BackupImportPanel({
               1. Export JSON → 2. Copy Prompt → 3. Drop both into Gemini/Claude
               → 4. Import (Replace).
             </p>
-            <p className="text-ui text-fg-muted/90">
+            <p className="text-ui text-fg-muted">
               Tip: Remove any private or internal URLs from your exported JSON
               before uploading it to an external LLM.
             </p>

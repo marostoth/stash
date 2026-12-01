@@ -212,7 +212,7 @@ export function SidePanelCollectionList({
                 type="button"
                 onClick={() => onToggleCollection(collection.id, expanded)}
                 aria-expanded={expanded}
-                className="flex min-w-0 flex-1 items-center gap-1.5 rounded-control px-1 py-0.5 text-left text-ui font-semibold tracking-tight text-fg transition-colors hover:bg-[var(--stash-card)]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 cursor-pointer"
+                className="flex min-w-0 flex-1 items-center gap-1.5 rounded-control px-1 py-0.5 text-left text-ui font-semibold tracking-tight text-fg transition-colors hover:bg-[var(--stash-card)]/55 cursor-pointer"
               >
                 {expanded ? (
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-fg-muted" />
@@ -221,7 +221,7 @@ export function SidePanelCollectionList({
                 )}
 
                 <span
-                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border border-hairline"
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-inner border border-hairline"
                   style={{
                     backgroundColor: `color-mix(in srgb, ${colorHex} 14%, var(--stash-canvas))`,
                   }}

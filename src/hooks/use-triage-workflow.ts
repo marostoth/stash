@@ -136,7 +136,12 @@ export function useTriageWorkflow(
       return;
     }
 
-    if (analyzedCollectionIdRef.current === triageCollectionId) {
+    // Skip a repeat run for the same session, unless the last run was
+    // cancelled (React dev mode mounts twice and cancels the first run).
+    if (
+      analyzedCollectionIdRef.current === triageCollectionId &&
+      !cancelAnalysisRef.current
+    ) {
       return;
     }
 
@@ -270,13 +275,15 @@ export function useTriageWorkflow(
         } else {
           nanoSession?.destroy();
         }
+        // Only the current run may reset shared state; an older, cancelled
+        // run must not clear the progress of the run that replaced it.
         if (abortControllerRef.current === controller) {
           abortControllerRef.current = null;
-        }
-        setAnalyzing(false);
-        setAnalyzeProgress(null);
-        if (!keepReadyJob) {
-          useBackgroundJobsStore.getState().removeJob('triage');
+          setAnalyzing(false);
+          setAnalyzeProgress(null);
+          if (!keepReadyJob) {
+            useBackgroundJobsStore.getState().removeJob('triage');
+          }
         }
       }
     };

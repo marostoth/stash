@@ -193,7 +193,7 @@ export function QuickStashCollectionPicker({
             type="button"
             aria-label="Target collection"
             className={cn(
-              'flex h-8 w-full min-w-0 items-center justify-between gap-2 rounded-control border bg-[var(--stash-card)] px-2.5 text-left text-ui text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_6%,transparent)] transition-colors hover:border-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 cursor-pointer',
+              'flex h-8 w-full min-w-0 items-center justify-between gap-2 rounded-control border bg-[var(--stash-card)] px-2.5 text-left text-ui text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_6%,transparent)] transition-colors hover:border-accent/45 cursor-pointer',
               categorizing ? 'border-accent/45 text-fg-muted' : 'border-border',
             )}
           >
@@ -222,7 +222,7 @@ export function QuickStashCollectionPicker({
 
             <span className="flex shrink-0 items-center gap-1.5">
               {selectedSpaceName && (
-                <span className="max-w-[74px] truncate rounded border border-hairline bg-canvas/80 px-1.5 py-0.25 font-mono text-micro text-fg-muted">
+                <span className="max-w-[74px] truncate rounded-inner border border-hairline bg-canvas/80 px-1.5 py-0.25 font-mono text-micro text-fg-muted">
                   {selectedSpaceName}
                 </span>
               )}

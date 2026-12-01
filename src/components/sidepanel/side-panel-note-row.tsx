@@ -90,7 +90,7 @@ export function SidePanelNoteRow({
           if (editing) return;
           setExpanded((prev) => !prev);
         }}
-        className="flex w-full min-w-0 items-start gap-2 overflow-hidden px-2.5 py-2 pl-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/45"
+        className="flex w-full min-w-0 items-start gap-2 overflow-hidden px-2.5 py-2 pl-3 text-left cursor-pointer focus-inset"
       >
         <StickyNote
           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
@@ -148,14 +148,14 @@ export function SidePanelNoteRow({
                 <button
                   type="button"
                   onClick={() => setEditing(false)}
-                  className="inline-flex h-6 items-center rounded px-2 text-meta text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
+                  className="inline-flex h-6 items-center rounded-inner px-2 text-meta text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleSaveEdit()}
-                  className="inline-flex h-6 items-center rounded border border-accent/50 bg-accent/15 px-2 text-meta font-medium text-accent hover:bg-accent/25 cursor-pointer"
+                  className="inline-flex h-6 items-center rounded-inner border border-accent/50 bg-accent/15 px-2 text-meta font-medium text-accent hover:bg-accent/25 cursor-pointer"
                 >
                   Save
                 </button>
@@ -177,7 +177,7 @@ export function SidePanelNoteRow({
                 <button
                   type="button"
                   onClick={handleStartEdit}
-                  className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+                  className="inline-flex h-6 items-center gap-1 rounded-inner px-1.5 text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
                 >
                   <Pencil className="h-2.5 w-2.5" />
                   <span>Edit</span>
@@ -187,7 +187,7 @@ export function SidePanelNoteRow({
                   onClick={(e) => onToggleStar(e, link)}
                   aria-label={isStarred ? 'Remove star' : 'Star note'}
                   className={cn(
-                    'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-card-hover cursor-pointer',
+                    'inline-flex h-6 w-6 items-center justify-center rounded-inner transition-colors hover:bg-card-hover cursor-pointer',
                     isStarred
                       ? 'text-accent'
                       : 'text-fg-muted hover:text-accent',
@@ -205,7 +205,7 @@ export function SidePanelNoteRow({
                     type="button"
                     onClick={(e) => onDelete(e, link)}
                     aria-label={`Delete ${displayTitle}`}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>

@@ -52,6 +52,8 @@ function FoilEnabledCardShell({
       exit={exit}
       whileHover={whileHover}
       whileTap={whileTap}
+      // motion makes tap targets focusable; the link inside is the Tab stop.
+      tabIndex={-1}
       transition={transition}
       style={{
         ...(foil.isTilting
@@ -133,6 +135,8 @@ export function LinkCardMotionShell({
       exit={exit}
       whileHover={whileHover}
       whileTap={whileTap}
+      // motion makes tap targets focusable; the link inside is the Tab stop.
+      tabIndex={-1}
       transition={transition}
       style={transformOrigin ? { transformOrigin } : undefined}
       onPointerMove={onCardPointerMove}

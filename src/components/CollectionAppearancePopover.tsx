@@ -163,7 +163,7 @@ export function CollectionAppearancePopover({
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close appearance popover"
-              className="rounded p-0.5 text-fg-muted hover:bg-card hover:text-fg cursor-pointer"
+              className="rounded-inner p-0.5 text-fg-muted hover:bg-card hover:text-fg cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>

@@ -1,6 +1,8 @@
 import {
   inferThemeMode,
+  mixHexSrgb,
   normalizeHexColor,
+  pickMutedTextPercent,
   pickReadableForeground,
 } from '@/lib/themes/contrast';
 import type {
@@ -102,7 +104,13 @@ export function buildThemeFromCoreTokens(input: {
     mode === 'light'
       ? `color-mix(in srgb, ${surface} 92%, ${text})`
       : `color-mix(in srgb, ${surface} 88%, ${text})`;
-  const textMuted = `color-mix(in srgb, ${text} 58%, ${canvas})`;
+  // Muted text: as soft as possible while still 4.5:1 on canvas, card and panel.
+  const mutedPct = pickMutedTextPercent(text, canvas, [
+    canvas,
+    surface,
+    mixHexSrgb(surface, canvas, 0.52) ?? surface,
+  ]);
+  const textMuted = `color-mix(in srgb, ${text} ${mutedPct}%, ${canvas})`;
 
   return {
     id: input.id,
@@ -211,7 +219,7 @@ export const CLEAN_LIGHT_THEME: ThemeDefinition = {
     accent: '#0F766E',
     accentFg: '#FFFFFF',
     text: '#111827',
-    textMuted: '#64748B',
+    textMuted: '#5B6B80',
     danger: '#DC2626',
   },
   radius: {
@@ -247,7 +255,7 @@ export const MIDNIGHT_INDIGO_THEME: ThemeDefinition = buildThemeFromCoreTokens({
   core: {
     canvas: '#0B1020',
     surface: '#151C33',
-    accent: '#6366F1',
+    accent: '#7C80F4',
     text: '#EEF2FF',
     border: '#29345A',
   },
@@ -262,7 +270,7 @@ export const WARM_PAPER_THEME: ThemeDefinition = buildThemeFromCoreTokens({
   core: {
     canvas: '#F5EFE6',
     surface: '#FFFDF9',
-    accent: '#C25934',
+    accent: '#AD4D2B',
     text: '#2A221C',
     border: '#DDD1C2',
   },

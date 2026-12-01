@@ -240,7 +240,7 @@ export function DragGhost({
           </div>
         </div>
         {tags.length > 0 && (
-          <div className="truncate font-mono text-meta text-fg-muted/75">
+          <div className="truncate font-mono text-meta text-fg-muted">
             {tags.join(' · ')}
           </div>
         )}

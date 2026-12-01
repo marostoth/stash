@@ -203,6 +203,9 @@ export const LinkCard = memo(function LinkCard({
       ref={ref}
       data-link-id={link.id}
       data-tour="card-actions"
+      // dnd-kit adds tabindex=0 for keyboard dragging; one Tab stop per card
+      // (the link) is enough. Arrow keys still move between cards.
+      tabIndex={-1}
       className="relative h-full"
     >
       {showInsertBefore && (
@@ -320,7 +323,7 @@ export const LinkCard = memo(function LinkCard({
             onPointerEnter={handleBodyPointerEnter}
             onPointerLeave={dismissPreview}
             className={cn(
-              'relative z-[1] flex h-full flex-col overflow-hidden rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60',
+              'relative z-[1] flex h-full flex-col overflow-hidden rounded-card',
               viewMode === 'cover' ? 'p-0' : cardPadding,
             )}
           >

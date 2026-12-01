@@ -102,3 +102,68 @@ export function evaluateThemeContrast(colors: {
     passesAA: minRatio >= WCAG_AA_TEXT_RATIO,
   };
 }
+
+function rgbToHex([r, g, b]: readonly [number, number, number]): string {
+  return `#${[r, g, b]
+    .map((v) => Math.round(v).toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase()}`;
+}
+
+/**
+ * Same result as CSS `color-mix(in srgb, a <weightA * 100>%, b)`.
+ * Returns null if either color is not hex.
+ */
+export function mixHexSrgb(
+  hexA: string,
+  hexB: string,
+  weightA: number,
+): string | null {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  if (!a || !b) return null;
+  const w = Math.min(1, Math.max(0, weightA));
+  return rgbToHex([
+    a[0] * w + b[0] * (1 - w),
+    a[1] * w + b[1] * (1 - w),
+    a[2] * w + b[2] * (1 - w),
+  ]);
+}
+
+const COLOR_MIX_RE =
+  /^color-mix\(\s*in srgb\s*,\s*(#[0-9a-fA-F]{3,6})\s+([\d.]+)%\s*,\s*(#[0-9a-fA-F]{3,6})\s*\)$/;
+
+/**
+ * Resolves a theme color value to hex: plain hex, or the
+ * `color-mix(in srgb, #A N%, #B)` form the built-in presets use.
+ */
+export function resolveThemeColorHex(value: string): string | null {
+  const hex = normalizeHexColor(value);
+  if (hex) return hex;
+  const m = value.trim().match(COLOR_MIX_RE);
+  if (!m?.[1] || !m[2] || !m[3]) return null;
+  return mixHexSrgb(m[1], m[3], Number(m[2]) / 100);
+}
+
+/** Small text needs 4.5:1; aim a little higher so browser rounding is safe. */
+const MUTED_TEXT_TARGET = WCAG_AA_TEXT_RATIO + 0.1;
+
+/**
+ * Percentage of `text` (rest `canvas`) for muted text: the softest mix, from
+ * 58% up, that still reads at 4.5:1 on every given background.
+ */
+export function pickMutedTextPercent(
+  textHex: string,
+  canvasHex: string,
+  backgroundsHex: readonly string[],
+): number {
+  for (let pct = 58; pct < 100; pct += 1) {
+    const muted = mixHexSrgb(textHex, canvasHex, pct / 100);
+    if (!muted) return 58;
+    const worst = Math.min(
+      ...backgroundsHex.map((bg) => getContrastRatio(muted, bg)),
+    );
+    if (worst >= MUTED_TEXT_TARGET) return pct;
+  }
+  return 100;
+}

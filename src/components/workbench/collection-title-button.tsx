@@ -26,7 +26,7 @@ export function CollectionTitleButton({
       type="button"
       onClick={onToggle}
       aria-expanded={!isCollapsed}
-      className="group flex min-w-0 items-center gap-2 rounded-control pr-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer"
+      className="group flex min-w-0 items-center gap-2 rounded-control pr-2 text-left cursor-pointer"
     >
       <span className="text-fg-muted transition-colors group-hover:text-fg">
         {isCollapsed ? (

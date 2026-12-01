@@ -154,3 +154,93 @@ tab, menus, the tour, the Side Panel (`?panel`), and the Clean Light theme, at 1
   guideline for small text. A theme color tweak, not part of this milestone.
 - Not measured: Theme Studio editor, Health Check, Triage, Reorganize screens
   (they use the same tokens now, and the guard test covers their code).
+
+---
+
+## Layout, white space, shape & contrast (2026-12-01)
+
+Measured in the web preview at 1024, 1440 and 1920 px, after Milestone I.
+
+### Top bar (the "something is off" feeling)
+
+| Problem | Measured |
+|---------|----------|
+| Search is small | The input is 273–276 px wide at every window size. The 3 filter buttons next to it (All Spaces, Starred, Views) take 300 px, more than the search itself. |
+| Search is centred on nothing | At 1440 px its group centre is x=665. The window centre is 720, the board centre is 576. At 1920 px it floats in a wide empty bar. |
+| Header is on another grid | Header items sit 28 px from the window edge. The Space bar and board sit 32 px in, and at 1920 px the board starts at x=160 (centred, 1320 px max). The logo is 132 px left of the board edge. |
+| Header actions do not meet the sidebar | The action group starts at x=1172; the Open Tabs sidebar below starts at x=1160. No edge is shared. |
+| Mixed button looks | Accent outline (+ Collection), outlined with icon + dot (theme), outlined with icon + count (sidebar), ghost (settings). Gaps: 8 px in the search group, 6 px in the action group. |
+
+### White space
+
+| Area | Measured |
+|------|----------|
+| Page edge | Header 28 px, Space bar and board 32 px. |
+| Cards | The card grid is 2 px inside the collection header and Space pills (`px-0.5` in `collection-section.tsx:411`). |
+| Open Tabs sidebar | 3 inner paddings: header 14 px, list 10 px, footer 8 / 14 px. |
+| Gaps between collections | Board 40 px (`space-y-10`), Notes Space 36 px (`space-y-9`). |
+| Spacing values in code | 19 padding steps, 8 gap steps, 13 `space-y` steps. Rare ones: 0.25, 3.5, 6.5, 7, 9, 14, 16. |
+| Fine | Card padding (16 px), collection header to cards, Settings window (20 / 32 px), Side Panel. |
+
+### Shape and focus
+
+- Corners: 168 `rounded-control`, 80 `rounded-card`, 80 `rounded-pill`, 40 `rounded-full`,
+  but about 100 plain `rounded` / `rounded-sm` / `rounded-[Npx]`. Those stay 4 px when a
+  theme picks Sharp or Soft corners.
+- Focus rings: 7 widths-and-opacity mixes (`ring-1` / `ring-2`, accent /25 to /60).
+  28 files with buttons have no focus style of their own.
+
+### Contrast (WCAG AA needs 4.5:1 for small text)
+
+Muted text (`text-fg-muted`) under 4.5:1 in 6 of 12 themes:
+
+| Theme | On canvas | On card | On panel |
+|-------|-----------|---------|----------|
+| Warm Paper | **3.80** | **4.27** | **4.04** |
+| Sage Editorial | **3.83** | **4.14** | **3.99** |
+| Clean Light | **4.44** | 4.76 | **4.13** |
+| Tokyo Night | 4.82 | **4.17** | **4.49** |
+| Catppuccin Mocha | 4.88 | **4.23** | 4.55 |
+| Gruvbox Warm | 4.92 | **4.43** | 4.67 |
+
+Accent as text: Midnight Indigo **3.77** on card, Warm Paper **3.85** on canvas.
+Text on accent buttons: Midnight Indigo **4.47**, Warm Paper **4.40**.
+Also 40 places dim muted text more (`text-fg-muted/40` to `/90`), which lowers every number above.
+
+### Not measured yet
+Theme Studio editor, Health Check, Triage, Reorganize.
+
+## After Milestone J (2026-12-01)
+
+Measured again in the web preview at 1024, 1440 and 1920 px, with the sidebar open
+and closed, in Oscilloscope, Gruvbox Warm (Sharp) and Warm Paper (light).
+
+| Measure | Before | After |
+|---------|--------|-------|
+| Search width | 273–276 px at every size | grows with the board, up to 560 px |
+| Search centre vs board centre (1440 px) | 665 vs 576 | 576 vs 576 (also equal at 1024, 1920, sidebar closed) |
+| Logo vs board left edge (1920 px) | 28 vs 160 | 156 vs 156 |
+| Top bar actions vs sidebar | no shared edge | same 280 px zone, one vertical line |
+| Page gutter | header 28, board 32 | 32 everywhere |
+| Cards vs collection header | 2 px inside | same edge |
+| Open Tabs sidebar padding | 14 / 10 / 14 | 14 everywhere |
+| Gap between collections | 40 board, 36 Notes | 40 everywhere |
+| Fixed-pixel corners | ~100 | 0 (`rounded-inner` follows the theme: Sharp → 0 px) |
+| Focus ring styles | 7 mixes, 28 files with none | 1, in the base layer |
+| Tab stops per link card | 3 (square wrapper, rounded box, link) | 1 (the link) |
+| Tab stops per Open Tabs row | 2 | 1 |
+| Themes with muted text under 4.5:1 | 6 of 12 | 0 |
+| Accent text under 4.5:1 | Midnight Indigo, Warm Paper | 0 |
+| Extra-faded readable text (`text-fg-muted/NN`) | 40 places | 12, all icons, drag handles, dashes or a muted state |
+
+**Kept on purpose:** the rare spacing steps (`py-0.25` on 34 count chips, `pl-7` room
+for input icons, `pr-14` room for the Settings close button). They are deliberate.
+
+**Also found and fixed:** Triage (Auto-Categorize) showed "no links" on the first open
+in dev mode. React runs effects twice there, and the second run cancelled the first
+analysis. A cancelled run now restarts, and an old run can no longer clear the new
+run's progress. Built extensions were not affected.
+
+**Other screens:** Health Check, Triage and Theme Studio now use only the 6 sizes and
+24 / 28 / 32 px controls (fixed: Select All / None 20 → 24 px, backdrop buttons 34 → 32 px).
+Smart Reorganize needs Chrome's built-in AI, so it cannot open in the web preview: not measured.

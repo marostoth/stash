@@ -58,7 +58,7 @@ export function TagFilterBar({
         wideBoard ? 'max-w-[1720px]' : 'max-w-[1320px]',
       )}
     >
-      <span className="eyebrow inline-flex shrink-0 items-center gap-1 pr-0.5 text-fg-muted/80 select-none">
+      <span className="eyebrow inline-flex shrink-0 items-center gap-1 pr-0.5 text-fg-muted select-none">
         <Hash className="h-3 w-3 text-accent/80" />
         <span className="hidden sm:inline">Tags</span>
       </span>
@@ -82,7 +82,7 @@ export function TagFilterBar({
             <span
               className={cn(
                 'text-micro tabular-nums',
-                active ? 'text-accent/85' : 'text-fg-muted/70',
+                active ? 'text-accent/85' : 'text-fg-muted',
               )}
             >
               {count}

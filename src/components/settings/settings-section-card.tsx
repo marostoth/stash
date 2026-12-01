@@ -93,9 +93,7 @@ export function SettingsGroupHeading({
   className?: string;
 }) {
   return (
-    <div
-      className={cn('eyebrow px-0.5 font-medium text-fg-muted/85', className)}
-    >
+    <div className={cn('eyebrow px-0.5 font-medium text-fg-muted', className)}>
       {children}
     </div>
   );

@@ -61,7 +61,7 @@ describe('themes/share', () => {
     expect(imported2.theme.id).toBe('custom-id2');
     expect(imported1.theme.isBuiltIn).toBe(false);
     expect(imported1.theme.name).toBe('Midnight Indigo');
-    expect(imported1.theme.colors.accent).toBe('#6366F1');
+    expect(imported1.theme.colors.accent).toBe('#7C80F4');
     expect(imported1.theme.cardRadius).toBe('rounded');
     expect(imported1.theme.backdropStyle).toBe('ambient-glow');
 

@@ -27,7 +27,7 @@ interface HealthGroupSectionProps {
 
 function HealthRowFavicon({ link }: { link: LinkItem }) {
   return (
-    <span className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-panel">
+    <span className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-inner border border-border bg-panel">
       <LinkFavicon url={link.url} faviconUrl={link.faviconUrl} size="sm" />
     </span>
   );
@@ -103,7 +103,7 @@ export function HealthGroupSection({
           <button
             type="button"
             onClick={() => onSelectAll(rowIds)}
-            className="rounded-control px-1.5 py-0.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            className="inline-flex h-6 items-center rounded-control px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
           >
             Select All
           </button>
@@ -111,7 +111,7 @@ export function HealthGroupSection({
           <button
             type="button"
             onClick={() => onSelectNone(rowIds)}
-            className="rounded-control px-1.5 py-0.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            className="inline-flex h-6 items-center rounded-control px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
           >
             None
           </button>

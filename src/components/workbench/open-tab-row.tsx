@@ -62,7 +62,8 @@ export const OpenTabRow = memo(function OpenTabRow({
 
   return (
     /* Outer wrapper strictly owns @dnd-kit/react ref & transforms — never apply Motion transforms here */
-    <div ref={ref}>
+    // One Tab stop per row (the tab button); skip dnd-kit's own tabindex=0.
+    <div ref={ref} tabIndex={-1}>
       <motion.div
         animate={
           sweeping
@@ -109,9 +110,9 @@ export const OpenTabRow = memo(function OpenTabRow({
               });
             }}
             onPointerLeave={dismissPreview}
-            className="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded cursor-pointer"
+            className="flex min-w-0 flex-1 items-center gap-2 text-left rounded-inner cursor-pointer"
           >
-            <div className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-canvas">
+            <div className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-inner border border-border bg-canvas">
               <LinkFavicon
                 url={tab.url}
                 faviconUrl={tab.favIconUrl}
@@ -165,7 +166,7 @@ export const OpenTabRow = memo(function OpenTabRow({
                   }
                 }}
                 aria-label={`Stash to ${collections[0].name}`}
-                className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -178,7 +179,7 @@ export const OpenTabRow = memo(function OpenTabRow({
                     type="button"
                     onClick={(event) => event.stopPropagation()}
                     aria-label="Stash tab to collection"
-                    className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -214,7 +215,7 @@ export const OpenTabRow = memo(function OpenTabRow({
               type="button"
               onClick={handleCloseTab}
               aria-label={`Close ${tab.title}`}
-              className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-danger cursor-pointer"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-panel hover:text-danger cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>

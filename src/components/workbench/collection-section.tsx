@@ -253,7 +253,7 @@ export const CollectionSection = memo(function CollectionSection({
                     ref={handleRef}
                     type="button"
                     aria-label={`Reorder ${collection.name}`}
-                    className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
+                    className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded-inner text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
                   >
                     <GripVertical className="h-3.5 w-3.5" />
                   </button>
@@ -408,7 +408,7 @@ export const CollectionSection = memo(function CollectionSection({
 
           {/* Links Grid (native CSS grid-rows smooth expand/collapse) */}
           <SmoothCollapse open={!isCollapsed} motionMode={motionMode}>
-            <div className="px-0.5 py-1">
+            <div className="-mx-0.5 px-0.5 py-1">
               {links.length > 0 ? (
                 <div
                   className={resolveCollectionGridClass(

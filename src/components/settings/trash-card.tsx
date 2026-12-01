@@ -204,7 +204,7 @@ export function TrashCard() {
                 className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-ui"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border bg-panel text-fg-muted">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-inner border border-border bg-panel text-fg-muted">
                     {entry.kind === 'collection' ? (
                       <Folder className="h-3.5 w-3.5 text-accent" />
                     ) : isNote ? (

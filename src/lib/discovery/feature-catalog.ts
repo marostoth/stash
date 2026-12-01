@@ -192,7 +192,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     entryPoints: [
       {
         kind: 'button',
-        where: 'Top Bar → Star filter (after you star a link)',
+        where: 'Space bar → Starred (after you star a link)',
       },
       { kind: 'keyboard', where: 'Type is:starred in search' },
     ],
@@ -211,7 +211,10 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     summary: 'Search every Space at once instead of only the open one.',
     area: 'board',
     entryPoints: [
-      { kind: 'button', where: 'Top Bar → All Spaces (with 2+ Spaces)' },
+      {
+        kind: 'button',
+        where: 'Top Bar → globe button in the search box (with 2+ Spaces)',
+      },
     ],
   },
   {
@@ -220,7 +223,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     summary: 'Show recently added, most opened, or untagged links.',
     area: 'board',
     since: '1.20.0',
-    entryPoints: [{ kind: 'menu', where: 'Top Bar → filter icon' }],
+    entryPoints: [{ kind: 'menu', where: 'Space bar → Views' }],
   },
   {
     id: 'tag-filter',

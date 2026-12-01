@@ -112,7 +112,7 @@ export class StashErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex h-8 items-center gap-1.5 rounded-control bg-accent px-3 text-ui font-medium text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-control bg-accent px-3 text-ui font-medium text-accent-fg transition-opacity hover:opacity-90 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               {onReset ? 'Close & Recover' : 'Reload Stash'}
@@ -122,7 +122,7 @@ export class StashErrorBoundary extends Component<
               type="button"
               onClick={() => void this.handlePanicExport()}
               disabled={exporting}
-              className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-card px-3 text-ui font-medium text-fg transition-colors hover:border-accent/50 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-card px-3 text-ui font-medium text-fg transition-colors hover:border-accent/50 hover:bg-card-hover disabled:opacity-50 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5 text-accent" />
               {exporting ? 'Exporting...' : 'Export JSON Backup'}

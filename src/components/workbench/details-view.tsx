@@ -431,7 +431,7 @@ export function DetailsView({
               </div>
             )}
             {unpricedCount > 0 && showPriceColumn && (
-              <span className="text-meta text-fg-muted/85">
+              <span className="text-meta text-fg-muted">
                 + {unpricedCount} unpriced
               </span>
             )}

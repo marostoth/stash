@@ -41,7 +41,7 @@ export function DetailsRowToggles({
             ref={handleRef}
             type="button"
             aria-label={`Drag ${title}`}
-            className="inline-flex h-5 w-4 shrink-0 items-center justify-center rounded text-fg-muted/45 transition-colors hover:bg-panel hover:text-fg group-hover:text-fg-muted cursor-grab active:cursor-grabbing"
+            className="inline-flex h-5 w-4 shrink-0 items-center justify-center rounded-inner text-fg-muted/45 transition-colors hover:bg-panel hover:text-fg group-hover:text-fg-muted cursor-grab active:cursor-grabbing"
           >
             <GripVertical className="h-3 w-3" />
           </button>
@@ -58,7 +58,7 @@ export function DetailsRowToggles({
             isChecked ? `Uncheck ${title}` : `Mark ${title} as bought / done`
           }
           className={cn(
-            'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer',
+            'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-inner border transition-colors cursor-pointer',
             isChecked
               ? 'border-accent bg-accent text-accent-fg'
               : 'border-border/80 bg-canvas/70 text-transparent hover:border-accent/65',
@@ -81,7 +81,7 @@ export function DetailsRowToggles({
         aria-pressed={isStarred}
         aria-label={isStarred ? `Unstar ${title}` : `Star ${title}`}
         className={cn(
-          'inline-flex h-6 w-5 shrink-0 items-center justify-center rounded transition-colors cursor-pointer',
+          'inline-flex h-6 w-5 shrink-0 items-center justify-center rounded-inner transition-colors cursor-pointer',
           isStarred ? 'text-accent' : 'text-fg-muted/50 hover:text-accent',
         )}
       >

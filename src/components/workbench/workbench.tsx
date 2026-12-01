@@ -5,6 +5,7 @@ import { Toaster } from 'sonner';
 import { OnboardingLayer } from '@/components/onboarding/onboarding-layer';
 import { VfxCanvas } from '@/components/vfx-canvas';
 import { BackgroundJobsTray } from '@/components/workbench/background-jobs-tray';
+import { BoardFilterControls } from '@/components/workbench/board-filter-controls';
 import { BulkActionBar } from '@/components/workbench/bulk-action-bar';
 import { DndBlurGuard } from '@/components/workbench/dnd-blur-guard';
 import { DragGhost } from '@/components/workbench/drag-ghost';
@@ -307,19 +308,15 @@ export function Workbench() {
               activeTheme={activeTheme}
               settings={settings}
               totalLinks={links.length}
-              starredCount={starredCount}
-              starredSubtotal={
-                isNotesActive ? undefined : starredSubtotal || undefined
-              }
               spacesCount={spaces.length}
+              wideBoard={wideBoard}
               hideCreateCollection={isNotesActive}
-              hideSmartViews={isNotesActive}
             />
 
             <div className="flex min-h-0 flex-1 overflow-hidden">
               <main
                 onScroll={uiActions.dismissPreview}
-                className="min-w-0 flex-1 overflow-y-auto"
+                className="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]"
               >
                 <SpaceBar
                   spaces={spaces}
@@ -336,6 +333,15 @@ export function Workbench() {
                   onSelectSpace={handleSelectSpace}
                   onSetNotesViewMode={uiActions.setNotesViewMode}
                   onToggleNotesAllCollapsed={notesCtrl.toggleAllCollapsed}
+                  filters={
+                    <BoardFilterControls
+                      starredCount={starredCount}
+                      starredSubtotal={
+                        isNotesActive ? undefined : starredSubtotal || undefined
+                      }
+                      hideSmartViews={isNotesActive}
+                    />
+                  }
                 />
 
                 <WorkbenchBoard

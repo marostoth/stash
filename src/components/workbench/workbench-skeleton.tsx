@@ -39,7 +39,7 @@ export function WorkbenchSkeleton({
           <div className="flex items-center justify-between border-b border-hairline pb-2.5">
             <div className="flex items-center gap-2.5">
               <div className="stash-skeleton-row h-4 w-4 rounded-control bg-card" />
-              <div className="stash-skeleton-row h-4 w-36 rounded bg-card" />
+              <div className="stash-skeleton-row h-4 w-36 rounded-inner bg-card" />
               <div className="stash-skeleton-row h-3.5 w-8 rounded-pill bg-card/70" />
             </div>
             <div className="flex items-center gap-2">
@@ -60,8 +60,8 @@ export function WorkbenchSkeleton({
                 <div className="flex items-start gap-2.5">
                   <div className="h-7 w-7 shrink-0 rounded-control bg-panel" />
                   <div className="flex-1 space-y-1.5 pt-0.5">
-                    <div className="h-3.5 w-3/4 rounded bg-panel" />
-                    <div className="h-2.5 w-1/2 rounded bg-panel/75" />
+                    <div className="h-3.5 w-3/4 rounded-inner bg-panel" />
+                    <div className="h-2.5 w-1/2 rounded-inner bg-panel/75" />
                   </div>
                 </div>
               </div>

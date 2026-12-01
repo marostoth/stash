@@ -214,7 +214,7 @@ export function CustomAudioCard({
             );
             return (
               <div key={group.id} className="space-y-1.5">
-                <div className="eyebrow px-0.5 font-medium text-fg-muted/85">
+                <div className="eyebrow px-0.5 font-medium text-fg-muted">
                   {group.title}
                 </div>
                 <div className="divide-y divide-hairline rounded-control border border-hairline bg-panel/45">

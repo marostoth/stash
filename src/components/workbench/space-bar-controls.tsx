@@ -104,7 +104,7 @@ export function SpaceBarControls({
             aria-pressed={hideChecked}
             onClick={onToggleHideChecked}
             className={cn(
-              'stash-pressable inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
+              'stash-pressable inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium cursor-pointer',
               hideChecked
                 ? 'border-accent/55 bg-accent/12 text-accent'
                 : 'border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg',
@@ -134,7 +134,7 @@ export function SpaceBarControls({
               aria-pressed={activeGroupBy === 'collection'}
               onClick={() => onSetGroupBy('collection')}
               className={cn(
-                'stash-pressable inline-flex h-full items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-meta font-medium cursor-pointer',
+                'stash-pressable inline-flex h-full items-center justify-center rounded-inner px-2 text-meta font-medium cursor-pointer',
                 activeGroupBy === 'collection'
                   ? 'bg-elevated text-fg shadow-xs'
                   : 'text-fg-muted hover:text-fg',
@@ -149,7 +149,7 @@ export function SpaceBarControls({
               aria-pressed={activeGroupBy === 'store'}
               onClick={() => onSetGroupBy('store')}
               className={cn(
-                'stash-pressable inline-flex h-full items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-meta font-medium cursor-pointer',
+                'stash-pressable inline-flex h-full items-center justify-center rounded-inner px-2 text-meta font-medium cursor-pointer',
                 activeGroupBy === 'store'
                   ? 'bg-elevated text-fg shadow-xs'
                   : 'text-fg-muted hover:text-fg',
@@ -173,7 +173,7 @@ export function SpaceBarControls({
             onClick={() => onSetViewMode('grid')}
             aria-label="Grid layout"
             className={cn(
-              'stash-pressable inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-meta font-medium cursor-pointer',
+              'stash-pressable inline-flex h-full items-center justify-center gap-1.5 rounded-inner px-2 text-meta font-medium cursor-pointer',
               activeViewMode === 'grid'
                 ? 'bg-elevated text-fg shadow-xs'
                 : 'text-fg-muted hover:text-fg',
@@ -190,7 +190,7 @@ export function SpaceBarControls({
             onClick={() => onSetViewMode('details')}
             aria-label="Details layout"
             className={cn(
-              'stash-pressable inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-2 text-meta font-medium cursor-pointer',
+              'stash-pressable inline-flex h-full items-center justify-center gap-1.5 rounded-inner px-2 text-meta font-medium cursor-pointer',
               activeViewMode === 'details'
                 ? 'bg-elevated text-fg shadow-xs'
                 : 'text-fg-muted hover:text-fg',
@@ -211,7 +211,7 @@ export function SpaceBarControls({
             type="button"
             onClick={onToggleAllCollapsed}
             aria-label={`${state.collapseActionLabel} collections`}
-            className="stash-pressable inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+            className="stash-pressable inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-hairline bg-card/70 text-fg-muted hover:border-border hover:bg-card hover:text-fg cursor-pointer"
           >
             {allCollapsed ? (
               <ChevronsUpDown className="h-3.5 w-3.5 text-accent" />

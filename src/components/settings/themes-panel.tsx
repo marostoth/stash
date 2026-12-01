@@ -227,7 +227,7 @@ export function ThemesPanel({
               setImportError(null);
             }}
             placeholder='stash-theme:eyJ2IjoxLC...  or  {"name":"My Theme","colors":{...}}'
-            className="w-full rounded-control border border-border bg-panel px-2.5 py-2 font-mono text-meta text-fg placeholder:text-fg-muted/60 focus:border-accent focus:outline-none"
+            className="w-full rounded-control border border-border bg-panel px-2.5 py-2 font-mono text-meta text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none"
           />
           {importError ? (
             <p className="font-mono text-meta text-danger">{importError}</p>
@@ -289,7 +289,7 @@ export function ThemesPanel({
                 aria-selected={selected}
                 onClick={() => setModeFilter(tab.id)}
                 className={cn(
-                  'rounded-[calc(var(--stash-radius-control)-2px)] px-2.5 py-1 font-mono text-meta font-medium transition-colors cursor-pointer',
+                  'rounded-inner px-2.5 py-1 font-mono text-meta font-medium transition-colors cursor-pointer',
                   selected
                     ? 'bg-accent text-accent-fg'
                     : 'text-fg-muted hover:text-fg',

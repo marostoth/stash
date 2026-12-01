@@ -225,7 +225,7 @@ export function SettingsModal({
                   key={group}
                   className="flex shrink-0 items-center gap-1 md:flex-col md:items-stretch md:gap-0.5"
                 >
-                  <div className="eyebrow hidden px-2.5 pb-1 font-medium text-fg-muted/75 md:block">
+                  <div className="eyebrow hidden px-2.5 pb-1 font-medium text-fg-muted md:block">
                     {group}
                   </div>
                   {items.map(({ id, label, Icon }) => {

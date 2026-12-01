@@ -50,7 +50,7 @@ function renderInlineTokens(
         return (
           <code
             key={key}
-            className="rounded border border-hairline bg-canvas/85 px-1 py-0.25 font-mono text-[0.9em] text-fg"
+            className="rounded-inner border border-hairline bg-canvas/85 px-1 py-0.25 font-mono text-[0.9em] text-fg"
           >
             {token.value}
           </code>
@@ -191,7 +191,7 @@ export function MiniMarkdown({
                           onToggleCheckbox?.(item.lineIndex, !item.checked);
                         }}
                         className={cn(
-                          'mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
+                          'mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-inner border transition-colors cursor-pointer',
                           item.checked
                             ? 'border-accent bg-accent text-accent-fg'
                             : 'border-border bg-canvas/80 text-transparent hover:border-accent/65',
@@ -203,7 +203,7 @@ export function MiniMarkdown({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border',
+                          'mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-inner border',
                           item.checked
                             ? 'border-accent/70 bg-accent/20 text-accent'
                             : 'border-border bg-canvas/60 text-transparent',

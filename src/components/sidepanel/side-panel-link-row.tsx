@@ -87,10 +87,10 @@ export function SidePanelLinkRow({
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => void stashRepo.markLinkOpened(link.id)}
-        className="flex w-full min-w-0 flex-1 items-center gap-2.5 overflow-hidden rounded-control px-2.5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/50"
+        className="flex w-full min-w-0 flex-1 items-center gap-2.5 overflow-hidden rounded-control px-2.5 py-2 focus-inset"
       >
         {/* Recessed 24x24 Favicon Tile */}
-        <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-hairline bg-canvas shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_45%,transparent)]">
+        <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-inner border border-hairline bg-canvas shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_45%,transparent)]">
           <LinkFavicon url={link.url} faviconUrl={link.faviconUrl} size="sm" />
         </div>
 
@@ -158,7 +158,7 @@ export function SidePanelLinkRow({
             rel="noopener noreferrer"
             onClick={() => void stashRepo.markLinkOpened(link.id)}
             aria-label={`Open ${link.title} in new tab`}
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-card-hover hover:text-fg"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-card-hover hover:text-fg"
           >
             <ExternalLink className="h-3 w-3" />
           </a>
@@ -171,7 +171,7 @@ export function SidePanelLinkRow({
               isChecked ? `Uncheck ${link.title}` : `Mark ${link.title} done`
             }
             className={cn(
-              'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-card-hover cursor-pointer',
+              'inline-flex h-6 w-6 items-center justify-center rounded-inner transition-colors hover:bg-card-hover cursor-pointer',
               isChecked ? 'text-accent' : 'text-fg-muted hover:text-accent',
             )}
           >
@@ -186,7 +186,7 @@ export function SidePanelLinkRow({
               isStarred ? `Unstar ${link.title}` : `Star ${link.title}`
             }
             className={cn(
-              'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-card-hover cursor-pointer',
+              'inline-flex h-6 w-6 items-center justify-center rounded-inner transition-colors hover:bg-card-hover cursor-pointer',
               isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
             )}
           >
@@ -200,7 +200,7 @@ export function SidePanelLinkRow({
             type="button"
             onClick={(e) => onCopyUrl(e, link.url)}
             aria-label={`Copy URL for ${link.title}`}
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
           >
             <Copy className="h-3 w-3" />
           </button>
@@ -210,7 +210,7 @@ export function SidePanelLinkRow({
             type="button"
             onClick={(e) => onDelete(e, link)}
             aria-label={`Delete ${link.title}`}
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
           >
             <Trash2 className="h-3 w-3" />
           </button>

@@ -169,7 +169,7 @@ export function DetailsCollectionSection({
                   ref={handleRef}
                   type="button"
                   aria-label={`Drag ${collection.name} collection`}
-                  className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
+                  className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded-inner text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
                 >
                   <GripVertical className="h-3.5 w-3.5" />
                 </button>

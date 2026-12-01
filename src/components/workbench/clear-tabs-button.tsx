@@ -189,7 +189,7 @@ export function ClearTabsButton({
         whileTap={tactile && !isDisabled ? { scale: 0.96 } : undefined}
         transition={tactile ? TACTILE_SPRING : { duration: 0 }}
         className={cn(
-          'inline-flex h-6 shrink-0 items-center gap-1 rounded-control border px-1.5 font-mono text-meta font-medium transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:pointer-events-none disabled:opacity-40 cursor-pointer',
+          'inline-flex h-6 shrink-0 items-center gap-1 rounded-control border px-1.5 font-mono text-meta font-medium transition-colors select-none disabled:pointer-events-none disabled:opacity-40 cursor-pointer',
           armed
             ? 'border-warning/70 bg-warning/15 text-danger hover:bg-warning/25'
             : 'border-transparent text-fg-muted hover:border-border hover:bg-card hover:text-fg',

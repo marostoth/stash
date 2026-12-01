@@ -268,7 +268,7 @@ export const NoteCard = memo(function NoteCard({
       data-link-id={link.id}
       data-dnd-card-surface="true"
       data-vfx-occluder="true"
-      className="relative h-full min-w-0"
+      className="relative h-full min-w-0 rounded-card"
       onPointerEnter={hover.handleCardPointerEnter}
       onPointerLeave={hover.handleCardPointerLeave}
     >

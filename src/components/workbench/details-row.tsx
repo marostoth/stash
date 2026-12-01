@@ -256,9 +256,9 @@ function DetailsRowView({
         }}
         onPointerEnter={handlePointerEnterTitle}
         onPointerLeave={dismissPreview}
-        className="flex min-w-0 items-center gap-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+        className="flex min-w-0 items-center gap-2 rounded-inner"
       >
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded border border-border/80 bg-panel">
+        <div className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-inner border border-border/80 bg-panel">
           <LinkFavicon url={link.url} faviconUrl={link.faviconUrl} size="sm" />
         </div>
         <span
@@ -324,7 +324,7 @@ function DetailsRowView({
             type="button"
             onClick={() => openEditLink(link)}
             aria-label={`Edit ${link.title}`}
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
           >
             <Pencil className="h-3 w-3" />
           </button>
@@ -334,7 +334,7 @@ function DetailsRowView({
             type="button"
             onClick={() => void handleDelete()}
             aria-label={`Delete ${link.title}`}
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
           >
             <Trash2 className="h-3 w-3" />
           </button>

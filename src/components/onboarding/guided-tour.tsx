@@ -202,7 +202,7 @@ export function GuidedTour({ motionMode, onClose }: GuidedTourProps) {
           <button
             type="button"
             onClick={() => onClose(false)}
-            className="inline-flex h-6 items-center rounded-control px-1.5 hover:bg-card hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 cursor-pointer"
+            className="inline-flex h-6 items-center rounded-control px-1.5 hover:bg-card hover:text-fg cursor-pointer"
           >
             Skip tour
           </button>

@@ -21,7 +21,7 @@ export function CardKindToggle({ kind, onChangeKind }: CardKindToggleProps) {
         aria-pressed={!isNote}
         onClick={() => onChangeKind('link')}
         className={cn(
-          'inline-flex h-full items-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-3 text-ui font-medium transition-colors cursor-pointer',
+          'inline-flex h-full items-center gap-1.5 rounded-inner px-3 text-ui font-medium transition-colors cursor-pointer',
           !isNote
             ? 'bg-elevated text-fg shadow-xs'
             : 'text-fg-muted hover:text-fg',
@@ -35,7 +35,7 @@ export function CardKindToggle({ kind, onChangeKind }: CardKindToggleProps) {
         aria-pressed={isNote}
         onClick={() => onChangeKind('note')}
         className={cn(
-          'inline-flex h-full items-center gap-1.5 rounded-[calc(var(--stash-radius-control)-2px)] px-3 text-ui font-medium transition-colors cursor-pointer',
+          'inline-flex h-full items-center gap-1.5 rounded-inner px-3 text-ui font-medium transition-colors cursor-pointer',
           isNote
             ? 'bg-elevated text-accent shadow-xs'
             : 'text-fg-muted hover:text-fg',

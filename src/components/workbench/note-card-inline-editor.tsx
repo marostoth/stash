@@ -103,7 +103,7 @@ export function NoteCardInlineEditor({
           }}
           placeholder="Note heading..."
           aria-label="Note title"
-          className="min-w-0 flex-1 bg-transparent text-body font-semibold text-fg placeholder:font-normal placeholder:text-fg-muted/65 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-body font-semibold text-fg placeholder:font-normal placeholder:text-fg-muted focus:outline-none"
         />
         <Tip
           label={previewMode ? 'Back to editor' : 'Preview rendered Markdown'}
@@ -172,7 +172,7 @@ export function NoteCardInlineEditor({
             }}
             placeholder="Write Markdown, - [ ] checklists, 1. lists, or > quotes..."
             aria-label="Note Markdown body"
-            className="min-h-[112px] w-full resize-none rounded-control bg-canvas/55 px-2 py-1.5 text-ui leading-relaxed text-fg placeholder:text-fg-muted/65 focus:bg-canvas/75 focus:outline-none focus:ring-1 focus:ring-border"
+            className="min-h-[112px] w-full resize-none rounded-control bg-canvas/55 px-2 py-1.5 text-ui leading-relaxed text-fg placeholder:text-fg-muted focus:bg-canvas/75 focus:outline-none focus:ring-1 focus:ring-border"
           />
         </>
       )}

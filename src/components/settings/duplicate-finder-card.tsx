@@ -116,7 +116,7 @@ export function DuplicateFinderCard({
                   {group.entries.map((entry) => (
                     <div
                       key={entry.link.id}
-                      className="flex items-center justify-between gap-2 rounded bg-canvas/60 px-2 py-1"
+                      className="flex items-center justify-between gap-2 rounded-inner bg-canvas/60 px-2 py-1"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-medium text-fg">

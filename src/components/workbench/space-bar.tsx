@@ -1,7 +1,7 @@
 import { useDroppable } from '@dnd-kit/react';
 import { Layers, Plus, SlidersHorizontal, StickyNote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { showFeatureTipOnce } from '@/components/onboarding/feature-tips';
 import { RollingNumber } from '@/components/ui/rolling-number';
@@ -125,7 +125,7 @@ function DroppableSpacePill({
             onClick={onSelect}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'stash-pressable inline-flex h-7 items-center gap-1.5 px-2.5 text-ui font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 rounded-control',
+              'stash-pressable inline-flex h-7 items-center gap-1.5 px-2.5 text-ui font-medium cursor-pointer rounded-control',
               isActive && 'pr-1.5',
             )}
           >
@@ -141,7 +141,7 @@ function DroppableSpacePill({
               aria-hidden="true"
             />
             <span className="max-w-[140px] truncate">{space.name}</span>
-            <span className="font-mono text-meta text-fg-muted/85">
+            <span className="font-mono text-meta text-fg-muted">
               <RollingNumber value={colCount} motionMode={motionMode} />
             </span>
           </button>
@@ -153,7 +153,7 @@ function DroppableSpacePill({
               type="button"
               onClick={onToggleEdit}
               aria-label={`Edit ${space.name} space`}
-              className="mr-0.5 inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+              className="mr-0.5 inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
             >
               <SlidersHorizontal className="h-3 w-3" />
             </button>
@@ -186,6 +186,8 @@ interface SpaceBarProps {
   onSelectSpace: (spaceId: string) => void;
   onSetNotesViewMode: (mode: SpaceViewMode) => void;
   onToggleNotesAllCollapsed: () => void;
+  /** Board filters (Starred, Smart Views) shown before the view controls. */
+  filters?: ReactNode;
 }
 
 export function SpaceBar({
@@ -203,6 +205,7 @@ export function SpaceBar({
   onSelectSpace,
   onSetNotesViewMode,
   onToggleNotesAllCollapsed,
+  filters,
 }: SpaceBarProps) {
   const [creating, setCreating] = useState(false);
   const [editingSpaceId, setEditingSpaceId] = useState<string | null>(null);
@@ -366,7 +369,7 @@ export function SpaceBar({
                       onSelectSpace(NOTES_SPACE_ID);
                     }}
                     aria-current={isNotesActive ? 'page' : undefined}
-                    className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-ui font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                    className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-ui font-medium cursor-pointer"
                   >
                     <StickyNote
                       className={cn(
@@ -376,7 +379,7 @@ export function SpaceBar({
                       aria-hidden="true"
                     />
                     <span>Notes</span>
-                    <span className="font-mono text-meta text-fg-muted/85">
+                    <span className="font-mono text-meta text-fg-muted">
                       <RollingNumber
                         value={notesCount}
                         motionMode={motionMode}
@@ -411,23 +414,26 @@ export function SpaceBar({
             </button>
           </div>
 
-          <SpaceBarControls
-            activeViewMode={activeViewMode}
-            activeGroupBy={activeGroupBy}
-            hideChecked={hideChecked}
-            checkedCountInSpace={isNotesActive ? 0 : checkedCountInSpace}
-            collectionCount={
-              isNotesActive ? notesGroupCount : activeSpaceCollections.length
-            }
-            allCollapsed={
-              isNotesActive ? notesAllCollapsed : allSpaceCollectionsCollapsed
-            }
-            hideGroupByToggle={isNotesActive}
-            onSetViewMode={handleSetViewMode}
-            onSetGroupBy={handleSetGroupBy}
-            onToggleHideChecked={handleToggleHideChecked}
-            onToggleAllCollapsed={handleToggleAllCollapsed}
-          />
+          <div className="flex shrink-0 items-center gap-1.5">
+            {filters}
+            <SpaceBarControls
+              activeViewMode={activeViewMode}
+              activeGroupBy={activeGroupBy}
+              hideChecked={hideChecked}
+              checkedCountInSpace={isNotesActive ? 0 : checkedCountInSpace}
+              collectionCount={
+                isNotesActive ? notesGroupCount : activeSpaceCollections.length
+              }
+              allCollapsed={
+                isNotesActive ? notesAllCollapsed : allSpaceCollectionsCollapsed
+              }
+              hideGroupByToggle={isNotesActive}
+              onSetViewMode={handleSetViewMode}
+              onSetGroupBy={handleSetGroupBy}
+              onToggleHideChecked={handleToggleHideChecked}
+              onToggleAllCollapsed={handleToggleAllCollapsed}
+            />
+          </div>
         </div>
       </div>
 

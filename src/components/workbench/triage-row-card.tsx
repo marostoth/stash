@@ -61,7 +61,7 @@ export function TriageRowCard({
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
         <div
           className={cn(
-            'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-panel',
+            'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-inner border border-border bg-panel',
             isMarkedDelete && 'opacity-50',
           )}
         >

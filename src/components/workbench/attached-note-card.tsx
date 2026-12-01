@@ -231,7 +231,7 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
                 rel="noopener noreferrer"
                 onClick={() => void stashRepo.markLinkOpened(link.id)}
                 aria-label={`Open ${link.title}`}
-                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-fg"
+                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-card-hover hover:text-fg"
               >
                 <ExternalLink className="h-3 w-3" />
               </a>
@@ -241,7 +241,7 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
                 type="button"
                 onClick={() => onLocate(link)}
                 aria-label={`Locate ${link.title} in its Space`}
-                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-accent cursor-pointer"
+                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-card-hover hover:text-accent cursor-pointer"
               >
                 <Crosshair className="h-3 w-3" />
               </button>
@@ -251,7 +251,7 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
                 type="button"
                 onClick={openForEdit}
                 aria-label={`Edit note on ${link.title}`}
-                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
+                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-card-hover hover:text-fg cursor-pointer"
               >
                 <Pencil className="h-3 w-3" />
               </button>
@@ -263,7 +263,7 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
                   clearAttachedCardNoteWithUndo(link, soundEffects)
                 }
                 aria-label={`Clear note on ${link.title}`}
-                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
+                className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
               >
                 <Trash2 className="h-3 w-3" />
               </button>

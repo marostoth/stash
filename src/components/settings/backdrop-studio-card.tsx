@@ -183,7 +183,7 @@ export function BackdropStudioCard({
               type="button"
               onClick={() => handleBackdropOverride('theme')}
               className={cn(
-                'rounded-control border px-2.5 py-2 text-left text-ui font-medium transition-colors cursor-pointer',
+                'flex h-8 items-center rounded-control border px-2.5 text-left text-ui font-medium transition-colors cursor-pointer',
                 settings.backdropOverride === 'theme'
                   ? 'border-accent/70 bg-accent/15 text-accent'
                   : 'border-border/80 bg-panel/60 text-fg-muted hover:border-border hover:text-fg',
@@ -199,7 +199,7 @@ export function BackdropStudioCard({
               type="button"
               onClick={() => handleBackdropOverride(opt.id)}
               className={cn(
-                'rounded-control border px-2.5 py-2 text-left text-ui font-medium transition-colors cursor-pointer',
+                'flex h-8 items-center rounded-control border px-2.5 text-left text-ui font-medium transition-colors cursor-pointer',
                 settings.backdropOverride === opt.id
                   ? 'border-accent/70 bg-accent/15 text-accent'
                   : 'border-border/80 bg-panel/60 text-fg-muted hover:border-border hover:text-fg',
@@ -264,7 +264,7 @@ export function BackdropStudioCard({
                   <img
                     src={previewUrl}
                     alt=""
-                    className="h-9 w-14 shrink-0 rounded border border-border object-cover"
+                    className="h-9 w-14 shrink-0 rounded-inner border border-border object-cover"
                   />
                 ) : null}
                 <div className="min-w-0">

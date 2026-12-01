@@ -7,7 +7,7 @@ function Keycap({ children, size }: { children: string; size: KeySize }) {
   return (
     <kbd
       className={cn(
-        'inline-flex items-center justify-center rounded border border-border/90 bg-panel font-mono leading-tight text-fg shadow-[inset_0_-1px_0_rgba(0,0,0,0.35)]',
+        'inline-flex items-center justify-center rounded-inner border border-border/90 bg-panel font-mono leading-tight text-fg shadow-[inset_0_-1px_0_rgba(0,0,0,0.35)]',
         size === 'md'
           ? 'min-w-[24px] px-2 py-0.5 text-meta'
           : 'min-w-[18px] px-1 py-px text-meta',

@@ -32,10 +32,14 @@
     var(--stash-accent) 42%,
     var(--stash-border)
   );
+  --stash-focus-ring: color-mix(in srgb, var(--stash-accent) 80%, transparent);
   --stash-glow: color-mix(in srgb, var(--stash-accent) 24%, transparent);
   --stash-radius-card: 6px;
   --stash-radius-control: 6px;
   --stash-radius-pill: 9999px;
+  /* Small parts inside controls (keycaps, checkboxes, inline chips). It
+     follows the theme corners: Sharp gives 0, Soft gives rounder. */
+  --stash-radius-inner: max(0px, calc(var(--stash-radius-control) - 2px));
   --stash-font-sans:
     "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
@@ -69,6 +73,14 @@
   --text-heading--line-height: 24px;
 }
 
+/* Keyboard focus for parts inside a clipped box (rows in a scroll list):
+   draw the ring inside the edge so it is not cut off. */
+@utility focus-inset {
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
 /* Small capital section label. Callers add weight and color. */
 @utility eyebrow {
   font-family: var(--stash-font-mono);
@@ -96,6 +108,7 @@
   --radius-card: var(--stash-radius-card);
   --radius-control: var(--stash-radius-control);
   --radius-pill: var(--stash-radius-pill);
+  --radius-inner: var(--stash-radius-inner);
 
   --font-sans: var(--stash-font-sans);
   --font-mono: var(--stash-font-mono);
@@ -104,6 +117,8 @@
 @layer base {
   * {
     border-color: var(--stash-border);
+    /* Set ahead of focus so `transition-colors` never fades the ring in. */
+    outline-color: var(--stash-focus-ring);
   }
 
   html,
@@ -122,6 +137,22 @@
   button,
   select {
     text-transform: inherit;
+  }
+
+  /* One keyboard focus ring for every control (Milestone J). Components do
+     not add their own; text inputs keep their accent border instead. */
+  :focus-visible {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 2px;
+  }
+
+  /* Menu rows show focus as their highlight; boxes focused by script
+     (dialogs, popovers) need no ring. */
+  [role^="menuitem"]:focus-visible,
+  [role="option"]:focus-visible,
+  [tabindex="-1"]:focus-visible {
+    outline: none;
   }
 
   ::selection {

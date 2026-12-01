@@ -256,7 +256,7 @@ export function CardActionDrawer({
               : `Mark ${linkTitle} as done / bought`
           }
           className={cn(
-            'absolute right-0 top-0 z-10 inline-flex h-7 w-7 items-center justify-center rounded-l-control border border-border/85 bg-panel/95 shadow-md transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer will-change-transform',
+            'absolute right-0 top-0 z-10 inline-flex h-7 w-7 items-center justify-center rounded-l-control border border-border/85 bg-panel/95 shadow-md transition-colors hover:bg-card cursor-pointer will-change-transform',
             checked ? 'text-accent' : 'text-fg-muted hover:text-accent',
             hiddenButtonClass,
           )}
@@ -288,7 +288,7 @@ export function CardActionDrawer({
           }}
           aria-label={`Edit ${linkTitle}`}
           className={cn(
-            'absolute right-0 top-0 z-20 inline-flex h-7 w-7 items-center justify-center border border-border/85 bg-panel/95 text-fg-muted shadow-md transition-colors hover:bg-card hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer will-change-transform',
+            'absolute right-0 top-0 z-20 inline-flex h-7 w-7 items-center justify-center border border-border/85 bg-panel/95 text-fg-muted shadow-md transition-colors hover:bg-card hover:text-fg cursor-pointer will-change-transform',
             hiddenButtonClass,
           )}
         >
@@ -318,7 +318,7 @@ export function CardActionDrawer({
           }}
           aria-label={`Delete ${linkTitle}`}
           className={cn(
-            'absolute right-0 top-0 z-10 inline-flex h-7 w-7 items-center justify-center rounded-b-control border border-border/85 bg-panel/95 text-fg-muted shadow-md transition-colors hover:bg-danger/15 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/60 cursor-pointer will-change-transform',
+            'absolute right-0 top-0 z-10 inline-flex h-7 w-7 items-center justify-center rounded-b-control border border-border/85 bg-panel/95 text-fg-muted shadow-md transition-colors hover:bg-danger/15 hover:text-danger focus-visible:outline-danger/60 cursor-pointer will-change-transform',
             hiddenButtonClass,
           )}
         >
@@ -340,7 +340,7 @@ export function CardActionDrawer({
           aria-pressed={starred}
           aria-label={starred ? `Unstar ${linkTitle}` : `Star ${linkTitle}`}
           className={cn(
-            'pointer-events-auto relative z-30 inline-flex h-7 w-7 items-center justify-center border border-border/85 bg-panel/95 shadow-md transition-[color,background-color,border-radius] duration-150 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 cursor-pointer',
+            'pointer-events-auto relative z-30 inline-flex h-7 w-7 items-center justify-center border border-border/85 bg-panel/95 shadow-md transition-[color,background-color,border-radius] duration-150 hover:bg-card cursor-pointer',
             expanded ? 'rounded-tr-control' : 'rounded-control',
             starred ? 'text-accent' : 'text-fg-muted hover:text-accent',
           )}

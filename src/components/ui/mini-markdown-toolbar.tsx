@@ -193,7 +193,7 @@ export function MiniMarkdownToolbar({
               toggleMenu('heading');
             }}
             className={cn(
-              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
+              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer',
               openMenu === 'heading' && 'bg-card-hover text-fg',
             )}
           >
@@ -240,7 +240,7 @@ export function MiniMarkdownToolbar({
               e.stopPropagation();
               handleAction(action);
             }}
-            className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer"
+            className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
           >
             <Icon className="h-3.5 w-3.5" />
           </button>
@@ -260,7 +260,7 @@ export function MiniMarkdownToolbar({
               toggleMenu('list');
             }}
             className={cn(
-              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
+              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer',
               openMenu === 'list' && 'bg-card-hover text-fg',
             )}
           >
@@ -312,7 +312,7 @@ export function MiniMarkdownToolbar({
               toggleMenu('code');
             }}
             className={cn(
-              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer',
+              'inline-flex h-6 items-center gap-0.5 rounded-control px-1 text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer',
               openMenu === 'code' && 'bg-card-hover text-fg',
             )}
           >
@@ -362,7 +362,7 @@ export function MiniMarkdownToolbar({
               e.stopPropagation();
               handleAction(action);
             }}
-            className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent cursor-pointer"
+            className="inline-flex h-6 w-[22px] shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
           >
             <Icon className="h-3.5 w-3.5" />
           </button>

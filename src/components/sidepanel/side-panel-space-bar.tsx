@@ -56,7 +56,7 @@ export function SidePanelSpaceBar({
         aria-selected={allActive}
         onClick={() => onSelectSpace(SIDE_PANEL_ALL_SPACES)}
         className={cn(
-          'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+          'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer',
           allActive
             ? 'border-accent/45 bg-[var(--stash-card)] text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_8%,transparent)]'
             : 'border-transparent bg-transparent text-fg-muted hover:border-hairline hover:bg-[var(--stash-card)]/60 hover:text-fg',
@@ -88,7 +88,7 @@ export function SidePanelSpaceBar({
             aria-selected={active}
             onClick={() => onSelectSpace(space.id)}
             className={cn(
-              'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+              'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer',
               active
                 ? 'border-accent/45 bg-[var(--stash-card)] text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_8%,transparent)]'
                 : 'border-transparent bg-transparent text-fg-muted hover:border-hairline hover:bg-[var(--stash-card)]/60 hover:text-fg',

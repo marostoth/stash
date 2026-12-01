@@ -175,7 +175,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   <HighlightText text={displayTitle} query={searchQuery} />
                 </span>
                 {domain && (
-                  <span className="hidden shrink-0 font-mono text-meta text-fg-muted/85 sm:inline">
+                  <span className="hidden shrink-0 font-mono text-meta text-fg-muted sm:inline">
                     {domain}
                   </span>
                 )}
@@ -208,7 +208,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   rel="noopener noreferrer"
                   onClick={() => void stashRepo.markLinkOpened(item.id)}
                   aria-label={`Open ${displayTitle}`}
-                  className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-fg"
+                  className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-panel hover:text-fg"
                 >
                   <ExternalLink className="h-3 w-3" />
                 </a>
@@ -218,7 +218,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   type="button"
                   onClick={() => onLocate(item)}
                   aria-label={`Locate ${displayTitle} in its Space`}
-                  className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
+                  className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-panel hover:text-accent cursor-pointer"
                 >
                   <Crosshair className="h-3 w-3" />
                 </button>
@@ -234,7 +234,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
                 }
                 className={cn(
-                  'stash-pressable inline-flex h-6 w-6 items-center justify-center rounded hover:bg-panel cursor-pointer',
+                  'stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner hover:bg-panel cursor-pointer',
                   isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
                 )}
               >
@@ -253,7 +253,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
               onClick={editing ? () => setEditing(false) : startEditing}
               aria-label={`Edit ${displayTitle}`}
               className={cn(
-                'stash-pressable inline-flex h-6 w-6 items-center justify-center rounded hover:bg-panel cursor-pointer',
+                'stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner hover:bg-panel cursor-pointer',
                 editing ? 'text-accent' : 'text-fg-muted hover:text-fg',
               )}
             >
@@ -275,7 +275,7 @@ export const NotesSpaceDetailsRow = memo(function NotesSpaceDetailsRow({
                   ? `Delete ${displayTitle}`
                   : `Clear note on ${displayTitle}`
               }
-              className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
+              className="stash-pressable inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted hover:bg-danger/15 hover:text-danger cursor-pointer"
             >
               <Trash2 className="h-3 w-3" />
             </button>

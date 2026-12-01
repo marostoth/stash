@@ -75,7 +75,7 @@ export function QuickStashProductPanel({
                     createProductFormDraft(undefined, defaultCurrency),
                   )
                 }
-                className="inline-flex h-6 items-center gap-1 rounded px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
+                className="inline-flex h-6 items-center gap-1 rounded-inner px-1.5 font-mono text-meta text-fg-muted transition-colors hover:bg-card-hover hover:text-fg cursor-pointer"
               >
                 <RotateCcw className="h-2.5 w-2.5" />
                 <span>Clear</span>
@@ -86,7 +86,7 @@ export function QuickStashProductPanel({
             type="button"
             disabled={extracting}
             onClick={onExtract}
-            className="inline-flex h-6 items-center gap-1 rounded border border-hairline bg-[var(--stash-card)] px-2 font-mono text-micro text-fg-muted transition-colors hover:border-accent/45 hover:text-accent disabled:opacity-50 cursor-pointer"
+            className="inline-flex h-6 items-center gap-1 rounded-inner border border-hairline bg-[var(--stash-card)] px-2 font-mono text-micro text-fg-muted transition-colors hover:border-accent/45 hover:text-accent disabled:opacity-50 cursor-pointer"
           >
             {extracting ? (
               <Loader2 className="h-2.5 w-2.5 animate-spin text-accent" />
@@ -139,7 +139,7 @@ export function QuickStashProductPanel({
                     aria-pressed={selected}
                     onClick={() => updateManual({ currency: code })}
                     className={cn(
-                      'inline-flex h-5.5 items-center justify-center rounded-[calc(var(--stash-radius-control)-2px)] px-2 font-mono text-micro font-medium transition-colors cursor-pointer',
+                      'inline-flex h-5.5 items-center justify-center rounded-inner px-2 font-mono text-micro font-medium transition-colors cursor-pointer',
                       selected
                         ? 'bg-elevated text-accent shadow-xs'
                         : 'text-fg-muted hover:text-fg',

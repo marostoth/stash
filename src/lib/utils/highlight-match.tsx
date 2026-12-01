@@ -54,7 +54,7 @@ export function HighlightText({ text, query }: HighlightTextProps): ReactNode {
     return seg.match ? (
       <mark
         key={`${start}-${seg.text}`}
-        className="stash-match-highlight rounded-[3px] bg-accent/22 px-0.5 text-fg ring-1 ring-accent/35"
+        className="stash-match-highlight rounded-inner bg-accent/22 px-0.5 text-fg ring-1 ring-accent/35"
       >
         {seg.text}
       </mark>

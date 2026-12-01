@@ -138,9 +138,9 @@ export function AiActivityPanel({
               style={{ animationDelay: `${idx * 140}ms` }}
               className="stash-skeleton-row flex items-center gap-3 rounded-control border border-border/60 bg-panel/60 px-3 py-2"
             >
-              <div className="h-4 w-4 shrink-0 rounded bg-border/80" />
-              <div className="h-2.5 w-28 rounded bg-border/80" />
-              <div className="h-2 flex-1 rounded bg-border/50" />
+              <div className="h-4 w-4 shrink-0 rounded-inner bg-border/80" />
+              <div className="h-2.5 w-28 rounded-inner bg-border/80" />
+              <div className="h-2 flex-1 rounded-inner bg-border/50" />
             </div>
           ))}
         </div>
@@ -186,7 +186,7 @@ export function InlineProgressPill({
           type="button"
           onClick={onCancel}
           aria-label="Cancel operation"
-          className="inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-meta text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
+          className="inline-flex items-center gap-0.5 rounded-inner px-1 py-0.5 text-meta text-fg-muted transition-colors hover:bg-card hover:text-danger cursor-pointer"
         >
           <X className="h-3 w-3" />
           Cancel

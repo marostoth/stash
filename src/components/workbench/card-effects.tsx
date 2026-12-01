@@ -322,7 +322,7 @@ export function CardTagsRow({
   isCompact: boolean;
 }) {
   return (
-    <div className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pt-1 font-mono text-meta text-fg-muted/75">
+    <div className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pt-1 font-mono text-meta text-fg-muted">
       {visibleTags.map((tag, idx) => {
         const isNewlyAdded = !seenTags.has(tag);
         return (

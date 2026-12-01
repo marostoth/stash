@@ -233,7 +233,7 @@ export function LinkPreviewPopover({
             )}
 
             {!showScreenshot && !showOgImage && !entry?.ogDescription && (
-              <div className="font-mono text-meta text-fg-muted/75">
+              <div className="font-mono text-meta text-fg-muted">
                 {extractDomain(activePreview.url)}
               </div>
             )}

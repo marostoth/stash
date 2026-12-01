@@ -78,7 +78,7 @@ export function SidePanelHeader({
             className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control border border-hairline bg-[var(--stash-card)] shadow-[inset_0_1px_0_color-mix(in_srgb,var(--stash-text)_7%,transparent)]"
             aria-hidden="true"
           >
-            <span className="h-2 w-2 rounded-[2px] bg-accent" />
+            <span className="h-2 w-2 rounded-[calc(var(--stash-radius-inner)/2)] bg-accent" />
           </div>
           <span className="font-mono text-meta font-semibold tracking-[0.16em] text-fg">
             STASH
@@ -101,7 +101,7 @@ export function SidePanelHeader({
               aria-expanded={creatingCollection}
               aria-label="New collection"
               className={cn(
-                'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer',
                 creatingCollection
                   ? 'border-accent/45 bg-elevated text-fg'
                   : 'border-hairline bg-[var(--stash-card)]/65 text-fg-muted hover:border-border hover:bg-card-hover hover:text-fg',
@@ -130,7 +130,7 @@ export function SidePanelHeader({
                     : 'Expand Quick Stash drawer'
                 }
                 className={cn(
-                  'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  'inline-flex h-7 items-center gap-1 rounded-control border px-2 text-meta font-medium transition-colors cursor-pointer',
                   captureExpanded
                     ? 'border-accent/40 bg-accent/10 text-accent hover:border-accent/55'
                     : 'border-hairline bg-[var(--stash-card)]/65 text-fg-muted hover:border-border hover:bg-card-hover hover:text-fg',
@@ -159,7 +159,7 @@ export function SidePanelHeader({
               type="button"
               onClick={onOpenBoard}
               aria-label="Open Stash New Tab workbench"
-              className="inline-flex h-7 items-center gap-1 rounded-control border border-hairline bg-[var(--stash-card)]/65 px-2 text-meta font-medium text-fg-muted transition-colors hover:border-border hover:bg-card-hover hover:text-fg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              className="inline-flex h-7 items-center gap-1 rounded-control border border-hairline bg-[var(--stash-card)]/65 px-2 text-meta font-medium text-fg-muted transition-colors hover:border-border hover:bg-card-hover hover:text-fg cursor-pointer"
             >
               <span className="hidden min-[345px]:inline">Board</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0" />

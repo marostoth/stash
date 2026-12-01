@@ -264,7 +264,7 @@ export function SidePanelApp() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search saved links..."
                 aria-label="Search saved links"
-                className="h-8 w-full rounded-control border border-hairline bg-[var(--stash-panel)] pl-8 pr-7 text-ui text-fg shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_35%,transparent)] placeholder:text-fg-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
+                className="h-8 w-full rounded-control border border-hairline bg-[var(--stash-panel)] pl-8 pr-7 text-ui text-fg shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--stash-canvas)_35%,transparent)] placeholder:text-fg-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
               />
               {searchQuery ? (
                 <button
@@ -276,7 +276,7 @@ export function SidePanelApp() {
                   <X className="h-3.5 w-3.5" />
                 </button>
               ) : (
-                <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-hairline bg-canvas/75 px-1 py-0.25 font-mono text-micro text-fg-muted">
+                <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-inner border border-hairline bg-canvas/75 px-1 py-0.25 font-mono text-micro text-fg-muted">
                   /
                 </kbd>
               )}
@@ -292,7 +292,7 @@ export function SidePanelApp() {
                 aria-pressed={starredOnly}
                 onClick={() => setStarredOnly((prev) => !prev)}
                 className={cn(
-                  'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+                  'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border transition-colors cursor-pointer',
                   starredOnly
                     ? 'border-accent/55 bg-accent/15 text-accent'
                     : 'border-hairline bg-[var(--stash-panel)] text-fg-muted hover:border-border hover:text-accent',
@@ -324,7 +324,7 @@ export function SidePanelApp() {
                   aria-label={
                     allCollectionsCollapsed ? 'Expand all' : 'Collapse all'
                   }
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border border-hairline bg-[var(--stash-panel)] text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-45 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border border-hairline bg-[var(--stash-panel)] text-fg-muted transition-colors hover:border-border hover:text-fg disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
                 >
                   {allCollectionsCollapsed ? (
                     <ChevronsUpDown className="h-3.5 w-3.5" />

@@ -115,7 +115,7 @@ function DetailsNoteRowView({
               ref={handleRef}
               type="button"
               aria-label={`Drag ${displayTitle}`}
-              className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded text-fg-muted/50 transition-colors hover:bg-panel hover:text-fg cursor-grab active:cursor-grabbing"
+              className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded-inner text-fg-muted/50 transition-colors hover:bg-panel hover:text-fg cursor-grab active:cursor-grabbing"
             >
               <GripVertical className="h-3.5 w-3.5" />
             </button>
@@ -128,7 +128,7 @@ function DetailsNoteRowView({
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((prev) => !prev)}
-          className="flex min-w-0 flex-1 items-center gap-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 rounded-control"
+          className="flex min-w-0 flex-1 items-center gap-2 text-left cursor-pointer rounded-control"
         >
           {expanded ? (
             <ChevronDown className="h-3.5 w-3.5 shrink-0 text-fg-muted" />
@@ -174,7 +174,7 @@ function DetailsNoteRowView({
                 isStarred ? `Unstar ${displayTitle}` : `Star ${displayTitle}`
               }
               className={cn(
-                'inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-panel cursor-pointer',
+                'inline-flex h-6 w-6 items-center justify-center rounded-inner transition-colors hover:bg-panel cursor-pointer',
                 isStarred ? 'text-accent' : 'text-fg-muted hover:text-accent',
               )}
             >
@@ -191,7 +191,7 @@ function DetailsNoteRowView({
               type="button"
               onClick={() => openEditLink(link)}
               aria-label={`Edit ${displayTitle}`}
-              className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-panel hover:text-fg cursor-pointer"
             >
               <Pencil className="h-3 w-3" />
             </button>
@@ -201,7 +201,7 @@ function DetailsNoteRowView({
               type="button"
               onClick={(e) => void handleDelete(e)}
               aria-label={`Delete ${displayTitle}`}
-              className="inline-flex h-6 w-6 items-center justify-center rounded text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-inner text-fg-muted transition-colors hover:bg-danger/15 hover:text-danger cursor-pointer"
             >
               <Trash2 className="h-3 w-3" />
             </button>
