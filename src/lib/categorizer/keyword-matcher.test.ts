@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { categorizeLink } from '@/lib/categorizer/categorizer';
 import { matchByKeywords } from '@/lib/categorizer/keyword-matcher';
+import type { NanoCategorizerSession } from '@/lib/categorizer/nano-engine';
+import type { CategorizationSuggestion } from '@/lib/categorizer/types';
 import type { Collection, LinkItem } from '@/lib/types/stash';
 import { singularWord, splitWords } from '@/lib/utils/words';
 
@@ -86,6 +88,11 @@ describe('splitWords & singularWord', () => {
     expect(singularWord('categories')).toBe('category');
     expect(singularWord('news')).toBe('news');
     expect(singularWord('glass')).toBe('glass');
+  });
+
+  it('keeps letters with accents and other alphabets', () => {
+    expect(splitWords('Café für Pasta')).toEqual(['café', 'für', 'pasta']);
+    expect(splitWords('Кулинария рецепты')).toEqual(['кулинария', 'рецепты']);
   });
 });
 
@@ -203,6 +210,65 @@ describe('matchByKeywords', () => {
     ).toBeNull();
   });
 
+  it('ignores common words such as "was", "has", "use" and "like"', () => {
+    const cols = [
+      collection('col-cook', 'Cooking'),
+      collection('col-dev', 'Dev Docs'),
+    ];
+    const lib = [
+      link('col-cook', 'https://example.org/iron', 'How we use cast iron'),
+      link('col-cook', 'https://example.org/story', 'What it was like'),
+      link('col-cook', 'https://example.org/oven', 'Who has the oven'),
+    ];
+    expect(
+      matchByKeywords(
+        {
+          url: 'https://linuxjournal.com/x',
+          title: 'Why we use Linux – what it was like, has it',
+        },
+        cols,
+        lib,
+      ),
+    ).toBeNull();
+  });
+
+  it('uses the site name, not a subdomain such as "app" or "mail"', () => {
+    const cols = [
+      collection('col-apps', 'Apps'),
+      collection('col-mail', 'Mail'),
+    ];
+    expect(
+      matchByKeywords(
+        { url: 'https://app.todoist.com/today', title: 'Today' },
+        cols,
+        [],
+      ),
+    ).toBeNull();
+    expect(
+      matchByKeywords(
+        { url: 'https://mail.example.net/2026/', title: 'Inbox zero' },
+        cols,
+        [],
+      ),
+    ).toBeNull();
+  });
+
+  it('finds the own saved copy when the URL differs by a trailing slash', () => {
+    const own = link(
+      'col-print',
+      'https://example.com/sourdough/',
+      'Sourdough starter',
+      ['sourdough', 'bread'],
+    );
+    expect(
+      matchByKeywords(
+        { url: 'https://example.com/sourdough', title: own.title },
+        collections,
+        [...links, own],
+      ),
+    ).toBeNull();
+  });
+
   it("does not let a page's own saved copy vote for its current collection", () => {
     const own = link(
       'col-print',
@@ -216,6 +282,76 @@ describe('matchByKeywords', () => {
         own,
       ]),
     ).toBeNull();
+  });
+});
+
+describe('categorizeLink with AI on and a word match', () => {
+  const carbonara = {
+    url: 'https://www.jamieoliver.com/recipes/pasta/carbonara/',
+    title: 'Carbonara in 15 minutes',
+  };
+
+  function fakeNano(answer: CategorizationSuggestion | null) {
+    const categorize = vi.fn(async () => answer);
+    const session: NanoCategorizerSession = { categorize, destroy: () => {} };
+    return { session, categorize };
+  }
+
+  it('lets the AI choose the collection before the word guess', async () => {
+    const nano = fakeNano({
+      source: 'nano',
+      collectionId: 'col-dev',
+      tags: ['pasta'],
+    });
+    const result = await categorizeLink(carbonara, {
+      rules: [],
+      collections,
+      links,
+      enableOnDeviceAi: true,
+      nanoSession: nano.session,
+    });
+    expect(nano.categorize).toHaveBeenCalledTimes(1);
+    expect(result).toEqual({
+      source: 'nano',
+      collectionId: 'col-dev',
+      tags: ['pasta'],
+    });
+  });
+
+  it('keeps the word guess and the AI tags when the AI picks no collection', async () => {
+    const nano = fakeNano({
+      source: 'nano',
+      suggestedNewCollection: 'Italian Food',
+      tags: ['pasta', 'italian'],
+      summaryNote: 'A quick pasta dish.',
+    });
+    const result = await categorizeLink(carbonara, {
+      rules: [],
+      collections,
+      links,
+      enableOnDeviceAi: true,
+      nanoSession: nano.session,
+    });
+    expect(result).toEqual({
+      source: 'library',
+      collectionId: 'col-recipes',
+      matchedLibraryReason: 'keywords',
+      tags: ['pasta', 'italian'],
+      summaryNote: 'A quick pasta dish.',
+    });
+  });
+
+  it('falls back to the word guess when the AI gives no answer', async () => {
+    const nano = fakeNano(null);
+    const result = await categorizeLink(carbonara, {
+      rules: [],
+      collections,
+      links,
+      enableOnDeviceAi: true,
+      nanoSession: nano.session,
+    });
+    expect(result.source).toBe('library');
+    expect(result.collectionId).toBe('col-recipes');
   });
 });
 

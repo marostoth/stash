@@ -50,70 +50,64 @@ export async function categorizeLink(
       ? new Map(options.spaces.map((s) => [s.id, s.name]))
       : undefined;
 
-  // Tier 1.5: Instant Library Memory (existing domain affinity + collection name match)
-  // Tier 1.75: Instant shared-word match against each collection's links (no AI)
-  const libraryHit =
-    matchFromLibraryMemory(target, options.collections, options.links ?? []) ??
-    matchByKeywords(target, options.collections, options.links ?? []);
-  if (libraryHit) {
-    let tags: string[] = [];
-    let summaryNote: string | undefined;
-
-    if (
-      options.enrichLibraryMatchWithNano &&
-      options.enableOnDeviceAi &&
-      !options.signal?.aborted
-    ) {
-      const nanoEnrich = options.nanoSession
-        ? await options.nanoSession.categorize(
-            target,
-            options.collections,
-            options.signal,
-            spaceNamesById,
-          )
-        : await categorizeWithNano(
-            target,
-            options.collections,
-            options.signal,
-            spaceNamesById,
-          );
-      if (nanoEnrich) {
-        tags = nanoEnrich.tags;
-        summaryNote = nanoEnrich.summaryNote;
-      }
-    }
-
-    return {
-      source: 'library',
-      collectionId: libraryHit.collectionId,
-      matchedLibraryReason: libraryHit.reason,
-      tags,
-      summaryNote,
-    };
-  }
-
-  // Tier 2: Optional Chrome On-Device AI (Gemini Nano)
-  if (options.enableOnDeviceAi && !options.signal?.aborted) {
-    const nanoSuggestion = options.nanoSession
-      ? await options.nanoSession.categorize(
+  const aiReady = () => options.enableOnDeviceAi && !options.signal?.aborted;
+  const askNano = () =>
+    options.nanoSession
+      ? options.nanoSession.categorize(
           target,
           options.collections,
           options.signal,
           spaceNamesById,
         )
-      : await categorizeWithNano(
+      : categorizeWithNano(
           target,
           options.collections,
           options.signal,
           spaceNamesById,
         );
-    if (nanoSuggestion) {
-      return nanoSuggestion;
-    }
+
+  // Tier 1.5: Instant Library Memory (existing domain affinity + collection name match)
+  const libraryHit = matchFromLibraryMemory(
+    target,
+    options.collections,
+    options.links ?? [],
+  );
+  if (libraryHit) {
+    const nanoEnrich =
+      options.enrichLibraryMatchWithNano && aiReady() ? await askNano() : null;
+    return {
+      source: 'library',
+      collectionId: libraryHit.collectionId,
+      matchedLibraryReason: libraryHit.reason,
+      tags: nanoEnrich?.tags ?? [],
+      summaryNote: nanoEnrich?.summaryNote,
+    };
   }
 
-  return {
-    source: 'none',
-    tags: [],
-  };
+  // Tier 1.75: shared words with each collection's links (no AI). A word
+  // match is only a guess, so when the AI is on, the AI chooses first.
+  const keywordHit = matchByKeywords(
+    target,
+    options.collections,
+    options.links ?? [],
+  );
+
+  // Tier 2: Optional Chrome On-Device AI (Gemini Nano)
+  const nanoSuggestion = aiReady() ? await askNano() : null;
+  if (nanoSuggestion?.collectionId) {
+    return nanoSuggestion;
+  }
+
+  if (keywordHit) {
+    // An existing collection beats an AI idea for a new one; keep AI tags.
+    return {
+      source: 'library',
+      collectionId: keywordHit.collectionId,
+      matchedLibraryReason: keywordHit.reason,
+      tags: nanoSuggestion?.tags ?? [],
+      summaryNote: nanoSuggestion?.summaryNote,
+    };
+  }
+
+  return nanoSuggestion ?? { source: 'none', tags: [] };
 }

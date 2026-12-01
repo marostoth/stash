@@ -29,12 +29,13 @@ export function singularWord(word: string): string {
 
 /**
  * Lower-case words of at least 2 characters, in singular form. Splits on
- * anything that is not a letter or digit, so URL paths and kebab tags work.
+ * anything that is not a letter or digit (in any alphabet: "café", "für",
+ * "кулинария"), so URL paths and kebab tags work.
  */
 export function splitWords(text: string): string[] {
   return text
     .toLowerCase()
-    .split(/[^a-z0-9]+/)
+    .split(/[^\p{L}\p{N}]+/u)
     .filter((word) => word.length >= 2)
     .map(singularWord);
 }

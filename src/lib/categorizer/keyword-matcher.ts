@@ -1,10 +1,15 @@
 import {
+  NON_TOPIC_NAMES,
+  STOP_WORDS,
+} from '@/lib/categorizer/keyword-word-lists';
+import {
   isGenericHost,
   type LibraryMatchResult,
 } from '@/lib/categorizer/library-matcher';
 import type { CategorizationTarget } from '@/lib/categorizer/types';
 import { suggestRuleTags } from '@/lib/tagging/rule-tagger';
 import type { Collection, LinkItem } from '@/lib/types/stash';
+import { normalizeUrlForComparison } from '@/lib/utils/url';
 import { splitWords } from '@/lib/utils/words';
 
 /**
@@ -28,113 +33,38 @@ const MIN_SCORE = 2;
 /** The winner must clearly beat the next collection, or there is no guess. */
 const CLEAR_LEAD_RATIO = 1.5;
 
-/** Common words and URL noise that say nothing about a topic. */
-const STOP_WORDS = new Set([
-  'about',
-  'all',
-  'amp',
-  'an',
-  'and',
-  'any',
-  'are',
-  'as',
-  'aspx',
-  'at',
-  'be',
-  'best',
-  'buy',
-  'by',
-  'can',
-  'co',
-  'com',
-  'de',
-  'do',
-  'dp',
-  'en',
-  'for',
-  'free',
-  'from',
-  'gb',
-  'get',
-  'gp',
-  'home',
-  'how',
-  'htm',
-  'html',
-  'http',
-  'https',
-  'in',
-  'index',
-  'io',
-  'is',
-  'it',
-  'item',
-  'its',
-  'me',
-  'more',
-  'my',
-  'net',
-  'new',
-  'no',
-  'not',
-  'of',
-  'official',
-  'on',
-  'online',
-  'or',
-  'org',
-  'our',
-  'page',
-  'php',
-  'product',
-  'ref',
-  'site',
-  'that',
-  'the',
-  'thi',
-  'to',
-  'top',
-  'uk',
-  'up',
-  'us',
-  'vs',
-  'wa',
-  'watch',
-  'what',
-  'when',
-  'which',
-  'who',
-  'why',
-  'will',
-  'with',
-  'www',
-  'you',
-  'your',
-]);
-
-/** Catch-all collections: never a target, because they have no topic. */
-const NON_TOPIC_NAMES = new Set([
-  'inbox',
-  'misc',
-  'miscellaneous',
-  'links',
-  'saved',
-  'saved links',
-  'bookmarks',
-  'general',
-  'other',
-  'stuff',
-  'unsorted',
-  'later',
-  'read later',
-  'temp',
-  'new collection',
-]);
-
 function topicWords(...texts: readonly string[]): string[] {
   return texts
     .flatMap(splitWords)
     .filter((word) => !STOP_WORDS.has(word) && !/^\d+$/.test(word));
+}
+
+/** Endings in two parts ("co.uk", "com.au"): the site name comes before them. */
+const SECOND_LEVEL_LABELS = new Set([
+  'ac',
+  'co',
+  'com',
+  'edu',
+  'gov',
+  'ltd',
+  'net',
+  'org',
+  'plc',
+]);
+
+/**
+ * The site name of a host: "app.todoist.com" → "todoist", "bbc.co.uk" →
+ * "bbc". Subdomains such as "app", "blog", "docs" or "shop" say nothing
+ * about the topic, so they are not used.
+ */
+function siteLabel(host: string): string {
+  const parts = host.split('.').filter((part) => part.length > 0);
+  if (parts.length <= 2) return parts[0] ?? '';
+  const last = parts[parts.length - 1] ?? '';
+  const secondLast = parts[parts.length - 2] ?? '';
+  const twoPartEnding =
+    last.length === 2 && SECOND_LEVEL_LABELS.has(secondLast);
+  return parts[parts.length - (twoPartEnding ? 3 : 2)] ?? '';
 }
 
 function readUrlWords(rawUrl: string): string[] {
@@ -148,7 +78,7 @@ function readUrlWords(rawUrl: string): string[] {
       // Keep the raw path when it has a broken escape.
     }
     // "bbcgoodfood.com" → "bbcgoodfood". Big sites cover every topic: skip.
-    const hostLabel = isGenericHost(host) ? '' : (host.split('.')[0] ?? '');
+    const hostLabel = isGenericHost(host) ? '' : siteLabel(host);
     return topicWords(hostLabel, path);
   } catch {
     return [];
@@ -249,6 +179,7 @@ function scoreProfile(
   pageWords: ReadonlySet<string>,
   index: KeywordIndex,
   ownLinkWeights: ReadonlyMap<string, number>,
+  ownOnlySpread: ReadonlyMap<string, number>,
 ): number {
   let score = 0;
   for (const word of pageWords) {
@@ -259,7 +190,13 @@ function scoreProfile(
       (profile.linkWordWeights.get(word) ?? 0) -
       (ownLinkWeights.get(word) ?? 0);
     if (evidence > 0) {
-      const spread = index.collectionsPerWord.get(word) ?? 1;
+      // Collections that use the word only through the page's own copy
+      // do not count toward its spread.
+      const spread = Math.max(
+        1,
+        (index.collectionsPerWord.get(word) ?? 1) -
+          (ownOnlySpread.get(word) ?? 0),
+      );
       score += Math.min(MAX_LINK_EVIDENCE_PER_WORD, evidence) / spread;
     }
   }
@@ -284,15 +221,32 @@ export function matchByKeywords(
   const index = getKeywordIndex(collections, links);
 
   // Words of this page's own saved copies, per collection (usually none).
+  // Compare normalized URLs: "/a/" and "/a" are the same page.
+  const targetUrl = normalizeUrlForComparison(target.url);
   const ownWordsByCollection = new Map<string, Map<string, number>>();
   for (const link of links) {
-    if (link.url !== target.url || link.kind === 'note') continue;
+    if (link.kind === 'note') continue;
+    if (normalizeUrlForComparison(link.url) !== targetUrl) continue;
     const counts =
       ownWordsByCollection.get(link.collectionId) ?? new Map<string, number>();
     for (const [word, weight] of linkWords(link)) {
       counts.set(word, (counts.get(word) ?? 0) + weight);
     }
     ownWordsByCollection.set(link.collectionId, counts);
+  }
+
+  // word → number of collections that have the word only from the own copy.
+  const ownOnlySpread = new Map<string, number>();
+  for (const [collectionId, ownWords] of ownWordsByCollection) {
+    const profile = index.profiles.find(
+      (item) => item.collection.id === collectionId,
+    );
+    if (!profile) continue;
+    for (const [word, weight] of ownWords) {
+      if ((profile.linkWordWeights.get(word) ?? 0) - weight <= 0) {
+        ownOnlySpread.set(word, (ownOnlySpread.get(word) ?? 0) + 1);
+      }
+    }
   }
 
   let best: { profile: CollectionProfile; score: number } | null = null;
@@ -305,6 +259,7 @@ export function matchByKeywords(
       pageWords,
       index,
       ownWordsByCollection.get(profile.collection.id) ?? noOwnWords,
+      ownOnlySpread,
     );
     if (!best || score > best.score) {
       secondScore = best?.score ?? 0;

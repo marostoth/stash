@@ -63,6 +63,23 @@ export function TriageModal({
           </DialogDescription>
         </DialogHeader>
 
+        {wf.aiChangedSinceRun && !wf.analyzing && (
+          <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-control border border-accent/35 bg-accent/10 px-3 py-2">
+            <span className="text-meta text-fg">
+              The AI setting changed. Run again to use it. This resets your
+              changes below.
+            </span>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={wf.runAgain}
+              className="h-8 shrink-0 text-ui"
+            >
+              Run again
+            </Button>
+          </div>
+        )}
+
         {/* Bulk Override Bar */}
         {!wf.analyzing && wf.rows.length > 0 && (
           <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-control border border-border bg-canvas px-3 py-2">

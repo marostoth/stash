@@ -13,6 +13,8 @@ import {
 import { evaluateTier1Rules } from '@/lib/categorizer/rules-engine';
 import type { CategorizationSuggestion } from '@/lib/categorizer/types';
 import { applyTriageRows } from '@/lib/tabs/triage-apply';
+import { decideTriageRun, type TriageRunKey } from '@/lib/tabs/triage-rerun';
+import { describeTriageResult } from '@/lib/tabs/triage-summary';
 import type {
   CategorizationRule,
   Collection,
@@ -59,12 +61,16 @@ export function useTriageWorkflow(
   );
   const [customDraft, setCustomDraft] = useState('');
   const [bulkDestination, setBulkDestination] = useState('');
+  /** The AI setting changed after the user edited rows: offer "Run again". */
+  const [aiChangedSinceRun, setAiChangedSinceRun] = useState(false);
+  const [runNonce, setRunNonce] = useState(0);
 
   const cancelAnalysisRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const previousDestRef = useRef<Map<string, string>>(new Map());
-  /** Session id + AI setting of the last run, e.g. "col-1|ai-on". */
-  const analyzedRunKeyRef = useRef<string | null>(null);
+  const analyzedRunKeyRef = useRef<TriageRunKey | null>(null);
+  const rowsEditedRef = useRef(false);
+  const handledNonceRef = useRef(0);
   const openRef = useRef(triageOpen);
   openRef.current = triageOpen;
 
@@ -127,6 +133,8 @@ export function useTriageWorkflow(
       abortControllerRef.current?.abort();
       abortControllerRef.current = null;
       analyzedRunKeyRef.current = null;
+      rowsEditedRef.current = false;
+      setAiChangedSinceRun(false);
       setAnalyzing(false);
       setAnalyzeProgress(null);
       setRows([]);
@@ -137,15 +145,27 @@ export function useTriageWorkflow(
       return;
     }
 
-    // Skip a repeat run for the same session and AI setting, unless the last
-    // run was cancelled (React dev mode mounts twice and cancels the first
-    // run). Turning the AI on or off runs the analysis again.
-    const runKey = `${triageCollectionId}|${settings.enableOnDeviceAi ? 'ai-on' : 'ai-off'}`;
-    if (analyzedRunKeyRef.current === runKey && !cancelAnalysisRef.current) {
-      return;
-    }
+    // Turning the AI on or off runs the analysis again, unless the user
+    // already edited rows: then keep their edits and offer "Run again".
+    const next = {
+      collectionId: triageCollectionId,
+      aiOn: settings.enableOnDeviceAi,
+    };
+    const forced = runNonce !== handledNonceRef.current;
+    handledNonceRef.current = runNonce;
+    const decision = forced
+      ? 'run'
+      : decideTriageRun({
+          last: analyzedRunKeyRef.current,
+          next,
+          lastRunCancelled: cancelAnalysisRef.current,
+          rowsEdited: rowsEditedRef.current,
+        });
+    setAiChangedSinceRun(decision === 'offer');
+    if (decision !== 'run') return;
 
-    analyzedRunKeyRef.current = runKey;
+    analyzedRunKeyRef.current = next;
+    rowsEditedRef.current = false;
     cancelAnalysisRef.current = false;
     previousDestRef.current.clear();
     abortControllerRef.current?.abort();
@@ -297,10 +317,13 @@ export function useTriageWorkflow(
     rules,
     destinationCollections,
     settings.enableOnDeviceAi,
+    runNonce,
     reopenTriage,
     clearTriage,
     cancelAndClear,
   ]);
+
+  const runAgain = useCallback(() => setRunNonce((n) => n + 1), []);
 
   const availableNewCategories = useMemo(() => {
     const existingLower = new Set(
@@ -337,6 +360,7 @@ export function useTriageWorkflow(
       setCustomDraft('');
       return;
     }
+    rowsEditedRef.current = true;
     if (value !== TRIAGE_DELETE_SENTINEL) {
       previousDestRef.current.set(linkId, value);
     }
@@ -348,6 +372,7 @@ export function useTriageWorkflow(
   };
 
   const toggleDiscardRow = (linkId: string) => {
+    rowsEditedRef.current = true;
     setRows((prev) =>
       prev.map((row) => {
         if (row.link.id !== linkId) return row;
@@ -384,6 +409,7 @@ export function useTriageWorkflow(
   };
 
   const handleApplyBulkOverride = () => {
+    rowsEditedRef.current = true;
     setRows((prev) =>
       prev.map((row) => ({ ...row, destination: bulkDestination })),
     );
@@ -412,25 +438,12 @@ export function useTriageWorkflow(
         playDelete(settings.soundEffects);
       }
 
-      if (movedCount > 0 && deletedCount > 0) {
-        toast.success(
-          `Categorized ${movedCount} link${movedCount === 1 ? '' : 's'} · deleted ${deletedCount}${skippedDuplicates > 0 ? ` (${skippedDuplicates} duplicate${skippedDuplicates === 1 ? '' : 's'} kept)` : ''}`,
-        );
-      } else if (movedCount > 0) {
-        toast.success(
-          `Categorized ${movedCount} link${movedCount === 1 ? '' : 's'}${skippedDuplicates > 0 ? ` (${skippedDuplicates} duplicate${skippedDuplicates === 1 ? '' : 's'} kept)` : ''}`,
-        );
-      } else if (deletedCount > 0) {
-        toast.success(
-          `Deleted ${deletedCount} link${deletedCount === 1 ? '' : 's'} from session`,
-        );
-      } else if (skippedDuplicates > 0) {
-        toast.info(
-          `${skippedDuplicates} link${skippedDuplicates === 1 ? '' : 's'} already existed in the destination collection.`,
-        );
-      } else {
-        toast.info('No links were changed.');
-      }
+      const result = describeTriageResult({
+        movedCount,
+        deletedCount,
+        skippedDuplicates,
+      });
+      toast[result.tone](result.message);
 
       clearTriage();
       useBackgroundJobsStore.getState().removeJob('triage');
@@ -450,6 +463,8 @@ export function useTriageWorkflow(
     rows,
     analyzing,
     analyzeProgress,
+    aiChangedSinceRun,
+    runAgain,
     applying,
     deleteEmptySession,
     setDeleteEmptySession,

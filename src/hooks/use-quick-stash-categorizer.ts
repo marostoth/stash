@@ -129,7 +129,13 @@ export function useQuickStashCategorizer({
         tags: [],
       });
       if (!enableOnDeviceAi) return;
-      setEnrichingTags(true);
+      // A word match is only a guess: the AI may still choose another
+      // collection. A same-site or name match is kept; the AI adds tags.
+      if (instantLibrary.reason === 'keywords') {
+        setCategorizing(true);
+      } else {
+        setEnrichingTags(true);
+      }
     } else {
       if (!enableOnDeviceAi) {
         if (latest.orderedCollections[0]) {
