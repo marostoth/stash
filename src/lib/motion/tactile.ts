@@ -66,14 +66,26 @@ export const NOTE_UNFOLD_EXIT_TRANSITION = {
   ease: EASE_IN,
 } as const;
 
+/**
+ * The note dim layer darkens the whole page, so it fades slower than the note
+ * itself and starts soft (ease-in-out): a fast ease-out made it "pop" in.
+ */
+const SCRIM_EASE = [0.4, 0, 0.2, 1] as const;
+
 export const NOTE_SCRIM_ENTER_TRANSITION = {
-  duration: 0.14,
-  ease: EASE_OUT,
+  duration: 0.3,
+  ease: SCRIM_EASE,
 } as const;
 
 export const NOTE_SCRIM_EXIT_TRANSITION = {
-  duration: 0.11,
-  ease: EASE_IN,
+  duration: 0.2,
+  ease: SCRIM_EASE,
+} as const;
+
+/** Reduced motion: still a fade (no movement), only shorter. */
+export const NOTE_SCRIM_REDUCED_ENTER_TRANSITION = {
+  duration: 0.2,
+  ease: SCRIM_EASE,
 } as const;
 
 export const CARD_HOVER_TRANSITION = {

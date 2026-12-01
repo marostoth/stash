@@ -10,6 +10,7 @@ import {
   DEAL_IN_TACTILE_STEP_SEC,
   NOTE_SCRIM_ENTER_TRANSITION,
   NOTE_SCRIM_EXIT_TRANSITION,
+  NOTE_SCRIM_REDUCED_ENTER_TRANSITION,
   NOTE_UNFOLD_ENTER_TRANSITION,
   NOTE_UNFOLD_EXIT_TRANSITION,
   POPOVER_ENTER_TRANSITION,
@@ -384,7 +385,7 @@ export function resolveNoteScrimMotion(
       exit: { opacity: 0, transition: REDUCED_FADE_OUT_TRANSITION },
       transition: skipEnterAnim
         ? { duration: 0 }
-        : REDUCED_SWAP_FADE_TRANSITION,
+        : NOTE_SCRIM_REDUCED_ENTER_TRANSITION,
     };
   }
   return {

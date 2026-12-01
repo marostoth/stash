@@ -22,6 +22,7 @@ import {
   markOverlayClosed,
   NOTE_SCRIM_ENTER_TRANSITION,
   NOTE_SCRIM_EXIT_TRANSITION,
+  NOTE_SCRIM_REDUCED_ENTER_TRANSITION,
   NOTE_UNFOLD_ENTER_TRANSITION,
   NOTE_UNFOLD_EXIT_TRANSITION,
   POPOVER_ENTER_TRANSITION,
@@ -345,10 +346,9 @@ describe('motion physics & settings backfill', () => {
     const scrimTactile = resolveNoteScrimMotion('tactile');
     expect(scrimTactile.transition).toEqual(NOTE_SCRIM_ENTER_TRANSITION);
     expect(scrimTactile.exit.transition).toEqual(NOTE_SCRIM_EXIT_TRANSITION);
-    expect(resolveNoteScrimMotion('reduced').transition).toEqual({
-      duration: 0.08,
-      ease: 'easeOut',
-    });
+    expect(resolveNoteScrimMotion('reduced').transition).toEqual(
+      NOTE_SCRIM_REDUCED_ENTER_TRANSITION,
+    );
     expect(resolveNoteScrimMotion('off').initial).toBe(false);
   });
 });
