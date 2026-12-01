@@ -75,6 +75,7 @@ export function useReorganizeWorkflow(
 
   const [step, setStep] = useState<WizardStep>('scope');
   const [nanoReady, setNanoReady] = useState(false);
+  const [aiEnabled, setAiEnabled] = useState(true);
   const [mode, setMode] = useState<'collections' | 'full'>('collections');
   const [selectedCollectionIds, setSelectedCollectionIds] = useState<
     Set<string>
@@ -134,13 +135,20 @@ export function useReorganizeWorkflow(
     }
 
     let active = true;
-    void checkNanoAvailability()
-      .then((status) => {
+    // Smart Reorganize is AI-only: it runs only when the user turned AI on.
+    void (async () => {
+      try {
+        const { enableOnDeviceAi } = await stashRepo.getSettings();
+        if (!active) return;
+        setAiEnabled(enableOnDeviceAi);
+        const status = enableOnDeviceAi
+          ? await checkNanoAvailability()
+          : 'unavailable';
         if (active) setNanoReady(status === 'available');
-      })
-      .catch(() => {
+      } catch {
         if (active) setNanoReady(false);
-      });
+      }
+    })();
 
     return () => {
       active = false;
@@ -416,6 +424,7 @@ export function useReorganizeWorkflow(
     step,
     setStep,
     nanoReady,
+    aiEnabled,
     mode,
     setMode,
     selectedCollectionIds,

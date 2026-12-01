@@ -103,15 +103,14 @@ const NAV_ITEMS: readonly NavItemSpec[] = [
     id: 'ai-rules',
     group: 'Library & Data',
     label: 'AI & Rules',
-    description: 'Chrome Gemini Nano on-device AI and priority-ordered rules.',
+    description: 'Optional Chrome built-in AI and your sorting rules.',
     Icon: Sparkles,
   },
   {
     id: 'library-tools',
     group: 'Library & Data',
     label: 'Library Tools',
-    description:
-      'Health Check, duplicates, AI maintenance sweeps, and 7-day Trash.',
+    description: 'Health Check, duplicates, smart tools, and 7-day Trash.',
     Icon: Wrench,
   },
   {
@@ -364,6 +363,7 @@ export function SettingsModal({
                     spaces={spaces}
                     collections={collections}
                     links={links}
+                    aiEnabled={settings.enableOnDeviceAi}
                     nanoStatus={nanoStatus}
                     onOpenHealthCheck={openHealthCheck}
                     onOpenReorganize={openReorganize}

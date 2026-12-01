@@ -10,16 +10,16 @@ import {
 import type { LanguageModelSession } from '@/lib/categorizer/types';
 import {
   type ParsedProductDraft,
-  parseJsonLdProduct,
-  parseMetaProduct,
   parsePriceNumber,
+  parseStage1Product,
   type RawProductSignals,
 } from '@/lib/product/product-parsers';
 import type { ProductMeta } from '@/lib/types/stash';
 import { normalizeCurrencyCode } from '@/lib/utils/price-math';
 import { cleanProductUrl, normalizeStoreName } from '@/lib/utils/product-url';
 
-const NANO_PRODUCT_TIMEOUT_MS = 12_000;
+/** The AI only polishes the title after the script result shows, so keep it short. */
+const NANO_PRODUCT_TIMEOUT_MS = 5_000;
 
 const PRODUCT_NANO_CONSTRAINT: Record<string, unknown> = {
   type: 'object',
@@ -101,12 +101,49 @@ function collectPageSignalsInTab(): RawProductSignals {
     if (chunks.join('\n').length >= 1500) break;
   }
 
+  // The price the buyer sees, best place first. Basket, header, footer and
+  // "you may also like" strips are skipped: their prices are not this item's.
+  const priceSelectors = [
+    '#corePriceDisplay_desktop_feature_div .priceToPay',
+    '#corePriceDisplay_desktop_feature_div .a-price',
+    '#corePrice_feature_div .a-price',
+    '#corePrice_desktop .a-price',
+    '#apex_desktop .a-price',
+    '#priceblock_dealprice',
+    '#priceblock_ourprice',
+    '#price_inside_buybox',
+    '[itemprop="price"]',
+    '[data-testid="current-price"]',
+    '[data-testid="product-price"]',
+    '[class~="current-price"]',
+    '[class*="current-price"]',
+    '[class*="sale-price"]',
+    '[class*="price-now"]',
+  ];
+  const skipArea =
+    'header, nav, footer, [class*="basket"], [class*="cart"], [class*="recommend"], [class*="carousel"]';
+  const priceCandidates: string[] = [];
+  for (const sel of priceSelectors) {
+    for (const el of document.querySelectorAll(sel)) {
+      if (el.closest(skipArea)) continue;
+      const text = (el.getAttribute('content') ?? el.textContent ?? '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (text && text.length < 120) {
+        priceCandidates.push(text);
+        break;
+      }
+    }
+    if (priceCandidates.length >= 6) break;
+  }
+
   return {
     url: window.location.href,
     title: document.title || '',
     jsonLdBlocks,
     metaTags,
     pageTextSlice: chunks.join('\n').slice(0, 1500),
+    priceCandidates,
   };
 }
 
@@ -218,11 +255,52 @@ export interface ProductCaptureOutcome {
   title: string;
   product: ProductMeta;
   foundPrice: boolean;
+  /** What the optional AI step needs; absent when the page could not be read. */
+  refineInput?: { signals: RawProductSignals; stage1: ParsedProductDraft };
+}
+
+function buildCaptureOutcome(
+  base: { cleanUrl: string; store: string; capturedAt: string },
+  stage1: ParsedProductDraft,
+  nano: NanoProductResult | null,
+  fallbackTitle: string,
+  defaultCurrency: string,
+): Omit<ProductCaptureOutcome, 'refineInput'> {
+  const finalPrice = stage1.price ?? nano?.price;
+  const finalCurrency = normalizeCurrencyCode(
+    stage1.price !== undefined
+      ? (stage1.currency ?? nano?.currency)
+      : (nano?.currency ?? stage1.currency),
+    defaultCurrency,
+  );
+  const source: ProductMeta['source'] =
+    stage1.price !== undefined
+      ? 'extracted'
+      : nano?.price !== undefined
+        ? 'ai'
+        : 'manual';
+
+  return {
+    ok: true,
+    cleanUrl: base.cleanUrl,
+    title: nano?.cleanTitle || stage1.title || fallbackTitle,
+    foundPrice: finalPrice !== undefined,
+    product: {
+      store: base.store,
+      ...(finalPrice !== undefined ? { price: finalPrice } : {}),
+      currency: finalCurrency,
+      ...(nano?.spec ? { spec: nano.spec } : {}),
+      source,
+      capturedAt: base.capturedAt,
+    },
+  };
 }
 
 /**
- * Orchestrates Stage 1 deterministic JSON-LD/meta extraction + optional Stage 2
- * Gemini Nano title/spec cleanup (keeping Stage 1 price authoritative).
+ * Stage 1: script extraction (visible price → JSON-LD → meta). With
+ * `enableOnDeviceAi` it also waits for the Stage 2 Nano cleanup; the Side
+ * Panel passes `false` and calls `refineCapturedProduct` afterwards, so the
+ * script result shows at once.
  */
 export async function captureProductFromTab(options: {
   tabId: number;
@@ -246,48 +324,46 @@ export async function captureProductFromTab(options: {
     };
   }
 
-  const ld = parseJsonLdProduct(signals.jsonLdBlocks);
-  const meta = parseMetaProduct(signals.metaTags);
-  const stage1: ParsedProductDraft = {
-    title: ld.title ?? meta.title ?? signals.title ?? options.fallbackTitle,
-    price: ld.price ?? meta.price,
-    currency: ld.currency ?? meta.currency,
-    source:
-      ld.price !== undefined || meta.price !== undefined
-        ? 'extracted'
-        : undefined,
-  };
-
+  const stage1 = parseStage1Product(signals, options.fallbackTitle);
   const nano = options.enableOnDeviceAi
     ? await refineProductWithNano(signals, stage1, options.defaultCurrency)
     : null;
 
-  const finalPrice = stage1.price ?? nano?.price;
-  const finalCurrency = normalizeCurrencyCode(
-    stage1.price !== undefined
-      ? (stage1.currency ?? nano?.currency)
-      : (nano?.currency ?? stage1.currency),
-    options.defaultCurrency,
-  );
-  const source: ProductMeta['source'] =
-    stage1.price !== undefined
-      ? 'extracted'
-      : nano?.price !== undefined
-        ? 'ai'
-        : 'manual';
-
   return {
-    ok: true,
-    cleanUrl,
-    title: nano?.cleanTitle || stage1.title || options.fallbackTitle,
-    foundPrice: finalPrice !== undefined,
-    product: {
-      store,
-      ...(finalPrice !== undefined ? { price: finalPrice } : {}),
-      currency: finalCurrency,
-      ...(nano?.spec ? { spec: nano.spec } : {}),
-      source,
-      capturedAt,
-    },
+    ...buildCaptureOutcome(
+      { cleanUrl, store, capturedAt },
+      stage1,
+      nano,
+      options.fallbackTitle,
+      options.defaultCurrency,
+    ),
+    refineInput: { signals, stage1 },
   };
+}
+
+/**
+ * Stage 2 on its own: Gemini Nano shortens the title, adds a spec, and finds a
+ * price only when the scripts found none. Returns null when the AI is not
+ * ready, fails, or adds nothing.
+ */
+export async function refineCapturedProduct(
+  outcome: ProductCaptureOutcome,
+  fallbackTitle: string,
+  defaultCurrency: string,
+): Promise<ProductCaptureOutcome | null> {
+  if (!outcome.refineInput) return null;
+  const { signals, stage1 } = outcome.refineInput;
+  const nano = await refineProductWithNano(signals, stage1, defaultCurrency);
+  if (!nano) return null;
+  return buildCaptureOutcome(
+    {
+      cleanUrl: outcome.cleanUrl,
+      store: outcome.product.store ?? '',
+      capturedAt: outcome.product.capturedAt ?? new Date().toISOString(),
+    },
+    stage1,
+    nano,
+    fallbackTitle,
+    defaultCurrency,
+  );
 }

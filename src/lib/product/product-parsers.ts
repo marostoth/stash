@@ -6,6 +6,11 @@ export interface RawProductSignals {
   jsonLdBlocks: string[];
   metaTags: Record<string, string>;
   pageTextSlice: string;
+  /**
+   * Price texts the shop shows to the buyer, best place first (Amazon price
+   * box, `itemprop="price"`, "current price" elements).
+   */
+  priceCandidates?: string[];
 }
 
 export interface ParsedProductDraft {
@@ -170,4 +175,117 @@ export function parseMetaProduct(
     currency,
     source: price !== undefined ? 'extracted' : undefined,
   };
+}
+
+const CURRENCY_BY_SYMBOL: Readonly<Record<string, string>> = {
+  '£': 'GBP',
+  $: 'USD',
+  '€': 'EUR',
+};
+
+const AMOUNT = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:[.,]\d{1,2})?`;
+const MONEY_PATTERN = new RegExp(
+  String.raw`(£|\$|€|\b(?:GBP|USD|EUR)\b)\s?(${AMOUNT})|(${AMOUNT})\s?(£|€|\b(?:GBP|USD|EUR)\b)`,
+  'gi',
+);
+const PLAIN_NUMBER = /^\s*(\d+(?:[.,]\d{1,2})?)\s*$/;
+/** "£2.50/kg", "£1 per 100g": unit prices, not the item price. */
+const UNIT_AFTER = /^\s*(?:\/|per\b)/i;
+/** "was £20", "RRP £20", "save £5", "from £14.99": not what you pay now. */
+const NOT_NOW_BEFORE = /\b(?:was|rrp|save|saving|from)\s*$/i;
+
+function toCurrency(token: string | undefined): string | undefined {
+  if (!token) return undefined;
+  return CURRENCY_BY_SYMBOL[token] ?? normalizeCurrencyCode(token);
+}
+
+/**
+ * Pure parser for the price the buyer sees on the page. Takes the first clear
+ * amount from the best candidate, and skips unit prices and "was/RRP/save"
+ * amounts. Used before JSON-LD, which some shops leave at the old price.
+ */
+export function parseVisiblePrice(candidates: readonly string[]): {
+  price?: number;
+  currency?: string;
+} {
+  for (const raw of candidates) {
+    const text = raw.replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+
+    const plain = PLAIN_NUMBER.exec(text);
+    if (plain) {
+      const price = parsePriceNumber(plain[1]);
+      if (price !== undefined && price > 0) return { price };
+      continue;
+    }
+
+    for (const match of text.matchAll(MONEY_PATTERN)) {
+      const start = match.index ?? 0;
+      const after = text.slice(start + match[0].length);
+      const before = text.slice(Math.max(0, start - 16), start);
+      if (UNIT_AFTER.test(after) || NOT_NOW_BEFORE.test(before)) continue;
+      const price = parsePriceNumber(match[2] ?? match[3]);
+      if (price === undefined || price <= 0) continue;
+      return { price, currency: toCurrency(match[1] ?? match[4]) };
+    }
+  }
+  return {};
+}
+
+/**
+ * Stage 1 (scripts only): the visible page price wins, because some shops
+ * leave JSON-LD at the old price during a sale (Halfords). Then JSON-LD, then
+ * meta tags.
+ */
+export function parseStage1Product(
+  signals: RawProductSignals,
+  fallbackTitle: string,
+): ParsedProductDraft {
+  const ld = parseJsonLdProduct(signals.jsonLdBlocks);
+  const meta = parseMetaProduct(signals.metaTags);
+  const visible = parseVisiblePrice(signals.priceCandidates ?? []);
+  const price = visible.price ?? ld.price ?? meta.price;
+  const currency =
+    visible.price !== undefined
+      ? (visible.currency ?? ld.currency ?? meta.currency)
+      : (ld.currency ?? meta.currency);
+  return {
+    title: stripStoreSuffix(
+      ld.title ?? meta.title ?? (signals.title || fallbackTitle),
+      signals.url,
+    ),
+    price,
+    currency,
+    source: price !== undefined ? 'extracted' : undefined,
+  };
+}
+
+/**
+ * Cuts the shop's own name off a page title: "Toolbox | Halfords UK" →
+ * "Toolbox", "Filament : Amazon.co.uk: Business…" → "Filament". Only cuts
+ * at a separator followed by the shop's domain word, so product names stay.
+ */
+export function stripStoreSuffix(title: string, pageUrl: string): string {
+  let host = '';
+  try {
+    host = new URL(pageUrl).hostname.toLowerCase();
+  } catch {
+    return title.trim();
+  }
+  const parts = host.replace(/^www\./, '').split('.');
+  // "amazon.co.uk" → "amazon", "shop.halfords.com" → "halfords".
+  const word = parts.find(
+    (part, index) =>
+      index < parts.length - 1 &&
+      part.length >= 3 &&
+      !['www', 'shop', 'store', 'co', 'com', 'uk'].includes(part),
+  );
+  if (!word) return title.trim();
+  // Host words are only letters, digits and "-", so they are safe in a RegExp.
+  const suffix = new RegExp(
+    String.raw`\s+[|:–—-]\s*(?:www\.)?${word}\b.*$`,
+    'i',
+  );
+  const cut = title.replace(suffix, '').trim();
+  return cut || title.trim();
 }

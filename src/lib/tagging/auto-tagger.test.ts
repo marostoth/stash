@@ -121,7 +121,12 @@ describe('auto-tagger pure helpers', () => {
 });
 
 describe('auto-tagger LanguageModel integration & tagsLocked protection', () => {
-  it('gracefully no-ops when LanguageModel is unavailable without throwing', async () => {
+  beforeEach(async () => {
+    // AI is off by default; these tests cover the AI path.
+    await stashRepo.updateSettings({ enableOnDeviceAi: true });
+  });
+
+  it('falls back to rules without throwing when LanguageModel is unavailable', async () => {
     const col = await stashRepo.createCollection({ name: 'Dev' });
     const added = await stashRepo.addLink({
       collectionId: col.id,
@@ -131,14 +136,15 @@ describe('auto-tagger LanguageModel integration & tagsLocked protection', () => 
     expect(added.ok).toBe(true);
     if (!added.ok) return;
 
+    // "WXT" on wxt.dev matches no rule, so nothing is tagged.
     expect(await autoTagSingleLink(added.link.id)).toBeNull();
 
     const sweep = await runBatchAutoTagSweep();
     expect(sweep).toEqual({
-      status: 'unavailable',
+      status: 'completed',
       tagged: 0,
-      skipped: 0,
-      total: 0,
+      skipped: 1,
+      total: 1,
     });
   });
 
@@ -367,5 +373,52 @@ describe('auto-tagger LanguageModel integration & tagsLocked protection', () => 
     expect(createMock).not.toHaveBeenCalled();
     expect(useUiStore.getState().taggingLinkIds).not.toContain(added.link.id);
     useBackgroundJobsStore.getState().resetForTests();
+  });
+});
+
+describe('rule Auto-Tag (AI off, the default)', () => {
+  it('tags a saved link with rules and never calls the model', async () => {
+    const create = vi.fn();
+    globalWithLm.LanguageModel = {
+      availability: vi.fn().mockResolvedValue('available'),
+      create,
+    } as unknown as LanguageModelAPI;
+
+    const col = await stashRepo.createCollection({ name: 'Inbox' });
+    const added = await stashRepo.addLink({
+      collectionId: col.id,
+      url: 'https://github.com/vitejs/vite',
+      title: 'Vite React starter tutorial',
+    });
+    expect(added.ok).toBe(true);
+    if (!added.ok) return;
+
+    expect(await autoTagSingleLink(added.link.id)).toEqual([
+      'code',
+      'tutorial',
+      'react',
+    ]);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('batch-tags untagged links with rules and leaves no-match links alone', async () => {
+    const col = await stashRepo.createCollection({ name: 'Videos' });
+    for (const [url, title] of [
+      ['https://www.youtube.com/watch?v=1', 'Bread baking at home'],
+      ['https://example.com/x', 'Something else'],
+    ] as const) {
+      await stashRepo.addLink({ collectionId: col.id, url, title });
+    }
+
+    const sweep = await runBatchAutoTagSweep({ collectionId: col.id });
+    expect(sweep).toEqual({
+      status: 'completed',
+      tagged: 1,
+      skipped: 1,
+      total: 2,
+    });
+    const links = await stashRepo.getLinks();
+    const youtube = links.find((l) => l.url.includes('youtube'));
+    expect(youtube?.tags).toEqual(['video', 'recipe']);
   });
 });

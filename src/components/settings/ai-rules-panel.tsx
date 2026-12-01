@@ -15,6 +15,13 @@ import type {
 } from '@/lib/types/stash';
 import { useBackgroundJobsStore } from '@/store/background-jobs-store';
 
+const NANO_STATUS_LABEL: Record<NanoAvailabilityStatus, string> = {
+  available: 'Ready',
+  downloadable: 'Needs download',
+  downloading: 'Downloading',
+  unavailable: 'Not supported',
+};
+
 interface AiRulesPanelProps {
   collections: readonly Collection[];
   rules: readonly CategorizationRule[];
@@ -49,29 +56,40 @@ export function AiRulesPanel({
     await startNanoModelDownload((refreshed) => onNanoStatusChange(refreshed));
   };
 
+  const handleToggleAi = (checked: boolean) => {
+    void stashRepo.updateSettings({ enableOnDeviceAi: checked });
+    // Turning it on is the user's click, so the model download may start here.
+    if (checked && nanoStatus === 'downloadable') void handleDownloadModel();
+  };
+
   return (
     <div className="space-y-6">
       <SettingsSectionCard
         icon={<Cpu className="h-4 w-4" />}
-        title="On-Device AI (Chrome Gemini Nano)"
-        subtitle="Runs locally inside Chrome when no Tier 1 rule matches to suggest collections, up to 3 tags, and short summary notes. Never sends your bookmarks to external servers."
-        badge={{ label: nanoStatus, tone: badgeTone }}
+        title="Chrome's built-in AI (optional)"
+        subtitle="Stash sorts, tags and reads prices with fast local rules. Chrome's built-in AI (Gemini Nano) can help on top, on computers strong enough to run it. It runs inside Chrome and never sends your links anywhere."
+        badge={{ label: NANO_STATUS_LABEL[nanoStatus], tone: badgeTone }}
       >
         <div className="divide-y divide-border/55">
           <SettingsToggleRow
             id="settings-enable-ai"
-            label="Use On-Device AI fallback when available"
-            hint="Automatically classify new links during Auto-Categorize when no custom rule matches."
-            checked={settings.enableOnDeviceAi}
-            onCheckedChange={(checked) =>
-              void stashRepo.updateSettings({ enableOnDeviceAi: checked })
+            label="Use Chrome's built-in AI"
+            hint={
+              nanoStatus === 'unavailable'
+                ? 'Not supported on this computer. Stash uses its local rules.'
+                : 'Helps with sorting, tags, icons, price titles and Smart Reorganize. Can be slower.'
             }
+            disabled={
+              nanoStatus === 'unavailable' && !settings.enableOnDeviceAi
+            }
+            checked={settings.enableOnDeviceAi}
+            onCheckedChange={handleToggleAi}
           />
 
           <SettingsToggleRow
             id="settings-auto-tag-on-save"
             label="Auto-tag manually added links"
-            hint="Quietly suggest up to 3 concise tags right after you stash or create a link."
+            hint="Adds up to 3 tags right after you save a link. Uses local rules, or the AI when it is on."
             checked={settings.autoTagOnSave}
             onCheckedChange={(checked) =>
               void stashRepo.updateSettings({ autoTagOnSave: checked })
@@ -94,7 +112,7 @@ export function AiRulesPanel({
               )}
               {downloadProgress !== null
                 ? `Downloading model (${downloadProgress}%)...`
-                : 'Enable On-Device AI (Download Model)'}
+                : 'Download the AI model'}
             </Button>
 
             {downloadProgress !== null ? (

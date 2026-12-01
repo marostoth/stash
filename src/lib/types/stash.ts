@@ -315,7 +315,8 @@ export const DEFAULT_SETTINGS: StashSettings = {
   openTabsSidebarVisible: true,
   quickLaunchVisible: false,
   tagBarVisible: false,
-  enableOnDeviceAi: true,
+  // Chrome's built-in AI is an opt-in bonus: it needs a strong computer.
+  enableOnDeviceAi: false,
   autoTagOnSave: true,
   // Calm, quick feedback on by default; sound stays opt-in.
   motionMode: 'tactile',

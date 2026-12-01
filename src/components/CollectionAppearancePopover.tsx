@@ -7,6 +7,7 @@ import { Tip } from '@/components/ui/tooltip';
 import { checkNanoAvailability } from '@/lib/categorizer/nano-engine';
 import { pickCollectionIcon } from '@/lib/icons/aiIconPicker';
 import { filterIconCatalog, getCatalogIcon } from '@/lib/icons/catalog';
+import { pickIconByKeywords } from '@/lib/icons/keyword-icon-picker';
 import { stashRepo } from '@/lib/storage/repo';
 import { COLLECTION_TINT_SWATCHES } from '@/lib/themes/collection-icons';
 import { normalizeHexColor } from '@/lib/themes/contrast';
@@ -58,13 +59,17 @@ export function CollectionAppearancePopover({
     }
 
     let active = true;
-    void checkNanoAvailability()
-      .then((status) => {
+    void (async () => {
+      try {
+        const { enableOnDeviceAi } = await stashRepo.getSettings();
+        const status = enableOnDeviceAi
+          ? await checkNanoAvailability()
+          : 'unavailable';
         if (active) setNanoAvailable(status === 'available');
-      })
-      .catch(() => {
+      } catch {
         if (active) setNanoAvailable(false);
-      });
+      }
+    })();
 
     const handlePointerDown = (event: PointerEvent) => {
       if (
@@ -115,16 +120,17 @@ export function CollectionAppearancePopover({
     handleSetIcon(glyph || null);
   };
 
-  const handleSuggestWithAi = async () => {
-    if (suggesting || !nanoAvailable) return;
+  const handleSuggestIcon = async () => {
+    if (suggesting) return;
     setSuggesting(true);
     try {
-      const suggested = await pickCollectionIcon(
-        collection.name,
-        sampleLinkTitles,
-      );
+      const fromAi = nanoAvailable
+        ? await pickCollectionIcon(collection.name, sampleLinkTitles)
+        : null;
+      const suggested =
+        fromAi ?? pickIconByKeywords(collection.name, sampleLinkTitles);
       if (!suggested) {
-        toast.info('Could not suggest an icon right now.');
+        toast.info('No clear match. Pick an icon from the list.');
         return;
       }
       setEmojiDraft('');
@@ -272,24 +278,30 @@ export function CollectionAppearancePopover({
                 />
               </div>
 
-              {nanoAvailable ? (
-                <Tip label="Suggest a matching icon with on-device Gemini Nano">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    disabled={suggesting}
-                    onClick={() => void handleSuggestWithAi()}
-                    className="h-7 shrink-0 gap-1 px-2 text-meta"
-                  >
-                    {suggesting ? (
-                      <Loader2 className="h-3 w-3 animate-spin text-accent" />
-                    ) : (
-                      <Sparkles className="h-3 w-3 text-accent" />
-                    )}
-                    <span>{suggesting ? '...' : 'AI'}</span>
-                  </Button>
-                </Tip>
-              ) : null}
+              <Tip
+                label={
+                  nanoAvailable
+                    ? "Suggest a matching icon with Chrome's built-in AI"
+                    : 'Suggest a matching icon from the collection name'
+                }
+              >
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={suggesting}
+                  onClick={() => void handleSuggestIcon()}
+                  className="h-7 shrink-0 gap-1 px-2 text-meta"
+                >
+                  {suggesting ? (
+                    <Loader2 className="h-3 w-3 animate-spin text-accent" />
+                  ) : (
+                    <Sparkles className="h-3 w-3 text-accent" />
+                  )}
+                  <span>
+                    {suggesting ? '...' : nanoAvailable ? 'AI' : 'Suggest'}
+                  </span>
+                </Button>
+              </Tip>
             </div>
 
             {filteredIcons.length === 0 ? (

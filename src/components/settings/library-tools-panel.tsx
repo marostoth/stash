@@ -21,6 +21,8 @@ interface LibraryToolsPanelProps {
   collections: readonly Collection[];
   links: readonly LinkItem[];
   nanoStatus: NanoAvailabilityStatus;
+  /** The user's "Use Chrome's built-in AI" switch. */
+  aiEnabled: boolean;
   onOpenHealthCheck: () => void;
   onOpenReorganize: () => void;
 }
@@ -30,6 +32,7 @@ export function LibraryToolsPanel({
   collections,
   links,
   nanoStatus,
+  aiEnabled,
   onOpenHealthCheck,
   onOpenReorganize,
 }: LibraryToolsPanelProps) {
@@ -49,7 +52,10 @@ export function LibraryToolsPanel({
   );
 
   const iconifying = autoIconJob?.status === 'running';
-  const nanoReady = nanoStatus === 'available';
+  const nanoReady = aiEnabled && nanoStatus === 'available';
+  const engineHint = nanoReady
+    ? "with Chrome's built-in AI"
+    : 'with local rules (no AI needed)';
 
   return (
     <div className="space-y-7">
@@ -85,16 +91,20 @@ export function LibraryToolsPanel({
 
       {/* Group 2: On-Device AI Maintenance */}
       <div className="space-y-3">
-        <SettingsGroupHeading>On-Device AI Maintenance</SettingsGroupHeading>
+        <SettingsGroupHeading>Smart Tools</SettingsGroupHeading>
 
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {/* Smart Reorganize (AI) */}
           <SettingsSectionCard
             icon={<Sparkles className="h-4 w-4" />}
             title="Smart Reorganize"
-            subtitle="2-pass Gemini Nano workflow that proposes clean categories with a human checkpoint and full Undo."
+            subtitle="Chrome's built-in AI proposes new categories in 2 passes, with a check step and full Undo."
             badge={{
-              label: nanoReady ? 'AI Ready' : 'Needs AI',
+              label: nanoReady
+                ? 'AI Ready'
+                : aiEnabled
+                  ? 'AI not ready'
+                  : 'AI off',
               tone: nanoReady ? 'accent' : 'neutral',
             }}
             className="flex flex-col justify-between sm:col-span-2"
@@ -102,9 +112,11 @@ export function LibraryToolsPanel({
             <div>
               <Tip
                 label={
-                  !nanoReady
-                    ? 'Requires Chrome on-device Gemini Nano (enable in AI & Rules)'
-                    : 'Restructure collections with 2-pass on-device AI'
+                  nanoReady
+                    ? "Restructure collections with Chrome's built-in AI"
+                    : aiEnabled
+                      ? "Chrome's built-in AI is not ready (see AI & Rules)"
+                      : "Turn on Chrome's built-in AI in AI & Rules"
                 }
               >
                 <Button
@@ -144,17 +156,15 @@ export function LibraryToolsPanel({
               ) : (
                 <Tip
                   label={
-                    !nanoReady
-                      ? 'Requires Chrome on-device Gemini Nano (enable in AI & Rules)'
-                      : missingIconCount === 0
-                        ? 'Every collection already has an icon'
-                        : 'Assign matching icons to collections missing one'
+                    missingIconCount === 0
+                      ? 'Every collection already has an icon'
+                      : `Assign matching icons ${engineHint}`
                   }
                 >
                   <Button
                     variant="secondary"
                     size="sm"
-                    disabled={!nanoReady || missingIconCount === 0}
+                    disabled={missingIconCount === 0}
                     onClick={() => void startAutoIconSweep(collections, links)}
                     className="gap-1.5"
                   >
@@ -170,7 +180,7 @@ export function LibraryToolsPanel({
           <SettingsSectionCard
             icon={<Tag className="h-4 w-4" />}
             title="Auto-Tag All Untagged"
-            subtitle="Run a batch on-device Gemini Nano pass to add up to 3 tags to untagged, unlocked links."
+            subtitle="Adds up to 3 tags to untagged, unlocked links. Uses local rules, or Chrome's built-in AI when it is on."
             badge={{
               label: `${untaggedCount} untagged`,
               tone: untaggedCount > 0 ? 'accent' : 'neutral',
@@ -189,17 +199,15 @@ export function LibraryToolsPanel({
               ) : (
                 <Tip
                   label={
-                    !nanoReady
-                      ? 'Requires Chrome on-device Gemini Nano (enable in AI & Rules)'
-                      : untaggedCount === 0
-                        ? 'No untagged, unlocked links remaining'
-                        : 'Auto-tag all untagged links with Gemini Nano'
+                    untaggedCount === 0
+                      ? 'No untagged, unlocked links remaining'
+                      : `Auto-tag all untagged links ${engineHint}`
                   }
                 >
                   <Button
                     variant="secondary"
                     size="sm"
-                    disabled={!nanoReady || untaggedCount === 0}
+                    disabled={untaggedCount === 0}
                     onClick={() => void autoTagAll.start()}
                     className="gap-1.5"
                   >
@@ -215,9 +223,9 @@ export function LibraryToolsPanel({
         <p className="px-0.5 text-ui text-fg-muted">
           Running sweeps continue in the bottom-right activity tray if you close
           Settings.
-          {!nanoReady
-            ? ` AI tools require Chrome Gemini Nano (current status: ${nanoStatus}).`
-            : ''}
+          {nanoReady
+            ? " Auto-Icon and Auto-Tag use Chrome's built-in AI."
+            : ' Auto-Icon and Auto-Tag use local rules. Smart Reorganize needs the AI.'}
         </p>
       </div>
 

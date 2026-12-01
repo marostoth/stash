@@ -21,6 +21,7 @@ import type {
   StashSettings,
 } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
+import { useUiStore } from '@/store/ui-store';
 
 interface ReorganizeModalProps {
   collections: readonly Collection[];
@@ -100,6 +101,11 @@ export function ReorganizeModal({
               scopedLinksCount={wf.scopedLinks.length}
               scopedDomainsCount={wf.scopedDomainsCount}
               nanoReady={wf.nanoReady}
+              aiEnabled={wf.aiEnabled}
+              onOpenAiSettings={() => {
+                wf.closeReorganize();
+                useUiStore.getState().openSettings('ai-rules');
+              }}
               proposing={wf.proposing}
               errorMessage={wf.errorMessage}
               onChangeMode={wf.setMode}

@@ -370,7 +370,7 @@ export const CollectionSection = memo(function CollectionSection({
               ) : (
                 untaggedCount > 0 && (
                   <Tip
-                    label={`Auto-tag ${untaggedCount} untagged link${untaggedCount === 1 ? '' : 's'} with on-device AI`}
+                    label={`Auto-tag ${untaggedCount} untagged link${untaggedCount === 1 ? '' : 's'}`}
                   >
                     <Button
                       variant="ghost"

@@ -21,6 +21,9 @@ interface ScopeStepProps {
   scopedLinksCount: number;
   scopedDomainsCount: number;
   nanoReady: boolean;
+  /** The user's "Use Chrome's built-in AI" switch. */
+  aiEnabled: boolean;
+  onOpenAiSettings: () => void;
   proposing: boolean;
   errorMessage: string | null;
   onChangeMode: (mode: 'collections' | 'full') => void;
@@ -46,6 +49,8 @@ export function ScopeStep({
   scopedLinksCount,
   scopedDomainsCount,
   nanoReady,
+  aiEnabled,
+  onOpenAiSettings,
   proposing,
   errorMessage,
   onChangeMode,
@@ -191,11 +196,25 @@ export function ScopeStep({
         ) : null}
       </div>
 
-      {!nanoReady ? (
+      {!aiEnabled ? (
+        <div className="flex items-center justify-between gap-3 rounded-control border border-hairline bg-panel px-3 py-2 text-ui text-fg-muted">
+          <span>
+            Smart Reorganize uses Chrome&apos;s built-in AI. It is off in
+            Settings.
+          </span>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onOpenAiSettings}
+            className="shrink-0"
+          >
+            Turn on AI
+          </Button>
+        </div>
+      ) : !nanoReady ? (
         <p className="rounded-control border border-warning/40 bg-warning/10 px-3 py-2 text-ui text-warning">
-          Chrome&apos;s on-device Gemini Nano model is not ready yet. Open
-          Settings → General &amp; AI to check availability or download the
-          model.
+          Chrome&apos;s built-in AI is not ready yet. Open Settings → AI &amp;
+          Rules to check it or download the model.
         </p>
       ) : null}
 

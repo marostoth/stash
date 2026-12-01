@@ -12,6 +12,7 @@ import {
   hasVisualPreviewPermission,
   requestVisualPreviewPermission,
 } from '@/lib/previews/permissions';
+import { stashRepo } from '@/lib/storage/repo';
 import type { LinkItem } from '@/lib/types/stash';
 import { normalizeUrlForComparison } from '@/lib/utils/url';
 import { useBackgroundJobsStore } from '@/store/background-jobs-store';
@@ -140,7 +141,10 @@ export function useHealthScan(open: boolean, links: readonly LinkItem[]) {
         }
 
         // Optional on-device Gemini Nano tie-breaker for suspicious 200 OK pages
-        const suspicious = items.filter((item) => item.suspiciousForAi);
+        const { enableOnDeviceAi } = await stashRepo.getSettings();
+        const suspicious = enableOnDeviceAi
+          ? items.filter((item) => item.suspiciousForAi)
+          : [];
         if (!canceled && suspicious.length > 0) {
           const aiController = new AbortController();
           aiAbortRef.current = aiController;

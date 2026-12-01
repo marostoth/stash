@@ -8,6 +8,8 @@ import {
 import {
   captureProductFromTab,
   getOriginPermissionPattern,
+  type ProductCaptureOutcome,
+  refineCapturedProduct,
 } from '@/lib/product/product-extractor';
 import { stashRepo } from '@/lib/storage/repo';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
@@ -103,36 +105,71 @@ export function useQuickStashProduct({
 
       setExtractingProduct(true);
       setExtractNotice(null);
+      let scriptResult: ProductCaptureOutcome | null = null;
       try {
-        const result = await captureProductFromTab({
+        // Scripts only: fast, and the same on every computer.
+        scriptResult = await captureProductFromTab({
           tabId: activeTab.id,
           url: activeTab.url,
           fallbackTitle: activeTab.title,
-          enableOnDeviceAi,
+          enableOnDeviceAi: false,
           defaultCurrency,
         });
-        setTitleOverride(result.title);
-        const mergedProduct = existingStashedLink?.product?.orderQty
-          ? {
-              ...result.product,
-              orderQty: existingStashedLink.product.orderQty,
-            }
-          : result.product;
-        setProductDraft(createProductFormDraft(mergedProduct, defaultCurrency));
-        setProductOpen(true);
-
-        if (!result.foundPrice) {
-          setExtractNotice("Couldn't auto-detect price — enter manually below");
-        } else if (existingStashedLink) {
-          await stashRepo.updateLink(existingStashedLink.id, {
-            title: result.title,
-            url: result.cleanUrl,
-            product: mergedProduct,
-          });
-          toast.success('Updated price & spec from tab');
-        }
+        await applyResult(scriptResult, existingStashedLink !== undefined);
       } finally {
         setExtractingProduct(false);
+      }
+
+      // Optional AI polish afterwards; it never blocks Save.
+      if (!enableOnDeviceAi || !scriptResult?.ok) return;
+      const firstTitle = scriptResult.title;
+      const refined = await refineCapturedProduct(
+        scriptResult,
+        activeTab.title,
+        defaultCurrency,
+      );
+      if (!refined) return;
+      // Keep anything the user already typed.
+      setTitleOverride((current) =>
+        current === firstTitle ? refined.title : current,
+      );
+      setProductDraft((current) => ({
+        ...current,
+        spec: current.spec || refined.product.spec || '',
+        priceRaw:
+          current.priceRaw ||
+          (typeof refined.product.price === 'number'
+            ? refined.product.price.toFixed(2)
+            : ''),
+      }));
+      if (refined.foundPrice && !scriptResult.foundPrice) {
+        setExtractNotice(null);
+      }
+    };
+
+    const applyResult = async (
+      result: ProductCaptureOutcome,
+      isExisting: boolean,
+    ) => {
+      setTitleOverride(result.title);
+      const mergedProduct = existingStashedLink?.product?.orderQty
+        ? {
+            ...result.product,
+            orderQty: existingStashedLink.product.orderQty,
+          }
+        : result.product;
+      setProductDraft(createProductFormDraft(mergedProduct, defaultCurrency));
+      setProductOpen(true);
+
+      if (!result.foundPrice) {
+        setExtractNotice("Couldn't auto-detect price — enter manually below");
+      } else if (isExisting && existingStashedLink) {
+        await stashRepo.updateLink(existingStashedLink.id, {
+          title: result.title,
+          url: result.cleanUrl,
+          product: mergedProduct,
+        });
+        toast.success('Updated price from tab');
       }
     };
 

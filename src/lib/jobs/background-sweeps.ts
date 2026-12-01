@@ -6,8 +6,12 @@ import {
 } from '@/lib/categorizer/nano-engine';
 import type { NanoAvailabilityStatus } from '@/lib/categorizer/types';
 import { pickIconsForCollections } from '@/lib/icons/aiIconPicker';
+import { pickIconByKeywords } from '@/lib/icons/keyword-icon-picker';
 import { stashRepo } from '@/lib/storage/repo';
-import { runBatchAutoTagSweep } from '@/lib/tagging/auto-tagger';
+import {
+  resolveAutoTagEngine,
+  runBatchAutoTagSweep,
+} from '@/lib/tagging/auto-tagger';
 import type { Collection, LinkItem } from '@/lib/types/stash';
 import { useBackgroundJobsStore } from '@/store/background-jobs-store';
 import { useUiStore } from '@/store/ui-store';
@@ -52,6 +56,39 @@ export async function startAutoIconSweep(
     title: col.name,
     sampleLinkTitles: sampleTitlesByCol.get(col.id),
   }));
+
+  const settings = await stashRepo.getSettings();
+  const useAi =
+    settings.enableOnDeviceAi &&
+    (await checkNanoAvailability()) === 'available';
+  if (!useAi) {
+    // AI is off or not ready: word matching is instant, so no background job.
+    let picked = 0;
+    try {
+      for (const item of items) {
+        const icon = pickIconByKeywords(item.title, item.sampleLinkTitles);
+        if (!icon) continue;
+        const latest = await stashRepo.getCollections();
+        if (latest.find((c) => c.id === item.id)?.icon) continue;
+        await stashRepo.updateCollection(item.id, { icon });
+        picked += 1;
+      }
+    } catch {
+      toast.error('Auto-Icon failed unexpectedly. Please try again.');
+      return;
+    } finally {
+      autoIconAbort = null;
+    }
+    if (picked > 0) {
+      playSessionFreeze(settings.soundEffects, settings.motionMode);
+      toast.success(
+        `Assigned icons to ${picked} ${picked === 1 ? 'collection' : 'collections'}`,
+      );
+    } else {
+      toast.info('No clear icon matches. Pick icons from the palette menu.');
+    }
+    return;
+  }
 
   const cancel = () => controller.abort();
   const reopen = () => useUiStore.getState().openSettings();
@@ -105,7 +142,7 @@ export async function startAutoIconSweep(
       const settings = await stashRepo.getSettings();
       playSessionFreeze(settings.soundEffects, settings.motionMode);
       toast.success(
-        `Assigned AI icons to ${applied} ${applied === 1 ? 'collection' : 'collections'}`,
+        `Assigned icons to ${applied} ${applied === 1 ? 'collection' : 'collections'}`,
       );
     } else {
       toast.info('No new collection icons were assigned.');
@@ -122,10 +159,13 @@ export async function startAutoTagSweep(collectionId?: string): Promise<void> {
   const store = useBackgroundJobsStore.getState();
   if (autoTagAbort) return;
 
-  if (store.hasActiveNanoJob('auto-tag')) {
+  const engine = await resolveAutoTagEngine();
+  const usesNano = engine === 'ai';
+  if (usesNano && store.hasActiveNanoJob('auto-tag')) {
     toast.info('Another on-device AI task is already running.');
     return;
   }
+  if (autoTagAbort) return;
 
   const controller = new AbortController();
   autoTagAbort = controller;
@@ -138,10 +178,10 @@ export async function startAutoTagSweep(collectionId?: string): Promise<void> {
   store.upsertJob({
     id: 'auto-tag',
     title: collectionId ? 'Auto-Tagging Collection' : 'Auto-Tag All Untagged',
-    detail: 'Preparing on-device AI...',
+    detail: usesNano ? 'Preparing on-device AI...' : 'Matching tag rules...',
     status: 'running',
     progress: null,
-    usesNano: true,
+    usesNano,
     scopeId: collectionId,
     reopenLabel: reopen ? 'Settings' : undefined,
     onReopen: reopen,
@@ -152,6 +192,7 @@ export async function startAutoTagSweep(collectionId?: string): Promise<void> {
     const initialSettings = await stashRepo.getSettings();
     const { addTaggingLink, removeTaggingLink } = useUiStore.getState();
     const result = await runBatchAutoTagSweep({
+      engine,
       collectionId,
       signal: controller.signal,
       onProgress: (p) => {
@@ -163,7 +204,7 @@ export async function startAutoTagSweep(collectionId?: string): Promise<void> {
           detail: `${p.current} / ${p.total} · ${p.tagged} tagged`,
           status: 'running',
           progress: { current: p.current, total: p.total },
-          usesNano: true,
+          usesNano,
           scopeId: collectionId,
           reopenLabel: reopen ? 'Settings' : undefined,
           onReopen: reopen,

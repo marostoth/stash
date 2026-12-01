@@ -251,6 +251,32 @@ Tried on the `try/calm-ui` branch, checked in the web preview, then merged into 
 
 **Still to check in Chrome:** one light theme (Warm Paper) and one Sharp theme (Gruvbox Warm), and Smart Reorganize (needs Chrome's built-in AI).
 
+### Milestone K — Script First, AI Optional (do before H) — Shipped
+Goal: Stash works fully and fast on any computer with scripts only. Chrome's built-in AI (Gemini Nano) is an optional bonus that the user turns on. Nano needs a strong computer, and today price capture waits up to 12 s for it.
+
+**Found (2026-12-01):**
+- A switch already exists: `settings.enableOnDeviceAi` (Settings → AI rules, "Use On-Device AI fallback when available"). Its default is **on** (`DEFAULT_SETTINGS` in `src/lib/types/stash.ts`).
+- It is obeyed only by the categorizer, Nano pre-warm, Triage and Side Panel price capture. These ignore it and call Nano by themselves: Auto-Tag (`src/lib/tagging/auto-tagger.ts`), Smart Reorganize (`src/lib/reorganize/engine.ts`), the icon picker (`src/lib/icons/aiIconPicker.ts`, `CollectionAppearancePopover.tsx`) and the Health Check tie-breaker (`src/lib/health/nano-tiebreaker.ts`). `src/lib/jobs/background-sweeps.ts:247` turns the switch on by itself.
+- Price capture (`src/lib/product/product-extractor.ts`): scripts read only JSON-LD and meta tags. The page's visible price text goes only to Nano. Amazon has no JSON-LD or meta price, so without Nano it always fails, and with Nano it is slow and not reliable. Halfords captures a wrong or broken result (to find out what exactly).
+
+**Plan:**
+- [x] **K1 — One switch, off by default:** `enableOnDeviceAi` is `false` in `DEFAULT_SETTINGS`; a value the user saved stays. Settings → AI & Rules: "Chrome's built-in AI (optional)" with a status badge (Ready / Needs download / Downloading / Not supported). Turning the switch on when the model is `downloadable` starts the download from that click. The switch is disabled when the computer is not supported. Only the user's own click (switch or "Download the AI model") turns it on; `background-sweeps.ts` turns it on only after that user-started download.
+- [x] **K2 — Every AI feature obeys the switch:**
+  - Smart Reorganize: AI only. When the switch is off, the scope step shows "Smart Reorganize uses Chrome's built-in AI. It is off in Settings." with a **Turn on AI** button (opens AI & Rules). Library Tools shows "AI off".
+  - Health Check: the Nano tie-breaker runs only when the switch is on.
+  - Collection icons (new collection, Library Tools → Auto-Icon, palette menu → **Suggest**): AI when on, else word matching against the icon catalog (`src/lib/icons/keyword-icon-picker.ts`). There was no script path before.
+  - Library Tools: Auto-Icon and Auto-Tag work without AI; their text says which engine runs.
+- [x] **K3 — Faster, script-first price capture:**
+  - The in-tab collector returns `priceCandidates`: the Amazon price box (`#corePriceDisplay_desktop_feature_div .priceToPay`, `.a-price` in `#corePrice_feature_div` / `#apex_desktop`), `#priceblock_*`, `[itemprop="price"]` (`content` first), `current-price` / `sale-price` / `price-now` elements. Basket, cart, header, footer, recommendation and carousel areas are skipped.
+  - `parseVisiblePrice` (pure) takes the first clear amount (£ $ € and GBP/USD/EUR, thousands, decimal comma) and skips unit prices ("/kg", "per") and "was / RRP / save / from" amounts.
+  - Order (`parseStage1Product`): visible price → JSON-LD → meta. **Halfords bug:** its JSON-LD keeps the old price during a sale (£14.99 while the page shows £11.99), and the first `[class*="price"]` on the page was the basket (£0.00). **Amazon:** no JSON-LD or meta price at all; the price box now gives it (checked live: ELEGOO PLA → £12.99, Stanley toolbox at Halfords → £11.99).
+  - `stripStoreSuffix` cuts the shop name off titles without AI ("… : Amazon.co.uk: Business…", "… | Halfords UK").
+  - The Side Panel shows the script result at once. When AI is on, `refineCapturedProduct` runs after (5 s timeout), never blocks Save, and only fills the title, spec or price the user has not changed.
+- [x] **K4 — Script Auto-Tag:** `src/lib/tagging/rule-tagger.ts`: the user's own tags whose word is in the title or path first, then a site map (github.com → code, youtube.com → video, amazon.* → shopping…), then title/path words (tutorial, recipe, react…), plus docs. / blog / .pdf from the URL. Same clean-up and 3-tag cap as AI tags (`sanitizeGeneratedTags`, now in `tag-helpers.ts`). Used on save, per collection and for Auto-Tag All when AI is off or not ready, and when the AI returns nothing. The Tier 1 rule engine maps links to collections, not tags, so it is not reused.
+- [x] **K5 — Check:** All 4 gates green (361 tests). Web preview: AI panel, Library Tools, Auto-Tag All with rules, palette **Suggest**. Checked in Chrome by the user (2026-12-01): Auto-Tag without AI is instant; Smart Reorganize shows the AI-off hint; prices captured from Amazon UK, Halfords, Argos and Creality. Note: a Side Panel that was open during `pnpm dev` keeps old code until it is closed and opened again. Not checked yet: the AI-on flows on a computer with Gemini Nano.
+
+**Done when:** with AI off, nothing calls Nano; Amazon and Halfords prices are captured by scripts; Auto-Tag works with rules; all 4 gates green.
+
 ### Milestone H (v1.36.0) — Store Promo Video (Remotion)
 - [ ] **Separate `promo/` workspace** with its own `package.json`. It is never in the extension build or zip. It is excluded from the root `tsconfig` and has no ESLint or Prettier (Biome only).
 - [ ] **Real components, demo data:** Scenes render actual Stash components with a fixed demo library fixture, so the video matches the shipped UI. Chrome APIs are replaced with fakes.
