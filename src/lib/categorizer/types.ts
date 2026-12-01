@@ -13,7 +13,7 @@ export interface CategorizationSuggestion {
   summaryNote?: string;
   matchedRuleId?: string;
   matchedRuleName?: string;
-  matchedLibraryReason?: 'domain' | 'name';
+  matchedLibraryReason?: 'domain' | 'name' | 'keywords';
 }
 
 export type NanoAvailabilityStatus =

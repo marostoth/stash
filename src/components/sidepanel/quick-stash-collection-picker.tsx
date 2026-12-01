@@ -50,7 +50,9 @@ function getSuggestionBadgeLabel(suggestion: CategorizationSuggestion): string {
     return suggestion.matchedRuleName || 'Rule match';
   }
   if (suggestion.source === 'library') {
-    return 'Matched';
+    return suggestion.matchedLibraryReason === 'keywords'
+      ? 'Best guess'
+      : 'Matched';
   }
   return suggestion.collectionId ? 'On-Device AI' : 'AI tags';
 }

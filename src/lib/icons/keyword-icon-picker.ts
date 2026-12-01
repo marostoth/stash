@@ -1,26 +1,11 @@
 import { type CatalogIconEntry, ICON_CATALOG } from '@/lib/icons/catalog';
+import { splitWords as toWords } from '@/lib/utils/words';
 
 /** A word in the collection name counts more than a word in its link titles. */
 const NAME_WORD_SCORE = 3;
 const TITLE_WORD_SCORE = 1;
 /** One name word, or two title words, are enough to pick an icon. */
 const MIN_SCORE = 2;
-
-function singular(word: string): string {
-  if (word.length > 4 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
-  if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) {
-    return word.slice(0, -1);
-  }
-  return word;
-}
-
-function toWords(text: string): string[] {
-  return text
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((word) => word.length >= 2)
-    .map(singular);
-}
 
 function entryWords(entry: CatalogIconEntry): Set<string> {
   return new Set([

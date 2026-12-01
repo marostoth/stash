@@ -91,6 +91,13 @@ export function TriageRowCard({
                     Rule: {suggestion.matchedRuleName}
                   </span>
                 )}
+                {suggestion.source === 'library' && (
+                  <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 tabular-nums text-micro text-accent">
+                    {suggestion.matchedLibraryReason === 'keywords'
+                      ? 'Best guess'
+                      : 'Matched'}
+                  </span>
+                )}
                 {suggestion.source === 'nano' && (
                   <span className="rounded-pill border border-accent/35 bg-accent/10 px-1.5 py-0.5 tabular-nums text-micro text-accent">
                     On-Device AI

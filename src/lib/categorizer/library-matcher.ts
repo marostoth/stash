@@ -62,10 +62,10 @@ const DOMAIN_AFFINITY_THRESHOLD = 0.7;
 export interface LibraryMatchResult {
   collectionId: string;
   collectionName: string;
-  reason: 'domain' | 'name';
+  reason: 'domain' | 'name' | 'keywords';
 }
 
-function isGenericHost(domain: string): boolean {
+export function isGenericHost(domain: string): boolean {
   const lower = domain.toLowerCase();
   if (GENERIC_MULTI_TOPIC_HOSTS.has(lower)) return true;
   for (const host of GENERIC_MULTI_TOPIC_HOSTS) {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { categorizeLink } from '@/lib/categorizer/categorizer';
+import { matchByKeywords } from '@/lib/categorizer/keyword-matcher';
 import { matchFromLibraryMemory } from '@/lib/categorizer/library-matcher';
 import {
   acquireWarmNanoSession,
@@ -116,11 +117,9 @@ export function useQuickStashCategorizer({
       return;
     }
 
-    const instantLibrary = matchFromLibraryMemory(
-      target,
-      latest.collections,
-      latest.links,
-    );
+    const instantLibrary =
+      matchFromLibraryMemory(target, latest.collections, latest.links) ??
+      matchByKeywords(target, latest.collections, latest.links);
     if (instantLibrary) {
       latest.onSelectCollection(instantLibrary.collectionId);
       setSuggestion({

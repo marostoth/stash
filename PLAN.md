@@ -277,6 +277,19 @@ Goal: Stash works fully and fast on any computer with scripts only. Chrome's bui
 
 **Done when:** with AI off, nothing calls Nano; Amazon and Halfords prices are captured by scripts; Auto-Tag works with rules; all 4 gates green.
 
+### Milestone L — Script Auto-Categorize (do before H) — Shipped
+Goal: Auto-Categorize suggests a collection for a new site without AI.
+
+**Found (2026-12-01):** Without AI, `categorizeLink` has only the user's rules (none by default) and Library Memory (same site ≥ 70% in one collection, a collection named like the site, or the full collection name in the title). A site you never saved, a big multi-topic site (YouTube, GitHub, Amazon…), or a title without the collection name gets no suggestion.
+
+**Plan:**
+- [x] **L1 — Word matcher** (`src/lib/categorizer/keyword-matcher.ts`, Tier 1.75, after Library Memory, before Nano). Page words: title, URL path, script tags (`suggestRuleTags`), and the site name unless it is a big multi-topic site. Collection words: name (4 points), description (2 points), and the titles, tags and paths of its links (1 point per link, 2 when the word is one of the link's tags, at most 4 per word, divided by the number of collections whose links use the word). Stop words and plain numbers are ignored. Inbox, catch-all names (Misc, Unsorted…) and tab sessions are never a target. A page's own saved copy does not vote. Suggests only when the best score is ≥ 2 and ≥ 1.5 × the next. The index is built once per library change, so Auto-Categorize on a session stays fast.
+- [x] **L2 — Wiring:** `categorizeLink` (Triage) and the Side Panel instant path. With AI on, a clear word match wins and the AI only adds tags (same as Library Memory). Badge "Best guess" in the Side Panel picker and on Triage rows; Library Memory matches now show "Matched" in Triage too.
+- [x] **L3 — Shared words helper** (`src/lib/utils/words.ts`) used by the matcher and the icon picker; "news", "series" and similar stay as they are.
+- [x] **L4 — Check:** all 4 gates green (373 tests). Web preview: a saved demo session put "CSS-Tricks: A Complete Guide to Flexbox" into Dev Docs as "Best guess"; Hacker News, Weather and GitHub got no guess. Chrome (user, 2026-12-01): an Argos treadmill with no fitness collection stayed in the session (correct). Also fixed: Auto-Categorize kept its first result for a session, so turning the AI on needed a page refresh; it now runs again when the AI setting changes. Not checked yet: the AI-on run on a computer with Gemini Nano.
+
+**Done when:** with AI off, a recipe page, a YouTube video and a filament product go to the matching collection, and unclear pages get no guess.
+
 ### Milestone H (v1.36.0) — Store Promo Video (Remotion)
 - [ ] **Separate `promo/` workspace** with its own `package.json`. It is never in the extension build or zip. It is excluded from the root `tsconfig` and has no ESLint or Prettier (Biome only).
 - [ ] **Real components, demo data:** Scenes render actual Stash components with a fixed demo library fixture, so the video matches the shipped UI. Chrome APIs are replaced with fakes.

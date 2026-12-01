@@ -617,7 +617,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     id: 'auto-categorize',
     name: 'Auto-categorize and rules',
     summary:
-      'Let rules or on-device AI choose collections and tags for new links.',
+      'Rules, words from your saved links, and optional on-device AI choose collections and tags for new links.',
     area: 'library',
     entryPoints: [
       { kind: 'button', where: 'Settings → AI & Rules' },

@@ -1,3 +1,4 @@
+import { matchByKeywords } from '@/lib/categorizer/keyword-matcher';
 import { matchFromLibraryMemory } from '@/lib/categorizer/library-matcher';
 import {
   categorizeWithNano,
@@ -50,11 +51,10 @@ export async function categorizeLink(
       : undefined;
 
   // Tier 1.5: Instant Library Memory (existing domain affinity + collection name match)
-  const libraryHit = matchFromLibraryMemory(
-    target,
-    options.collections,
-    options.links ?? [],
-  );
+  // Tier 1.75: Instant shared-word match against each collection's links (no AI)
+  const libraryHit =
+    matchFromLibraryMemory(target, options.collections, options.links ?? []) ??
+    matchByKeywords(target, options.collections, options.links ?? []);
   if (libraryHit) {
     let tags: string[] = [];
     let summaryNote: string | undefined;
