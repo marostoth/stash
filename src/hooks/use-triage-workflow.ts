@@ -63,7 +63,8 @@ export function useTriageWorkflow(
   const cancelAnalysisRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const previousDestRef = useRef<Map<string, string>>(new Map());
-  const analyzedCollectionIdRef = useRef<string | null>(null);
+  /** Session id + AI setting of the last run, e.g. "col-1|ai-on". */
+  const analyzedRunKeyRef = useRef<string | null>(null);
   const openRef = useRef(triageOpen);
   openRef.current = triageOpen;
 
@@ -125,7 +126,7 @@ export function useTriageWorkflow(
       cancelAnalysisRef.current = true;
       abortControllerRef.current?.abort();
       abortControllerRef.current = null;
-      analyzedCollectionIdRef.current = null;
+      analyzedRunKeyRef.current = null;
       setAnalyzing(false);
       setAnalyzeProgress(null);
       setRows([]);
@@ -136,16 +137,15 @@ export function useTriageWorkflow(
       return;
     }
 
-    // Skip a repeat run for the same session, unless the last run was
-    // cancelled (React dev mode mounts twice and cancels the first run).
-    if (
-      analyzedCollectionIdRef.current === triageCollectionId &&
-      !cancelAnalysisRef.current
-    ) {
+    // Skip a repeat run for the same session and AI setting, unless the last
+    // run was cancelled (React dev mode mounts twice and cancels the first
+    // run). Turning the AI on or off runs the analysis again.
+    const runKey = `${triageCollectionId}|${settings.enableOnDeviceAi ? 'ai-on' : 'ai-off'}`;
+    if (analyzedRunKeyRef.current === runKey && !cancelAnalysisRef.current) {
       return;
     }
 
-    analyzedCollectionIdRef.current = triageCollectionId;
+    analyzedRunKeyRef.current = runKey;
     cancelAnalysisRef.current = false;
     previousDestRef.current.clear();
     abortControllerRef.current?.abort();
