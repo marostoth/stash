@@ -102,6 +102,7 @@ export function SpaceBarControls({
           <button
             type="button"
             aria-pressed={hideChecked}
+            aria-label="Hide done items"
             onClick={onToggleHideChecked}
             className={cn(
               'stash-pressable inline-flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 text-meta font-medium cursor-pointer',
@@ -115,7 +116,7 @@ export function SpaceBarControls({
             ) : (
               <Check className="h-3.5 w-3.5 shrink-0" />
             )}
-            <span className="hidden md:inline">
+            <span className="hidden xl:inline">
               {hideChecked ? `Hidden (${checkedCountInSpace})` : 'Hide done'}
             </span>
           </button>
@@ -180,7 +181,7 @@ export function SpaceBarControls({
             )}
           >
             <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline">Grid</span>
+            <span className="hidden xl:inline">Grid</span>
           </button>
         </Tip>
         <Tip label="Details table view">
@@ -197,7 +198,7 @@ export function SpaceBarControls({
             )}
           >
             <List className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline">Details</span>
+            <span className="hidden xl:inline">Details</span>
           </button>
         </Tip>
       </fieldset>

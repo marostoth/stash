@@ -85,7 +85,7 @@ export function BoardFilterControls({
             <span className="hidden xl:inline">Starred</span>
             <span className="tabular-nums">{starredCount}</span>
             {starredSubtotal && (
-              <span className="hidden tabular-nums lg:inline">
+              <span className="hidden tabular-nums xl:inline">
                 · {starredSubtotal}
               </span>
             )}
