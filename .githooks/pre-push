@@ -1,0 +1,21 @@
+#!/bin/sh
+# Pre-push hook (the push guard): refuses a push to the main branch, then runs the full check.
+# "Never commit to main" and "run the check before every push" are checks here, not only rules,
+# because GitHub's free plan has no branch protection for private repos.
+# At kickoff the agent fills in the two lines below and turns the hook on once.
+# A Small Tool that pushes main without pull requests sets MAIN_BRANCH="".
+CHECK="pnpm check"
+MAIN_BRANCH="master"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ -n "$MAIN_BRANCH" ] && [ "$remote_ref" = "refs/heads/$MAIN_BRANCH" ]; then
+    echo "pre-push: never push to $MAIN_BRANCH. Push the spec branch and open a pull request."
+    exit 1
+  fi
+done
+
+echo "pre-push: $CHECK"
+sh -c "$CHECK" || {
+  echo "pre-push: the check failed, so the push was stopped. Fix it, then push again."
+  exit 1
+}
