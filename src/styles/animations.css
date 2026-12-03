@@ -318,29 +318,29 @@ html[data-theme-switching="true"] *::after {
   border-color: color-mix(in srgb, var(--stash-text) 20%, var(--stash-border));
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--stash-text) 14%, transparent),
-    0 10px 22px -8px rgba(0, 0, 0, 0.52);
+    0 10px 22px -8px rgba(0, 0, 0, 0.52) /* ui-ok: shadows */;
 }
 
 html[data-theme-mode="light"] .stash-card-lift:hover {
   border-color: color-mix(in srgb, var(--stash-text) 18%, var(--stash-border));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 8px 18px -8px rgba(15, 23, 42, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) /* ui-ok: shadows */,
+    0 8px 18px -8px rgba(15, 23, 42, 0.14) /* ui-ok: shadows */;
 }
 
 /* Machined rim & specular top bevel for floating popovers and expanded notes */
 .stash-surface-bevel {
   border-color: color-mix(in srgb, var(--stash-text) 14%, var(--stash-border));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 42px -12px rgba(0, 0, 0, 0.68);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) /* ui-ok: shadows */,
+    0 18px 42px -12px rgba(0, 0, 0, 0.68) /* ui-ok: shadows */;
 }
 
 html[data-theme-mode="light"] .stash-surface-bevel {
   border-color: color-mix(in srgb, var(--stash-text) 14%, var(--stash-border));
   box-shadow:
-    inset 0 1px 0 rgba(15, 23, 42, 0.08),
-    0 16px 36px -12px rgba(15, 23, 42, 0.18);
+    inset 0 1px 0 rgba(15, 23, 42, 0.08) /* ui-ok: shadows */,
+    0 16px 36px -12px rgba(15, 23, 42, 0.18) /* ui-ok: shadows */;
 }
 
 html[data-motion="off"] *,

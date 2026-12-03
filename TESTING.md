@@ -1,6 +1,6 @@
 # Stash — Manual Release Checks
 
-Automated gates (`pnpm check`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build`) cover data safety, old-version upgrades and large-library speed. These manual checks cover what only a real browser can show. Do them before each store release.
+The automated checks (`pnpm check`) cover data safety, old-version upgrades and large-library speed. These manual checks cover what only a real browser can show. Do them before each store release.
 
 ## 1. Upgrade over real data
 

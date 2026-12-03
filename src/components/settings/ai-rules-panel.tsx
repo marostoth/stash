@@ -5,8 +5,8 @@ import {
   SettingsToggleRow,
 } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
+import { startNanoModelDownload } from '@/jobs/background-sweeps';
 import type { NanoAvailabilityStatus } from '@/lib/categorizer/types';
-import { startNanoModelDownload } from '@/lib/jobs/background-sweeps';
 import { stashRepo } from '@/lib/storage/repo';
 import type {
   CategorizationRule,

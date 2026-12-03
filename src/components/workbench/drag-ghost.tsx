@@ -128,10 +128,10 @@ export function DragGhost({
 
   const glowStyle: React.CSSProperties = {
     boxShadow: arcade
-      ? '0 22px 44px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px color-mix(in srgb, var(--stash-accent) 42%, transparent)'
+      ? '0 22px 44px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px color-mix(in srgb, var(--stash-accent) 42%, transparent)' // ui-ok: shadows
       : tactile
-        ? '0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px color-mix(in srgb, var(--stash-text) 16%, transparent)'
-        : '0 14px 28px -10px rgba(0, 0, 0, 0.45)',
+        ? '0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px color-mix(in srgb, var(--stash-text) 16%, transparent)' // ui-ok: shadows
+        : '0 14px 28px -10px rgba(0, 0, 0, 0.45)', // ui-ok: shadows
   };
 
   if (data.kind === 'collection') {

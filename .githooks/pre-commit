@@ -1,0 +1,10 @@
+#!/bin/sh
+# Pre-commit hook: the docs check (including the secrets check) must pass before a commit.
+# It takes seconds. Tests and lint run in `check` before every push, and in CI.
+DOCS_CHECK="node scripts/docs-check.mjs"
+
+echo "pre-commit: $DOCS_CHECK"
+sh -c "$DOCS_CHECK" || {
+  echo "pre-commit: the docs check failed, so the commit was stopped. Fix it, then commit again."
+  exit 1
+}

@@ -26,9 +26,8 @@ Requires **Node.js >= 22** and **pnpm**.
 ```bash
 pnpm install
 pnpm dev          # Start WXT dev server for Chrome MV3
-pnpm check        # Biome lint & formatting check
-pnpm exec tsc --noEmit
-pnpm test         # Run Vitest unit test suite
+pnpm check        # Every check: lint, types, tests, docs check, build
+pnpm test         # Run Vitest unit test suite only
 pnpm build        # Build production bundle into .output/chrome-mv3
 pnpm zip          # Package Chrome Web Store zip into .output/
 pnpm preview:web  # New Tab page as a website with demo data (http://localhost:5199)
@@ -38,6 +37,9 @@ Load `.output/chrome-mv3` as an unpacked extension at `chrome://extensions` (wit
 
 ## Project docs
 
+After the first clone, turn on the commit hook once: `git config core.hooksPath .githooks`
+
+- [constitution.md](./constitution.md) and [AGENTS.md](./AGENTS.md): how we work.
 - [docs/product.md](./docs/product.md): what Stash is, and what it is not.
 - [docs/status.md](./docs/status.md): where the project is and what comes next.
 - [docs/features.md](./docs/features.md): every feature and where it lives in the code.

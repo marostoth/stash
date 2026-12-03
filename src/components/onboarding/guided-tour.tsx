@@ -175,7 +175,7 @@ export function GuidedTour({ motionMode, onClose }: GuidedTourProps) {
             left: box.left - TOUR_RING_PAD,
             width: box.width + TOUR_RING_PAD * 2,
             height: box.height + TOUR_RING_PAD * 2,
-            boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.55)',
+            boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.55)', // ui-ok: dims the board behind the tour
           }}
         />
       ) : (

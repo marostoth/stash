@@ -1,8 +1,8 @@
 import { toast } from 'sonner';
+import { triggerAutoTagSingleLink } from '@/jobs/trigger-auto-tag';
 import { playDrop, playError } from '@/lib/audio/foley';
 import type { DragItemData, DropTargetData } from '@/lib/dnd/types';
 import { stashRepo } from '@/lib/storage/repo';
-import { triggerAutoTagSingleLink } from '@/lib/tagging/trigger-auto-tag';
 import { DEFAULT_SPACE_ID, type MotionMode } from '@/lib/types/stash';
 
 interface SpacePillDropContext {

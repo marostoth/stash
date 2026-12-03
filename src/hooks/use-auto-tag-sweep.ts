@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { startAutoTagSweep } from '@/lib/jobs/background-sweeps';
+import { startAutoTagSweep } from '@/jobs/background-sweeps';
 import type { AutoTagProgress } from '@/lib/tagging/auto-tagger';
 import { useBackgroundJobsStore } from '@/store/background-jobs-store';
 

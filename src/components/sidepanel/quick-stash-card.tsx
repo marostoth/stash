@@ -14,6 +14,7 @@ import { Tip } from '@/components/ui/tooltip';
 import { useQuickStashCategorizer } from '@/hooks/use-quick-stash-categorizer';
 import { useQuickStashProduct } from '@/hooks/use-quick-stash-product';
 import { useStampFeedback } from '@/hooks/use-stamp-feedback';
+import { triggerAutoTagSingleLink } from '@/jobs/trigger-auto-tag';
 import {
   playDrop,
   playError,
@@ -24,7 +25,6 @@ import { isTactileMotion, offSafeTransition } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
 import { closeTabs } from '@/lib/tabs/tab-actions';
-import { triggerAutoTagSingleLink } from '@/lib/tagging/trigger-auto-tag';
 import type {
   CategorizationRule,
   Collection,

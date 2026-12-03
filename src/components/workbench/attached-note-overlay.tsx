@@ -243,9 +243,9 @@ export function AttachedNoteOverlay({
   const targetDeltaY = Math.round(metrics?.deltaY ?? 0);
   const isLightTheme = document.documentElement.dataset.themeMode === 'light';
   const elevatedShadow = isLightTheme
-    ? 'inset 0 1px 0 rgba(15, 23, 42, 0.08), 0 18px 40px -12px rgba(15, 23, 42, 0.2)'
-    : 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 48px -12px rgba(0, 0, 0, 0.62)';
-  const flatShadow = '0 0 0 0 rgba(0, 0, 0, 0)';
+    ? 'inset 0 1px 0 rgba(15, 23, 42, 0.08), 0 18px 40px -12px rgba(15, 23, 42, 0.2)' // ui-ok: shadows
+    : 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 48px -12px rgba(0, 0, 0, 0.62)'; // ui-ok: shadows
+  const flatShadow = '0 0 0 0 rgba(0, 0, 0, 0)'; // ui-ok: shadows
 
   const overlayMotion = resolveNoteOverlayMotion({
     mode: motionMode,

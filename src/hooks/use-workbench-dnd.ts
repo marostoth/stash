@@ -7,12 +7,12 @@ import { useCallback } from 'react';
 import { toast } from 'sonner';
 import { getPreferredScrollBehavior } from '@/hooks/use-workbench-shortcuts';
 import { handleSpacePillDrop } from '@/hooks/workbench-space-drop';
+import { triggerAutoTagSingleLink } from '@/jobs/trigger-auto-tag';
 import { playDrop, playError, playPickup } from '@/lib/audio/foley';
 import { runOnCardPaint } from '@/lib/dnd/card-paint';
 import { isDragItemData, isDropTargetData } from '@/lib/dnd/types';
 import { stashRepo } from '@/lib/storage/repo';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
-import { triggerAutoTagSingleLink } from '@/lib/tagging/trigger-auto-tag';
 import {
   type Collection,
   DEFAULT_SPACE_ID,
