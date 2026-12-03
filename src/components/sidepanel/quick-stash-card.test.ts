@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { fillBlanksFromSaved } from '@/components/sidepanel/quick-stash-card';
+import {
+  fillBlanksFromSaved,
+  keepOrDefaultCollection,
+} from '@/components/sidepanel/quick-stash-card';
 import type { ProductMeta } from '@/lib/types/stash';
 
 const saved: ProductMeta = {
@@ -62,5 +65,17 @@ describe('fillBlanksFromSaved', () => {
   it('changes nothing for a link with no saved product', () => {
     const form = typed({ price: 79, currency: 'GBP' });
     expect(fillBlanksFromSaved(form, undefined)).toEqual(form);
+  });
+});
+
+describe('keepOrDefaultCollection', () => {
+  it('keeps a collection that was matched a moment earlier', () => {
+    expect(keepOrDefaultCollection('col-autoglym', 'col-first')).toBe(
+      'col-autoglym',
+    );
+  });
+
+  it('uses the first collection when nothing is chosen yet', () => {
+    expect(keepOrDefaultCollection('', 'col-first')).toBe('col-first');
   });
 });

@@ -69,6 +69,17 @@ export function fillBlanksFromSaved(
   };
 }
 
+/**
+ * When the panel opens, the matcher and the default both choose in the same
+ * moment. The default only fills an empty choice, so it never undoes a match.
+ */
+export function keepOrDefaultCollection(
+  chosen: string,
+  firstCollectionId: string,
+): string {
+  return chosen || firstCollectionId;
+}
+
 export function QuickStashCard({
   activeTab,
   loadingTab,
@@ -145,7 +156,10 @@ export function QuickStashCard({
       orderedCollections[0] &&
       !suggestion?.collectionId
     ) {
-      setSelectedCollectionId(orderedCollections[0].id);
+      const firstId = orderedCollections[0].id;
+      setSelectedCollectionId((chosen) =>
+        keepOrDefaultCollection(chosen, firstId),
+      );
     }
   }, [orderedCollections, selectedCollectionId, suggestion]);
 
