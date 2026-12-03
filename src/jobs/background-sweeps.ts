@@ -57,10 +57,19 @@ export async function startAutoIconSweep(
     sampleLinkTitles: sampleTitlesByCol.get(col.id),
   }));
 
-  const settings = await stashRepo.getSettings();
-  const useAi =
-    settings.enableOnDeviceAi &&
-    (await checkNanoAvailability()) === 'available';
+  let settings: Awaited<ReturnType<typeof stashRepo.getSettings>>;
+  let useAi: boolean;
+  try {
+    settings = await stashRepo.getSettings();
+    useAi =
+      settings.enableOnDeviceAi &&
+      (await checkNanoAvailability()) === 'available';
+  } catch {
+    // Free the lock, or Auto-Icon does nothing until the page reloads.
+    autoIconAbort = null;
+    toast.error('Auto-Icon failed unexpectedly. Please try again.');
+    return;
+  }
   if (!useAi) {
     // AI is off or not ready: word matching is instant, so no background job.
     let picked = 0;
