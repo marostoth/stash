@@ -389,3 +389,116 @@ describe('rule Auto-Tag (AI off, the default)', () => {
     expect(youtube?.tags).toEqual(['video', 'recipe']);
   });
 });
+
+describe('rule tags when the AI is on but fails (decision 0006)', () => {
+  const RULE_TAGS = ['code', 'tutorial', 'react'];
+
+  async function saveLink(): Promise<string> {
+    const col = await stashRepo.createCollection({ name: 'Inbox' });
+    const added = await stashRepo.addLink({
+      collectionId: col.id,
+      url: 'https://github.com/vitejs/vite',
+      title: 'Vite React starter tutorial',
+    });
+    if (!added.ok) throw new Error('link not saved');
+    return added.link.id;
+  }
+
+  function fakeModel(create: LanguageModelAPI['create']): void {
+    globalWithLm.LanguageModel = {
+      availability: vi.fn().mockResolvedValue('available'),
+      create,
+    } as unknown as LanguageModelAPI;
+  }
+
+  async function storedTags(id: string): Promise<string[] | undefined> {
+    return (await stashRepo.getLinks()).find((l) => l.id === id)?.tags;
+  }
+
+  beforeEach(async () => {
+    await stashRepo.updateSettings({ enableOnDeviceAi: true });
+  });
+
+  it('tags a saved link when the AI throws', async () => {
+    const id = await saveLink();
+    fakeModel(vi.fn().mockRejectedValue(new Error('no model')));
+    const onLinkEnd = vi.fn();
+
+    expect(await autoTagSingleLink(id, { onLinkEnd })).toEqual(RULE_TAGS);
+    expect(await storedTags(id)).toEqual(RULE_TAGS);
+    expect(onLinkEnd).toHaveBeenCalledTimes(1);
+    expect(onLinkEnd).toHaveBeenCalledWith(id, RULE_TAGS);
+  });
+
+  it('tags a saved link when the AI is too slow, and closes the session', async () => {
+    const id = await saveLink();
+    const destroy = vi.fn();
+    fakeModel(
+      vi.fn().mockResolvedValue({
+        prompt: () => new Promise<string>(() => {}),
+        destroy,
+      }),
+    );
+
+    expect(await autoTagSingleLink(id, { timeoutMs: 30 })).toEqual(RULE_TAGS);
+    expect(destroy).toHaveBeenCalledTimes(1);
+  });
+
+  it('never overwrites tags the user locked while the AI was failing', async () => {
+    const id = await saveLink();
+    fakeModel(
+      vi.fn().mockResolvedValue({
+        prompt: async () => {
+          await stashRepo.updateLink(id, { tags: [], tagsLocked: true });
+          throw new Error('model crashed');
+        },
+        destroy: vi.fn(),
+      }),
+    );
+
+    expect(await autoTagSingleLink(id)).toBeNull();
+    expect(await storedTags(id)).toEqual([]);
+  });
+
+  it('batch: uses rules for the whole sweep when the AI cannot start', async () => {
+    const id = await saveLink();
+    fakeModel(vi.fn().mockRejectedValue(new Error('no model')));
+
+    expect(await runBatchAutoTagSweep()).toEqual({
+      status: 'completed',
+      tagged: 1,
+      skipped: 0,
+      total: 1,
+    });
+    expect(await storedTags(id)).toEqual(RULE_TAGS);
+  });
+
+  it.each([
+    ['throws', () => Promise.reject(new Error('model crashed'))],
+    ['answers with no tags', () => Promise.resolve('{"tags":[]}')],
+  ])('batch: uses rules for a link when the AI %s', async (_name, prompt) => {
+    const id = await saveLink();
+    const destroy = vi.fn();
+    fakeModel(vi.fn().mockResolvedValue({ prompt, destroy }));
+
+    const sweep = await runBatchAutoTagSweep();
+    expect(sweep).toMatchObject({ status: 'completed', tagged: 1, skipped: 0 });
+    expect(await storedTags(id)).toEqual(RULE_TAGS);
+    expect(destroy).toHaveBeenCalledTimes(1);
+  });
+
+  it('batch: a cancel stays a cancel and tags nothing', async () => {
+    const id = await saveLink();
+    const controller = new AbortController();
+    fakeModel(
+      vi.fn().mockImplementation(async () => {
+        controller.abort();
+        throw new Error('aborted');
+      }),
+    );
+
+    const sweep = await runBatchAutoTagSweep({ signal: controller.signal });
+    expect(sweep).toMatchObject({ status: 'canceled', tagged: 0 });
+    expect(await storedTags(id)).toEqual([]);
+  });
+});

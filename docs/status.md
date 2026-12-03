@@ -6,17 +6,17 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-03.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** The price and Save Product bugs from the code review are fixed and merged (2026-12-03, pull requests 3 and 4). The owner says saving works in Chrome after adding the Autoglym item again. The wrong first collection in the Side Panel is fixed on branch `fix/panel-collection`; the owner approved it and a pull request is open.
-- **Half-done:** The pull request for `fix/panel-collection` waits for green CI and the owner's **merge**.
-- **Next:** After **merge**, ask which "should fix" items to do. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
+- **Done:** The price, Save Product and Side Panel bugs from the code review are fixed and merged (2026-12-03, pull requests 3, 4 and 5). The owner chose to fix the smaller bugs next. The first one, no tags when the AI fails, is fixed on branch `fix/auto-tag-fallback`; the owner approved it and a pull request is open.
+- **Half-done:** The pull request for `fix/auto-tag-fallback` waits for green CI and the owner's **merge**. Four smaller bugs are left: the Auto-Icon lock, the number keys, missed rule tags, the tooltip focus.
+- **Next:** After **merge**, fix the Auto-Icon lock (`src/jobs/background-sweeps.ts`), then the other three, one Fast Lane fix each. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | Fixes from the code review: the first collection in the Side Panel (2026-12-03) |
-| **Waiting on you** | Say **merge** for the Side Panel fix. Tell us which version is live in the store (not checked). |
+| **Working on** | Smaller bugs from the code review: tags when the AI fails (2026-12-03) |
+| **Waiting on you** | Say **merge** for the tag fix. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 
@@ -29,6 +29,7 @@ Last update: 2026-12-03.
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-03 — Auto-Tag uses the rule tags when the AI fails, is slow or finds nothing (Fast Lane, branch `fix/auto-tag-fallback`)
 - 2026-12-03 — The Side Panel opens on the matched collection, not the first one (Fast Lane, branch `fix/panel-collection`)
 - 2026-12-03 — Save Product and Refresh Price change the copy in the chosen collection, and show an error when a save fails (Fast Lane, branch `fix/save-product`)
 - 2026-12-03 — Save Product keeps the saved details you did not type (Fast Lane, branch `fix/save-product`)

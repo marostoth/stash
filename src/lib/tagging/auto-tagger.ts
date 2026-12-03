@@ -236,6 +236,7 @@ export async function autoTagSingleLink(
   let appliedTags: string[] | null = null;
   hooks?.onLinkStart?.(linkId);
   try {
+    // A failed or slow AI counts as an empty answer, so the rules still run.
     const rawText = await raceWithAbortTimeout(
       (async () => {
         const sampling = await resolveDeterministicSampling(lm);
@@ -260,12 +261,9 @@ export async function autoTagSingleLink(
       })(),
       controller,
       timeoutMs,
-    );
-
-    if (controller.signal.aborted) return null;
+    ).catch(() => '');
 
     const aiTags = parseAutoTagResponse(rawText, collectionName);
-    // An empty AI answer still gets the rule tags.
     const tags =
       aiTags.length > 0
         ? aiTags
@@ -313,13 +311,18 @@ export async function runBatchAutoTagSweep(
   let skipped = 0;
 
   try {
-    const sampling = await resolveDeterministicSampling(lm);
-    baseSession = await lm.create({
-      ...NANO_AVAILABILITY_OPTIONS,
-      ...sampling,
-      signal,
-      initialPrompts: buildTaggingInitialPrompts(existingTags),
-    });
+    try {
+      const sampling = await resolveDeterministicSampling(lm);
+      baseSession = await lm.create({
+        ...NANO_AVAILABILITY_OPTIONS,
+        ...sampling,
+        signal,
+        initialPrompts: buildTaggingInitialPrompts(existingTags),
+      });
+    } catch {
+      // The AI cannot start: the rules tag the whole list (or stop on cancel).
+      return await runRuleAutoTagSweep(options);
+    }
 
     for (let i = 0; i < eligible.length; i++) {
       if (signal?.aborted) {
@@ -343,20 +346,24 @@ export async function runBatchAutoTagSweep(
       onLinkStart?.(link.id);
 
       try {
-        if (typeof baseSession.clone === 'function') {
-          itemSession = await baseSession.clone({ signal });
-          isClone = true;
-        } else {
-          itemSession = baseSession;
+        let rawText = '';
+        try {
+          if (typeof baseSession.clone === 'function') {
+            itemSession = await baseSession.clone({ signal });
+            isClone = true;
+          } else {
+            itemSession = baseSession;
+          }
+          rawText = await itemSession.prompt(
+            buildLinkPromptPayload(link, collectionName),
+            {
+              responseConstraint: AUTO_TAG_RESPONSE_CONSTRAINT,
+              signal,
+            },
+          );
+        } catch {
+          // The AI failed on this link: the rules below tag it.
         }
-
-        const rawText = await itemSession.prompt(
-          buildLinkPromptPayload(link, collectionName),
-          {
-            responseConstraint: AUTO_TAG_RESPONSE_CONSTRAINT,
-            signal,
-          },
-        );
 
         if (signal?.aborted) {
           return {
@@ -367,7 +374,11 @@ export async function runBatchAutoTagSweep(
           };
         }
 
-        const tags = parseAutoTagResponse(rawText, collectionName);
+        const aiTags = parseAutoTagResponse(rawText, collectionName);
+        const tags =
+          aiTags.length > 0
+            ? aiTags
+            : ruleTagsFor(link, collectionName, existingTags);
         if (tags.length === 0) {
           skipped += 1;
           continue;
