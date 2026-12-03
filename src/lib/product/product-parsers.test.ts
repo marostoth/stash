@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   parseJsonLdProduct,
   parseMetaProduct,
+  parsePriceNumber,
   parseStage1Product,
   parseVisiblePrice,
   type RawProductSignals,
@@ -80,7 +81,92 @@ describe('parseMetaProduct', () => {
   });
 });
 
+describe('parsePriceNumber', () => {
+  it('reads comma thousands, not a decimal comma', () => {
+    expect(parsePriceNumber('1,299')).toBe(1299);
+    expect(parsePriceNumber('12,999')).toBe(12999);
+    expect(parsePriceNumber('1,299,000')).toBe(1299000);
+    expect(parsePriceNumber('1,299.00')).toBe(1299);
+  });
+
+  it('reads European and Swiss thousands', () => {
+    expect(parsePriceNumber('1.299,00')).toBe(1299);
+    expect(parsePriceNumber('1 299,00')).toBe(1299);
+    expect(parsePriceNumber("1'299.50")).toBe(1299.5);
+    expect(parsePriceNumber('1.299.000,00')).toBe(1299000);
+  });
+
+  it('keeps plain decimals, and the dot in machine-written prices', () => {
+    expect(parsePriceNumber('19,50')).toBe(19.5);
+    expect(parsePriceNumber('24.99')).toBe(24.99);
+    expect(parsePriceNumber('1299.0000')).toBe(1299);
+    expect(parsePriceNumber('99.000')).toBe(99);
+    expect(parsePriceNumber('0,500')).toBe(0.5);
+    expect(parsePriceNumber('1299,-')).toBe(1299);
+    expect(parsePriceNumber('24.99 - 30.00')).toBe(24.99);
+    expect(parsePriceNumber('abc')).toBeUndefined();
+  });
+});
+
 describe('parseVisiblePrice', () => {
+  it('reads thousands without pence (UK and US shops)', () => {
+    expect(parseVisiblePrice(['£1,299'])).toEqual({
+      price: 1299,
+      currency: 'GBP',
+    });
+    expect(parseVisiblePrice(['$12,999'])).toEqual({
+      price: 12999,
+      currency: 'USD',
+    });
+  });
+
+  it('reads European prices over 999', () => {
+    const eur = { price: 1299, currency: 'EUR' };
+    for (const text of [
+      '1.299,00 €',
+      '€ 1.299,00',
+      '€1.299',
+      '1.299 €',
+      '1 299,00 €',
+      '1 299 €',
+      '€ 1 299,00',
+      '€1,299.00',
+      '1299,00 €',
+    ]) {
+      expect(parseVisiblePrice([text]), text).toEqual(eur);
+    }
+  });
+
+  it('never starts reading in the middle of a number', () => {
+    expect(parseVisiblePrice(['1.2345 €'])).toEqual({});
+  });
+
+  it('does not join a price with text stuck to it', () => {
+    expect(parseVisiblePrice(['£11.995 stars'])).toEqual({
+      price: 11.99,
+      currency: 'GBP',
+    });
+    expect(parseVisiblePrice(['£5 100g pack'])).toEqual({
+      price: 5,
+      currency: 'GBP',
+    });
+  });
+
+  it('skips old prices written with a colon or dash', () => {
+    expect(parseVisiblePrice(['RRP: £99.99 Now £79.99'])).toEqual({
+      price: 79.99,
+      currency: 'GBP',
+    });
+    expect(parseVisiblePrice(['Was: £20.00 Now £15.00'])).toEqual({
+      price: 15,
+      currency: 'GBP',
+    });
+    expect(parseVisiblePrice(['Save - £5 £15'])).toEqual({
+      price: 15,
+      currency: 'GBP',
+    });
+  });
+
   it('reads the sale price, not the "reduced from" price (Halfords)', () => {
     expect(parseVisiblePrice(['£11.99Reduced from £14.99'])).toEqual({
       price: 11.99,
