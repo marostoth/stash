@@ -3,6 +3,7 @@ import { createProductFormDraft } from '@/components/workbench/product-fields-se
 import {
   buildRefinedLinkPatch,
   fillDraftFromRefined,
+  findStashedLink,
   keepSavedFields,
   productPageKey,
 } from '@/hooks/use-quick-stash-product';
@@ -169,5 +170,37 @@ describe('productPageKey', () => {
     expect(productPageKey('https://shop.example/a#reviews')).toBe(
       productPageKey('https://shop.example/a'),
     );
+  });
+});
+
+describe('findStashedLink', () => {
+  const copy = (id: string, collectionId: string, url: string): LinkItem => ({
+    ...savedLink({}),
+    id,
+    collectionId,
+    url,
+  });
+  const clean = 'https://shop.example/item';
+  const tracked = 'https://shop.example/item?utm_source=x';
+
+  it('takes the copy in the chosen collection, not the first copy', () => {
+    const links = [copy('other', 'col-a', clean), copy('mine', 'col-b', clean)];
+    expect(findStashedLink(links, clean, clean, 'col-b')?.id).toBe('mine');
+  });
+
+  it('prefers the clean link when a collection holds both forms', () => {
+    const links = [copy('t', 'col-a', tracked), copy('c', 'col-a', clean)];
+    expect(findStashedLink(links, clean, tracked, 'col-a')?.id).toBe('c');
+  });
+
+  it('falls back to a copy elsewhere, so the page still counts as stashed', () => {
+    const links = [copy('other', 'col-a', clean)];
+    expect(findStashedLink(links, clean, tracked, 'col-b')?.id).toBe('other');
+    expect(findStashedLink(links, clean, tracked, '')?.id).toBe('other');
+  });
+
+  it('never matches a note', () => {
+    const note: LinkItem = { ...copy('n', 'col-a', ''), kind: 'note' };
+    expect(findStashedLink([note], '', '', 'col-a')).toBeUndefined();
   });
 });

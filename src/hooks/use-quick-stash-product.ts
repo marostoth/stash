@@ -22,6 +22,7 @@ import { normalizeUrlForComparison } from '@/lib/utils/url';
 interface UseQuickStashProductOptions {
   activeTab: OpenTabInfo | null;
   links: readonly LinkItem[];
+  selectedCollectionId: string;
   enableOnDeviceAi: boolean;
   defaultCurrency: string;
 }
@@ -29,6 +30,30 @@ interface UseQuickStashProductOptions {
 /** One product page: a jump inside the page (#reviews) is not a new product. */
 export function productPageKey(canonicalUrl: string): string {
   return canonicalUrl.replace(/#(?![/!]).*$/, '');
+}
+
+/**
+ * The saved copy of a page. The same page may be in many collections: the copy
+ * in the chosen one wins, clean link first. Notes (url '') never match.
+ */
+export function findStashedLink(
+  links: readonly LinkItem[],
+  canonicalUrl: string,
+  rawUrl: string,
+  collectionId: string,
+): LinkItem | undefined {
+  const normCanonical = normalizeUrlForComparison(canonicalUrl);
+  const normRaw = normalizeUrlForComparison(rawUrl);
+  const copies = links.filter((item) => {
+    const norm = duplicateUrlKey(item);
+    return norm !== null && (norm === normCanonical || norm === normRaw);
+  });
+  const inChosen = copies.filter((item) => item.collectionId === collectionId);
+  return (
+    inChosen.find((item) => duplicateUrlKey(item) === normCanonical) ??
+    inChosen[0] ??
+    copies[0]
+  );
 }
 
 /** A fresh capture never erases the spec or quantity the user saved. */
@@ -99,6 +124,7 @@ export function buildRefinedLinkPatch(
 export function useQuickStashProduct({
   activeTab,
   links,
+  selectedCollectionId,
   enableOnDeviceAi,
   defaultCurrency,
 }: UseQuickStashProductOptions) {
@@ -125,14 +151,13 @@ export function useQuickStashProduct({
 
   const existingStashedLink = useMemo(() => {
     if (!activeTab) return undefined;
-    const normCanonical = normalizeUrlForComparison(canonicalUrl);
-    const normRaw = normalizeUrlForComparison(activeTab.url);
-    // Notes (url '') must never count as "already stashed".
-    return links.find((item) => {
-      const norm = duplicateUrlKey(item);
-      return norm !== null && (norm === normCanonical || norm === normRaw);
-    });
-  }, [activeTab, canonicalUrl, links]);
+    return findStashedLink(
+      links,
+      canonicalUrl,
+      activeTab.url,
+      selectedCollectionId,
+    );
+  }, [activeTab, canonicalUrl, links, selectedCollectionId]);
 
   // Preload host permission state so click handler can call permissions.request synchronously
   useEffect(() => {
@@ -231,12 +256,13 @@ export function useQuickStashProduct({
       }
 
       if (result.foundPrice && existingStashedLink) {
-        await stashRepo.updateLink(existingStashedLink.id, {
+        const saved = await stashRepo.updateLink(existingStashedLink.id, {
           title: result.title,
           url: result.cleanUrl,
           product: mergedProduct,
         });
-        toast.success('Updated price from tab');
+        if (saved.ok) toast.success('Updated price from tab');
+        else toast.error('Could not update price');
       }
     };
 
@@ -259,8 +285,10 @@ export function useQuickStashProduct({
           : existingStashedLink.title,
       );
       if (!patch) return;
-      await stashRepo.updateLink(latest.id, patch);
-      if (!scriptResult.foundPrice) toast.success('Updated price from tab');
+      const saved = await stashRepo.updateLink(latest.id, patch);
+      if (scriptResult.foundPrice) return;
+      if (saved.ok) toast.success('Updated price from tab');
+      else toast.error('Could not update price');
     };
 
     if (!originPattern) {

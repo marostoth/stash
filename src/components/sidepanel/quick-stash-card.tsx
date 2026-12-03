@@ -99,6 +99,7 @@ export function QuickStashCard({
   const product = useQuickStashProduct({
     activeTab,
     links,
+    selectedCollectionId,
     enableOnDeviceAi: settings.enableOnDeviceAi,
     defaultCurrency,
   });
@@ -204,15 +205,23 @@ export function QuickStashCard({
         product.existingStashedLink &&
         product.productMeta
       ) {
-        await stashRepo.updateLink(product.existingStashedLink.id, {
-          ...(product.titleOverride.trim()
-            ? { title: product.titleOverride.trim() }
-            : {}),
-          product: fillBlanksFromSaved(
-            product.productMeta,
-            product.existingStashedLink.product,
-          ),
-        });
+        const saved = await stashRepo.updateLink(
+          product.existingStashedLink.id,
+          {
+            ...(product.titleOverride.trim()
+              ? { title: product.titleOverride.trim() }
+              : {}),
+            product: fillBlanksFromSaved(
+              product.productMeta,
+              product.existingStashedLink.product,
+            ),
+          },
+        );
+        if (!saved.ok) {
+          playError(settings.soundEffects);
+          toast.error('Could not update product info');
+          return;
+        }
         playDrop(settings.soundEffects, settings.motionMode);
         triggerStampFeedback();
         toast.success('Updated product info');
