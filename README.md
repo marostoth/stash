@@ -31,9 +31,17 @@ pnpm exec tsc --noEmit
 pnpm test         # Run Vitest unit test suite
 pnpm build        # Build production bundle into .output/chrome-mv3
 pnpm zip          # Package Chrome Web Store zip into .output/
+pnpm preview:web  # New Tab page as a website with demo data (http://localhost:5199)
 ```
 
 Load `.output/chrome-mv3` as an unpacked extension at `chrome://extensions` (with **Developer mode** enabled).
+
+## Project docs
+
+- [docs/product.md](./docs/product.md): what Stash is, and what it is not.
+- [docs/status.md](./docs/status.md): where the project is and what comes next.
+- [docs/features.md](./docs/features.md): every feature and where it lives in the code.
+- [TESTING.md](./TESTING.md): hand checks before a store release.
 
 ## Credits
 
