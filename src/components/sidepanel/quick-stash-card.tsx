@@ -29,6 +29,7 @@ import type {
   CategorizationRule,
   Collection,
   LinkItem,
+  ProductMeta,
   Space,
   StashSettings,
 } from '@/lib/types/stash';
@@ -45,6 +46,27 @@ interface QuickStashCardProps {
   links: readonly LinkItem[];
   rules: readonly CategorizationRule[];
   settings: StashSettings;
+}
+
+/**
+ * An empty field never deletes saved data: the form starts empty, and Clear
+ * empties it again. The edit window is the place to delete a saved value.
+ * A kept price keeps its own currency and source.
+ */
+export function fillBlanksFromSaved(
+  form: ProductMeta,
+  saved: ProductMeta | undefined,
+): ProductMeta {
+  if (!saved) return form;
+  const store = form.store ?? saved.store;
+  const spec = form.spec ?? saved.spec;
+  const orderQty = form.orderQty ?? saved.orderQty;
+  return {
+    ...(form.price === undefined ? saved : form),
+    ...(store ? { store } : {}),
+    ...(spec ? { spec } : {}),
+    ...(orderQty ? { orderQty } : {}),
+  };
 }
 
 export function QuickStashCard({
@@ -77,6 +99,7 @@ export function QuickStashCard({
   const product = useQuickStashProduct({
     activeTab,
     links,
+    selectedCollectionId,
     enableOnDeviceAi: settings.enableOnDeviceAi,
     defaultCurrency,
   });
@@ -182,18 +205,23 @@ export function QuickStashCard({
         product.existingStashedLink &&
         product.productMeta
       ) {
-        await stashRepo.updateLink(product.existingStashedLink.id, {
-          ...(product.titleOverride.trim()
-            ? { title: product.titleOverride.trim() }
-            : {}),
-          product: {
-            ...product.productMeta,
-            ...(product.existingStashedLink.product?.orderQty &&
-            !product.productMeta.orderQty
-              ? { orderQty: product.existingStashedLink.product.orderQty }
+        const saved = await stashRepo.updateLink(
+          product.existingStashedLink.id,
+          {
+            ...(product.titleOverride.trim()
+              ? { title: product.titleOverride.trim() }
               : {}),
+            product: fillBlanksFromSaved(
+              product.productMeta,
+              product.existingStashedLink.product,
+            ),
           },
-        });
+        );
+        if (!saved.ok) {
+          playError(settings.soundEffects);
+          toast.error('Could not update product info');
+          return;
+        }
         playDrop(settings.soundEffects, settings.motionMode);
         triggerStampFeedback();
         toast.success('Updated product info');
