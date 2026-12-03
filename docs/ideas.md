@@ -1,0 +1,34 @@
+# Ideas
+
+Every owner idea, and where it lands, so nothing is lost and current work stays on track.
+At each tidy-up, `done` and `dropped` rows move to `docs/archive/YYYY-MM-DD/ideas.md`.
+
+## How the agent handles a new idea
+1. Look here, in `docs/features.md` (maybe it is already built), `docs/status.md` and
+   `docs/product.md` ("What it is NOT").
+2. Give it one answer:
+   - **planned:** it has a spec or a place in "Next". Say which. Current work goes on.
+   - **later:** a good idea, parked. Current work goes on.
+   - **foundation:** it changes the core shape of the product. Only these stop current work,
+     and only if the owner agrees. It usually ends as a new decision.
+   - **dropped:** it clashes with a decision or "What it is NOT". Say which, in one line.
+   - **done:** it exists. "Where" links the spec that built it, the row in `docs/features.md`,
+     or, for a finished study, its research note (and the branch, if it is not merged yet).
+3. Tell the owner the answer in one or two lines, and add or update the row below.
+
+## Ideas
+
+| No. | Date | Idea (plain words) | Answer | Where |
+| --- | --- | --- | --- | --- |
+| 1 | 2026-12-03 | Send data to Trace later. Open item, nothing to build yet. It changes the local-only rule, so it starts with a new decision, and `PRIVACY.md` and the store privacy answers change with it | later | [decision 0002](decisions/0002-local-first-no-server.md), [features](features.md) "Open items" |
+| 2 | 2026-11-30 | Optional bridge to ADOS or a webhook. The old design is only an idea, and the old promise that a backup imports into ADOS unchanged no longer holds | later | [old design](archive/kickoff/BLUEPRINT.md), section 6 |
+| 3 | 2026-11-30 | Store promo video, made from real screens with Remotion (a new tool; check its licence first) | planned | Next in [status](status.md); [old plan](archive/kickoff/PLAN.md), Milestone H |
+| 4 | 2026-11-29 | Dinosaur Claws: small claws pull a dropped card into place (an Arcade effect) | later | [old idea list](archive/kickoff/IDEAS.md) |
+| 5 | 2026-12-03 | The store name and short text in `STORE_LISTING.md` are longer than the name and description in `wxt.config.ts`. Chrome's store takes them from the extension, so choose one wording | later | `wxt.config.ts` |
+| 6 | 2026-12-03 | 11 files do not follow the file name rule (kebab-case), such as `HealthCheckModal.tsx`. Rename them | later | `src/components/`, `src/lib/icons/`, `src/lib/tabs/` |
+| 7 | 2026-12-03 | Custom sounds are saved outside the one storage layer. Move them behind it | later | [decision 0004](decisions/0004-local-storage-one-repository.md) |
+| 8 | 2026-12-03 | Two files in `src/lib/` use the screen stores (`background-sweeps.ts`, `trigger-auto-tag.ts`). The template forbids this | planned | Step 3 of the move asks the owner |
+| 9 | 2026-12-03 | Smart Views says "Most Opened" in its tooltip and summary, but it lists recently opened links. Fix the words | later | `src/components/workbench/board-filter-controls.tsx` |
+| 10 | 2026-12-03 | The feature catalog misses the Wake Up button in the header, the Clear Tabs button and Visual Previews | later | `src/lib/discovery/feature-catalog.ts` |
+| 11 | 2026-11-30 | In the Notes Space, a standalone note still opens in the older note layout when you hover over it | later | `src/components/workbench/note-card-overlay.tsx` |
+| 12 | 2026-12-01 | Smart Reorganize was never measured in the screen audit, because it needs Chrome's AI | later | [old audit](archive/kickoff/UI-AUDIT.md) |

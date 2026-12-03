@@ -7,7 +7,7 @@ Ready-to-paste copy, permission justifications, and privacy answers for publishi
 ## 1. Store Listing Basics
 
 - **Extension Name:** `Stash — Visual Bookmarks & Tab Sessions`
-- **Short Summary (126 / 132 chars):**
+- **Short Summary (128 / 132 chars):**
   > Local-first visual bookmark workbench, Spaces, shopping lists, and tab-session manager for Chrome. Zero accounts, zero tracking.
 - **Category:** `Productivity`
 - **Language:** `English`
@@ -74,11 +74,11 @@ Stash provides a local-first Chrome New Tab and Side Panel workbench for organiz
 - **`contextMenus`:**
   > Adds a right-click "Stash this link" / "Stash this page" context menu action so users can save links from any webpage.
 - **Optional `scripting` (`optional_permissions`):**
-  > Requested strictly on explicit user click inside the Side Panel ("Extract Product Info") to read visible title, price, and store metadata from the active webpage. Never granted at install time and never runs automatically in the background.
+  > Requested strictly on explicit user click inside the Side Panel ("Detect Price") to read visible title, price, and store metadata from the active webpage. Never granted at install time and never runs automatically in the background.
 - **Optional `bookmarks` (`optional_permissions`):**
   > Requested only if the user clicks "Import Chrome Bookmarks" in Settings → Backup & Import to read existing Chrome bookmark folders into Stash collections.
 - **Optional Host Permissions (`https://*/*`, `http://*/*` in `optional_host_permissions`):**
-  > Requested only when the user explicitly opts in to **Visual Previews**, runs a manual **Library Health Check**, or triggers **Product Extraction** ("Extract Product Info" in the Side Panel). All fetches use `credentials: 'omit'` directly from the browser to the user's saved URLs with no external proxy or developer server.
+  > Requested only when the user explicitly opts in to **Visual Previews**, runs a manual **Library Health Check**, or triggers **Product Extraction** ("Detect Price" in the Side Panel). All fetches use `credentials: 'omit'` directly from the browser to the user's saved URLs with no external proxy or developer server.
 - **Remote Code:**
   > **No, I am not using Remote code.** All JavaScript, CSS, Web Audio synthesis, and UI assets are bundled inside the extension package.
 
