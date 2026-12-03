@@ -29,6 +29,7 @@ import type {
   CategorizationRule,
   Collection,
   LinkItem,
+  ProductMeta,
   Space,
   StashSettings,
 } from '@/lib/types/stash';
@@ -45,6 +46,36 @@ interface QuickStashCardProps {
   links: readonly LinkItem[];
   rules: readonly CategorizationRule[];
   settings: StashSettings;
+}
+
+/**
+ * The form starts empty, so an empty field means "not touched": keep what is
+ * saved. Once a detected price filled the form, an empty field was cleared by
+ * the user and stays empty. The saved price keeps its own currency and source.
+ */
+export function fillBlanksFromSaved(
+  form: ProductMeta,
+  saved: ProductMeta | undefined,
+  formWasFilled: boolean,
+): ProductMeta {
+  if (!saved) return form;
+  const orderQty = form.orderQty ?? saved.orderQty;
+  if (formWasFilled) return { ...form, ...(orderQty ? { orderQty } : {}) };
+  if (form.price === undefined) {
+    const { store = saved.store, spec = saved.spec } = form;
+    return {
+      ...saved,
+      ...(store ? { store } : {}),
+      ...(spec ? { spec } : {}),
+      ...(orderQty ? { orderQty } : {}),
+    };
+  }
+  return {
+    ...(saved.store ? { store: saved.store } : {}),
+    ...(saved.spec ? { spec: saved.spec } : {}),
+    ...(orderQty ? { orderQty } : {}),
+    ...form,
+  };
 }
 
 export function QuickStashCard({
@@ -186,13 +217,12 @@ export function QuickStashCard({
           ...(product.titleOverride.trim()
             ? { title: product.titleOverride.trim() }
             : {}),
-          product: {
-            ...product.productMeta,
-            ...(product.existingStashedLink.product?.orderQty &&
-            !product.productMeta.orderQty
-              ? { orderQty: product.existingStashedLink.product.orderQty }
-              : {}),
-          },
+          product: fillBlanksFromSaved(
+            product.productMeta,
+            product.existingStashedLink.product,
+            // Only a successful Detect or Refresh Price shows the saved fields.
+            Boolean(product.titleOverride) && !product.extractNotice,
+          ),
         });
         playDrop(settings.soundEffects, settings.motionMode);
         triggerStampFeedback();
