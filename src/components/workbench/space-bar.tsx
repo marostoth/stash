@@ -210,7 +210,7 @@ export function SpaceBar({
   const [creating, setCreating] = useState(false);
   const [editingSpaceId, setEditingSpaceId] = useState<string | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
-  const pillStripRef = useHorizontalScrollStrip<HTMLDivElement>();
+  const pillStripRef = useHorizontalScrollStrip<HTMLDivElement>(activeSpaceId);
 
   const collectionCountBySpace = useMemo(() => {
     const counts = new Map<string, number>();

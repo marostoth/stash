@@ -351,7 +351,8 @@ export function extractNotePreviewText(markdown: string): string {
       line
         .replace(/^#{1,3}\s+/, '')
         .replace(/^>\s?/, '')
-        .replace(/^[-*]\s+\[[ xX]\]\s+/, '☐ ')
+        .replace(/^[-*]\s+\[[xX]\]\s+/, '☑ ')
+        .replace(/^[-*]\s+\[ \]\s+/, '☐ ')
         .replace(/^\d+\.\s+/, '• ')
         .replace(/^[-*]\s+/, '• ')
         .replace(/~~(.+?)~~/g, '$1')

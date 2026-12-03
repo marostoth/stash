@@ -96,6 +96,13 @@ describe('mini-markdown parser & helpers', () => {
     expect(preview).toBe('Plan · ☐ Review PR with vitest · Link');
   });
 
+  it('shows finished tasks as ticked in previews', () => {
+    const preview = extractNotePreviewText(
+      ['- [x] Boots', '* [X] Jacket', '- [ ] Camera'].join('\n'),
+    );
+    expect(preview).toBe('☑ Boots · ☑ Jacket · ☐ Camera');
+  });
+
   it('parses strikethrough, ordered lists, blockquotes, dividers, and fenced code blocks', () => {
     const inline = parseInlineMarkdown('~~old~~ **new**');
     expect(inline).toEqual([
