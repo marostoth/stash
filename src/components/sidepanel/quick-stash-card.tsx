@@ -49,32 +49,23 @@ interface QuickStashCardProps {
 }
 
 /**
- * The form starts empty, so an empty field means "not touched": keep what is
- * saved. Once a detected price filled the form, an empty field was cleared by
- * the user and stays empty. The saved price keeps its own currency and source.
+ * An empty field never deletes saved data: the form starts empty, and Clear
+ * empties it again. The edit window is the place to delete a saved value.
+ * A kept price keeps its own currency and source.
  */
 export function fillBlanksFromSaved(
   form: ProductMeta,
   saved: ProductMeta | undefined,
-  formWasFilled: boolean,
 ): ProductMeta {
   if (!saved) return form;
+  const store = form.store ?? saved.store;
+  const spec = form.spec ?? saved.spec;
   const orderQty = form.orderQty ?? saved.orderQty;
-  if (formWasFilled) return { ...form, ...(orderQty ? { orderQty } : {}) };
-  if (form.price === undefined) {
-    const { store = saved.store, spec = saved.spec } = form;
-    return {
-      ...saved,
-      ...(store ? { store } : {}),
-      ...(spec ? { spec } : {}),
-      ...(orderQty ? { orderQty } : {}),
-    };
-  }
   return {
-    ...(saved.store ? { store: saved.store } : {}),
-    ...(saved.spec ? { spec: saved.spec } : {}),
+    ...(form.price === undefined ? saved : form),
+    ...(store ? { store } : {}),
+    ...(spec ? { spec } : {}),
     ...(orderQty ? { orderQty } : {}),
-    ...form,
   };
 }
 
@@ -220,8 +211,6 @@ export function QuickStashCard({
           product: fillBlanksFromSaved(
             product.productMeta,
             product.existingStashedLink.product,
-            // Only a successful Detect or Refresh Price shows the saved fields.
-            Boolean(product.titleOverride) && !product.extractNotice,
           ),
         });
         playDrop(settings.soundEffects, settings.motionMode);

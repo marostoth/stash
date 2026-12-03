@@ -23,7 +23,7 @@ const typed = (fields: Partial<ProductMeta>): ProductMeta => ({
 describe('fillBlanksFromSaved', () => {
   it('keeps the saved store, spec and quantity when only a price is typed', () => {
     expect(
-      fillBlanksFromSaved(typed({ price: 79, currency: 'GBP' }), saved, false),
+      fillBlanksFromSaved(typed({ price: 79, currency: 'GBP' }), saved),
     ).toEqual(
       typed({
         store: 'Keychron',
@@ -36,9 +36,9 @@ describe('fillBlanksFromSaved', () => {
   });
 
   it('keeps the saved price with its currency when only a spec is typed', () => {
-    expect(
-      fillBlanksFromSaved(typed({ spec: 'Red switches' }), saved, false),
-    ).toEqual({ ...saved, spec: 'Red switches' });
+    expect(fillBlanksFromSaved(typed({ spec: 'Red switches' }), saved)).toEqual(
+      { ...saved, spec: 'Red switches' },
+    );
   });
 
   it('lets typed values win over saved ones', () => {
@@ -49,29 +49,18 @@ describe('fillBlanksFromSaved', () => {
       spec: 'Blue',
       orderQty: 1,
     });
-    expect(fillBlanksFromSaved(all, saved, false)).toEqual(all);
+    expect(fillBlanksFromSaved(all, saved)).toEqual(all);
   });
 
-  it('respects a field the user cleared after the page filled the form', () => {
-    expect(
-      fillBlanksFromSaved(
-        typed({ store: 'Keychron', price: 79, currency: 'GBP', orderQty: 1 }),
-        saved,
-        true,
-      ),
-    ).toEqual(
-      typed({ store: 'Keychron', price: 79, currency: 'GBP', orderQty: 1 }),
-    );
-  });
-
-  it('still keeps the quantity when a filled form gives none', () => {
-    expect(
-      fillBlanksFromSaved(typed({ price: 79, currency: 'GBP' }), saved, true),
-    ).toEqual(typed({ price: 79, currency: 'GBP', orderQty: 2 }));
+  it('keeps the saved price and spec when only a store is typed after Clear', () => {
+    expect(fillBlanksFromSaved(typed({ store: 'Amazon' }), saved)).toEqual({
+      ...saved,
+      store: 'Amazon',
+    });
   });
 
   it('changes nothing for a link with no saved product', () => {
     const form = typed({ price: 79, currency: 'GBP' });
-    expect(fillBlanksFromSaved(form, undefined, false)).toEqual(form);
+    expect(fillBlanksFromSaved(form, undefined)).toEqual(form);
   });
 });
