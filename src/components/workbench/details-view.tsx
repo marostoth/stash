@@ -14,6 +14,10 @@ import {
   type StoreGroupSummary,
   sortDetailsLinks,
 } from '@/components/workbench/details-store-section';
+import {
+  DETAILS_GRID_CLASS,
+  DETAILS_GRID_WITH_PRICE_CLASS,
+} from '@/config/details-grid';
 import { playSessionFreeze } from '@/lib/audio/foley';
 import { resolveViewSwitchMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
@@ -103,10 +107,9 @@ export function DetailsView({
     [allLinks],
   );
 
-  // Column 1 is 64px to house drag handle + checkbox + star; Price widens for delta badges
   const gridTemplateClass = showPriceColumn
-    ? 'grid-cols-[64px_minmax(170px,2.1fr)_minmax(100px,1.15fr)_minmax(92px,0.85fr)_minmax(84px,0.95fr)_74px_138px_54px] max-lg:grid-cols-[64px_minmax(150px,1.9fr)_minmax(92px,1.05fr)_minmax(84px,0.85fr)_72px_124px_54px] max-md:grid-cols-[64px_minmax(120px,1.7fr)_minmax(72px,0.8fr)_68px_98px_50px]'
-    : 'grid-cols-[64px_minmax(180px,2.2fr)_minmax(110px,1.4fr)_minmax(96px,0.95fr)_minmax(90px,1.1fr)_56px] max-lg:grid-cols-[64px_minmax(160px,2fr)_minmax(100px,1.3fr)_minmax(90px,0.95fr)_56px] max-md:grid-cols-[64px_minmax(140px,1.8fr)_90px_52px]';
+    ? DETAILS_GRID_WITH_PRICE_CLASS
+    : DETAILS_GRID_CLASS;
 
   const cycleSort = (column: DetailsSortColumn) => {
     setSort((prev) => {
