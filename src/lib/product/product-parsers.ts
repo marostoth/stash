@@ -22,22 +22,45 @@ export interface ParsedProductDraft {
   source?: 'extracted' | 'ai';
 }
 
-export function parsePriceNumber(raw: unknown): number | undefined {
+/** First number in a text; spaces and apostrophes only between thousands. */
+const FIRST_NUMBER = /\d(?:[\d.,]|[\s'’](?=\d{3}(?!\d)))*/;
+
+/** Turns "1,299.00", "1.299,00", "1 299,00" or "19,50" into a JS number text. */
+function normalizeSeparators(token: string, dotThousands: boolean): string {
+  const digits = token.replace(/[\s'’]/g, '').replace(/[.,]+$/, '');
+  const lastDot = digits.lastIndexOf('.');
+  const lastComma = digits.lastIndexOf(',');
+
+  // Both signs: the last one is the decimal sign, the other is thousands.
+  if (lastDot >= 0 && lastComma >= 0) {
+    return lastComma > lastDot
+      ? digits.replace(/\./g, '').replace(',', '.')
+      : digits.replace(/,/g, '');
+  }
+  if (/^[1-9]\d{0,2}(?:,\d{3})+$/.test(digits)) {
+    return digits.replace(/,/g, '');
+  }
+  // One dot and 3 digits: a decimal in machine data, thousands on euro pages.
+  const dotGroups = dotThousands
+    ? /^[1-9]\d{0,2}(?:\.\d{3})+$/
+    : /^[1-9]\d{0,2}(?:\.\d{3}){2,}$/;
+  if (dotGroups.test(digits)) return digits.replace(/\./g, '');
+  return digits.replace(',', '.');
+}
+
+export function parsePriceNumber(
+  raw: unknown,
+  { dotThousands = false }: { dotThousands?: boolean } = {},
+): number | undefined {
   if (typeof raw === 'number') {
     return Number.isFinite(raw) && raw >= 0
       ? Math.round(raw * 100) / 100
       : undefined;
   }
   if (typeof raw !== 'string') return undefined;
-  const cleaned = raw.replace(/[^0-9.,]/g, '').trim();
-  if (!cleaned) return undefined;
-
-  // Handle European decimal comma vs thousands comma cleanly
-  const normalized =
-    cleaned.includes(',') && !cleaned.includes('.')
-      ? cleaned.replace(',', '.')
-      : cleaned.replace(/,/g, '');
-  const value = Number.parseFloat(normalized);
+  const token = FIRST_NUMBER.exec(raw)?.[0];
+  if (!token) return undefined;
+  const value = Number.parseFloat(normalizeSeparators(token, dotThousands));
   if (!Number.isFinite(value) || value < 0) return undefined;
   return Math.round(value * 100) / 100;
 }
@@ -183,16 +206,33 @@ const CURRENCY_BY_SYMBOL: Readonly<Record<string, string>> = {
   '€': 'EUR',
 };
 
-const AMOUNT = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:[.,]\d{1,2})?`;
+/** Clear in any currency: "1.299,00", "1 299,00", "1,299", "1'299.50". */
+const CLEAR_THOUSANDS = [
+  String.raw`\d{1,3}(?:[.'’]\d{3})+,\d{2}(?!\d)`,
+  String.raw`\d{1,3}(?: \d{3})+[.,]\d{2}(?!\d)`,
+  String.raw`\d{1,3}(?:[,'’]\d{3})+(?!\d)(?:\.\d{1,2})?`,
+].join('|');
+const SIMPLE = String.raw`\d+(?:[.,]\d{1,2})?`;
+const AMOUNT = `${CLEAR_THOUSANDS}|${SIMPLE}`;
+/** Euro shops also write "1.299" and "1 299" without cents. */
+const EURO_BEFORE = String.raw`${CLEAR_THOUSANDS}|\d{1,3}(?:\.\d{3})+(?!\d)|${SIMPLE}`;
+const EURO_AFTER = String.raw`${CLEAR_THOUSANDS}|\d{1,3}(?:[. ]\d{3})+(?!\d)|${SIMPLE}`;
+/** An amount never starts in the middle of a longer number. */
+const NUMBER_START = String.raw`(?<!\d)(?<!\d[.,'’])`;
 const MONEY_PATTERN = new RegExp(
-  String.raw`(£|\$|€|\b(?:GBP|USD|EUR)\b)\s?(${AMOUNT})|(${AMOUNT})\s?(£|€|\b(?:GBP|USD|EUR)\b)`,
+  [
+    String.raw`(£|\$|\b(?:GBP|USD)\b)\s?(${AMOUNT})`,
+    String.raw`(€|\bEUR\b)\s?(${EURO_BEFORE})`,
+    String.raw`${NUMBER_START}(${AMOUNT})\s?(£|\b(?:GBP|USD)\b)`,
+    String.raw`${NUMBER_START}(${EURO_AFTER})\s?(€|\bEUR\b)`,
+  ].join('|'),
   'gi',
 );
 const PLAIN_NUMBER = /^\s*(\d+(?:[.,]\d{1,2})?)\s*$/;
 /** "£2.50/kg", "£1 per 100g": unit prices, not the item price. */
 const UNIT_AFTER = /^\s*(?:\/|per\b)/i;
-/** "was £20", "RRP £20", "save £5", "from £14.99": not what you pay now. */
-const NOT_NOW_BEFORE = /\b(?:was|rrp|save|saving|from)\s*$/i;
+/** "was £20", "RRP: £20", "save - £5", "from £14.99": not what you pay now. */
+const NOT_NOW_BEFORE = /\b(?:was|rrp|save|saving|from)\s*[:–—-]?\s*$/i;
 
 function toCurrency(token: string | undefined): string | undefined {
   if (!token) return undefined;
@@ -224,9 +264,13 @@ export function parseVisiblePrice(candidates: readonly string[]): {
       const after = text.slice(start + match[0].length);
       const before = text.slice(Math.max(0, start - 16), start);
       if (UNIT_AFTER.test(after) || NOT_NOW_BEFORE.test(before)) continue;
-      const price = parsePriceNumber(match[2] ?? match[3]);
+      const currency = toCurrency(match[1] ?? match[3] ?? match[6] ?? match[8]);
+      const price = parsePriceNumber(
+        match[2] ?? match[4] ?? match[5] ?? match[7],
+        { dotThousands: currency === 'EUR' },
+      );
       if (price === undefined || price <= 0) continue;
-      return { price, currency: toCurrency(match[1] ?? match[4]) };
+      return { price, currency };
     }
   }
   return {};

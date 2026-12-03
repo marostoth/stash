@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import {
   buildProductMetaFromDraft,
@@ -12,8 +12,9 @@ import {
   refineCapturedProduct,
 } from '@/lib/product/product-extractor';
 import { stashRepo } from '@/lib/storage/repo';
+import type { UpdateLinkInput } from '@/lib/storage/repo-types';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
-import type { LinkItem } from '@/lib/types/stash';
+import type { LinkItem, ProductMeta } from '@/lib/types/stash';
 import { duplicateUrlKey } from '@/lib/utils/link-duplicates';
 import { cleanProductUrl } from '@/lib/utils/product-url';
 import { normalizeUrlForComparison } from '@/lib/utils/url';
@@ -23,6 +24,71 @@ interface UseQuickStashProductOptions {
   links: readonly LinkItem[];
   enableOnDeviceAi: boolean;
   defaultCurrency: string;
+}
+
+/** One product page: a jump inside the page (#reviews) is not a new product. */
+export function productPageKey(canonicalUrl: string): string {
+  return canonicalUrl.replace(/#(?![/!]).*$/, '');
+}
+
+/** A fresh capture never erases the spec or quantity the user saved. */
+export function keepSavedFields(
+  captured: ProductMeta,
+  saved: ProductMeta | undefined,
+): ProductMeta {
+  const spec = captured.spec ?? saved?.spec;
+  const orderQty = captured.orderQty ?? saved?.orderQty;
+  return {
+    ...captured,
+    ...(spec ? { spec } : {}),
+    ...(orderQty ? { orderQty } : {}),
+  };
+}
+
+/** Fills only empty fields; the AI price comes with its currency and source. */
+export function fillDraftFromRefined(
+  draft: ProductFormDraft,
+  refined: ProductCaptureOutcome,
+): ProductFormDraft {
+  const { price, currency, source, capturedAt, spec } = refined.product;
+  const takePrice = !draft.priceRaw && price !== undefined;
+  return {
+    ...draft,
+    spec: draft.spec || spec || '',
+    ...(takePrice
+      ? {
+          priceRaw: price.toFixed(2),
+          currency: currency ?? draft.currency,
+          source: source ?? draft.source,
+          capturedAt: capturedAt ?? draft.capturedAt,
+        }
+      : {}),
+  };
+}
+
+/**
+ * What the AI step may still add to an already saved link. `latest` is read
+ * after the AI answered, so edits made meanwhile win. Null means no change.
+ */
+export function buildRefinedLinkPatch(
+  latest: LinkItem,
+  scriptResult: ProductCaptureOutcome,
+  refined: ProductCaptureOutcome,
+  expectedTitle: string,
+): UpdateLinkInput | null {
+  const patch: UpdateLinkInput = {};
+  if (latest.title === expectedTitle && refined.title !== latest.title) {
+    patch.title = refined.title;
+  }
+  if (!scriptResult.foundPrice && refined.foundPrice) {
+    patch.product = {
+      ...keepSavedFields(refined.product, latest.product),
+      ...(latest.product?.spec ? { spec: latest.product.spec } : {}),
+    };
+  } else if (refined.product.spec && latest.product && !latest.product.spec) {
+    patch.product = { ...latest.product, spec: refined.product.spec };
+  }
+  return Object.keys(patch).length > 0 ? patch : null;
 }
 
 /**
@@ -53,6 +119,9 @@ export function useQuickStashProduct({
     () => (activeTab ? getOriginPermissionPattern(activeTab.url) : null),
     [activeTab],
   );
+  const pageKey = productPageKey(canonicalUrl);
+  const pageKeyRef = useRef(pageKey);
+  pageKeyRef.current = pageKey;
 
   const existingStashedLink = useMemo(() => {
     if (!activeTab) return undefined;
@@ -73,6 +142,7 @@ export function useQuickStashProduct({
     setProductOpen(false);
     setProductDraft(createProductFormDraft(undefined, defaultCurrency));
     if (
+      !pageKey ||
       !originPattern ||
       typeof browser === 'undefined' ||
       !browser.permissions?.contains
@@ -91,13 +161,18 @@ export function useQuickStashProduct({
     return () => {
       active = false;
     };
-  }, [originPattern, defaultCurrency]);
+  }, [pageKey, originPattern, defaultCurrency]);
 
   const handleExtractProduct = () => {
     if (!activeTab || extractingProduct) return;
 
+    const startedOn = pageKey;
+    // A slow result must not fill the form of another product page.
+    const isSamePage = () => pageKeyRef.current === startedOn;
+
     const runExtraction = async (granted: boolean) => {
       if (!granted) {
+        if (!isSamePage()) return;
         setExtractNotice("Couldn't auto-detect price — enter manually below");
         setProductOpen(true);
         return;
@@ -115,55 +190,47 @@ export function useQuickStashProduct({
           enableOnDeviceAi: false,
           defaultCurrency,
         });
-        await applyResult(scriptResult, existingStashedLink !== undefined);
+        await applyResult(scriptResult);
       } finally {
         setExtractingProduct(false);
       }
 
       // Optional AI polish afterwards; it never blocks Save.
       if (!enableOnDeviceAi || !scriptResult?.ok) return;
-      const firstTitle = scriptResult.title;
       const refined = await refineCapturedProduct(
         scriptResult,
         activeTab.title,
         defaultCurrency,
       );
       if (!refined) return;
+      await saveRefined(scriptResult, refined);
+      if (!isSamePage()) return;
       // Keep anything the user already typed.
+      const firstTitle = scriptResult.title;
       setTitleOverride((current) =>
         current === firstTitle ? refined.title : current,
       );
-      setProductDraft((current) => ({
-        ...current,
-        spec: current.spec || refined.product.spec || '',
-        priceRaw:
-          current.priceRaw ||
-          (typeof refined.product.price === 'number'
-            ? refined.product.price.toFixed(2)
-            : ''),
-      }));
+      setProductDraft((current) => fillDraftFromRefined(current, refined));
       if (refined.foundPrice && !scriptResult.foundPrice) {
         setExtractNotice(null);
       }
     };
 
-    const applyResult = async (
-      result: ProductCaptureOutcome,
-      isExisting: boolean,
-    ) => {
-      setTitleOverride(result.title);
-      const mergedProduct = existingStashedLink?.product?.orderQty
-        ? {
-            ...result.product,
-            orderQty: existingStashedLink.product.orderQty,
-          }
-        : result.product;
-      setProductDraft(createProductFormDraft(mergedProduct, defaultCurrency));
-      setProductOpen(true);
+    const applyResult = async (result: ProductCaptureOutcome) => {
+      const mergedProduct = keepSavedFields(
+        result.product,
+        existingStashedLink?.product,
+      );
+      if (isSamePage()) {
+        setTitleOverride(result.title);
+        setProductDraft(createProductFormDraft(mergedProduct, defaultCurrency));
+        setProductOpen(true);
+        if (!result.foundPrice) {
+          setExtractNotice("Couldn't auto-detect price — enter manually below");
+        }
+      }
 
-      if (!result.foundPrice) {
-        setExtractNotice("Couldn't auto-detect price — enter manually below");
-      } else if (isExisting && existingStashedLink) {
+      if (result.foundPrice && existingStashedLink) {
         await stashRepo.updateLink(existingStashedLink.id, {
           title: result.title,
           url: result.cleanUrl,
@@ -171,6 +238,29 @@ export function useQuickStashProduct({
         });
         toast.success('Updated price from tab');
       }
+    };
+
+    const saveRefined = async (
+      scriptResult: ProductCaptureOutcome,
+      refined: ProductCaptureOutcome,
+    ) => {
+      if (!existingStashedLink) return;
+      if (!scriptResult.foundPrice && !refined.foundPrice) return;
+      const latest = (await stashRepo.getLinks()).find(
+        (item) => item.id === existingStashedLink.id,
+      );
+      if (!latest) return;
+      const patch = buildRefinedLinkPatch(
+        latest,
+        scriptResult,
+        refined,
+        scriptResult.foundPrice
+          ? scriptResult.title
+          : existingStashedLink.title,
+      );
+      if (!patch) return;
+      await stashRepo.updateLink(latest.id, patch);
+      if (!scriptResult.foundPrice) toast.success('Updated price from tab');
     };
 
     if (!originPattern) {
