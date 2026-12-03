@@ -8,7 +8,7 @@
  *     and dropped specs, docs/archive/, docs/research/, and files that say in their first 5 lines that
  *     a script makes them.
  *  4. A spec or decision has no valid `Status:` line.
- *  5. `[TBD` is left in AGENTS.md, docs/ui.md or .githooks/pre-commit, or `[Open:` in an approved spec.
+ *  5. `[TBD` is left in AGENTS.md, docs/ui.md or a file in .githooks/, or `[Open:` in an approved spec.
  *  6. A built spec is not linked from docs/features.md, a `done` idea has no link, or a code path in
  *     docs/features.md does not exist.
  *  7. A file looks like it holds a secret, or `.env` is not git-ignored.
@@ -119,8 +119,9 @@ for (const [file, text] of texts) {
 }
 
 // 5. Placeholders
-for (const file of ['AGENTS.md', 'docs/ui.md', '.githooks/pre-commit']) {
-  if (texts.get(file)?.includes('[TBD')) fail(5, file, '[TBD is left');
+for (const [file, text] of texts) {
+  if (!/^(AGENTS\.md$|docs\/ui\.md$|\.githooks\/)/.test(file)) continue;
+  if (text.includes('[TBD')) fail(5, file, '[TBD is left');
 }
 
 // 6. Ideas and code paths
