@@ -1,0 +1,2 @@
+@constitution.md
+@AGENTS.md

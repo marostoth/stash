@@ -6,8 +6,8 @@ Last checked: 2026-12-03.
 
 ## Layers
 
-Arrows mean "uses". Entrypoints, components, hooks and store are screen code (a few hooks use parts of components).
-Nothing in `src/lib/` should use screen code.
+Arrows mean "uses". Entrypoints, components, hooks, jobs and store are screen code (a few hooks use parts of components).
+Nothing in `src/lib/` may use screen code. Lint checks this.
 
 ```text
   src/entrypoints/  newtab, sidepanel, background.ts: where Chrome starts Stash
@@ -15,6 +15,8 @@ Nothing in `src/lib/` should use screen code.
   src/components/   screens and parts
      ▼
   src/hooks/        connect screens to data and workflows
+     ▼
+  src/jobs/         background work that shows progress on screen (auto-icon, auto-tag, AI download)
      ▼
   src/store/        short-lived screen state (Zustand)
      ▼
@@ -26,15 +28,15 @@ Nothing in `src/lib/` should use screen code.
 New tunable numbers go in `src/config/` (the owner's choice, 2026-12-03; the folder is made when the first one is added).
 Older numbers live next to the code that uses them, and move only when they are touched.
 
-Rules that checks enforce today:
+Rules that checks enforce:
+- `src/lib/` never uses screen code; at most 500 lines in a code file: lint (`biome.json`).
+- Docs, secrets, raw colours: `scripts/docs-check.mjs` (its rules are at the top of the file). It also runs before each commit.
 - Text sizes: `src/lib/ui/type-scale.test.ts`.
 - Corners and the focus ring: `src/lib/ui/shape-focus.test.ts`.
 - Contrast in all themes: `src/lib/themes/contrast.test.ts`.
 - Features can be found, and their words are complete: `src/lib/discovery/feature-catalog.test.ts`.
 - Saved data stays correct after random actions: `src/lib/storage/data-safety.test.ts`.
 - Old libraries still load: `src/lib/storage/legacy-upgrade.test.ts`.
-
-Not enforced yet: "lib never uses the screen". Two files break it (row 8 in [ideas](ideas.md)). Step 3 of the move adds lint for it.
 
 ## Folders
 
@@ -45,6 +47,7 @@ Not enforced yet: "lib never uses the screen". Two files break it (row 8 in [ide
 | `src/components/sidepanel/` | the Side Panel and Quick Stash |
 | `src/components/reorganize/`, `src/components/health/`, `src/components/themes/`, `src/components/onboarding/` | Smart Reorganize, Health Check, Theme Studio, the tour |
 | `src/components/ui/` | the component kit ([UI guide](ui.md)) |
+| `src/hooks/`, `src/jobs/`, `src/store/` | workflows, background work, short-lived screen state |
 | `src/lib/storage/` | all saved data: `repo.ts`, `items.ts` (the keys), `storage-lock.ts` |
 | `src/lib/types/` | the data shapes (`stash.ts`) |
 | `src/lib/categorizer/`, `src/lib/tagging/`, `src/lib/icons/`, `src/lib/reorganize/` | choosing collections, tags, icons and new groups |
@@ -53,7 +56,7 @@ Not enforced yet: "lib never uses the screen". Two files break it (row 8 in [ide
 | `src/lib/tabs/`, `src/lib/background/`, `src/lib/previews/`, `src/lib/health/` | work with Chrome tabs, the address bar, pictures and link checks |
 | `src/lib/notes/`, `src/lib/onboarding/`, `src/lib/discovery/`, `src/lib/shortcuts/` | Notes Space, tour, feature catalog, shortcuts |
 | `src/lib/themes/`, `src/lib/motion/`, `src/lib/audio/`, `src/lib/vfx/` | look, movement, sound and drawn effects |
-| `src/lib/dnd/`, `src/lib/jobs/`, `src/lib/ui/`, `src/lib/utils/` | drag helpers, background jobs, layout, small helpers |
+| `src/lib/dnd/`, `src/lib/ui/`, `src/lib/utils/` | drag helpers, layout, small helpers |
 | `preview-web/` | the web preview with a fake Chrome and demo data |
 | `scripts/` | tools that run by hand |
 | `public/icon/` | extension icons |
@@ -94,7 +97,7 @@ Pure data files and test files have no limit (the owner's choice, 2026-12-03).
 3. Check the backup reader and [decision 0005](decisions/0005-old-data-keeps-working.md).
 
 ### Recipe 4 — Release to the store
-1. Run all checks, then the hand checks in [TESTING.md](../TESTING.md).
+1. Run `pnpm check`, then the hand checks in [TESTING.md](../TESTING.md).
 2. Raise the version in `package.json`, and run `pnpm zip`.
 3. Update [STORE_LISTING.md](../STORE_LISTING.md) and [PRIVACY.md](../PRIVACY.md) if features or permissions changed.
 4. The owner uploads the file and adds a version tag.

@@ -27,9 +27,9 @@ import {
   QuickEditFlags,
 } from '@/components/workbench/quick-edit-toggles';
 import { getPreferredScrollBehavior } from '@/hooks/use-workbench-shortcuts';
+import { triggerAutoTagSingleLink } from '@/jobs/trigger-auto-tag';
 import { playDrop, playError } from '@/lib/audio/foley';
 import { stashRepo } from '@/lib/storage/repo';
-import { triggerAutoTagSingleLink } from '@/lib/tagging/trigger-auto-tag';
 import {
   type Collection,
   isNoteItem,

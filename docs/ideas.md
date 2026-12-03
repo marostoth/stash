@@ -27,7 +27,7 @@ At each tidy-up, `done` and `dropped` rows move to `docs/archive/YYYY-MM-DD/idea
 | 5 | 2026-12-03 | The store name and short text in `STORE_LISTING.md` are longer than the name and description in `wxt.config.ts`. Chrome's store takes them from the extension, so choose one wording | later | `wxt.config.ts` |
 | 6 | 2026-12-03 | 11 files do not follow the file name rule (kebab-case), such as `HealthCheckModal.tsx`. Rename them | later | `src/components/`, `src/lib/icons/`, `src/lib/tabs/` |
 | 7 | 2026-12-03 | Custom sounds are saved outside the one storage layer. Move them behind it | later | [decision 0004](decisions/0004-local-storage-one-repository.md) |
-| 8 | 2026-12-03 | Two files in `src/lib/` use the screen stores (`background-sweeps.ts`, `trigger-auto-tag.ts`). The template forbids this | planned | Step 3 of the move asks the owner |
+| 8 | 2026-12-03 | Two files in `src/lib/` used the screen stores. They moved to `src/jobs/` | done | [architecture](architecture.md) |
 | 9 | 2026-12-03 | Smart Views says "Most Opened" in its tooltip and summary, but it lists recently opened links. Fix the words | later | `src/components/workbench/board-filter-controls.tsx` |
 | 10 | 2026-12-03 | The feature catalog misses the Wake Up button in the header, the Clear Tabs button and Visual Previews | later | `src/lib/discovery/feature-catalog.ts` |
 | 11 | 2026-11-30 | In the Notes Space, a standalone note still opens in the older note layout when you hover over it | later | `src/components/workbench/note-card-overlay.tsx` |

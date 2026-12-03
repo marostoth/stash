@@ -236,7 +236,7 @@ export function CollectionAppearancePopover({
                 <input
                   type="color"
                   aria-label="Custom collection tint color"
-                  value={collection.tintColor ?? '#00D68F'}
+                  value={collection.tintColor ?? '#00D68F'} // ui-ok: start colour of the picker
                   onChange={(e) => handleSetTint(e.target.value)}
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />

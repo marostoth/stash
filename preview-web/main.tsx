@@ -59,7 +59,7 @@ async function start(): Promise<void> {
           style={{
             width: 400,
             height: '100vh',
-            borderRight: '1px solid #262b34',
+            borderRight: '1px solid #262b34', // ui-ok: frame of the test page only
           }}
         >
           <StashErrorBoundary scope="Stash Side Panel" compact>
