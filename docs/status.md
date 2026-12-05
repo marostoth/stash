@@ -6,17 +6,17 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-05.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** The code review fixes, the template update to 1.15 and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9). The template update to 1.26 is done on branch `template/1.26` (2026-12-05).
-- **Half-done:** The template 1.26 pull request waits for green CI and the owner's **merge**. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, "Retailer" and "Store", and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** After **merge**, fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due now: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
+- **Done:** The template is at 1.27: pull requests 10 and 11 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
+- **Half-done:** The UX audit was started and paused (2026-12-05); nothing from it is written yet. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, "Retailer" and "Store", and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
+- **Next:** Run the UX audit (`docs/reviews.md`), best in a fresh session. Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | Template update 1.15 to 1.26 (2026-12-05) |
-| **Waiting on you** | Say **merge** for the template update. Tell us which version is live in the store (not checked). |
+| **Working on** | Nothing open. The UX audit is next (2026-12-05) |
+| **Waiting on you** | Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 
@@ -46,6 +46,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-05 — Moved to project template 1.27: shorter pull requests and commits, the guardrail log holds its own format (pull request 11)
 - 2026-12-05 — Moved to project template 1.26: reviews table, guardrail log, stricter push guard, hooks warning (branch `template/1.26`)
 - 2026-12-03 — Details keeps prices in view at 1024 px with Open Tabs open (Fast Lane, branch `fix/screen-review`)
 - 2026-12-03 — The Space bar scrolls to the active Space, and shows more Spaces below 1280 px (Fast Lane, branch `fix/screen-review`)
