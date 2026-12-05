@@ -23,7 +23,8 @@ interface UseQuickStashCategorizerOptions {
   enableOnDeviceAi: boolean;
   rules: readonly CategorizationRule[];
   collections: readonly Collection[];
-  orderedCollections: readonly Collection[];
+  /** Where the page goes when nothing matches: the Space inbox. */
+  fallbackCollectionId: string;
   links: readonly LinkItem[];
   spaces: readonly Space[];
   onResetTab: () => void;
@@ -47,7 +48,7 @@ export function useQuickStashCategorizer({
   enableOnDeviceAi,
   rules,
   collections,
-  orderedCollections,
+  fallbackCollectionId,
   links,
   spaces,
   onResetTab,
@@ -67,7 +68,7 @@ export function useQuickStashCategorizer({
   const latestRef = useRef({
     rules,
     collections,
-    orderedCollections,
+    fallbackCollectionId,
     links,
     spaces,
     onResetTab,
@@ -81,7 +82,7 @@ export function useQuickStashCategorizer({
   latestRef.current = {
     rules,
     collections,
-    orderedCollections,
+    fallbackCollectionId,
     links,
     spaces,
     onResetTab,
@@ -138,9 +139,7 @@ export function useQuickStashCategorizer({
       }
     } else {
       if (!enableOnDeviceAi) {
-        if (latest.orderedCollections[0]) {
-          latest.onSelectCollection(latest.orderedCollections[0].id);
-        }
+        latest.onSelectCollection(latest.fallbackCollectionId);
         return;
       }
       setCategorizing(true);
@@ -168,10 +167,8 @@ export function useQuickStashCategorizer({
         if (!latestRef.current.hasUserPickedCollection()) {
           if (result.collectionId) {
             latestRef.current.onSelectCollection(result.collectionId);
-          } else if (latest.orderedCollections[0]) {
-            latestRef.current.onSelectCollection(
-              latest.orderedCollections[0].id,
-            );
+          } else {
+            latestRef.current.onSelectCollection(latest.fallbackCollectionId);
           }
         }
         if (result.tags.length > 0 && !latestRef.current.hasUserEditedTags()) {

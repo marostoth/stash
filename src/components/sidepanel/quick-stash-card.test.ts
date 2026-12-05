@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  defaultCollectionForSpace,
   fillBlanksFromSaved,
   keepOrDefaultCollection,
 } from '@/components/sidepanel/quick-stash-card';
-import type { ProductMeta } from '@/lib/types/stash';
+import type { Collection, ProductMeta } from '@/lib/types/stash';
 
 const saved: ProductMeta = {
   store: 'Keychron',
@@ -77,5 +78,33 @@ describe('keepOrDefaultCollection', () => {
 
   it('uses the first collection when nothing is chosen yet', () => {
     expect(keepOrDefaultCollection('', 'col-first')).toBe('col-first');
+  });
+});
+
+describe('defaultCollectionForSpace', () => {
+  const col = (id: string, name: string, extra: Partial<Collection> = {}) =>
+    ({ id, name, spaceId: 'main', ...extra }) as Collection;
+
+  it('never guesses the first collection: it uses the Space inbox', () => {
+    const cols = [col('dev', 'Dev Docs'), col('design', 'Design')];
+    expect(defaultCollectionForSpace(cols, 'main')).toBe(
+      '__space_inbox__:main',
+    );
+  });
+
+  it('uses the inbox the Space already has', () => {
+    const cols = [
+      col('dev', 'Dev Docs'),
+      col('other-inbox', 'Inbox', { spaceId: 'home' }),
+      col('inbox', 'Inbox', { isAutoInbox: true }),
+    ];
+    expect(defaultCollectionForSpace(cols, 'main')).toBe('inbox');
+  });
+
+  it('skips a session named Inbox', () => {
+    const cols = [col('s', 'Inbox', { isSession: true })];
+    expect(defaultCollectionForSpace(cols, 'main')).toBe(
+      '__space_inbox__:main',
+    );
   });
 });

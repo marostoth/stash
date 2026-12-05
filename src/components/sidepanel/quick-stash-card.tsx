@@ -9,7 +9,10 @@ import {
   QuickStashStatusStrip,
 } from '@/components/sidepanel/quick-stash-hero';
 import { Button } from '@/components/ui/button';
-import { parseSpaceInboxValue } from '@/components/ui/space-grouped-collection-options';
+import {
+  makeSpaceInboxValue,
+  parseSpaceInboxValue,
+} from '@/components/ui/space-grouped-collection-options';
 import { Tip } from '@/components/ui/tooltip';
 import { useQuickStashCategorizer } from '@/hooks/use-quick-stash-categorizer';
 import { useQuickStashProduct } from '@/hooks/use-quick-stash-product';
@@ -25,13 +28,14 @@ import { isTactileMotion, offSafeTransition } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
 import type { OpenTabInfo } from '@/lib/tabs/session-filter';
 import { closeTabs } from '@/lib/tabs/tab-actions';
-import type {
-  CategorizationRule,
-  Collection,
-  LinkItem,
-  ProductMeta,
-  Space,
-  StashSettings,
+import {
+  type CategorizationRule,
+  type Collection,
+  DEFAULT_SPACE_ID,
+  type LinkItem,
+  type ProductMeta,
+  type Space,
+  type StashSettings,
 } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { extractDomain, parseTagsInput } from '@/lib/utils/url';
@@ -75,9 +79,26 @@ export function fillBlanksFromSaved(
  */
 export function keepOrDefaultCollection(
   chosen: string,
-  firstCollectionId: string,
+  defaultId: string,
 ): string {
-  return chosen || firstCollectionId;
+  return chosen || defaultId;
+}
+
+/**
+ * With no match, the page goes to the Space inbox, never the first collection:
+ * a one-click save must not file a page under an unrelated name.
+ */
+export function defaultCollectionForSpace(
+  collections: readonly Collection[],
+  spaceId: string,
+): string {
+  const inbox = collections.find(
+    (col) =>
+      !col.isSession &&
+      col.spaceId === spaceId &&
+      (col.isAutoInbox === true || col.name.trim().toLowerCase() === 'inbox'),
+  );
+  return inbox ? inbox.id : makeSpaceInboxValue(spaceId);
 }
 
 export function QuickStashCard({
@@ -120,6 +141,11 @@ export function QuickStashCard({
     const sessions = collections.filter((c) => c.isSession);
     return [...regular, ...sessions];
   }, [collections]);
+  const homeSpaceId = activeSpaceId ?? spaces[0]?.id ?? DEFAULT_SPACE_ID;
+  const fallbackCollectionId = useMemo(
+    () => defaultCollectionForSpace(collections, homeSpaceId),
+    [collections, homeSpaceId],
+  );
 
   const { suggestion, categorizing, enrichingTags } = useQuickStashCategorizer({
     tabUrl: activeTab?.url ?? '',
@@ -128,7 +154,7 @@ export function QuickStashCard({
     enableOnDeviceAi: settings.enableOnDeviceAi,
     rules,
     collections,
-    orderedCollections,
+    fallbackCollectionId,
     links,
     spaces,
     onResetTab: () => {
@@ -151,17 +177,12 @@ export function QuickStashCard({
   });
 
   useEffect(() => {
-    if (
-      !selectedCollectionId &&
-      orderedCollections[0] &&
-      !suggestion?.collectionId
-    ) {
-      const firstId = orderedCollections[0].id;
+    if (!selectedCollectionId && !loadingData && !suggestion?.collectionId) {
       setSelectedCollectionId((chosen) =>
-        keepOrDefaultCollection(chosen, firstId),
+        keepOrDefaultCollection(chosen, fallbackCollectionId),
       );
     }
-  }, [orderedCollections, selectedCollectionId, suggestion]);
+  }, [fallbackCollectionId, loadingData, selectedCollectionId, suggestion]);
 
   const alreadyInSelected = useMemo(() => {
     if (!activeTab || !selectedCollectionId) return false;
