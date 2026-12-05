@@ -7,8 +7,8 @@ Last update: 2026-12-05.
 
 ## Handoff (rewritten at the end of every session; read first)
 - **Done:** UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. The report and seven fixes are merged (2026-12-05, pull request 13). The template is at 1.27: pull requests 10 and 11 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
-- **Half-done:** This handoff update is on branch `docs/handoff-after-13`, pushed, with no pull request yet. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** The owner decides on the calm rule for W1 (idea 23). Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
+- **Half-done:** Pull request 14 (template 1.27 to 1.28, four UX audit rule changes) waits for **merge**. This handoff update is on branch `docs/handoff-after-13`, pushed, with no pull request yet. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
+- **Next:** The owner says **merge** for pull request 14 when CI is green. The owner decides on the calm rule for W1 (idea 23). Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
