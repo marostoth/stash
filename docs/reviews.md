@@ -108,18 +108,8 @@ fixed, better or still there. It changes nothing.
 ## Template health
 Do the template's rules catch real mistakes? Measured from the log, not from memory.
 
-**The log.** `docs/guardrail-log.md` gets one line each time a guardrail acts, newest last:
-`- YYYY-MM-DD | guardrail | result | what happened, in a few words`.
-- **Result:** `caught` (it stopped, changed or added something: a refused push, a parked idea, a
-  booked swing, a spec cut at its time-box, a cap set, a review with a must or should fix);
-  `clean` (it ran when due and found nothing); `skipped` (the owner went past it: a review
-  skipped, a time-box extended, a swing started early, a force-push said yes to).
-- **Guardrail:** one of these names, so lines can be counted: docs check, push guard, review: NAME
-  (for example "review: backup test"), look before you build, one spec at a time, idea parked, big
-  swing, time-box, spending cap, backup push, live data, add-on check, secret, stop and ask, rule
-  yes, fast lane, template update, template health. A guardrail not on the list gets a short new name.
-- The hooks write their own line when they refuse a commit or a push; the agent writes the rest.
-  Passes are not logged. Old lines move to the archive at the tidy-up, like other logs.
+**The log.** `docs/guardrail-log.md` gets one line each time a guardrail acts. Its line format,
+results and guardrail names are at the top of that file.
 
 **Steps.**
 1. **Gather.** This project's log and its archived copies (`docs/archive/*/guardrail-log.md`). If
