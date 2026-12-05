@@ -1,6 +1,6 @@
 # Constitution — shared rules
 
-Template version: 1.26. These rules are the same in every project made from the template.
+Template version: 1.27. These rules are the same in every project made from the template.
 Read this file first in every session, whatever AI tool you are, then `AGENTS.md` (this project's
 own rules). It changes only in the template, and is then copied into each project.
 It holds only what an agent does every day. One-time setup lives in the template's `First Message.md` (if it was copied in, it moves to `docs/archive/kickoff/`).
@@ -43,7 +43,7 @@ Never do these without the owner's yes in this session, even if it seems obvious
 - Name next steps in plain words. Codes and numbers (`[spec 12]`, `[#45]`) go in brackets only.
 - Use they/them for the owner.
 - When the owner uses a loose word, give the proper term and use it from then on. Every project term lives in `docs/glossary.md`; add a line the first time a new term appears.
-- **Reviews and audits:** when the owner asks to review, audit or check something, or to go live, follow `docs/reviews.md`. **Guardrail log:** each time a guardrail acts, add one dated line to `docs/guardrail-log.md`, in the same change as the work (when, format and names: "Template health" in `docs/reviews.md`).
+- **Reviews and audits:** when the owner asks to review, audit or check something, or to go live, follow `docs/reviews.md`. **Guardrail log:** each time a guardrail acts, add one dated line to `docs/guardrail-log.md`, in the same change as the work (format and names: at the top of that file).
 - **Rules need a clear yes.** A rule is anything that binds later sessions: a line in `AGENTS.md`, a decision, a rule in `docs/ui.md`.
   Something the owner says in passing is a one-off, never a rule. When it sounds like one, or a rule would change or go, first check the industry
   standard or best practice, then ask before saving it: say what it would change, what usual practice is, and what you recommend.
@@ -135,6 +135,9 @@ remind the owner to use the whole thing on real work, log what they found in the
 - **Small Tool:** a local branch per spec; all local checks pass before merging.
 - The pre-push hook runs the full `check` before every push and refuses a push to `main` (a Small Tool without pull requests turns that part off). Long or heavy runs (simulations, tuning, big test data) stay local, never in CI.
 - Delete temporary scripts before committing.
+- **Write short for the record.** A pull request says what changed, why, and how it was checked, in about 150 words after
+  any lines the AI tool requires. A commit message is a subject line plus up to three lines. A comment says why, not what.
+  The diff and the spec hold the details; repeating them costs the owner reading time and the agent tokens.
 
 ## Template updates
 - Files the template owns: `constitution.md`, `specs/README.md`, `docs/reviews.md`, `docs/decisions/README.md`, `docs/archive/README.md`. They change only in the template; an update stops if a project changed one.

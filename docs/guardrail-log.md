@@ -1,9 +1,20 @@
 # Guardrail log
 
-One line each time a guardrail acts, newest last, so the "template health" review can count what
-the rules really do. Format, results and names: "Template health" in `docs/reviews.md`.
+One line each time a guardrail acts, newest last, so the "template health" review
+(`docs/reviews.md`) can count what the rules really do. The format lives here, so writing a line
+needs no other file: `- YYYY-MM-DD | guardrail | result | what happened, in a few words`.
+- **Result:** `caught` (it stopped, changed or added something: a refused push, a parked idea, a
+  booked swing, a spec cut at its time-box, a cap set, a review with a must or should fix);
+  `clean` (it ran when due and found nothing); `skipped` (the owner went past it: a review
+  skipped, a time-box extended, a swing started early, a force-push said yes to).
+- **Guardrail:** one of these names, so lines can be counted: docs check, push guard, review: NAME
+  (for example "review: backup test"), look before you build, one spec at a time, idea parked, big
+  swing, time-box, spending cap, backup push, live data, add-on check, secret, stop and ask, rule
+  yes, fast lane, template update, template health. A guardrail not on the list gets a short new name.
+
 The hooks add their own lines when they refuse a commit or a push; commit those with the next
-commit. The agent adds the rest, in the same change as the work. Old lines move to
-`docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
+commit. The agent adds the rest, in the same change as the work. Passes are not logged. Old lines
+move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 
 - 2026-12-05 | template update | clean | 1.15 to 1.26
+- 2026-12-05 | template update | clean | 1.26 to 1.27
