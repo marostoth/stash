@@ -43,7 +43,7 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 20 | 2026-12-05 | UX audit Q7: show the compact card when a cover card has no picture. Low priority | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
 | 21 | 2026-12-05 | UX audit Q8: make clear that search looks in this Space only, and say when other Spaces have matches | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
 | 22 | 2026-12-05 | UX audit Q9: "Save my open tabs" on the Welcome screen. Low priority | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
-| 23 | 2026-12-05 | UX audit W1: show card and collection actions without hover, and keep the browser's right-click menu. The owner chose card hover, not an always-on ⋯ button (2026-12-05) | planned | [spec 001](../specs/001-card-actions-on-hover.md), [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 23 | 2026-12-05 | UX audit W1: show card and collection actions without hover, and keep the browser's right-click menu. The owner chose card hover, not an always-on ⋯ button (2026-12-05) | done | [spec 001](../specs/001-card-actions-on-hover.md), [UX audit](archive/2026-12-05/ux-audit/report.md) |
 | 24 | 2026-12-05 | UX audit L1: plain words in Settings and on the Welcome screen | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
 | 25 | 2026-12-05 | UX audit L2: "Detect Price" uses the accent colour on every page, also on non-shop pages | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
 | 26 | 2026-12-05 | UX audit L3: long note cards fade out with no "more" cue | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |

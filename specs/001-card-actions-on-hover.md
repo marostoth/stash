@@ -1,12 +1,12 @@
 # Spec 001 — Card actions show when you point at the card
 
-- **Status:** `approved`
-- **Date:** 2026-12-05 (approved: 2026-12-05)
+- **Status:** `built`
+- **Date:** 2026-12-05 (approved: 2026-12-05, built: 2026-12-05)
 - **Area:** Collections and cards
 - **Follows decisions:** [0010 Calm by default](../docs/decisions/0010-calm-by-default.md)
 - **Closes ideas:** 23
 - **Changes the rules of:** none
-- **Planned size:** 1 session
+- **Planned size:** 1 session (actual: 1)
 
 ## Before approval
 - **Owner's answers:**
@@ -48,17 +48,17 @@ None.
 - Empty, loading and error states: no change.
 
 ## 5. Acceptance checks
-- [ ] Given the feature list, when Quick Edit's ways in are read, then the pencil on a card is there and "Right-click a card" is not.
-- [ ] Given the tour, when the card step is read, then it says to point at a card, and it does not name right-click or the star corner.
-- [ ] Hover, right-click and motion are checked by hand in Chrome (project rule: no screen or drag tests). See section 6.
+- [x] Given the feature list, when Quick Edit's ways in are read, then the pencil on a card is there and "Right-click a card" is not.
+- [x] Given the tour, when the card step is read, then it says to point at a card, and it does not name right-click or the star corner.
+- [x] Hover, right-click and motion are checked by hand in Chrome (project rule: no screen or drag tests). See section 6.
 
 ## 6. Owner walkthrough
-- [ ] Run `pnpm dev` and open a new tab in Chrome.
-- [ ] Point at the middle of a link card. Done, Edit and Delete slide out from the star corner.
-- [ ] Move the pointer off the card. The buttons slide back.
-- [ ] Rest on a card. The hover preview still shows.
-- [ ] Right-click a link card. Chrome's menu shows "Open link in new tab" and "Copy link address".
-- [ ] Click the pencil. Quick Edit opens.
-- [ ] Open Details view. Right-click a row. Chrome's menu shows.
-- [ ] Right-click a note card. The note editor opens (no change).
-- [ ] Settings → Effects → Motion Off. Point at a card. The buttons show with no animation.
+- [x] Run `pnpm dev` and open a new tab in Chrome.
+- [x] Point at the middle of a link card. Done, Edit and Delete slide out from the star corner.
+- [x] Move the pointer off the card. The buttons slide back.
+- [x] Rest on a card. The hover preview still shows.
+- [x] Right-click a link card. Chrome's menu shows "Open link in new tab" and "Copy link address".
+- [x] Click the pencil. Quick Edit opens.
+- [x] Open Details view. Right-click a row. Chrome's menu shows.
+- [x] Right-click a note card. The note editor opens (no change).
+- [x] Settings → Effects → Motion Off. Point at a card. The buttons show with no animation.
