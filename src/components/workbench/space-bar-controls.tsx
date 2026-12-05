@@ -28,7 +28,7 @@ export interface SpaceBarControlState {
 
 /**
  * Pure visibility & label rules for the inline right-hand Space bar controls:
- * - `Collection | Retailer` grouping appears strictly in `Details` layout.
+ * - `Collection | Store` grouping appears strictly in `Details` layout.
  * - `Collapse / Expand all` hides cleanly when the Space has zero collections.
  * - `Hide done` appears strictly when the Space has checked items (or active hide).
  */
@@ -63,7 +63,7 @@ interface SpaceBarControlsProps {
 
 /**
  * Compact, single-click inline view controls anchored to the right side of the
- * Space bar (Grid | Details, contextual Collection | Retailer, Collapse/Expand all,
+ * Space bar (Grid | Details, contextual Collection | Store, Collapse/Expand all,
  * and contextual Hide Done when items are checked off).
  */
 export function SpaceBarControls({
@@ -144,7 +144,7 @@ export function SpaceBarControls({
               Collection
             </button>
           </Tip>
-          <Tip label="Group rows by Retailer">
+          <Tip label="Group rows by store">
             <button
               type="button"
               aria-pressed={activeGroupBy === 'store'}
@@ -156,7 +156,7 @@ export function SpaceBarControls({
                   : 'text-fg-muted hover:text-fg',
               )}
             >
-              Retailer
+              Store
             </button>
           </Tip>
         </fieldset>

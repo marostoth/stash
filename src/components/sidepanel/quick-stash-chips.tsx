@@ -117,7 +117,7 @@ export function QuickStashChips({
           label={
             productSummary
               ? 'Edit product & price details'
-              : 'Auto-detect price & retailer from this tab'
+              : 'Auto-detect price & store from this tab'
           }
         >
           <button
