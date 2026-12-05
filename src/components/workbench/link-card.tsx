@@ -165,7 +165,6 @@ export const LinkCard = memo(function LinkCard({
   };
 
   const {
-    handleContextMenu,
     handleOpen,
     handleToggleStar,
     handleToggleChecked,
@@ -271,9 +270,9 @@ export const LinkCard = memo(function LinkCard({
           whileHover={cardWhileHover}
           whileTap={cardWhileTap}
           transition={cardTransition}
-          onCardPointerMove={(e) => {
+          onCardPointerMove={() => {
             if (!cardHovered) setCardHovered(true);
-            drawerHover.handleCardPointerMove(e);
+            drawerHover.handleCardPointerMove();
           }}
           onCardPointerLeave={() => {
             setCardHovered(false);
@@ -319,7 +318,6 @@ export const LinkCard = memo(function LinkCard({
             target={openInNewTab ? '_blank' : '_self'}
             rel={openInNewTab ? 'noopener noreferrer' : undefined}
             onClick={handleOpen}
-            onContextMenu={handleContextMenu}
             onPointerEnter={handleBodyPointerEnter}
             onPointerLeave={dismissPreview}
             className={cn(

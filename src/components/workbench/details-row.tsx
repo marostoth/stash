@@ -250,10 +250,6 @@ function DetailsRowView({
           dismissPreview();
           void stashRepo.markLinkOpened(link.id);
         }}
-        onContextMenu={(event) => {
-          event.preventDefault();
-          openEditLink(link);
-        }}
         onPointerEnter={handlePointerEnterTitle}
         onPointerLeave={dismissPreview}
         className="flex min-w-0 items-center gap-2 rounded-inner"

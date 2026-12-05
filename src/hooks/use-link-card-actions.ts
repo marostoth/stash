@@ -23,7 +23,7 @@ interface UseLinkCardActionsOptions {
 
 /**
  * Click / keyboard actions for a grid `LinkCard`: open (with Shift/Alt
- * multi-select), right-click edit, star, done/bought, and vaporize-delete
+ * multi-select), star, done/bought, and vaporize-delete
  * with Undo toast.
  */
 export function useLinkCardActions({
@@ -36,7 +36,7 @@ export function useLinkCardActions({
   vaporizing,
   setVaporizing,
 }: UseLinkCardActionsOptions) {
-  const { openEditLink, dismissPreview } = useUiStore.getState();
+  const { dismissPreview } = useUiStore.getState();
   const {
     triggerStarFlash,
     triggerVacuumImplosion,
@@ -49,11 +49,6 @@ export function useLinkCardActions({
   const tactile = isTactileMotion(motionMode);
   const isStarred = Boolean(link.starred);
   const isChecked = Boolean(link.checked);
-
-  const handleContextMenu = (event: React.MouseEvent) => {
-    event.preventDefault();
-    openEditLink(link);
-  };
 
   const handleOpen = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.shiftKey) {
@@ -123,7 +118,6 @@ export function useLinkCardActions({
   };
 
   return {
-    handleContextMenu,
     handleOpen,
     handleToggleStar,
     handleToggleChecked,

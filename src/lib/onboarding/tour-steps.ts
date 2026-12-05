@@ -27,7 +27,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
   {
     featureId: 'card-actions',
     title: 'Card actions',
-    body: 'Rest on a card for a preview. Move to the star in the corner and Edit, Done and Delete slide out. Right-click a card to edit it fast.',
+    body: 'Point at a card and Edit, Done and Delete slide out. Rest on it for a preview.',
   },
   {
     featureId: 'multi-select',

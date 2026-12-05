@@ -7,16 +7,16 @@ Last update: 2026-12-05.
 
 ## Handoff (rewritten at the end of every session; read first)
 - **Done:** UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. The report and seven fixes are merged (2026-12-05, pull request 13). The template is at 1.29: pull requests 10, 11, 14 and 15 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
-- **Half-done:** Spec 001 (card actions on card hover, idea 23) is approved (2026-12-05) and being built on branch `spec/001-card-actions-on-hover`, session 1 of 1. The branch also holds the handoff updates from `docs/handoff-after-13`. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** Build spec 001, then the owner tries the walkthrough. Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
+- **Half-done:** Spec 001 (card actions on card hover, idea 23) is built on branch `spec/001-card-actions-on-hover` (pull request 16), session 1 of 1. It waits for the owner's walkthrough in Chrome; then it is `built`. The branch also holds the handoff updates from `docs/handoff-after-13`. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
+- **Next:** The owner tries the spec 001 walkthrough in Chrome, then set it `built` and **merge**. Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | spec 001, card actions on card hover: approved, building (2026-12-05) |
-| **Waiting on you** | Tell us which version is live in the store (not checked). |
+| **Working on** | spec 001, card actions on card hover: code done, waits for your walkthrough (2026-12-05) |
+| **Waiting on you** | Try the spec 001 walkthrough in Chrome (2026-12-05). Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 

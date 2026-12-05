@@ -61,3 +61,14 @@ describe('Feature Catalog', () => {
     );
   });
 });
+
+describe('Quick Edit ways in (spec 001)', () => {
+  it('lists the pencil on a card, and not right-click', () => {
+    const quickEdit = FEATURE_CATALOG.find(
+      (entry) => entry.id === 'quick-edit',
+    );
+    const ways = (quickEdit?.entryPoints ?? []).map((point) => point.where);
+    expect(ways.some((where) => /pencil/i.test(where))).toBe(true);
+    expect(ways.some((where) => /right-click/i.test(where))).toBe(false);
+  });
+});
