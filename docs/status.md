@@ -6,16 +6,16 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-05.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. Seven fixes are on branch `fix/ux-audit`, not merged, no pull request yet. The template is at 1.27: pull requests 10 and 11 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
-- **Half-done:** Branch `fix/ux-audit` waits for **approve** (it holds the audit report too). Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** The owner tries the fixes and says **approve** for `fix/ux-audit`. The owner decides on the calm rule for W1 (idea 23). Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
+- **Done:** UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. Seven fixes are in pull request 13 (branch `fix/ux-audit`), not merged yet. The template is at 1.27: pull requests 10 and 11 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
+- **Half-done:** Pull request 13 waits for **merge** (it holds the audit report too). Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
+- **Next:** The owner says **merge** for pull request 13 when CI is green. The owner decides on the calm rule for W1 (idea 23). Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | UX audit fixes on branch `fix/ux-audit`, waiting for approve (2026-12-05) |
+| **Working on** | UX audit fixes in pull request 13, waiting for merge (2026-12-05) |
 | **Waiting on you** | Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
