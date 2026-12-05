@@ -3,18 +3,19 @@
 Every owner idea, and where it lands, so nothing is lost and current work stays on track.
 At each tidy-up, `done` and `dropped` rows move to `docs/archive/YYYY-MM-DD/ideas.md`.
 
-## How the agent handles a new idea
-1. Look here, in `docs/features.md` (maybe it is already built), `docs/status.md` and
-   `docs/product.md` ("What it is NOT").
-2. Give it one answer:
+## The answers
+Every owner idea gets one of these, told to the owner in one or two lines (`constitution.md`):
    - **planned:** it has a spec or a place in "Next". Say which. Current work goes on.
    - **later:** a good idea, parked. Current work goes on.
    - **foundation:** it changes the core shape of the product. Only these stop current work,
      and only if the owner agrees. It usually ends as a new decision.
+   - **booked YYYY-MM-DD:** a big swing (a rewrite of a working part, a redesign, or a new tool,
+     framework or service), set for a date the owner has time for. The row says why, its rough
+     size, what it costs and a smaller option. On that date the agent raises it; then it becomes
+     planned, later or dropped (`constitution.md`, "Book a big swing").
    - **dropped:** it clashes with a decision or "What it is NOT". Say which, in one line.
    - **done:** it exists. "Where" links the spec that built it, the row in `docs/features.md`,
      or, for a finished study, its research note (and the branch, if it is not merged yet).
-3. Tell the owner the answer in one or two lines, and add or update the row below.
 
 ## Ideas
 

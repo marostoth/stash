@@ -15,6 +15,7 @@ A built spec is history: never rewritten. A newer spec that changes its rule say
 - **Follows decisions:** [links to the decisions this spec relies on, or "none"]
 - **Closes ideas:** [idea numbers from `docs/ideas.md`, or "none"]
 - **Changes the rules of:** [older spec numbers, or "none"]
+- **Planned size:** [N] sessions: the time this is worth, agreed at approval (the time-box in `constitution.md`). When built, add "actual: N".
 
 ## Before approval
 - **Owner's answers:** each design question asked, and the owner's answer, one line each.
@@ -51,8 +52,11 @@ What the owner or user can do once this is built, and why it matters.
 - Empty, loading and error states: the exact words.
 
 ## 5. Acceptance checks (automated tests; for core logic, written before the code)
-- [ ] Normal case: input → expected result
-- [ ] Edge case or failure recovery
+Each check is one plain sentence in the Given / When / Then form
+(https://martinfowler.com/bliki/GivenWhenThen.html): **Given** how things start, **when** one
+thing happens, **then** what must be true. One check becomes one automated test.
+- [ ] Normal case: Given [how things start], when [one action], then [the expected result].
+- [ ] Edge case or failure recovery: Given ..., when ..., then ....
 
 ## 6. Owner walkthrough (how you try it yourself)
 - [ ] Step-by-step actions and what "working" looks like.

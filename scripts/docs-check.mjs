@@ -20,6 +20,11 @@
  * 10. The first line of AGENTS.md does not link constitution.md, or a rule line has no date.
  * It warns (never fails) about code files over 300 lines, without blank lines and comments. Lint
  * (biome.json) fails above 500. Pure data files and tests have no limit (the owner's yes, 2026-12-03).
+ * It also warns, never fails, when the hooks are off in this copy of the project:
+ * `git config core.hooksPath` is not `.githooks` (git never copies that setting with a clone, so a
+ * new computer or a cloud session starts with no hooks). The warning gives the command that turns
+ * them on: `git config core.hooksPath .githooks`. It is skipped when the `CI` environment variable
+ * is set. An agent that sees it turns the hooks on and says so in its report.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -214,6 +219,19 @@ const built = [...texts.keys()].filter(
 console.log(
   `${built} specs built since the last real-world check${built >= 5 ? ': time for a real-world check' : ''}`,
 );
+if (!process.env.CI) {
+  let hooksPath = '';
+  try {
+    hooksPath = git('config', 'core.hooksPath').trim();
+  } catch {
+    // Not set: git exits with 1, so the hooks are off.
+  }
+  if (hooksPath !== '.githooks') {
+    console.log(
+      'warning: the git hooks are off in this copy. Turn them on: git config core.hooksPath .githooks',
+    );
+  }
+}
 
 if (errors.length > 0) {
   console.error(errors.join('\n'));

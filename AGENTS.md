@@ -1,5 +1,4 @@
 Read [constitution.md](constitution.md) first: the shared rules. This file holds only this project's own.
-Open your first reply of every session with: "Read: constitution X.Y, AGENTS.md, handoff." (X.Y is the version at the top of the constitution.)
 
 # AGENTS.md — this project's rules
 

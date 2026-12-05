@@ -1,15 +1,31 @@
 #!/bin/sh
-# Pre-push hook (the push guard): refuses a push to the main branch, then runs the full check.
-# "Never commit to main" and "run the check before every push" are checks here, not only rules,
-# because GitHub's free plan has no branch protection for private repos.
+# Pre-push hook (the push guard): refuses a push to the main branch and a force-push, then runs
+# the full check.
+# "Never commit to main", "no force-push without a yes" and "run the check before every push" are
+# checks here, not only rules, because GitHub's free plan has no branch protection for private repos.
+# A force-push the owner said yes to goes through with --no-verify (on the "Stop and ask" list).
 # At kickoff the agent fills in the two lines below and turns the hook on once.
 # A Small Tool that pushes main without pull requests sets MAIN_BRANCH="".
+# Each refusal adds one line to the guardrail log, for the "template health" review.
 CHECK="pnpm check"
 MAIN_BRANCH="master"
+LOG="docs/guardrail-log.md"
+log() { [ -f "$LOG" ] && echo "- $(date +%Y-%m-%d) | push guard | caught | $1" >> "$LOG"; }
 
 while read -r local_ref local_sha remote_ref remote_sha; do
   if [ -n "$MAIN_BRANCH" ] && [ "$remote_ref" = "refs/heads/$MAIN_BRANCH" ]; then
     echo "pre-push: never push to $MAIN_BRANCH. Push the spec branch and open a pull request."
+    log "a push to $MAIN_BRANCH was refused"
+    exit 1
+  fi
+  # A force-push: the branch already exists on GitHub (remote_sha is not all zeros) and the new
+  # commit does not build on it, so commits there would be lost. Deleting a branch is not caught.
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac
+  case "$remote_sha" in *[!0]*) ;; *) continue ;; esac
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "pre-push: this is a force-push: it would overwrite commits on GitHub ($remote_ref)."
+    echo "pre-push: fetch and merge instead, or ask the owner first."
+    log "a force-push to ${remote_ref#refs/heads/} was refused"
     exit 1
   fi
 done
@@ -17,5 +33,6 @@ done
 echo "pre-push: $CHECK"
 sh -c "$CHECK" || {
   echo "pre-push: the check failed, so the push was stopped. Fix it, then push again."
+  log "a push was stopped: the check failed"
   exit 1
 }

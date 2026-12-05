@@ -16,7 +16,17 @@ When a term is retired, remove it here and add it to `docs/retired.md`.
 | Retired | A word or idea we no longer use. The docs check catches it. |
 | Docs check | A small script that checks the docs before every commit: retired words, broken links, sizes, secrets, screen colours and more (its rules are at the top of the script). |
 | Fresh eyes | A review by a new session that has not seen the chat, so it judges only the files. |
+| UX audit | A review where the agent uses the app like a demanding new user and critiques the whole product with standard expert methods: what is clunky, slow or missing, and what to add. (UX: user experience, how it feels to use.) |
 | Handoff | Three lines at the top of `docs/status.md` that tell the next session where to start. |
+| Big swing | A rewrite of a working part, a redesign, or a new tool, framework or service. It is booked for a date when the owner has time for it, not started on the spot. |
+| Time-box | A spec's planned size in sessions: the time it is worth, not a guess of how long it takes. Past it, the agent stops and asks whether it is still worth it. |
+| Backup test | A review that restores the newest backup or export into a separate copy, to prove saved data can really come back. |
+| Force-push | A push that overwrites the history on GitHub, so commits there can be lost. The push guard refuses it. |
+| Given / When / Then | How a spec writes each acceptance check: how things start, one action, and what must be true after it. |
+| Least privilege | Each tool and person gets only the access it needs. The agent never holds the keys to live data. |
+| Guardrail | A rule or check that protects the project from slips, like the push guard, the time-box or a due review. It nudges; the owner still decides. |
+| Guardrail log | `docs/guardrail-log.md`: one dated line each time a guardrail acts (catches something, finds nothing, or is skipped). |
+| Template health | A monthly review that reads the guardrail log: which rules catch things, which never fire, and which keep being skipped. |
 | Also called | Other words for a feature, listed on its feature map row so a search finds it. |
 | Pre-commit hook | A small script git runs before each commit. It runs the docs check (seconds) and stops the commit if it fails. |
 | UI guide | `docs/ui.md`: the one page that says how every screen looks, reads and behaves. |
