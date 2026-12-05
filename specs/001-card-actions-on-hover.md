@@ -1,7 +1,7 @@
 # Spec 001 — Card actions show when you point at the card
 
-- **Status:** `draft`
-- **Date:** 2026-12-05
+- **Status:** `approved`
+- **Date:** 2026-12-05 (approved: 2026-12-05)
 - **Area:** Collections and cards
 - **Follows decisions:** [0010 Calm by default](../docs/decisions/0010-calm-by-default.md)
 - **Closes ideas:** 23
