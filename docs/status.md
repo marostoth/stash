@@ -6,7 +6,7 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-05.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. The report and seven fixes are merged (2026-12-05, pull request 13). The template is at 1.28: pull requests 10, 11 and 14 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
+- **Done:** UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. The report and seven fixes are merged (2026-12-05, pull request 13). The template is at 1.29: pull requests 10, 11, 14 and 15 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
 - **Half-done:** This handoff update is on branch `docs/handoff-after-13`, pushed, with no pull request yet. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
 - **Next:** The owner decides on the calm rule for W1 (idea 23). Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
 
@@ -53,6 +53,8 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - 2026-12-05 — The delete message has a "Recently Deleted" button that opens the 7-day trash (Fast Lane, pull request 13)
 - 2026-12-05 — The automatic Inbox shows its icon, not the word "inbox" (Fast Lane, pull request 13)
 - 2026-12-05 — With no guess, the Side Panel saves to the Space Inbox, not the first collection (Fast Lane, pull request 13)
+- 2026-12-05 — Moved to project template 1.29: no `cd` before commands; fewer permission prompts for routine steps; `--no-verify` asks first (pull request 15)
+- 2026-12-05 — Moved to project template 1.28: UX audit rules (pull request 14)
 - 2026-12-05 — Moved to project template 1.27: shorter pull requests and commits, the guardrail log holds its own format (pull request 11)
 - 2026-12-05 — Moved to project template 1.26: reviews table, guardrail log, stricter push guard, hooks warning (branch `template/1.26`)
 - 2026-12-03 — Details keeps prices in view at 1024 px with Open Tabs open (Fast Lane, branch `fix/screen-review`)
