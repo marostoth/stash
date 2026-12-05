@@ -2,6 +2,7 @@ import { Star } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type RefObject, useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { dismissFeatureTips } from '@/components/onboarding/feature-tips';
 import { TRASH_SECTION_ID } from '@/components/settings/trash-card';
 import { playDrop } from '@/lib/audio/foley';
 import {
@@ -424,6 +425,7 @@ export function showDeletedLinkToast(
   },
 ): void {
   let undone = false;
+  dismissFeatureTips();
   toast(isNoteItem(snapshot) ? 'Note removed' : 'Link removed', {
     duration: 5000,
     className: 'stash-undo-toast',
