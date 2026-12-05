@@ -3,22 +3,39 @@
 The front page: where the project is and what comes next.
 Update it at every approve, build and session end. Short rows only; details live in specs.
 Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
-Last update: 2026-12-03.
+Last update: 2026-12-05.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** The five bug fixes from the code review and the template update to 1.15 are merged (2026-12-03, pull requests 3 to 8). A screen review found nothing that must be fixed, 10 things that should be, and 5 that could be. The first three are fixed on branch `fix/screen-review`; the owner approved them and a pull request is open.
-- **Half-done:** The pull request for `fix/screen-review` waits for green CI and the owner's **merge**. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, "Retailer" and "Store", and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** After **merge**, ask which of these to fix next, one Fast Lane fix each. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
+- **Done:** The code review fixes, the template update to 1.15 and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9). The template update to 1.26 is done on branch `template/1.26` (2026-12-05).
+- **Half-done:** The template 1.26 pull request waits for green CI and the owner's **merge**. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, "Retailer" and "Store", and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
+- **Next:** After **merge**, fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due now: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | Fixes from the screen review: prices, Spaces and ticked tasks (2026-12-03) |
-| **Waiting on you** | Say **merge** for the screen fixes. Tell us which version is live in the store (not checked). |
+| **Working on** | Template update 1.15 to 1.26 (2026-12-05) |
+| **Waiting on you** | Say **merge** for the template update. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
+
+## Reviews
+When each review last ran and is next due (how often: the "When" column in `docs/reviews.md`).
+The spec check and fresh eyes run with each spec; the health check is "Last tidy-up" above.
+
+| Review | Last run | Next due |
+| --- | --- | --- |
+| Security review | never | at the launch review, or when a spec adds sign-in, user data, payments or an outside service |
+| Code review | 2026-12-03 | at the next tidy-up |
+| UX audit | never | at the next tidy-up |
+| Screen review | 2026-12-03 | after the next big screen change |
+| Speed check | never | after the next big screen change |
+| Check for updates | never | 2026-12-05 (monthly) |
+| Launch review | never | when the owner says **go live** |
+| Still worth it? | never | at the next tidy-up, right after the real-world check |
+| Backup test | never | 2026-12-05 (every 3 months) |
+| Template health | never | 2027-01-05 (monthly) |
 
 ## Next, in order
 1. Store promo video [idea 3] — added 2026-11-30
@@ -29,6 +46,7 @@ Last update: 2026-12-03.
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-05 — Moved to project template 1.26: reviews table, guardrail log, stricter push guard, hooks warning (branch `template/1.26`)
 - 2026-12-03 — Details keeps prices in view at 1024 px with Open Tabs open (Fast Lane, branch `fix/screen-review`)
 - 2026-12-03 — The Space bar scrolls to the active Space, and shows more Spaces below 1280 px (Fast Lane, branch `fix/screen-review`)
 - 2026-12-03 — Note previews show finished tasks as ticked (Fast Lane, branch `fix/screen-review`)
