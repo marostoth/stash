@@ -1,6 +1,6 @@
 # Constitution — shared rules
 
-Template version: 1.28. These rules are the same in every project made from the template.
+Template version: 1.29. These rules are the same in every project made from the template.
 Read this file first in every session, whatever AI tool you are, then `AGENTS.md` (this project's
 own rules). It changes only in the template, and is then copied into each project.
 It holds only what an agent does every day. One-time setup lives in the template's `First Message.md` (if it was copied in, it moves to `docs/archive/kickoff/`).
@@ -134,7 +134,7 @@ remind the owner to use the whole thing on real work, log what they found in the
 - **Full Project:** branch `spec/NNN-short-name` and one pull request per spec; never commit to `main`. **approve** = commit, push, open the PR. **merge** = merge after green CI.
 - **Small Tool:** a local branch per spec; all local checks pass before merging.
 - The pre-push hook runs the full `check` before every push and refuses a push to `main` (a Small Tool without pull requests turns that part off). Long or heavy runs (simulations, tuning, big test data) stay local, never in CI.
-- Delete temporary scripts before committing.
+- Delete temporary scripts before committing. Never start a command with `cd`: name the folder in it (`git -C <folder> log`, full paths). A `cd` before `git`, or before a `>` into a file, makes Claude Code ask the owner every time.
 - **Write short for the record.** A pull request says what changed, why, and how it was checked, in about 150 words after
   any lines the AI tool requires. A commit message is a subject line plus up to three lines. A comment says why, not what.
   The diff and the spec hold the details; repeating them costs the owner reading time and the agent tokens.
