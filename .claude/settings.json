@@ -8,7 +8,36 @@
       "Bash(git push --force *)",
       "Bash(git push --force-with-lease *)",
       "Bash(git push -f *)",
-      "Bash(git branch -D *)"
+      "Bash(git branch -D *)",
+      "Bash(* --no-verify*)",
+      "PowerShell(rm -rf *)",
+      "PowerShell(git reset --hard *)",
+      "PowerShell(git clean *)",
+      "PowerShell(git push --force *)",
+      "PowerShell(git push --force-with-lease *)",
+      "PowerShell(git push -f *)",
+      "PowerShell(git branch -D *)",
+      "PowerShell(* --no-verify*)"
+    ],
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git checkout -b *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
+      "Bash(mkdir *)",
+      "Bash(pnpm check)",
+      "Bash(pnpm test)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git switch *)",
+      "PowerShell(git checkout -b *)",
+      "PowerShell(git fetch *)",
+      "PowerShell(git pull *)",
+      "PowerShell(mkdir *)",
+      "PowerShell(pnpm check)",
+      "PowerShell(pnpm test)"
     ]
   }
 }
