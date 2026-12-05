@@ -81,7 +81,7 @@ export function QuickEditFlags({
               starred ? 'fill-accent text-accent' : 'text-fg-muted',
             )}
           />
-          <span>Starred / Highlighted</span>
+          <span>Starred</span>
         </label>
         <Switch
           id="link-starred"
@@ -123,7 +123,7 @@ export function QuickEditFlags({
               checked ? 'text-accent' : 'text-fg-muted',
             )}
           />
-          <span>Marked Done / Bought</span>
+          <span>Done / bought</span>
         </label>
         <Switch
           id="link-checked"
