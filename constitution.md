@@ -1,6 +1,6 @@
 # Constitution — shared rules
 
-Template version: 1.27. These rules are the same in every project made from the template.
+Template version: 1.28. These rules are the same in every project made from the template.
 Read this file first in every session, whatever AI tool you are, then `AGENTS.md` (this project's
 own rules). It changes only in the template, and is then copied into each project.
 It holds only what an agent does every day. One-time setup lives in the template's `First Message.md` (if it was copied in, it moves to `docs/archive/kickoff/`).
