@@ -33,3 +33,17 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 10 | 2026-12-03 | The feature catalog misses the Wake Up button in the header, the Clear Tabs button and Visual Previews | later | `src/lib/discovery/feature-catalog.ts` |
 | 11 | 2026-11-30 | In the Notes Space, a standalone note still opens in the older note layout when you hover over it | later | `src/components/workbench/note-card-overlay.tsx` |
 | 12 | 2026-12-01 | Smart Reorganize was never measured in the screen audit, because it needs Chrome's AI | later | [old audit](archive/kickoff/UI-AUDIT.md) |
+| 13 | 2026-12-05 | UX audit B1: "New Space" was cut off in the Space bar | done | [UX audit](archive/2026-12-05/ux-audit/report.md), branch `fix/ux-audit` |
+| 14 | 2026-12-05 | UX audit Q1: the Side Panel saved a page into the first collection when it had no guess | done | [UX audit](archive/2026-12-05/ux-audit/report.md), branch `fix/ux-audit` |
+| 15 | 2026-12-05 | UX audit Q2: tips popped up during work and covered the Undo message | done | [UX audit](archive/2026-12-05/ux-audit/report.md), branch `fix/ux-audit` |
+| 16 | 2026-12-05 | UX audit Q3: a "New note" button in the Notes Space | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 17 | 2026-12-05 | UX audit Q4: Recently Deleted was hard to find after the Undo message went | done | [UX audit](archive/2026-12-05/ux-audit/report.md), branch `fix/ux-audit` |
+| 18 | 2026-12-05 | UX audit Q5: two "All" buttons in Auto-Categorize ("Apply to All", "Accept All") | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 19 | 2026-12-05 | UX audit Q6: one name per thing (Quick Launch, Starred, Done / bought), and Store instead of Retailer | done | [UX audit](archive/2026-12-05/ux-audit/report.md), branch `fix/ux-audit` |
+| 20 | 2026-12-05 | UX audit Q7: show the compact card when a cover card has no picture. Low priority | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 21 | 2026-12-05 | UX audit Q8: make clear that search looks in this Space only, and say when other Spaces have matches | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 22 | 2026-12-05 | UX audit Q9: "Save my open tabs" on the Welcome screen. Low priority | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 23 | 2026-12-05 | UX audit W1: show card and collection actions without hover, and keep the browser's right-click menu. Waits for the owner's call on the calm rule ([decision 0010](decisions/0010-calm-by-default.md)) | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 24 | 2026-12-05 | UX audit L1: plain words in Settings and on the Welcome screen | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 25 | 2026-12-05 | UX audit L2: "Detect Price" uses the accent colour on every page, also on non-shop pages | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 26 | 2026-12-05 | UX audit L3: long note cards fade out with no "more" cue | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
