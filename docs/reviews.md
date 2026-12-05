@@ -69,17 +69,26 @@ its "Last run" cell, and it stays due, so it is raised again before the next spe
 The other reviews ask "is it built right?". This one asks "is it the right thing, and is it nice
 to use?". It may question the owner's own choices (a rule in `docs/ui.md`, a decision, a feature),
 because that is its job.
-- **Use the running app** like a demanding new user, at phone and desktop width (browser tools, or
-  a headless browser such as Playwright). Never from the code alone: if no tool can open the app,
-  say so in one line and stop. Best in a fresh session, with no chat history, like a new user.
+- **Use the running app** like a demanding new user, at the sizes people use it (a web page: phone
+  and desktop width; a browser extension: its own panels), with browser tools or a headless browser
+  such as Playwright. Use the real build when a tool can open it (Playwright can load an unpacked
+  Chrome extension: https://playwright.dev/docs/chrome-extensions). If only a stand-in runs (a
+  preview with fake data), say so in "Scope" and list what it cannot show under "Not checked".
+  Never from the code alone: if no tool can open the app, say so in one line and stop. Best in a
+  fresh session, with no chat history, like a new user.
 - **Cold first, then everything.** Knowing only the first lines of `docs/product.md`, do the one to
-  three main jobs a user comes for. Then reach and use every row of `docs/features.md`.
+  three main jobs a user comes for. Then reach and use every row of `docs/features.md`. The report
+  counts them ("reached 24 of 61 rows") and lists the rows not reached under "Not checked".
 - **Methods:** a cognitive walkthrough (https://www.nngroup.com/articles/cognitive-walkthroughs/)
   and the 10 usability heuristics (https://www.nngroup.com/articles/ten-usability-heuristics/),
-  naming the heuristic each problem breaks. Three more lenses: speed (measured, and how); the cost
-  of looks (a style that costs a lot for little value: report the cost and a plainer option, and
+  naming the heuristic each problem breaks. Two more lenses: the cost of looks (a style that costs a lot for little value: report the cost and a plainer option, and
   leave the taste to the owner); gaps and ideas that fit "What it is" in `docs/product.md` (an idea
-  that needs a paid service says so, with a rough cost).
+  that needs a paid service says so, with a rough cost). Slowness you notice is a finding;
+  measuring it is the speed check's job.
+- **Match with open work.** Before the report, compare each finding with what is already open
+  (the handoff and "Next" in `docs/status.md`, `docs/ideas.md`) and with recent fixes in the same
+  place (the git log). Mark it **new**, **already open** (name the item) or **came back** (name the
+  fix that did not hold).
 - **Rate:** a problem gets a severity from 0 to 4
   (https://www.nngroup.com/papers/heuristic/severityrating.html), an idea a value (High, Medium or
   Low), and every finding an effort: Small (a Fast Lane fix), Medium (one spec) or Large (several
@@ -92,8 +101,9 @@ because that is its job.
 **Broken** (a bug found on the way, first), **Quick wins** (severity 2 to 4, or a high or medium
 value idea, with small effort), **Worth a spec** (severity 3 or 4, or a high value idea, with
 medium or large effort), **Maybe later** (the rest). Each finding is one line: what, where (the
-screen and the route to it), the heuristic it breaks, the evidence (a screenshot, a step count, a
-measured time), severity or value, effort, and the suggested change. A finding that would change a
+screen and the route to it), the heuristic it breaks, the evidence (a screenshot saved at the width
+it names, a step count, a measured time), severity or value, effort, its mark (new, already open or
+came back), and the suggested change. A finding that would change a
 rule in `docs/ui.md`, a decision or `docs/product.md` names it. The verdict names the three changes
 to make first. The report and its screenshots are saved as a frozen record in
 `docs/archive/YYYY-MM-DD/ux-audit/`, the only thing it writes before the owner's answer. Then one

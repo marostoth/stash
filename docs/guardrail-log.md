@@ -19,3 +19,4 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-05 | template update | clean | 1.15 to 1.26
 - 2026-12-05 | template update | clean | 1.26 to 1.27
 - 2026-12-05 | review: UX audit | caught | 1 broken, 9 quick wins, 1 spec, 3 later
+- 2026-12-05 | template update | clean | 1.27 to 1.28
