@@ -275,7 +275,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     entryPoints: [
       {
         kind: 'button',
-        where: 'Card hover → Star (top right) → Edit, Done, Delete',
+        where: 'Point at a card → Edit, Done, Delete (top right)',
       },
     ],
   },
@@ -285,10 +285,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     summary:
       'Change a link’s title, address, note, tags, collection or product details.',
     area: 'cards',
-    entryPoints: [
-      { kind: 'button', where: 'Card hover → Star → Edit (pencil)' },
-      { kind: 'gesture', where: 'Right-click a card' },
-    ],
+    entryPoints: [{ kind: 'button', where: 'Point at a card → Edit (pencil)' }],
   },
   {
     id: 'done-checked',
@@ -297,7 +294,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
       'Tick off links you read or items you bought, and hide them if you like.',
     area: 'cards',
     since: '1.19.0',
-    entryPoints: [{ kind: 'button', where: 'Card hover → Star → Done (✓)' }],
+    entryPoints: [{ kind: 'button', where: 'Point at a card → Done (✓)' }],
   },
   {
     id: 'delete-undo',
@@ -306,7 +303,7 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
       'Deleted links can be brought back from the toast or from Recently Deleted.',
     area: 'cards',
     entryPoints: [
-      { kind: 'button', where: 'Card hover → Star → Delete' },
+      { kind: 'button', where: 'Point at a card → Delete' },
       { kind: 'automatic', where: 'Undo toast after every delete' },
     ],
   },

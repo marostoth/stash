@@ -223,3 +223,11 @@ describe('tour card placement', () => {
     expect(sameTourBox(box, null)).toBe(false);
   });
 });
+
+describe('card actions tour step (spec 001)', () => {
+  it('says to point at a card, without right-click or the star corner', () => {
+    const step = TOUR_STEPS.find((item) => item.featureId === 'card-actions');
+    expect(step?.body).toMatch(/point at a card/i);
+    expect(step?.body).not.toMatch(/right-click|corner/i);
+  });
+});

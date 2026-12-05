@@ -1,7 +1,7 @@
 import { Check, Pencil, Star, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type * as React from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Tip } from '@/components/ui/tooltip';
 import { INSTANT_TRANSITION, isTactileMotion } from '@/lib/motion/presets';
 import type { MotionMode } from '@/lib/types/stash';
@@ -10,109 +10,52 @@ import { cn } from '@/lib/utils/cn';
 /** 28px square tile shifted by 27px so adjacent 1px borders overlap into one hairline */
 const SLOT_STEP_PX = 27;
 
-/** Invisible proximity cushion around the top-right Star trigger (no click-stealing div) */
-const STAR_HALO_PX = 52;
-/** Expanded L-shape safe bounding box so diagonal aim toward Delete never collapses */
-const EXPANDED_ZONE_X_PX = 96;
-const EXPANDED_ZONE_Y_PX = 72;
-const CLOSE_GRACE_MS = 110;
-
 const OPEN_EASE = [0.22, 0.9, 0.3, 1] as const;
 const CLOSE_EASE = [0.4, 0, 0.2, 1] as const;
 
+/**
+ * Opens the drawer while the pointer is anywhere on the card (spec 001).
+ * `onOpen` runs only when a button is pointed at or focused, so resting on
+ * the card still shows the hover preview.
+ */
 export function useActionDrawerHover(onOpen: () => void) {
   const [expanded, setExpanded] = useState(false);
   const expandedRef = useRef(false);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const overButtonRef = useRef(false);
   const focusInsideRef = useRef(false);
 
-  const clearCloseTimer = useCallback(() => {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
+  const setExpandedSync = useCallback((next: boolean) => {
+    if (next === expandedRef.current) return;
+    expandedRef.current = next;
+    setExpanded(next);
   }, []);
 
-  const setExpandedSync = useCallback(
-    (next: boolean) => {
-      if (next === expandedRef.current) return;
-      expandedRef.current = next;
-      setExpanded(next);
-      if (next) onOpen();
-    },
-    [onOpen],
-  );
-
-  const scheduleClose = useCallback(() => {
-    if (overButtonRef.current || focusInsideRef.current) return;
-    if (closeTimerRef.current) return;
-    closeTimerRef.current = setTimeout(() => {
-      closeTimerRef.current = null;
-      if (!overButtonRef.current && !focusInsideRef.current) {
-        setExpandedSync(false);
-      }
-    }, CLOSE_GRACE_MS);
+  const handleCardPointerMove = useCallback(() => {
+    setExpandedSync(true);
   }, [setExpandedSync]);
 
-  const handleCardPointerMove = useCallback(
-    (event: React.PointerEvent<HTMLElement>) => {
-      const rect = event.currentTarget.getBoundingClientRect();
-      const distRight = rect.right - event.clientX;
-      const distTop = event.clientY - rect.top;
-
-      if (!expandedRef.current) {
-        if (
-          distRight >= 0 &&
-          distRight <= STAR_HALO_PX &&
-          distTop >= 0 &&
-          distTop <= STAR_HALO_PX
-        ) {
-          clearCloseTimer();
-          setExpandedSync(true);
-        }
-        return;
-      }
-
-      const insideSafeZone =
-        distRight >= -6 &&
-        distRight <= EXPANDED_ZONE_X_PX &&
-        distTop >= -6 &&
-        distTop <= EXPANDED_ZONE_Y_PX;
-
-      if (insideSafeZone) {
-        clearCloseTimer();
-      } else {
-        scheduleClose();
-      }
-    },
-    [clearCloseTimer, scheduleClose, setExpandedSync],
-  );
-
   const handleCardPointerLeave = useCallback(() => {
-    clearCloseTimer();
     overButtonRef.current = false;
     if (!focusInsideRef.current) {
       setExpandedSync(false);
     }
-  }, [clearCloseTimer, setExpandedSync]);
+  }, [setExpandedSync]);
 
   const handleEnterButton = useCallback(() => {
     overButtonRef.current = true;
-    clearCloseTimer();
     setExpandedSync(true);
-  }, [clearCloseTimer, setExpandedSync]);
+    onOpen();
+  }, [onOpen, setExpandedSync]);
 
   const handleLeaveButton = useCallback(() => {
     overButtonRef.current = false;
-    scheduleClose();
-  }, [scheduleClose]);
+  }, []);
 
   const handleFocusWithin = useCallback(() => {
     focusInsideRef.current = true;
-    clearCloseTimer();
     setExpandedSync(true);
-  }, [clearCloseTimer, setExpandedSync]);
+    onOpen();
+  }, [onOpen, setExpandedSync]);
 
   const handleBlurWithin = useCallback(
     (event: React.FocusEvent<HTMLElement>) => {
@@ -120,22 +63,18 @@ export function useActionDrawerHover(onOpen: () => void) {
         return;
       }
       focusInsideRef.current = false;
-      clearCloseTimer();
       if (!overButtonRef.current) {
         setExpandedSync(false);
       }
     },
-    [clearCloseTimer, setExpandedSync],
+    [setExpandedSync],
   );
 
   const collapseNow = useCallback(() => {
-    clearCloseTimer();
     overButtonRef.current = false;
     focusInsideRef.current = false;
     setExpandedSync(false);
-  }, [clearCloseTimer, setExpandedSync]);
-
-  useEffect(() => clearCloseTimer, [clearCloseTimer]);
+  }, [setExpandedSync]);
 
   return {
     expanded,
@@ -167,8 +106,7 @@ interface CardActionDrawerProps {
 
 /**
  * Mechanical L-shaped card action drawer:
- * - Card hover reveals only the anchored top-right Star button.
- * - Entering Star's proximity halo cascades Edit → Done outward to the left
+ * - Pointing anywhere on the card cascades Edit → Done outward to the left
  *   from underneath Star/each other, then drops Delete straight below Star.
  * - Leaving reverses the fold cleanly (Delete up first, then Done/Edit under Star).
  */
@@ -268,7 +206,7 @@ export function CardActionDrawer({
       </Tip>
 
       {/* Stage 1a: Edit — slides left directly from underneath Star */}
-      <Tip label="Quick edit (or right-click the card)">
+      <Tip label="Quick edit">
         <motion.button
           type="button"
           initial={false}

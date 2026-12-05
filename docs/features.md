@@ -42,8 +42,8 @@ Last update: 2026-12-03.
 | Collections: add, rename, colour, collapse, delete | folders, groups, lists | `src/lib/storage/collections-ops.ts` | — |
 | Sort a collection (manual, A–Z, newest, opened, price) | order | `src/lib/utils/collection-sort.ts` | — |
 | Collection icon, tint and cover view | look, appearance, auto-icon | `src/components/CollectionAppearancePopover.tsx` | — |
-| Link cards and Quick Edit | bookmarks, edit link | `src/components/workbench/quick-edit-modal.tsx` | — |
-| Card actions: star, edit, done, delete | card drawer | `src/components/workbench/card-action-drawer.tsx` | — |
+| Link cards and Quick Edit (pencil; right-click gives Chrome's menu) | bookmarks, edit link | `src/components/workbench/quick-edit-modal.tsx` | [001](../specs/001-card-actions-on-hover.md) |
+| Card actions: star, edit, done, delete, shown on card hover | card drawer, hover actions | `src/components/workbench/card-action-drawer.tsx` | [001](../specs/001-card-actions-on-hover.md) |
 | Done / bought, and Hide done | checked, tick off | `src/lib/utils/checked-filter.ts` | — |
 | Same address only once in a collection ✓ | Duplicate URL Guard | `src/lib/utils/link-duplicates.ts` | — |
 | Select many links | multi-select, bulk bar | `src/components/workbench/bulk-action-bar.tsx` | — |
