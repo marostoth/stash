@@ -2,6 +2,8 @@ import { Star } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type RefObject, useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { dismissFeatureTips } from '@/components/onboarding/feature-tips';
+import { TRASH_SECTION_ID } from '@/components/settings/trash-card';
 import { playDrop } from '@/lib/audio/foley';
 import {
   ARCADE_HEADSHAKE_KEYFRAMES,
@@ -399,6 +401,21 @@ function fireRestoredLinkImpact(
   requestAnimationFrame(waitForMount);
 }
 
+/** Opens Settings and waits for the trash section to mount before scrolling. */
+function openRecentlyDeleted(): void {
+  useUiStore.getState().openSettings('library-tools');
+  let framesLeft = 30;
+  const scrollWhenReady = () => {
+    const section = document.getElementById(TRASH_SECTION_ID);
+    if (section) {
+      section.scrollIntoView({ block: 'start' });
+    } else if (framesLeft-- > 0) {
+      requestAnimationFrame(scrollWhenReady);
+    }
+  };
+  requestAnimationFrame(scrollWhenReady);
+}
+
 export function showDeletedLinkToast(
   snapshot: LinkItem,
   options: {
@@ -408,9 +425,15 @@ export function showDeletedLinkToast(
   },
 ): void {
   let undone = false;
+  dismissFeatureTips();
   toast(isNoteItem(snapshot) ? 'Note removed' : 'Link removed', {
     duration: 5000,
     className: 'stash-undo-toast',
+    // After Undo is gone, the 7-day trash is the way back; name it here.
+    cancel: {
+      label: 'Recently Deleted',
+      onClick: openRecentlyDeleted,
+    },
     action: {
       label: 'Undo',
       onClick: () => {

@@ -6,16 +6,16 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-05.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** The template is at 1.27: pull requests 10 and 11 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
-- **Half-done:** The UX audit was started and paused (2026-12-05); nothing from it is written yet. Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, "Retailer" and "Store", and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** Run the UX audit (`docs/reviews.md`), best in a fresh session. Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
+- **Done:** UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. Seven fixes are in pull request 13 (branch `fix/ux-audit`), not merged yet. The template is at 1.27: pull requests 10 and 11 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
+- **Half-done:** Pull request 13 waits for **merge** (it holds the audit report too). Left from the screen review: lost keyboard focus after a dialog closes, Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
+- **Next:** The owner says **merge** for pull request 13 when CI is green. The owner decides on the calm rule for W1 (idea 23). Then fix screen findings 4 and 8 (focus after a dialog closes, and the star buttons with no name), one Fast Lane fix each. Two reviews are due: check for updates and the backup test. Then draft `specs/001-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | Nothing open. The UX audit is next (2026-12-05) |
+| **Working on** | UX audit fixes in pull request 13, waiting for merge (2026-12-05) |
 | **Waiting on you** | Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
@@ -28,7 +28,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 | --- | --- | --- |
 | Security review | never | at the launch review, or when a spec adds sign-in, user data, payments or an outside service |
 | Code review | 2026-12-03 | at the next tidy-up |
-| UX audit | never | at the next tidy-up |
+| UX audit | 2026-12-05 | at the next tidy-up |
 | Screen review | 2026-12-03 | after the next big screen change |
 | Speed check | never | after the next big screen change |
 | Check for updates | never | 2026-12-05 (monthly) |
@@ -46,6 +46,13 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-05 — Details groups rows by "Store", not "Retailer", on every screen (Fast Lane, branch `fix/ux-audit`)
+- 2026-12-05 — One name each: Quick Launch, Starred, Done / bought (Fast Lane, branch `fix/ux-audit`)
+- 2026-12-05 — "New Space" stays in view; only the Space pills scroll (Fast Lane, branch `fix/ux-audit`)
+- 2026-12-05 — Tips never cover a message with Undo, and come at most once per visit (Fast Lane, branch `fix/ux-audit`)
+- 2026-12-05 — The delete message has a "Recently Deleted" button that opens the 7-day trash (Fast Lane, branch `fix/ux-audit`)
+- 2026-12-05 — The automatic Inbox shows its icon, not the word "inbox" (Fast Lane, branch `fix/ux-audit`)
+- 2026-12-05 — With no guess, the Side Panel saves to the Space Inbox, not the first collection (Fast Lane, branch `fix/ux-audit`)
 - 2026-12-05 — Moved to project template 1.27: shorter pull requests and commits, the guardrail log holds its own format (pull request 11)
 - 2026-12-05 — Moved to project template 1.26: reviews table, guardrail log, stricter push guard, hooks warning (branch `template/1.26`)
 - 2026-12-03 — Details keeps prices in view at 1024 px with Open Tabs open (Fast Lane, branch `fix/screen-review`)

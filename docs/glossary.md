@@ -51,6 +51,10 @@ When a term is retired, remove it here and add it to `docs/retired.md`.
 | Wake Up | Opening every link of a collection as a Chrome tab group. |
 | Rail | The Open Tabs sidebar on the right of the board. |
 | Smart View | A ready-made filter (recently added, recently opened, untagged). |
+| Quick Launch | The optional strip of one-click links at the top of the board. Not "Quick Links". |
+| Starred | A card marked as a favourite. Not "Highlighted". |
+| Done / bought | A card ticked off: a task done, or an item bought. |
+| Store | The shop a product comes from. Details can group rows by store. Not "Retailer". |
 | Rule (Tier 1) | A user's own rule: this site or word goes to that collection. |
 | Library memory | Choosing a collection because the same site is mostly saved there already. |
 | Best guess | Choosing a collection by words shared with its saved links. |

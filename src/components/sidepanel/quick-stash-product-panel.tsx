@@ -115,7 +115,7 @@ export function QuickStashProductPanel({
             htmlFor="sp-product-store"
             className="eyebrow block text-fg-muted"
           >
-            Retailer
+            Store
           </label>
           <Input
             id="sp-product-store"

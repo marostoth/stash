@@ -110,8 +110,8 @@ export function GeneralPanel({ settings, settingsOpen }: GeneralPanelProps) {
 
           <SettingsToggleRow
             id="settings-quick-launch-bar"
-            label="Show Quick Links strip"
-            hint="Optional 1-click Quick Launch row at the top of the board for pinned or starred sites."
+            label="Show Quick Launch strip"
+            hint="A row of one-click links at the top of the board, for pinned or starred sites."
             checked={settings.quickLaunchVisible === true}
             onCheckedChange={(checked) =>
               void stashRepo.updateSettings({ quickLaunchVisible: checked })
