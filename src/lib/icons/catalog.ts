@@ -26,6 +26,7 @@ import {
   Headphones,
   Heart,
   Home,
+  Inbox,
   Layers,
   Lightbulb,
   type LucideIcon,
@@ -64,7 +65,7 @@ export interface CatalogIconEntry {
 }
 
 /**
- * Curated whitelist of 48 everyday Lucide icons for collections and AI icon assignment.
+ * Curated whitelist of 49 everyday Lucide icons for collections and AI icon assignment.
  */
 export const ICON_CATALOG: readonly CatalogIconEntry[] = [
   // Tech / Dev
@@ -372,6 +373,13 @@ export const ICON_CATALOG: readonly CatalogIconEntry[] = [
     label: 'Stack',
     keywords: ['resources', 'components', 'design', 'architecture', 'tabs'],
     Icon: Layers,
+  },
+  // Stored on every automatic Inbox; without it the key shows as text.
+  {
+    key: 'inbox',
+    label: 'Inbox',
+    keywords: ['unsorted', 'triage'],
+    Icon: Inbox,
   },
 ] as const;
 

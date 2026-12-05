@@ -9,8 +9,8 @@ import {
 } from '@/lib/icons/catalog';
 
 describe('icons/catalog', () => {
-  it('provides a deduplicated curated whitelist of 48 everyday icons', () => {
-    expect(ICON_CATALOG.length).toBe(48);
+  it('provides a deduplicated curated whitelist of 49 everyday icons', () => {
+    expect(ICON_CATALOG.length).toBe(49);
     expect(new Set(CATALOG_ICON_KEYS).size).toBe(ICON_CATALOG.length);
     expect(isValidCatalogIcon('terminal')).toBe(true);
     expect(isValidCatalogIcon('gamepad-2')).toBe(true);
@@ -20,6 +20,10 @@ describe('icons/catalog', () => {
     expect(isValidCatalogIcon('')).toBe(false);
     expect(getCatalogIcon('printer')).not.toBeNull();
     expect(getCatalogIcon('unknown')).toBeNull();
+  });
+
+  it('draws the icon of the automatic Inbox, not its name as text', () => {
+    expect(getCatalogIcon('inbox')).not.toBeNull();
   });
 
   it('filters catalog icons case-insensitively across key, label, and keywords', () => {
