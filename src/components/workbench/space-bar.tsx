@@ -319,99 +319,107 @@ export function SpaceBar({
             wideBoard ? 'max-w-[1720px]' : 'max-w-[1320px]',
           )}
         >
-          <div
-            ref={pillStripRef}
-            data-tour="spaces"
-            className="stash-scroll-strip flex min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden py-2.5"
-          >
-            {spaces.map((space, idx) => (
-              <DroppableSpacePill
-                key={space.id}
-                space={space}
-                index={idx}
-                isActive={space.id === activeSpaceId}
-                colCount={collectionCountBySpace.get(space.id) ?? 0}
-                motionMode={motionMode}
-                fxAmbientWaves={fxAmbientWaves}
-                onSelect={() => {
-                  onSelectSpace(space.id);
-                  showFeatureTipOnce('spaces');
-                }}
-                onToggleEdit={() => {
-                  setCreating(false);
-                  setEditingSpaceId((prev) =>
-                    prev === space.id ? null : space.id,
-                  );
-                }}
-              />
-            ))}
+          {/* New Space sits outside the scrolling strip, so it is never cut off. */}
+          <div className="flex min-w-0 items-center">
+            <div
+              ref={pillStripRef}
+              data-tour="spaces"
+              className="stash-scroll-strip flex min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden py-2.5"
+            >
+              {spaces.map((space, idx) => (
+                <DroppableSpacePill
+                  key={space.id}
+                  space={space}
+                  index={idx}
+                  isActive={space.id === activeSpaceId}
+                  colCount={collectionCountBySpace.get(space.id) ?? 0}
+                  motionMode={motionMode}
+                  fxAmbientWaves={fxAmbientWaves}
+                  onSelect={() => {
+                    onSelectSpace(space.id);
+                    showFeatureTipOnce('spaces');
+                  }}
+                  onToggleEdit={() => {
+                    setCreating(false);
+                    setEditingSpaceId((prev) =>
+                      prev === space.id ? null : space.id,
+                    );
+                  }}
+                />
+              ))}
 
-            {notesCount > 0 && (
-              <div
+              {notesCount > 0 && (
+                <div
+                  className={cn(
+                    'group relative inline-flex shrink-0 items-center rounded-control border transition-colors',
+                    isNotesActive
+                      ? 'border-hairline bg-elevated text-fg'
+                      : 'border-transparent text-fg-muted hover:border-hairline hover:bg-card/60 hover:text-fg',
+                  )}
+                >
+                  <Tip
+                    label="All standalone notes and attached card notes across every Space"
+                    keys={
+                      spaces.length < 9
+                        ? [String(spaces.length + 1)]
+                        : undefined
+                    }
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCreating(false);
+                        setEditingSpaceId(null);
+                        onSelectSpace(NOTES_SPACE_ID);
+                      }}
+                      aria-current={isNotesActive ? 'page' : undefined}
+                      className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-ui font-medium cursor-pointer"
+                    >
+                      <StickyNote
+                        className={cn(
+                          'h-3.5 w-3.5 shrink-0',
+                          isNotesActive ? 'text-accent' : 'text-fg-muted',
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span>Notes</span>
+                      <span className="tabular-nums text-meta text-fg-muted">
+                        <RollingNumber
+                          value={notesCount}
+                          motionMode={motionMode}
+                        />
+                      </span>
+                    </button>
+                  </Tip>
+                  {isNotesActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-2.5 -bottom-[8px] h-[2px] rounded-full bg-accent/90"
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+
+            <Tip label="New Space">
+              <button
+                type="button"
+                aria-label="New Space"
+                onClick={() => {
+                  setEditingSpaceId(null);
+                  setCreating((prev) => !prev);
+                }}
                 className={cn(
-                  'group relative inline-flex shrink-0 items-center rounded-control border transition-colors',
-                  isNotesActive
-                    ? 'border-hairline bg-elevated text-fg'
-                    : 'border-transparent text-fg-muted hover:border-hairline hover:bg-card/60 hover:text-fg',
+                  'stash-pressable ml-1 inline-flex h-7 shrink-0 items-center gap-1 rounded-control border border-dashed px-2 text-meta font-medium cursor-pointer',
+                  creating
+                    ? 'border-border bg-elevated text-fg'
+                    : 'border-hairline text-fg-muted hover:border-border hover:text-fg',
                 )}
               >
-                <Tip
-                  label="All standalone notes and attached card notes across every Space"
-                  keys={
-                    spaces.length < 9 ? [String(spaces.length + 1)] : undefined
-                  }
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCreating(false);
-                      setEditingSpaceId(null);
-                      onSelectSpace(NOTES_SPACE_ID);
-                    }}
-                    aria-current={isNotesActive ? 'page' : undefined}
-                    className="stash-pressable inline-flex h-7 items-center gap-1.5 rounded-control px-2.5 text-ui font-medium cursor-pointer"
-                  >
-                    <StickyNote
-                      className={cn(
-                        'h-3.5 w-3.5 shrink-0',
-                        isNotesActive ? 'text-accent' : 'text-fg-muted',
-                      )}
-                      aria-hidden="true"
-                    />
-                    <span>Notes</span>
-                    <span className="tabular-nums text-meta text-fg-muted">
-                      <RollingNumber
-                        value={notesCount}
-                        motionMode={motionMode}
-                      />
-                    </span>
-                  </button>
-                </Tip>
-                {isNotesActive && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-2.5 -bottom-[8px] h-[2px] rounded-full bg-accent/90"
-                  />
-                )}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => {
-                setEditingSpaceId(null);
-                setCreating((prev) => !prev);
-              }}
-              className={cn(
-                'stash-pressable ml-1 inline-flex h-7 shrink-0 items-center gap-1 rounded-control border border-dashed px-2 text-meta font-medium cursor-pointer',
-                creating
-                  ? 'border-border bg-elevated text-fg'
-                  : 'border-hairline text-fg-muted hover:border-border hover:text-fg',
-              )}
-            >
-              <Plus className="h-3 w-3" />
-              <span>New Space</span>
-            </button>
+                <Plus className="h-3 w-3" />
+                <span className="hidden xl:inline">New Space</span>
+              </button>
+            </Tip>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
