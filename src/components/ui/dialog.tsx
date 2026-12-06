@@ -2,6 +2,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { motion } from 'motion/react';
 import type * as React from 'react';
+import { useRef } from 'react';
 import { MODAL_SPRING } from '@/lib/motion/physics';
 import {
   offSafeTransition,
@@ -13,12 +14,44 @@ export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 
+const FLOATING_SELECTOR =
+  '[role="dialog"], [data-radix-popper-content-wrapper]';
+
+/**
+ * The control a dialog returns focus to. Focus inside a dialog or a menu
+ * keeps the one we have; the bare page clears it.
+ */
+export function nextOpener(
+  active: Element | null,
+  current: HTMLElement | null,
+): HTMLElement | null {
+  if (active?.closest(FLOATING_SELECTOR)) return current;
+  if (!active || active.tagName === 'BODY') return null;
+  return 'focus' in active ? (active as HTMLElement) : null;
+}
+
+/** Focuses the opener again if it is still on the page. */
+export function returnFocusTo(opener: HTMLElement | null): boolean {
+  if (!opener?.isConnected) return false;
+  opener.focus({ preventScroll: true });
+  return true;
+}
+
 export function DialogContent({
   className,
   children,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
   const motionMode = readDocumentMotionMode();
+  // Our dialogs open from code, not a DialogTrigger, so Radix has nothing to
+  // focus on close. Remember the opener and go back to it (screen finding 4).
+  // Read it while rendering: an autoFocus input inside takes focus first, and
+  // then Radix skips onOpenAutoFocus.
+  const openerRef = useRef<HTMLElement | null>(null);
+  if (typeof document !== 'undefined') {
+    openerRef.current = nextOpener(document.activeElement, openerRef.current);
+  }
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay asChild>
@@ -31,6 +64,11 @@ export function DialogContent({
       </DialogPrimitive.Overlay>
       <DialogPrimitive.Content
         className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event);
+          if (event.defaultPrevented) return;
+          if (returnFocusTo(openerRef.current)) event.preventDefault();
+        }}
         {...props}
       >
         <motion.div

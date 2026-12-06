@@ -46,6 +46,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-06 — Closing a dialog puts keyboard focus back on the button that opened it (screen finding 4, Fast Lane, branch `fix/dialog-focus`)
 - 2026-12-05 — Card actions show when you point anywhere on a card; right-click on a link gives Chrome's menu (spec 001, pull request 16, merged)
 - 2026-12-05 — Details groups rows by "Store", not "Retailer", on every screen (Fast Lane, pull request 13)
 - 2026-12-05 — One name each: Quick Launch, Starred, Done / bought (Fast Lane, pull request 13)
