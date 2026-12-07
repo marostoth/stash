@@ -6,16 +6,16 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Screen finding 8: the two star buttons have a name for screen readers, and a test checks every icon-only button (idea 34). Three more add-on licences are allowed, `lightningcss`, `tslib`, `graceful-fs` (the owner's yes). Both in pull request 20 (2026-12-07). Earlier: template 1.30 (pull request 19), the 2026-12-03 reviews written up as ideas 27 to 45, check for updates and the backup test (pull request 18), screen finding 4 (pull request 17), spec 001 (pull request 16).
+- **Done:** The open audit and review findings are sorted by impact into Fast Lane batches and specs ("Next, in order"). Batch A: "CA$50" and "A$50" keep their own dollar, and own tags such as "next.js", "c++" and "káva" match (ideas 45, 42; pull request 21). Earlier: star button names and three licences (pull request 20), template 1.30 (pull request 19).
 - **Half-done:** nothing.
-- **Next:** Draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
+- **Next:** Fast Lane batch B (keyboard slips, ideas 41 and 43).
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | nothing; next is the store promo video spec, idea 3 (2026-12-07) |
+| **Working on** | the audit and review findings, in the order below; next is batch B (2026-12-07) |
 | **Waiting on you** | Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
@@ -38,7 +38,20 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 | Template health | never | 2027-01-05 (monthly) |
 
 ## Next, in order
-1. Store promo video [idea 3] — added 2026-11-30
+The open audit and review findings, by impact (sorted 2026-12-07). "Batch" = one Fast Lane pull request.
+1. Batch A, wrong saved data: currency, own tags [ideas 45, 42] — done, pull request 21
+2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43]
+3. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36]
+4. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18]
+5. Batch E, Auto-Tag All is slow: save all tags in one write [idea 44]
+6. Spec: link cards for keyboard and screen readers, one Tab stop, no buttons in buttons [ideas 31, 32]
+7. Batch F, page structure: 24 px controls, headings in Details and the Side Panel [ideas 37, 38]
+8. Spec: plain words in Settings and on the Welcome screen [ideas 24, 40]
+9. Spec: search says when other Spaces have matches [idea 21]
+10. Spec: a "New note" button in the Notes Space [idea 16]
+11. Batch G, calmer cards: "more" cue on long notes; compact card with no picture after the owner's yes on the look [ideas 26, 20]
+12. Low: "Save my open tabs" on Welcome (spec) [idea 22]; plain Detect Price on non-shop pages (spec) [idea 25]; plain black (needs a new theme colour, the owner's yes) [idea 39]
+13. Store promo video [idea 3] — added 2026-11-30
 
 ## Still to check in Chrome
 - Warm Paper (light) and Gruvbox Warm (sharp corners) after the calm board change — added 2026-12-01
@@ -46,6 +59,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — "CA$50" and "A$50" keep their own dollar; own tags with dots, plus signs or accents match (code review S4 and C2, Fast Lane, pull request 21)
 - 2026-12-07 — The two star buttons (Side Panel filter, Details sort) have a name for screen readers; a test checks every icon-only button (screen finding 8, Fast Lane, pull request 20)
 - 2026-12-07 — Moved to project template 1.30: upkeep lines in the docs check; GitHub deletes merged branches (pull request 19)
 - 2026-12-07 — Check for updates (no known holes) and backup test (the newest backup restores in full) ran; the 2026-12-03 review findings are written up as ideas 27 to 45 (pull request 18)

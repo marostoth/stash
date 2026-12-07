@@ -29,3 +29,4 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-07 | push guard | caught | a push was stopped: the check failed
 - 2026-12-07 | template update | clean | 1.29 to 1.30
 - 2026-12-07 | add-on check | caught | the owner said yes to 3 licences outside the list: lightningcss, tslib, graceful-fs
+- 2026-12-07 | fast lane | caught | Auto-Tag speed needs a new storage step, past 3 files; moved to its own batch (idea 44)

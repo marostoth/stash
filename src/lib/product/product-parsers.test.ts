@@ -204,6 +204,24 @@ describe('parseVisiblePrice', () => {
     });
   });
 
+  it('keeps Canadian and Australian dollars apart from US dollars', () => {
+    const cases: Array<[string, string]> = [
+      ['CA$50', 'CAD'],
+      ['C$50', 'CAD'],
+      ['A$50', 'AUD'],
+      ['AU$50', 'AUD'],
+      ['US$50', 'USD'],
+      ['Now ca$50', 'CAD'],
+    ];
+    for (const [text, currency] of cases) {
+      expect(parseVisiblePrice([text]), text).toEqual({ price: 50, currency });
+    }
+    expect(parseVisiblePrice(['PA$50'])).toEqual({
+      price: 50,
+      currency: 'USD',
+    });
+  });
+
   it('returns nothing for zero, empty or text without a price', () => {
     expect(parseVisiblePrice(['£0.00', '', 'Out of stock'])).toEqual({});
   });

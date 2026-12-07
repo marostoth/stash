@@ -203,8 +203,15 @@ export function parseMetaProduct(
 const CURRENCY_BY_SYMBOL: Readonly<Record<string, string>> = {
   '£': 'GBP',
   $: 'USD',
+  US$: 'USD',
+  CA$: 'CAD',
+  C$: 'CAD',
+  AU$: 'AUD',
+  A$: 'AUD',
   '€': 'EUR',
 };
+/** "CA$50" is Canadian, not US: the letters before "$" name the dollar. */
+const DOLLAR = String.raw`\b(?:US|CA|C|AU|A)\$|\$`;
 
 /** Clear in any currency: "1.299,00", "1 299,00", "1,299", "1'299.50". */
 const CLEAR_THOUSANDS = [
@@ -221,7 +228,7 @@ const EURO_AFTER = String.raw`${CLEAR_THOUSANDS}|\d{1,3}(?:[. ]\d{3})+(?!\d)|${S
 const NUMBER_START = String.raw`(?<!\d)(?<!\d[.,'’])`;
 const MONEY_PATTERN = new RegExp(
   [
-    String.raw`(£|\$|\b(?:GBP|USD)\b)\s?(${AMOUNT})`,
+    String.raw`(£|${DOLLAR}|\b(?:GBP|USD)\b)\s?(${AMOUNT})`,
     String.raw`(€|\bEUR\b)\s?(${EURO_BEFORE})`,
     String.raw`${NUMBER_START}(${AMOUNT})\s?(£|\b(?:GBP|USD)\b)`,
     String.raw`${NUMBER_START}(${EURO_AFTER})\s?(€|\bEUR\b)`,
@@ -236,7 +243,9 @@ const NOT_NOW_BEFORE = /\b(?:was|rrp|save|saving|from)\s*[:–—-]?\s*$/i;
 
 function toCurrency(token: string | undefined): string | undefined {
   if (!token) return undefined;
-  return CURRENCY_BY_SYMBOL[token] ?? normalizeCurrencyCode(token);
+  return (
+    CURRENCY_BY_SYMBOL[token.toUpperCase()] ?? normalizeCurrencyCode(token)
+  );
 }
 
 /**

@@ -39,6 +39,28 @@ describe('suggestRuleTags', () => {
     ).toEqual(['bambu-lab']);
   });
 
+  it('matches own tags with dots, plus signs and accents', () => {
+    const own = ['next.js', 'c++', 'káva'];
+    expect(
+      suggestRuleTags(
+        { url: 'https://example.com', title: 'Next.js and C++ notes' },
+        own,
+      ).slice(0, 2),
+    ).toEqual(['next.js', 'c++']);
+    expect(
+      suggestRuleTags(
+        { url: 'https://example.com/káva-doma', title: 'Recept' },
+        own,
+      ),
+    ).toEqual(['káva']);
+    expect(
+      suggestRuleTags({ url: 'https://example.com', title: 'Get started' }, [
+        'art',
+        'c++',
+      ]),
+    ).toEqual([]);
+  });
+
   it('adds docs, blog and pdf from the URL shape', () => {
     expect(tagsFor('https://docs.example.com/start', 'Start')).toEqual([
       'docs',

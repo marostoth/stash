@@ -126,13 +126,20 @@ export function suggestRuleTags(
 ): string[] {
   const { host, path } = readUrlParts(link.url);
   const text = toSearchText(link.title, path);
+  // Own tags keep "." and "+" ("next.js", "c++"), so they need their own text.
+  const ownText = `${link.title} ${path}`.toLowerCase().replace(/[-_/]+/g, ' ');
   const tags: string[] = [];
 
   for (const tag of ownTags) {
     const word = tag.replace(/^#+/, '').toLowerCase();
     if (word.length < MIN_OWN_TAG_LENGTH) continue;
     const spaced = escapeRegExp(word.replace(/[-_]+/g, ' '));
-    if (new RegExp(`\\b${spaced}\\b`).test(text)) tags.push(word);
+    // Not `\b`: it fails next to "+" and on letters such as "á".
+    const whole = new RegExp(
+      `(?<![\\p{L}\\p{N}])${spaced}(?![\\p{L}\\p{N}])`,
+      'u',
+    );
+    if (whole.test(ownText)) tags.push(word);
   }
 
   for (const [site, siteTags] of SITE_TAGS) {
