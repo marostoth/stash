@@ -20,6 +20,7 @@ Each with its date and source (the owner's words or a link), added only after th
 
 **Git**
 - The main branch is `master`. Where the constitution says `main`, read `master`. (2026-12-03, the owner's answer 2)
+- The closing handoff goes in the same pull request as the work. Before the owner says **merge**, update `docs/status.md` on the work's branch so it reads true once merged ("pull request N, merged"). No separate handoff branch after a merge, so `master` never shows a stale status. (2026-12-07, the owner: "put the closing handoff note in the same PR as the fix, so master never shows a stale status") (template?)
 
 **Code**
 - Pure data files and test files have no line limit. All other code files stay at 500 lines or fewer, and the check warns above 300. (2026-12-03, the owner's answer 4; old rules, section 4)
