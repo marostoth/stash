@@ -3,19 +3,19 @@
 The front page: where the project is and what comes next.
 Update it at every approve, build and session end. Short rows only; details live in specs.
 Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
-Last update: 2026-12-06.
+Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
 - **Done:** Spec 001, card actions on card hover, is built and merged (2026-12-05, pull request 16). UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. The report and seven fixes are merged (2026-12-05, pull request 13). The template is at 1.29: pull requests 10, 11, 14 and 15 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
-- **Half-done:** Screen finding 4 (focus after a dialog closes) is fixed on branch `fix/dialog-focus`, committed, not pushed, no pull request yet. It also holds the handoff commit from `docs/handoff-after-16`. Left from the screen review: Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** On **approve**, push `fix/dialog-focus` and open its pull request. Then fix screen finding 8 (the star buttons with no name) as a Fast Lane fix. Two reviews are due: check for updates and the backup test. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
+- **Half-done:** Screen finding 4 (focus after a dialog closes) is fixed on branch `fix/dialog-focus`; its pull request is open and waits for **merge** (approved 2026-12-07). It also holds the handoff commit from `docs/handoff-after-16`. Left from the screen review: Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
+- **Next:** On **merge**, merge the `fix/dialog-focus` pull request after green CI. Then fix screen finding 8 (the star buttons with no name) as a Fast Lane fix. Two reviews are due: check for updates and the backup test. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | screen finding 4 is fixed and waits for approve; next is screen finding 8 (2026-12-06) |
+| **Working on** | screen finding 4 waits for merge; next is screen finding 8 (2026-12-07) |
 | **Waiting on you** | Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
