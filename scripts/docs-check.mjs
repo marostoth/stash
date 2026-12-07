@@ -26,8 +26,8 @@
  * them on: `git config core.hooksPath .githooks`. It is skipped when the `CI` environment variable
  * is set. An agent that sees it turns the hooks on and says so in its report.
  * It also prints `upkeep:` lines, never fails on them (skipped when `CI` is set): a "Next due" date
- * in the Reviews table of docs/status.md is past; a `review: NAME | caught` line in
- * docs/guardrail-log.md does not say where its findings went ("idea", "spec" or "fixed"); the
+ * in the Reviews table of docs/status.md is past, or a "Last run" cell starts with "partial"; a
+ * `review: NAME | caught` line in docs/guardrail-log.md does not say where its findings went ("idea", "spec" or "fixed"); the
  * Handoff's Half-done or Next line, or the "Working on" or "Waiting on you" row, names a pull
  * request (or its branch) that the main branch has merged; remote branches merged into origin/HEAD.
  * The git lines read the last `git fetch`.
@@ -250,6 +250,9 @@ function upkeep() {
     const cells = line.split('|').map((c) => c.trim());
     const due = /^(\d{4}-\d{2}-\d{2})/.exec(cells[3] ?? '')?.[1];
     if (due && due < today) out.push(`${cells[1]} is overdue (due ${due})`);
+    if (/^partial\b/i.test(cells[2] ?? '')) {
+      out.push(`${cells[1]} is partial (${cells[2]}): it stays due`);
+    }
   }
   for (const line of linesOf(texts.get('docs/guardrail-log.md') ?? '')) {
     const m =
