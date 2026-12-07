@@ -22,6 +22,9 @@ Each with its date and source (the owner's words or a link), added only after th
 - The main branch is `master`. Where the constitution says `main`, read `master`. (2026-12-03, the owner's answer 2)
 - The closing handoff goes in the same pull request as the work. Before the owner says **merge**, update `docs/status.md` on the work's branch so it reads true once merged ("pull request N, merged"). No separate handoff branch after a merge, so `master` never shows a stale status. (2026-12-07, the owner: "put the closing handoff note in the same PR as the fix, so master never shows a stale status") (template?)
 
+**Add-ons**
+- These licences are also allowed, on top of the constitution's list: `lightningcss` (MPL-2.0), `tslib` (0BSD), `graceful-fs` (BlueOak-1.0.0). All three come in through Tailwind, Vite or Radix. Any other licence outside the list still needs the owner's yes. (2026-12-07, the owner: "I approved them today because they're permissive and needed by Tailwind, Vite and Radix"; [report](docs/archive/2026-12-07/reviews/report.md))
+
 **Code**
 - Pure data files and test files have no line limit. All other code files stay at 500 lines or fewer, and the check warns above 300. (2026-12-03, the owner's answer 4; old rules, section 4)
 - New tunable numbers go in `src/config/`. Older ones move there only when they are touched. (2026-12-03, the owner's answer 6)
