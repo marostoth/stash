@@ -59,10 +59,11 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 36 | 2026-12-03 | Screen review 11: text on done items is too faint. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 37 | 2026-12-03 | Screen review 12: some controls are 22 px high, under the 24 px minimum. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 38 | 2026-12-03 | Screen review 13: headings for collections in Details and in the Side Panel. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
-| 39 | 2026-12-03 | Screen review 14: five places use plain black, not a theme colour. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 39 | 2026-12-03 | Screen review 14: five places use plain black, not a theme colour. Small polish | dropped | The owner, 2026-12-07: "Drop idea 39: reuse the overlay colour". No new theme colour |
 | 40 | 2026-12-03 | Screen review 15: plainer words in Settings, such as "perimeter drop shockwaves". Small polish; see also idea 24 | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 41 | 2026-12-03 | Code review S3: with NumLock off, number pad arrows switch Space, and Shift+1 does too | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 42 | 2026-12-03 | Code review S4: own tags such as "next.js" and "c++" never matched a link | done | [review report](archive/2026-12-03/reviews/report.md), pull request 21 |
 | 43 | 2026-12-03 | Code review S5: keyboard focus can be lost after Detect Price or Stash (tooltip rebuilds the button) | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 44 | 2026-12-03 | Code review C1: Auto-Tag All is slow on a big library (1,500 links took 6 seconds) | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 45 | 2026-12-03 | Code review C2: "CA$50" and "A$50" were saved as US dollars | done | [review report](archive/2026-12-03/reviews/report.md), pull request 21 |
+| 46 | 2026-12-07 | Move cards and collections with the keyboard, not only by drag. Exists in part: the drag code turns on the keyboard sensor of the drag library (`src/lib/dnd/workbench-sensors.ts`), but nobody checked it, it says nothing to screen readers, and no screen or shortcut list mentions it | planned | "Next, in order" in [status](status.md) |
