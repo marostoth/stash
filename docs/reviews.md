@@ -51,7 +51,8 @@ its "Last run" cell, and it stays due, so it is raised again before the next spe
 - A review only reads, runs and reports. It changes nothing but its own row in the "Reviews" table
   of `docs/status.md` (the date it ran, and when it is next due, from the "When" column) and its
   one line in `docs/guardrail-log.md`. The owner picks what to fix; a fix is a Fast Lane change or
-  a spec.
+  a spec. After the owner's answer, every finding not fixed now and not dropped becomes a `later`
+  row in `docs/ideas.md`, so it never lives only in a chat or a handoff.
 - Never "no problems found" without the list of what was checked.
 
 ## Report format
