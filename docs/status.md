@@ -6,17 +6,17 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Screen finding 4 is fixed and merged: closing a dialog puts focus back on its opener (2026-12-07, pull request 17). Spec 001, card actions on card hover, is built and merged (2026-12-05, pull request 16). UX audit (2026-12-05, [report](archive/2026-12-05/ux-audit/report.md)); all 14 findings kept as ideas 13 to 26. The report and seven fixes are merged (2026-12-05, pull request 13). The template is at 1.29: pull requests 10, 11, 14 and 15 are merged (2026-12-05). The code review fixes and the first three screen fixes are merged (2026-12-03, pull requests 3 to 9).
-- **Half-done:** This handoff update is on branch `docs/handoff-after-17`, pushed, with no pull request yet. Left from the screen review: Tab stops on cards, buttons inside buttons, faint counts on the active Space, two star buttons with no name, the wrong "Default" label on motion, and the small polish. Left from the code review: the number keys, missed rule tags, the tooltip focus.
-- **Next:** Fix screen finding 8 (the star buttons with no name) as a Fast Lane fix. Two reviews are due: check for updates and the backup test. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
+- **Done:** The code and screen reviews of 2026-12-03 are written up ([report](archive/2026-12-03/reviews/report.md)); each open finding is an idea, 31 to 45. Check for updates and the backup test ran ([report](archive/2026-12-07/reviews/report.md)): no known holes, and the newest backup restores in full. New rule: the handoff goes in the same pull request as the work. All in pull request 18 (2026-12-07). Earlier: screen finding 4 (pull request 17), spec 001 (pull request 16), the UX audit and its fixes (pull request 13), template 1.29, and the code review fixes (pull requests 3 to 9).
+- **Half-done:** nothing.
+- **Next:** Fix screen finding 8, the star buttons with no name (idea 34), as a Fast Lane fix. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | nothing; next is screen finding 8 (2026-12-07) |
-| **Waiting on you** | Tell us which version is live in the store (not checked). |
+| **Working on** | nothing; next is screen finding 8, idea 34 (2026-12-07) |
+| **Waiting on you** | Tell us which version is live in the store (not checked). Say yes or no to three add-on licences outside our list: `lightningcss` (MPL-2.0), `tslib` (0BSD), `graceful-fs` (BlueOak-1.0.0) (2026-12-07, [report](archive/2026-12-07/reviews/report.md)). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 
@@ -31,10 +31,10 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 | UX audit | 2026-12-05 | at the next tidy-up |
 | Screen review | 2026-12-03 | after the next big screen change |
 | Speed check | never | after the next big screen change |
-| Check for updates | never | 2026-12-05 (monthly) |
+| Check for updates | 2026-12-07 | 2027-01-07 (monthly) |
 | Launch review | never | when the owner says **go live** |
 | Still worth it? | never | at the next tidy-up, right after the real-world check |
-| Backup test | never | 2026-12-05 (every 3 months) |
+| Backup test | 2026-12-07 | 2027-03-07 (every 3 months) |
 | Template health | never | 2027-01-05 (monthly) |
 
 ## Next, in order
@@ -46,6 +46,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — Check for updates (no known holes) and backup test (the newest backup restores in full) ran; the 2026-12-03 review findings are written up as ideas 27 to 45 (pull request 18)
 - 2026-12-06 — Closing a dialog puts keyboard focus back on the button that opened it (screen finding 4, Fast Lane, pull request 17, merged)
 - 2026-12-05 — Card actions show when you point anywhere on a card; right-click on a link gives Chrome's menu (spec 001, pull request 16, merged)
 - 2026-12-05 — Details groups rows by "Store", not "Retailer", on every screen (Fast Lane, pull request 13)

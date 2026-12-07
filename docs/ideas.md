@@ -47,3 +47,22 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 24 | 2026-12-05 | UX audit L1: plain words in Settings and on the Welcome screen | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
 | 25 | 2026-12-05 | UX audit L2: "Detect Price" uses the accent colour on every page, also on non-shop pages | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
 | 26 | 2026-12-05 | UX audit L3: long note cards fade out with no "more" cue | later | [UX audit](archive/2026-12-05/ux-audit/report.md) |
+| 27 | 2026-12-03 | Screen review 1: prices were cut off in Details at 1024 px with Open Tabs open | done | [review report](archive/2026-12-03/reviews/report.md), pull request 9 |
+| 28 | 2026-12-03 | Screen review 2: the active Space was hidden in the Space bar | done | [review report](archive/2026-12-03/reviews/report.md), pull request 9 |
+| 29 | 2026-12-03 | Screen review 3: finished tasks showed as not ticked in the Side Panel | done | [review report](archive/2026-12-03/reviews/report.md), pull request 9 |
+| 30 | 2026-12-03 | Screen review 4: keyboard focus was lost when a dialog closed | done | [review report](archive/2026-12-03/reviews/report.md), pull request 17 |
+| 31 | 2026-12-03 | Screen review 5: one Tab stop per link card, and arrow keys move between cards | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 32 | 2026-12-03 | Screen review 6: buttons inside buttons on link cards and open tab rows confuse screen readers | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 33 | 2026-12-03 | Screen review 7: the active Space's count and the Open Tabs count are too faint in some themes; add both to the contrast test | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 34 | 2026-12-03 | Screen review 8: two star buttons have no name for screen readers | planned | Next in [status](status.md); [review report](archive/2026-12-03/reviews/report.md) |
+| 35 | 2026-12-03 | Screen review 9: the "Default" label is on motion Off, but the real default is Tactile | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 36 | 2026-12-03 | Screen review 11: text on done items is too faint. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 37 | 2026-12-03 | Screen review 12: some controls are 22 px high, under the 24 px minimum. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 38 | 2026-12-03 | Screen review 13: headings for collections in Details and in the Side Panel. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 39 | 2026-12-03 | Screen review 14: five places use plain black, not a theme colour. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 40 | 2026-12-03 | Screen review 15: plainer words in Settings, such as "perimeter drop shockwaves". Small polish; see also idea 24 | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 41 | 2026-12-03 | Code review S3: with NumLock off, number pad arrows switch Space, and Shift+1 does too | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 42 | 2026-12-03 | Code review S4: own tags such as "next.js" and "c++" never match a link | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 43 | 2026-12-03 | Code review S5: keyboard focus can be lost after Detect Price or Stash (tooltip rebuilds the button) | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 44 | 2026-12-03 | Code review C1: Auto-Tag All is slow on a big library (1,500 links took 6 seconds) | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 45 | 2026-12-03 | Code review C2: "CA$50" and "A$50" are saved as US dollars | later | [review report](archive/2026-12-03/reviews/report.md) |
