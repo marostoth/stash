@@ -6,17 +6,17 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** The code and screen reviews of 2026-12-03 are written up ([report](archive/2026-12-03/reviews/report.md)); each open finding is an idea, 31 to 45. Check for updates and the backup test ran ([report](archive/2026-12-07/reviews/report.md)): no known holes, and the newest backup restores in full. New rule: the handoff goes in the same pull request as the work. All in pull request 18 (2026-12-07). Earlier: screen finding 4 (pull request 17), spec 001 (pull request 16), the UX audit and its fixes (pull request 13), template 1.29, and the code review fixes (pull requests 3 to 9).
+- **Done:** Screen finding 8: the two star buttons have a name for screen readers, and a test checks every icon-only button (idea 34). Three more add-on licences are allowed, `lightningcss`, `tslib`, `graceful-fs` (the owner's yes). Both in pull request 20 (2026-12-07). Earlier: template 1.30 (pull request 19), the 2026-12-03 reviews written up as ideas 27 to 45, check for updates and the backup test (pull request 18), screen finding 4 (pull request 17), spec 001 (pull request 16).
 - **Half-done:** nothing.
-- **Next:** Fix screen finding 8, the star buttons with no name (idea 34), as a Fast Lane fix. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
+- **Next:** Draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | nothing; next is screen finding 8, idea 34 (2026-12-07) |
-| **Waiting on you** | Tell us which version is live in the store (not checked). Say yes or no to three add-on licences outside our list: `lightningcss` (MPL-2.0), `tslib` (0BSD), `graceful-fs` (BlueOak-1.0.0) (2026-12-07, [report](archive/2026-12-07/reviews/report.md)). |
+| **Working on** | nothing; next is the store promo video spec, idea 3 (2026-12-07) |
+| **Waiting on you** | Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 
@@ -46,6 +46,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — The two star buttons (Side Panel filter, Details sort) have a name for screen readers; a test checks every icon-only button (screen finding 8, Fast Lane, pull request 20)
 - 2026-12-07 — Check for updates (no known holes) and backup test (the newest backup restores in full) ran; the 2026-12-03 review findings are written up as ideas 27 to 45 (pull request 18)
 - 2026-12-06 — Closing a dialog puts keyboard focus back on the button that opened it (screen finding 4, Fast Lane, pull request 17, merged)
 - 2026-12-05 — Card actions show when you point anywhere on a card; right-click on a link gives Chrome's menu (spec 001, pull request 16, merged)

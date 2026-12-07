@@ -289,6 +289,7 @@ export function SidePanelApp() {
             >
               <button
                 type="button"
+                aria-label="Starred only"
                 aria-pressed={starredOnly}
                 onClick={() => setStarredOnly((prev) => !prev)}
                 className={cn(
