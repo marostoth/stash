@@ -25,6 +25,12 @@
  * new computer or a cloud session starts with no hooks). The warning gives the command that turns
  * them on: `git config core.hooksPath .githooks`. It is skipped when the `CI` environment variable
  * is set. An agent that sees it turns the hooks on and says so in its report.
+ * It also prints `upkeep:` lines, never fails on them (skipped when `CI` is set): a "Next due" date
+ * in the Reviews table of docs/status.md is past; a `review: NAME | caught` line in
+ * docs/guardrail-log.md does not say where its findings went ("idea", "spec" or "fixed"); the
+ * Handoff's Half-done or Next line, or the "Working on" or "Waiting on you" row, names a pull
+ * request (or its branch) that the main branch has merged; remote branches merged into origin/HEAD.
+ * The git lines read the last `git fetch`.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -231,6 +237,72 @@ if (!process.env.CI) {
       'warning: the git hooks are off in this copy. Turn them on: git config core.hooksPath .githooks',
     );
   }
+  for (const line of upkeep()) console.log(`upkeep: ${line}`);
+}
+
+// Upkeep: chores nobody else would notice. Printed only, never a failure.
+function upkeep() {
+  const out = [];
+  const today = new Date().toISOString().slice(0, 10);
+  const status = linesOf(texts.get('docs/status.md') ?? '');
+  const reviewsAt = status.findIndex((l) => l.startsWith('## Reviews'));
+  for (const line of reviewsAt < 0 ? [] : status.slice(reviewsAt)) {
+    const cells = line.split('|').map((c) => c.trim());
+    const due = /^(\d{4}-\d{2}-\d{2})/.exec(cells[3] ?? '')?.[1];
+    if (due && due < today) out.push(`${cells[1]} is overdue (due ${due})`);
+  }
+  for (const line of linesOf(texts.get('docs/guardrail-log.md') ?? '')) {
+    const m =
+      /^- (\d{4}-\d{2}-\d{2}) \| (review: [^|]+?) \| caught \|(.*)$/.exec(line);
+    if (m && !/idea|spec|fixed/i.test(m[3])) {
+      out.push(
+        `${m[2]} (${m[1]}): the log line does not say where its findings went`,
+      );
+    }
+  }
+  let head = '';
+  try {
+    head = git('rev-parse', '--abbrev-ref', 'origin/HEAD').trim();
+  } catch {
+    return [
+      ...out,
+      'origin/HEAD is missing. Set it: git remote set-head origin --auto',
+    ];
+  }
+  const merged = [];
+  for (const subject of git('log', '--format=%s', head).split('\n')) {
+    const m =
+      /^Merge pull request #(\d+) from [^/]+\/(\S+)/.exec(subject) ??
+      /\(#(\d+)\)$/.exec(subject);
+    if (m) merged.push({ number: m[1], branch: m[2] });
+  }
+  const watched = status.filter((l) =>
+    /^- \*\*(Half-done|Next):\*\*|^\| \*\*(Working on|Waiting on you)\*\* \|/.test(
+      l,
+    ),
+  );
+  for (const { number, branch } of merged) {
+    const pr = new RegExp(
+      `#${number}\\b|\\bPR ${number}\\b|pull request ${number}\\b`,
+      'i',
+    );
+    if (watched.some((l) => pr.test(l) || (branch && l.includes(branch)))) {
+      out.push(
+        `docs/status.md still waits on pull request ${number}, which is merged`,
+      );
+    }
+  }
+  const main = head.replace(/^origin\//, '');
+  const gone = git('branch', '-r', '--merged', head)
+    .split('\n')
+    .map((b) => b.trim())
+    .filter(
+      (b) => b && !b.includes('->') && b !== head && b !== `origin/${main}`,
+    );
+  if (gone.length > 0) {
+    out.push(`${gone.length} merged branch(es) to delete: ${gone.join(', ')}`);
+  }
+  return out;
 }
 
 if (errors.length > 0) {

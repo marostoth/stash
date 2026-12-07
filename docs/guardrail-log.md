@@ -4,7 +4,8 @@ One line each time a guardrail acts, newest last, so the "template health" revie
 (`docs/reviews.md`) can count what the rules really do. The format lives here, so writing a line
 needs no other file: `- YYYY-MM-DD | guardrail | result | what happened, in a few words`.
 - **Result:** `caught` (it stopped, changed or added something: a refused push, a parked idea, a
-  booked swing, a spec cut at its time-box, a cap set, a review with a must or should fix);
+  booked swing, a spec cut at its time-box, a cap set, a review with a must or should fix,
+  ending with where its findings went: `ideas 27–29`, `spec 12` or `fixed`);
   `clean` (it ran when due and found nothing); `skipped` (the owner went past it: a review
   skipped, a time-box extended, a swing started early, a force-push said yes to).
 - **Guardrail:** one of these names, so lines can be counted: docs check, push guard, review: NAME
@@ -24,3 +25,6 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-07 | review: check for updates | caught | no holes; 3 licences outside the list need the owner's yes
 - 2026-12-07 | review: backup test | clean | backup of 2026-12-03 restored in full in a test copy, 18 ms
 - 2026-12-07 | rule yes | caught | the owner asked: handoff in the same pull request as the work
+- 2026-12-07 | push guard | caught | a push was stopped: the check failed
+- 2026-12-07 | push guard | caught | a push was stopped: the check failed
+- 2026-12-07 | template update | clean | 1.29 to 1.30
