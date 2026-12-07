@@ -139,6 +139,7 @@ export function DetailsView({
         <Tip label="Sort by Starred">
           <button
             type="button"
+            aria-label="Sort by Starred"
             onClick={() => cycleSort('starred')}
             className="inline-flex items-center justify-center gap-0.5 hover:text-fg cursor-pointer"
           >

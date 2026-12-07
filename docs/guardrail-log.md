@@ -22,9 +22,10 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-05 | review: UX audit | caught | 1 broken, 9 quick wins, 1 spec, 3 later
 - 2026-12-05 | template update | clean | 1.27 to 1.28
 - 2026-12-05 | template update | clean | 1.28 to 1.29
-- 2026-12-07 | review: check for updates | caught | no holes; 3 licences outside the list need the owner's yes
+- 2026-12-07 | review: check for updates | caught | no holes; 3 licences outside the list need the owner's yes; fixed: the owner said yes
 - 2026-12-07 | review: backup test | clean | backup of 2026-12-03 restored in full in a test copy, 18 ms
 - 2026-12-07 | rule yes | caught | the owner asked: handoff in the same pull request as the work
 - 2026-12-07 | push guard | caught | a push was stopped: the check failed
 - 2026-12-07 | push guard | caught | a push was stopped: the check failed
 - 2026-12-07 | template update | clean | 1.29 to 1.30
+- 2026-12-07 | add-on check | caught | the owner said yes to 3 licences outside the list: lightningcss, tslib, graceful-fs
