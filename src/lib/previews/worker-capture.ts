@@ -5,6 +5,7 @@ import {
 } from '@/lib/previews/cache';
 import {
   isPreviewableUrl,
+  savedUrlSet,
   shouldCaptureTab,
 } from '@/lib/previews/capture-guard';
 import { parseOgFromHtml } from '@/lib/previews/og-parser';
@@ -83,7 +84,10 @@ export async function captureTabScreenshotIfEligible(
   try {
     const tab = await browser.tabs.get(tabId);
     if (!tab.active || tab.status !== 'complete' || !tab.url) return;
-    if (!shouldCaptureTab({ url: tab.url, incognito: tab.incognito })) return;
+    const saved = savedUrlSet((await stashRepo.getLinks()).map((l) => l.url));
+    if (!shouldCaptureTab({ url: tab.url, incognito: tab.incognito }, saved)) {
+      return;
+    }
 
     const existing = await getPreviewEntry(tab.url);
     if (

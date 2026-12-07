@@ -6,17 +6,17 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Security review ([report](archive/2026-12-07/security-review/report.md)): no must-fix; 3 should-fix (Replace All has no safety copy, Visual Previews captures every opened page, GitHub secret scanning is off) and 1 could-fix. The owner's new order is saved: security review first, the keyboard and screen reader spec above Auto-Tag, keyboard moves for cards and collections (idea 46), idea 39 dropped, the 2026-12-03 code and screen reviews partial. Earlier: batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
-- **Half-done:** nothing. This work is on `review/security-2026-12-07`, pushed, no pull request until the owner says **approve**.
-- **Next:** The owner picks which security findings to fix; each one not fixed now becomes a `later` row in `docs/ideas.md`. Then Fast Lane batch C (ideas 33 and 36).
+- **Done:** Security fixes: "Replace All" downloads a copy of the library first, and Visual Previews captures only saved pages (S1, S2; ideas 47, 48; branch `fix/safety-copy-and-previews`). Before that: the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
+- **Half-done:** nothing. The review and the fixes are on `review/security-2026-12-07` and `fix/safety-copy-and-previews`, pushed, no pull request until the owner says **approve**.
+- **Next:** Fast Lane batch C (text too faint: Space bar counts and done items, ideas 33 and 36).
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | the order below; the security review is done, waiting on the owner's pick (2026-12-07) |
-| **Waiting on you** | Pick which security findings to fix: S1, S2, S3, C1 (2026-12-07). Tell us which version is live in the store (not checked). |
+| **Working on** | the order below; next is batch C (2026-12-07) |
+| **Waiting on you** | Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 
@@ -41,7 +41,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 The open audit and review findings, by impact (sorted 2026-12-07; the owner changed the order the same day). "Batch" = one Fast Lane pull request.
 1. Batch A, wrong saved data: currency, own tags [ideas 45, 42] — done, pull request 21
 2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43] — pull request 22
-3. Security review: OWASP Top 10:2025, secrets in files, personal data — done 2026-12-07, [report](archive/2026-12-07/security-review/report.md); the owner picks what to fix
+3. Security review: OWASP Top 10:2025, secrets in files, personal data — done 2026-12-07, [report](archive/2026-12-07/security-review/report.md); S1 and S2 fixed (branch `fix/safety-copy-and-previews`), S3 waits on the owner, C1 is idea 50
 4. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36]
 5. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18]
 6. Spec: link cards for keyboard and screen readers, one Tab stop, no buttons in buttons [ideas 31, 32]
@@ -61,6 +61,7 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — "Replace All" downloads a copy of the library first; Visual Previews captures only saved pages (security review S1 and S2, Fast Lane, branch `fix/safety-copy-and-previews`)
 - 2026-12-07 — "CA$50" and "A$50" keep their own dollar; own tags with dots, plus signs or accents match (code review S4 and C2, Fast Lane, pull request 21)
 - 2026-12-07 — The two star buttons (Side Panel filter, Details sort) have a name for screen readers; a test checks every icon-only button (screen finding 8, Fast Lane, pull request 20)
 - 2026-12-07 — Moved to project template 1.30: upkeep lines in the docs check; GitHub deletes merged branches (pull request 19)

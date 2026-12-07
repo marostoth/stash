@@ -33,6 +33,7 @@ import {
   readChromeBookmarksWithPermission,
   triggerFileDownload,
 } from '@/lib/import-export/chrome-bookmarks';
+import { replaceWithSafetyCopy } from '@/lib/import-export/safety-copy';
 import { stashRepo } from '@/lib/storage/repo';
 import type {
   Space,
@@ -122,7 +123,20 @@ export function BackupImportPanel({
     if (!pendingBundle || busy) return;
     setBusyAction(mode);
     try {
-      const stats = await stashRepo.restoreBundle(pendingBundle, mode);
+      let copyName = '';
+      let stats: Awaited<ReturnType<typeof stashRepo.restoreBundle>>;
+      if (mode === 'replace') {
+        const done = await replaceWithSafetyCopy({
+          getSnapshot: () => stashRepo.getSnapshot(),
+          download: (filename, content) =>
+            triggerFileDownload(filename, content),
+          replace: () => stashRepo.restoreBundle(pendingBundle, 'replace'),
+        });
+        stats = done.result;
+        copyName = done.filename;
+      } else {
+        stats = await stashRepo.restoreBundle(pendingBundle, mode);
+      }
       setPendingBundle(null);
       if (mode === 'replace') {
         // Say what was dropped, so a bad AI-edited file cannot lose items quietly.
@@ -134,7 +148,7 @@ export function BackupImportPanel({
           stats.skippedLinks > 0 ? `${stats.skippedLinks} links` : '',
           skippedRules > 0 ? `${skippedRules} rules` : '',
         ].filter(Boolean);
-        const message = `Restored ${stats.addedCollections} collections and ${stats.addedLinks} links.`;
+        const message = `Restored ${stats.addedCollections} collections and ${stats.addedLinks} links. Your old library is saved as ${copyName}.`;
         if (skipped.length > 0) {
           toast.warning(
             `${message} Skipped ${skipped.join(' and ')} (duplicate or missing collection).`,
@@ -304,17 +318,19 @@ export function BackupImportPanel({
                     ? 'Merging...'
                     : 'Merge (Skip Duplicates)'}
                 </Button>
-                <Button
-                  variant="danger"
-                  size="sm"
-                  disabled={busy}
-                  onClick={() => void handleRestore('replace')}
-                >
-                  {busyAction === 'replace' ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : null}
-                  {busyAction === 'replace' ? 'Replacing...' : 'Replace All'}
-                </Button>
+                <Tip label="Downloads a copy of your library first, then replaces it with this file">
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    disabled={busy}
+                    onClick={() => void handleRestore('replace')}
+                  >
+                    {busyAction === 'replace' ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : null}
+                    {busyAction === 'replace' ? 'Replacing...' : 'Replace All'}
+                  </Button>
+                </Tip>
                 <Button
                   variant="ghost"
                   size="sm"

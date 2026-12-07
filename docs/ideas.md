@@ -67,3 +67,7 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 44 | 2026-12-03 | Code review C1: Auto-Tag All is slow on a big library (1,500 links took 6 seconds) | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 45 | 2026-12-03 | Code review C2: "CA$50" and "A$50" were saved as US dollars | done | [review report](archive/2026-12-03/reviews/report.md), pull request 21 |
 | 46 | 2026-12-07 | Move cards and collections with the keyboard, not only by drag. Exists in part: the drag code turns on the keyboard sensor of the drag library (`src/lib/dnd/workbench-sensors.ts`), but nobody checked it, it says nothing to screen readers, and no screen or shortcut list mentions it | planned | "Next, in order" in [status](status.md) |
+| 47 | 2026-12-07 | Security review S1: "Replace All" deleted the whole library with no safety copy | done | [security review](archive/2026-12-07/security-review/report.md), branch `fix/safety-copy-and-previews` |
+| 48 | 2026-12-07 | Security review S2: Visual Previews captured every opened page, not only saved links | done | [security review](archive/2026-12-07/security-review/report.md), branch `fix/safety-copy-and-previews` |
+| 49 | 2026-12-07 | Security review S3: turn on GitHub secret scanning and push protection (a GitHub setting only the owner can change) | planned | "Waiting on you" in [status](status.md) |
+| 50 | 2026-12-07 | Security review C1: pin the CI add-on actions to commit hashes | later | [security review](archive/2026-12-07/security-review/report.md) |

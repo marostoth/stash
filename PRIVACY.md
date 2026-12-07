@@ -19,7 +19,7 @@ All data you create or import is stored strictly on your device using `chrome.st
 
 - **Collections, Spaces & Links:** Titles, URLs, notes, tags, sort preferences, starred/done/pinned status, and optional product metadata (store name, price, previous price history, spec, quantity).
 - **Preferences, Rules & Safety Bin:** Themes, layout/effect settings, categorization rules, custom local wallpapers, optional locally uploaded custom audio clips (`local:stash_custom_sfx`), and a 7-day local Recently Deleted safety bin (`local:stash_trash`) that auto-purges expired entries.
-- **Optional Visual Previews:** Cached page thumbnails captured locally in IndexedDB only when you explicitly enable Visual Previews.
+- **Optional Visual Previews:** Pictures of pages you saved in Stash, captured locally in IndexedDB when you open such a page, and only when you explicitly enable Visual Previews. Pages you have not saved are never captured.
 
 ## 3. On-Device AI (Gemini Nano)
 
