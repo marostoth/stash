@@ -14,7 +14,7 @@ When a term is retired, remove it here and add it to `docs/retired.md`.
 | Living file | A doc that must always be true today. The archive, decisions, logs, research notes and finished specs are history instead (the docs check holds the exact list). |
 | Archive | Frozen history. Never a rule. |
 | Retired | A word or idea we no longer use. The docs check catches it. |
-| Docs check | A small script that checks the docs before every commit: retired words, broken links, sizes, secrets, screen colours and more (its rules are at the top of the script). |
+| Docs check | A small script that checks the docs before every commit: retired words, broken links, sizes, secrets, screen colours and more (its rules are at the top of the script). It also prints `upkeep:` lines, never failing on them: chores that are due, such as an overdue review or merged branches to delete. |
 | Fresh eyes | A review by a new session that has not seen the chat, so it judges only the files. |
 | UX audit | A review where the agent uses the app like a demanding new user and critiques the whole product with standard expert methods: what is clunky, slow or missing, and what to add. (UX: user experience, how it feels to use.) |
 | Handoff | Three lines at the top of `docs/status.md` that tell the next session where to start. |

@@ -6,7 +6,7 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** The code and screen reviews of 2026-12-03 are written up ([report](archive/2026-12-03/reviews/report.md)); each open finding is an idea, 31 to 45. Check for updates and the backup test ran ([report](archive/2026-12-07/reviews/report.md)): no known holes, and the newest backup restores in full. New rule: the handoff goes in the same pull request as the work. All in pull request 18 (2026-12-07). Earlier: screen finding 4 (pull request 17), spec 001 (pull request 16), the UX audit and its fixes (pull request 13), template 1.29, and the code review fixes (pull requests 3 to 9).
+- **Done:** Template 1.30: the docs check prints `upkeep:` lines (overdue reviews, findings not filed, a stale status, merged branches), and GitHub deletes a branch when its pull request merges (pull request 19, 2026-12-07). Earlier: the 2026-12-03 reviews written up as ideas 27 to 45, check for updates and the backup test (pull request 18), screen finding 4 (pull request 17), spec 001 (pull request 16), the UX audit (pull request 13).
 - **Half-done:** nothing.
 - **Next:** Fix screen finding 8, the star buttons with no name (idea 34), as a Fast Lane fix. Then draft `specs/002-...` for the store promo video (idea 3) and stop for approval.
 
@@ -46,6 +46,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — Moved to project template 1.30: upkeep lines in the docs check; GitHub deletes merged branches (pull request 19)
 - 2026-12-07 — Check for updates (no known holes) and backup test (the newest backup restores in full) ran; the 2026-12-03 review findings are written up as ideas 27 to 45 (pull request 18)
 - 2026-12-06 — Closing a dialog puts keyboard focus back on the button that opened it (screen finding 4, Fast Lane, pull request 17, merged)
 - 2026-12-05 — Card actions show when you point anywhere on a card; right-click on a link gives Chrome's menu (spec 001, pull request 16, merged)

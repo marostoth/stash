@@ -1,6 +1,6 @@
 # Constitution — shared rules
 
-Template version: 1.29. These rules are the same in every project made from the template.
+Template version: 1.30. These rules are the same in every project made from the template.
 Read this file first in every session, whatever AI tool you are, then `AGENTS.md` (this project's
 own rules). It changes only in the template, and is then copied into each project.
 It holds only what an agent does every day. One-time setup lives in the template's `First Message.md` (if it was copied in, it moves to `docs/archive/kickoff/`).
@@ -15,7 +15,7 @@ It holds only what an agent does every day. One-time setup lives in the template
 7. **Proof, not claims.** No "done" without check results, and a list of what was not checked.
 
 ## Every session
-- **Start:** read this file, `AGENTS.md`, then the Handoff block at the top of `docs/status.md`, and look in `docs/ideas.md` for a `booked` row whose date has come (raise it first). Your first reply says what you read, where the work picks up (**Half-done** and **Next** from the handoff), and which reviews are due (the "Reviews" table in `docs/status.md`), so the owner sees the rules were read. Before planning new work, check `docs/features.md`.
+- **Start:** read this file, `AGENTS.md`, then the Handoff block at the top of `docs/status.md`, and look in `docs/ideas.md` for a `booked` row whose date has come (raise it first). Run `git fetch --prune`, then the docs check. Your first reply says what you read, where the work picks up (**Half-done** and **Next** from the handoff), and which reviews are due (the "Reviews" table in `docs/status.md`), so the owner sees the rules were read. Then each `upkeep:` line of the check: fix it in your next change when it needs no yes (a stale status line), or name it in one line (a branch to delete). Before planning new work, check `docs/features.md`.
 - **A summary is not a source.** After a chat summary, a long gap or a new session, re-read the `docs/features.md` rows of the area before planning. Plan from the files, never from memory.
 - **End** (or when the owner says **pause**): replace the Handoff block with three lines: **Done**, **Half-done**, **Next** (the exact next step). If work is half done, push its own branch as a backup copy (never `main`, no pull request yet), so it is not only on one computer or in a cloud session that ends. If the push guard refuses it (a failing check), say so in **Half-done**.
 - **Say when to clear or compact.** Clearing (a fresh chat; the files keep everything) is best between tasks. Compacting (the tool shortens the chat to a summary that loses detail) is for a long session in the middle of a task. At every natural break (a report of work, a merge, a pause, a switch to unrelated work), bring the Handoff block up to date and end the reply by saying whether it is safe to clear now, better to compact, or not yet, and what would be lost if the owner did. Offer the line to paste next (for example `Continue from the handoff: [next step]`), so they can queue it. Recommend clearing before an unrelated task, after a chat summary, or after two failed tries at the same fix.
@@ -112,7 +112,7 @@ If it grows past these limits, stop and write a spec.
 The check prints how many specs are built since the "Last real-world check" in `docs/status.md`. At 5:
 remind the owner to use the whole thing on real work, log what they found in the real-world log, and write the date and the last built spec in "Last real-world check" in `docs/status.md`. Then ask **"Still worth it?"** (`docs/reviews.md`) and tidy up:
 1. Run the **health check** (`docs/reviews.md`) and report it. Fix what the owner picks.
-2. **Archive what is finished** to `docs/archive/YYYY-MM-DD/`: done status entries, `done` and `dropped` idea rows, old log entries. List merged branches for the owner to delete.
+2. **Archive what is finished** to `docs/archive/YYYY-MM-DD/`: done status entries, `done` and `dropped` idea rows, old log entries.
 3. List the `(template?)` pitfalls in `AGENTS.md` for the owner to copy into the template. Write the date in "Last tidy-up".
 
 ## Cost, privacy and safety
