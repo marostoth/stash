@@ -6,7 +6,7 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Batch B: Shift+1 and number pad arrows (NumLock off) no longer switch Space, and keyboard focus stays on a button that turns off and on, such as Save Session and Detect Price (ideas 41, 43; branch `fix/keyboard-slips`). Batch A: own dollars and own tags (pull request 21). The open findings are sorted by impact ("Next, in order").
+- **Done:** Batch B: Shift+1 and number pad arrows (NumLock off) no longer switch Space, and keyboard focus stays on a button that turns off and on, such as Save Session, Detect Price and Auto-detect (ideas 41, 43; branch `fix/keyboard-slips`). Batch A: own dollars and own tags (pull request 21). The open findings are sorted by impact ("Next, in order").
 - **Half-done:** nothing.
 - **Next:** Fast Lane batch C (text too faint: Space bar counts and done items, ideas 33 and 36).
 

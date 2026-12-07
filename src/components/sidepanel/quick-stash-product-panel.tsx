@@ -84,9 +84,11 @@ export function QuickStashProductPanel({
           )}
           <button
             type="button"
-            disabled={extracting}
-            onClick={onExtract}
-            className="inline-flex h-6 items-center gap-1 rounded-inner border border-hairline bg-[var(--stash-card)] px-2 tabular-nums text-micro text-fg-muted transition-colors hover:border-accent/45 hover:text-accent disabled:opacity-50 cursor-pointer"
+            // Not `disabled`: Chrome drops keyboard focus from a disabled
+            // button. A click while detecting does nothing (the hook checks).
+            aria-disabled={extracting || undefined}
+            onClick={extracting ? undefined : onExtract}
+            className="inline-flex h-6 items-center gap-1 rounded-inner border border-hairline bg-[var(--stash-card)] px-2 tabular-nums text-micro text-fg-muted transition-colors hover:border-accent/45 hover:text-accent aria-disabled:opacity-50 aria-disabled:cursor-default cursor-pointer"
           >
             {extracting ? (
               <Loader2 className="h-2.5 w-2.5 animate-spin text-accent" />
