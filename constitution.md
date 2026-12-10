@@ -1,6 +1,6 @@
 # Constitution — shared rules
 
-Template version: 1.31. These rules are the same in every project made from the template.
+Template version: 1.34. These rules are the same in every project made from the template.
 Read this file first in every session, whatever AI tool you are, then `AGENTS.md` (this project's
 own rules). It changes only in the template, and is then copied into each project.
 It holds only what an agent does every day. One-time setup lives in the template's `First Message.md` (if it was copied in, it moves to `docs/archive/kickoff/`).
@@ -35,6 +35,7 @@ Never do these without the owner's yes in this session, even if it seems obvious
 ## How we work together
 - The owner is a hobby developer, not an expert. The owner decides and reviews; the agent does the technical work and explains it simply.
 - **The agent does all it can itself.** Before handing the owner a task, check whether you could do it yourself. If your tools can run and test it (on the owner's computer, in a browser), test it yourself. Give the owner only what you truly cannot do (an account setting, a sign-in, a store upload) and the owner's own calls (approvals, **merge**, rules, and whether it looks and feels right).
+- **Lead and helpers.** You are the lead: you plan, write code and docs, decide and review. Hand reading-only work (searches, summaries, link and path checks, broad sweeps) to a cheaper helper, the reader (`.claude/agents/reader.md`, or your tool's equivalent); helpers never write. A mechanical search ("every use of X") suits the cheapest model; a judgement search ("everything that affects pricing") needs a mid-tier model or you. When you already know which file to change, open it yourself, and always read a file yourself before you edit it, never only a helper's summary. Run helpers side by side only when their jobs are independent.
 - **Short first.** Plain, short English. Lead with the answer in a few lines, and offer details instead of writing them all out. One idea per sentence. Explain a big word right after it.
 - Each report of work ends with three short lines: **What I did**, **Did it work**, **What you do now**, then the clear-or-compact line (see "Every session"). "Did it work" shows proof (the check and test results, in short) and names what was *not* checked.
 - **Recommend one way**, with a one-line reason, and go ahead unless the owner objects (never for anything on the "Stop and ask first" list). Show a second option only when the choice depends on what the owner wants (cost, time, scope, look), not on technical facts. Never more than two.
@@ -140,10 +141,8 @@ remind the owner to use the whole thing on real work, log what they found in the
   The diff and the spec hold the details; repeating them costs the owner reading time and the agent tokens.
 
 ## Template updates
-- Files the template owns: `constitution.md`, `specs/README.md`, `docs/reviews.md`, `docs/decisions/README.md`, `docs/archive/README.md`. They change only in the template; an update stops if a project changed one.
+- Files the template owns: `constitution.md`, `specs/README.md`, `docs/reviews.md`, `docs/decisions/README.md`, `docs/archive/README.md`, `.claude/agents/reader.md`. They change only in the template; an update stops if a project changed one.
 - **update to the latest template** = follow `UPDATING.md` in the template's newest version exactly, from a fresh full clone of the template. Its script decides what changes. It counts as **approve** for one branch and one pull request. Rule changes are listed in it, and **merge** is the yes to them.
 
 ## Pitfalls
-After a real agent mistake that no check can catch (a judgement call), propose one dated line for
-"Pitfalls" in `AGENTS.md`: what went wrong, and the rule that prevents it. Save it after the owner's yes. A pitfall that would help
-every project gets `(template?)` at its end.
+After a real agent mistake that no check can catch (a judgement call), propose one dated line for "Pitfalls" in `AGENTS.md`: what went wrong, and the rule that prevents it. Save it after the owner's yes. A pitfall that would help every project gets `(template?)` at its end.

@@ -29,13 +29,18 @@
  * in the Reviews table of docs/status.md is past, or a "Last run" cell starts with "partial"; a
  * `review: NAME | caught` line in docs/guardrail-log.md does not say where its findings went ("idea", "spec" or "fixed"); the
  * Handoff's Half-done or Next line, or the "Working on" or "Waiting on you" row, names a pull
- * request (or its branch) that the main branch has merged; remote branches merged into origin/HEAD.
- * The git lines read the last `git fetch`.
+ * request (or its branch) that the main branch has merged; remote branches merged into origin/HEAD;
+ * a newer template is out: the highest `vX.Y` tag of TEMPLATE_REPO is above the "Template version"
+ * of constitution.md (number by number: 1.40 is above 1.9). It asks git at most once a day, with a
+ * 5-second limit, and keeps the day and the answer in a file in the git folder (never committed).
+ * Offline or without a sign-in it notes the day and prints nothing.
+ * The other git lines read the last `git fetch`.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+const TEMPLATE_REPO = 'https://github.com/marostoth/project-template';
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
 const errors = [];
 const fail = (rule, file, text) => errors.push(`[${rule}] ${file}: ${text}`);
@@ -263,6 +268,8 @@ function upkeep() {
       );
     }
   }
+  const template = newerTemplate(today);
+  if (template) out.push(template);
   let head = '';
   try {
     head = git('rev-parse', '--abbrev-ref', 'origin/HEAD').trim();
@@ -306,6 +313,56 @@ function upkeep() {
     out.push(`${gone.length} merged branch(es) to delete: ${gone.join(', ')}`);
   }
   return out;
+}
+
+// True when version a is above version b, number by number.
+function isAbove(a, b) {
+  const x = a.split('.').map(Number);
+  const y = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] ?? 0) - (y[i] ?? 0);
+    if (d !== 0) return d > 0;
+  }
+  return false;
+}
+
+// "template X.Y is out" when the template has a newer version tag; asks git once a day.
+function newerTemplate(today) {
+  const ours = /Template version: (\d+(?:\.\d+)*)/.exec(
+    texts.get('constitution.md') ?? '',
+  )?.[1];
+  if (!ours) return '';
+  const file = join(
+    git('rev-parse', '--git-common-dir').trim(),
+    'template-check',
+  );
+  let [day, latest = ''] = existsSync(file)
+    ? readFileSync(file, 'utf8').split('\n')
+    : [];
+  if (day !== today) {
+    latest = '';
+    try {
+      const tags = execFileSync(
+        'git',
+        ['ls-remote', '--tags', '--refs', TEMPLATE_REPO, 'refs/tags/v*'],
+        {
+          encoding: 'utf8',
+          timeout: 5000,
+          stdio: ['ignore', 'pipe', 'ignore'],
+          env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+        },
+      );
+      for (const m of tags.matchAll(/refs\/tags\/v(\d+(?:\.\d+)*)$/gm)) {
+        if (!latest || isAbove(m[1], latest)) latest = m[1];
+      }
+    } catch {
+      // Offline, no sign-in or a wrong address: note the day, print nothing.
+    }
+    writeFileSync(file, `${today}\n${latest}\n`);
+  }
+  return latest && isAbove(latest, ours)
+    ? `template ${latest} is out (this project is on ${ours}): say "update to the latest template"`
+    : '';
 }
 
 if (errors.length > 0) {
