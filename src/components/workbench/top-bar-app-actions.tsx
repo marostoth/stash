@@ -159,7 +159,14 @@ export function TopBarAppActions({
           )}
         >
           <PanelRight className="h-4 w-4" />
-          <span className="tabular-nums text-meta">{openTabsCount}</span>
+          <span
+            className={cn(
+              'tabular-nums text-meta',
+              sidebarVisible && 'text-fg',
+            )}
+          >
+            {openTabsCount}
+          </span>
         </Button>
       </Tip>
 
