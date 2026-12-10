@@ -61,8 +61,8 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 38 | 2026-12-03 | Screen review 13: headings for collections in Details and in the Side Panel. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 39 | 2026-12-03 | Screen review 14: five places use plain black, not a theme colour. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 40 | 2026-12-03 | Screen review 15: plainer words in Settings, such as "perimeter drop shockwaves". Small polish; see also idea 24 | later | [review report](archive/2026-12-03/reviews/report.md) |
-| 41 | 2026-12-03 | Code review S3: with NumLock off, number pad arrows switch Space, and Shift+1 does too | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 41 | 2026-12-03 | Code review S3: with NumLock off, number pad arrows switched Space, and Shift+1 did too | done | [review report](archive/2026-12-03/reviews/report.md), pull request 22 |
 | 42 | 2026-12-03 | Code review S4: own tags such as "next.js" and "c++" never matched a link | done | [review report](archive/2026-12-03/reviews/report.md), pull request 21 |
-| 43 | 2026-12-03 | Code review S5: keyboard focus can be lost after Detect Price or Stash (tooltip rebuilds the button) | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 43 | 2026-12-03 | Code review S5: keyboard focus was lost after Detect Price, Stash or Save Session (the tooltip rebuilt the button) | done | [review report](archive/2026-12-03/reviews/report.md), pull request 22 |
 | 44 | 2026-12-03 | Code review C1: Auto-Tag All is slow on a big library (1,500 links took 6 seconds) | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 45 | 2026-12-03 | Code review C2: "CA$50" and "A$50" were saved as US dollars | done | [review report](archive/2026-12-03/reviews/report.md), pull request 21 |

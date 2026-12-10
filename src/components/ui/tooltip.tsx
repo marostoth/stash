@@ -1,5 +1,12 @@
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
-import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
+import {
+  type ComponentPropsWithRef,
+  type ReactElement,
+  type ReactNode,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+} from 'react';
 import { KeyChord } from '@/components/ui/key-chord';
 import {
   detectPlatform,
@@ -69,25 +76,50 @@ export function Tip({
   side = 'top',
   wrapperClassName,
   children,
+  ref: outerRef,
   ...triggerProps
 }: TipProps) {
   const hasLabel = label !== undefined && label !== null && label !== '';
   const chord = hasLabel
     ? resolveShortcutChord(shortcut, keys, detectPlatform())
     : null;
-  const trigger =
-    hasLabel && isDisabledElement(children) ? (
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users reach the reason a button is disabled
-      <span tabIndex={0} className={wrapperClassName ?? 'inline-flex'}>
-        {children}
-      </span>
-    ) : (
-      children
-    );
+  const wrapped = hasLabel && isDisabledElement(children);
+
+  // The wrapper comes or goes when the button turns on or off ("Saving..."),
+  // so React builds a new trigger and keyboard focus drops to the page.
+  // Read during render, while the old trigger is still on the page, whether
+  // it has focus; after the swap, put focus on the new trigger.
+  const node = useRef<HTMLElement | null>(null);
+  const focusWasHere =
+    typeof document !== 'undefined' &&
+    !!node.current?.contains(document.activeElement);
+  const setNode = useCallback(
+    (element: HTMLButtonElement | null) => {
+      node.current = element;
+      if (typeof outerRef === 'function') outerRef(element);
+      else if (outerRef) outerRef.current = element;
+    },
+    [outerRef],
+  );
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs only when the wrapper comes or goes
+  useLayoutEffect(() => {
+    const active = document.activeElement;
+    if (!focusWasHere || (active && active !== document.body)) return;
+    node.current?.focus({ preventScroll: true });
+  }, [wrapped]);
+
+  const trigger = wrapped ? (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users reach the reason a button is disabled
+    <span tabIndex={0} className={wrapperClassName ?? 'inline-flex'}>
+      {children}
+    </span>
+  ) : (
+    children
+  );
 
   return (
     <TooltipPrimitive.Root open={hasLabel ? undefined : false}>
-      <TooltipPrimitive.Trigger asChild {...triggerProps}>
+      <TooltipPrimitive.Trigger asChild {...triggerProps} ref={setNode}>
         {trigger}
       </TooltipPrimitive.Trigger>
       {hasLabel && (

@@ -136,4 +136,13 @@ describe('spaceIndexFromKey (1–9 Space switch)', () => {
       spaceIndexFromKey(press('3', 'Digit3', { altKey: true })),
     ).toBeNull();
   });
+
+  it('ignores Shift+1 and number pad arrows with NumLock off', () => {
+    expect(
+      spaceIndexFromKey(press('!', 'Digit1', { shiftKey: true })),
+    ).toBeNull();
+    expect(spaceIndexFromKey(press('ArrowDown', 'Numpad2'))).toBeNull();
+    expect(spaceIndexFromKey(press('PageDown', 'Numpad3'))).toBeNull();
+    expect(spaceIndexFromKey(press('Clear', 'Numpad5'))).toBeNull();
+  });
 });

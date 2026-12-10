@@ -6,16 +6,16 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** The open audit and review findings are sorted by impact into Fast Lane batches and specs ("Next, in order"). Batch A: "CA$50" and "A$50" keep their own dollar, and own tags such as "next.js", "c++" and "káva" match (ideas 45, 42; pull request 21). Earlier: star button names and three licences (pull request 20), template 1.30 (pull request 19).
+- **Done:** Batch B: Shift+1 and number pad arrows (NumLock off) no longer switch Space, and keyboard focus stays on a button that turns off and on, such as Save Session, Detect Price and Auto-detect (ideas 41, 43; pull request 22). Batch A: own dollars and own tags (pull request 21). The open findings are sorted by impact ("Next, in order").
 - **Half-done:** nothing.
-- **Next:** Fast Lane batch B (keyboard slips, ideas 41 and 43).
+- **Next:** Fast Lane batch C (text too faint: Space bar counts and done items, ideas 33 and 36).
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | the audit and review findings, in the order below; next is batch B (2026-12-07) |
+| **Working on** | the audit and review findings, in the order below; next is batch C (2026-12-07) |
 | **Waiting on you** | Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
@@ -40,7 +40,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 ## Next, in order
 The open audit and review findings, by impact (sorted 2026-12-07). "Batch" = one Fast Lane pull request.
 1. Batch A, wrong saved data: currency, own tags [ideas 45, 42] — done, pull request 21
-2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43]
+2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43] — done, pull request 22
 3. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36]
 4. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18]
 5. Batch E, Auto-Tag All is slow: save all tags in one write [idea 44]
@@ -59,6 +59,7 @@ The open audit and review findings, by impact (sorted 2026-12-07). "Batch" = one
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — Shift+1 and number pad arrows no longer switch Space; keyboard focus stays on a button that turns off and on (code review S3 and S5, Fast Lane, pull request 22)
 - 2026-12-07 — "CA$50" and "A$50" keep their own dollar; own tags with dots, plus signs or accents match (code review S4 and C2, Fast Lane, pull request 21)
 - 2026-12-07 — The two star buttons (Side Panel filter, Details sort) have a name for screen readers; a test checks every icon-only button (screen finding 8, Fast Lane, pull request 20)
 - 2026-12-07 — Moved to project template 1.30: upkeep lines in the docs check; GitHub deletes merged branches (pull request 19)
