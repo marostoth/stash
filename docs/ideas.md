@@ -56,7 +56,7 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 33 | 2026-12-03 | Screen review 7: the active Space's count and the Open Tabs count are too faint in some themes; add both to the contrast test | done 2026-12-10 | pull request NN; [review report](archive/2026-12-03/reviews/report.md) |
 | 34 | 2026-12-03 | Screen review 8: two star buttons have no name for screen readers | done | [review report](archive/2026-12-03/reviews/report.md), pull request 20 |
 | 35 | 2026-12-03 | Screen review 9: the "Default" label is on motion Off, but the real default is Tactile | later | [review report](archive/2026-12-03/reviews/report.md) |
-| 36 | 2026-12-03 | Screen review 11: text on done items is too faint. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
+| 36 | 2026-12-03 | Screen review 11: text on done items is too faint. Small polish | done 2026-12-10 | pull request MM; [review report](archive/2026-12-03/reviews/report.md) |
 | 37 | 2026-12-03 | Screen review 12: some controls are 22 px high, under the 24 px minimum. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 38 | 2026-12-03 | Screen review 13: headings for collections in Details and in the Side Panel. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 39 | 2026-12-03 | Screen review 14: five places use plain black, not a theme colour. Small polish | dropped | The owner, 2026-12-07: "Drop idea 39: reuse the overlay colour". No new theme colour |

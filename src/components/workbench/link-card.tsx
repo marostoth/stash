@@ -282,7 +282,6 @@ export const LinkCard = memo(function LinkCard({
             'stash-card-lift group relative z-[1] h-full rounded-card border border-hairline bg-card hover:bg-card-hover',
             isSelected &&
               'border-accent bg-accent/[0.11] ring-2 ring-accent/70',
-            isChecked && !isLocated && 'opacity-65 hover:opacity-95',
             !dragDisabled && 'cursor-grab active:cursor-grabbing',
             isDropTarget && 'border-accent/65 ring-1 ring-accent/35',
             isKeyboardFocused &&
