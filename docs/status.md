@@ -59,6 +59,7 @@ The open audit and review findings, by impact (sorted 2026-12-07). "Batch" = one
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — Moved to project template 1.31: a review that skipped part of its job is marked partial and stays due; the screen review runs on the real build (pull request 23)
 - 2026-12-07 — Shift+1 and number pad arrows no longer switch Space; keyboard focus stays on a button that turns off and on (code review S3 and S5, Fast Lane, pull request 22)
 - 2026-12-07 — "CA$50" and "A$50" keep their own dollar; own tags with dots, plus signs or accents match (code review S4 and C2, Fast Lane, pull request 21)
 - 2026-12-07 — The two star buttons (Side Panel filter, Details sort) have a name for screen readers; a test checks every icon-only button (screen finding 8, Fast Lane, pull request 20)
