@@ -6,7 +6,7 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-10.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
+- **Done:** Template 1.31 to 1.34: a Health check row in Reviews, the reader helper, and the docs check says when a newer template is out (pull request 27). Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
 - **Half-done:** nothing.
 - **Next:** Fast Lane batch D (wrong words: "Default" on motion Off, two "All" buttons, ideas 35 and 18).
 
@@ -22,10 +22,11 @@ Last update: 2026-12-10.
 
 ## Reviews
 When each review last ran and is next due (how often: the "When" column in `docs/reviews.md`).
-The spec check and fresh eyes run with each spec; the health check is "Last tidy-up" above.
+The spec check and fresh eyes run with each spec.
 
 | Review | Last run | Next due |
 | --- | --- | --- |
+| Health check | never | 2027-03-10 (3 months on), or sooner: at the next tidy-up, or today if you are a newer model than "Last run" names |
 | Security review | 2026-12-07 | 2027-03-07 (every 3 months), at the launch review, or when a spec adds sign-in, user data, payments or an outside service |
 | Code review | partial 2026-12-03 | now: the parts it left out (repeated code, missing tests, every code rule), then at the next tidy-up |
 | UX audit | 2026-12-05 | at the next tidy-up |
@@ -61,6 +62,7 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-10 — Moved to project template 1.34: the health check has its own Reviews row and is due every 3 months; a read-only reader helper; the docs check says when a newer template is out (pull request 27)
 - 2026-12-10 — Done items no longer fade the whole row or card; the strike-through and grey text show they are done, and the text reads at 4.5:1 (screen finding 11, Fast Lane, pull request 26)
 - 2026-12-10 — Counts on the active Space chip, the Notes chip and the shown Open Tabs button use the normal text colour, so they read at 4.5:1 in all 12 themes; a test measures them (screen finding 7, Fast Lane, pull request 25)
 - 2026-12-07 — "Replace All" downloads a copy of the library first; Visual Previews captures only saved pages (security review S1 and S2, Fast Lane, pull request 24)

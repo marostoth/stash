@@ -11,6 +11,7 @@ When a term is retired, remove it here and add it to `docs/retired.md`.
 | Feature map | `docs/features.md`: the list of everything the product does today. |
 | Constitution | `constitution.md`: the shared rules, the same in every project. `AGENTS.md` holds this project's own. |
 | Fast Lane | A small fix that needs no spec (rules in `constitution.md`). |
+| Lead / reader | The lead is the main agent: it plans, writes, decides and reviews. The reader is a cheaper helper agent that only reads (searches, summaries, checks) and reports back. |
 | Living file | A doc that must always be true today. The archive, decisions, logs, research notes and finished specs are history instead (the docs check holds the exact list). |
 | Archive | Frozen history. Never a rule. |
 | Retired | A word or idea we no longer use. The docs check catches it. |
