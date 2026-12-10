@@ -199,16 +199,24 @@ interface SpaceKeyEventLike {
   ctrlKey: boolean;
   metaKey: boolean;
   altKey: boolean;
+  shiftKey?: boolean;
 }
 
 /**
  * Space index (0–8) for the 1–9 shortcut, or null. Reads the physical key
  * (`Digit3`, `Numpad3`) so it works on every keyboard layout: on Slovak,
  * Czech or French layouts the top-row key types `š` or `"`, not `3`.
+ * Shift+1 ("!") is not a Space switch, and with NumLock off the number pad
+ * types arrows and Page Down, so a number pad key counts only as a digit.
  */
 export function spaceIndexFromKey(event: SpaceKeyEventLike): number | null {
-  if (event.ctrlKey || event.metaKey || event.altKey) return null;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
+    return null;
+  }
   const match = /^(?:Digit|Numpad)([1-9])$/.exec(event.code);
+  if (match && event.code.startsWith('Numpad') && event.key !== match[1]) {
+    return null;
+  }
   const digit = match?.[1] ?? (/^[1-9]$/.test(event.key) ? event.key : null);
   return digit ? Number(digit) - 1 : null;
 }

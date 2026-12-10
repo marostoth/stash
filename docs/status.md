@@ -40,7 +40,7 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 ## Next, in order
 The open audit and review findings, by impact (sorted 2026-12-07; the owner changed the order the same day). "Batch" = one Fast Lane pull request.
 1. Batch A, wrong saved data: currency, own tags [ideas 45, 42] — done, pull request 21
-2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43] — pull request 22
+2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43] — done, pull request 22
 3. Security review: OWASP Top 10:2025, secrets in files, personal data — done 2026-12-07, [report](archive/2026-12-07/security-review/report.md); S1 and S2 fixed (pull request 24), S3 waits on the owner, C1 is idea 50
 4. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36]
 5. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18]
@@ -62,6 +62,8 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 
 ## Done in this version
 - 2026-12-07 — "Replace All" downloads a copy of the library first; Visual Previews captures only saved pages (security review S1 and S2, Fast Lane, pull request 24)
+- 2026-12-07 — Moved to project template 1.31: a review that skipped part of its job is marked partial and stays due; the screen review runs on the real build (pull request 23)
+- 2026-12-07 — Shift+1 and number pad arrows no longer switch Space; keyboard focus stays on a button that turns off and on (code review S3 and S5, Fast Lane, pull request 22)
 - 2026-12-07 — "CA$50" and "A$50" keep their own dollar; own tags with dots, plus signs or accents match (code review S4 and C2, Fast Lane, pull request 21)
 - 2026-12-07 — The two star buttons (Side Panel filter, Details sort) have a name for screen readers; a test checks every icon-only button (screen finding 8, Fast Lane, pull request 20)
 - 2026-12-07 — Moved to project template 1.30: upkeep lines in the docs check; GitHub deletes merged branches (pull request 19)
