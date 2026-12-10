@@ -53,7 +53,7 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 30 | 2026-12-03 | Screen review 4: keyboard focus was lost when a dialog closed | done | [review report](archive/2026-12-03/reviews/report.md), pull request 17 |
 | 31 | 2026-12-03 | Screen review 5: one Tab stop per link card, and arrow keys move between cards | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 32 | 2026-12-03 | Screen review 6: buttons inside buttons on link cards and open tab rows confuse screen readers | later | [review report](archive/2026-12-03/reviews/report.md) |
-| 33 | 2026-12-03 | Screen review 7: the active Space's count and the Open Tabs count are too faint in some themes; add both to the contrast test | done 2026-12-10 | pull request NN; [review report](archive/2026-12-03/reviews/report.md) |
+| 33 | 2026-12-03 | Screen review 7: the active Space's count and the Open Tabs count are too faint in some themes; add both to the contrast test | done 2026-12-10 | pull request 25; [review report](archive/2026-12-03/reviews/report.md) |
 | 34 | 2026-12-03 | Screen review 8: two star buttons have no name for screen readers | done | [review report](archive/2026-12-03/reviews/report.md), pull request 20 |
 | 35 | 2026-12-03 | Screen review 9: the "Default" label is on motion Off, but the real default is Tactile | later | [review report](archive/2026-12-03/reviews/report.md) |
 | 36 | 2026-12-03 | Screen review 11: text on done items is too faint. Small polish | later | [review report](archive/2026-12-03/reviews/report.md) |
