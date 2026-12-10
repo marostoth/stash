@@ -97,3 +97,32 @@ describe('built-in theme contrast (WCAG AA, small text)', () => {
     });
   }
 });
+
+// Screen review 2026-12-03, finding 7: counts on the active Space chip and on
+// the pressed Open Tabs button were too faint. Both sit on the panel colour.
+describe('counts on raised and tinted buttons (WCAG AA, small text)', () => {
+  /** The raised chip: CSS `color-mix(surface 84%, text 10%)`, 94% opaque. */
+  function raisedChip(surface: string, text: string, under: string): string {
+    const mixed = mixHexSrgb(surface, text, 84 / 94) ?? surface;
+    return mixHexSrgb(mixed, under, 0.94) ?? mixed;
+  }
+
+  for (const theme of BUILT_IN_THEMES) {
+    it(`${theme.name}: the counts read at 4.5:1`, () => {
+      const c = theme.colors;
+      const panel = hex(c.panel);
+      const chip = raisedChip(hex(c.card), hex(c.text), panel);
+      expect(
+        getContrastRatio(hex(c.text), chip),
+        'active Space count',
+      ).toBeGreaterThanOrEqual(WCAG_AA_TEXT_RATIO);
+      const tint = mixHexSrgb(hex(c.accent), panel, 0.1) ?? panel;
+      expect(
+        getContrastRatio(hex(c.text), tint),
+        'Open Tabs count, sidebar shown',
+      ).toBeGreaterThanOrEqual(WCAG_AA_TEXT_RATIO);
+      // Why the counts use the normal text colour: muted text and accent text
+      // do not reach 4.5:1 here in every theme.
+    });
+  }
+});

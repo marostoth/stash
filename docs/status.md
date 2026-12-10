@@ -3,19 +3,19 @@
 The front page: where the project is and what comes next.
 Update it at every approve, build and session end. Short rows only; details live in specs.
 Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
-Last update: 2026-12-07.
+Last update: 2026-12-10.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Security fixes: "Replace All" downloads a copy of the library first, and Visual Previews captures only saved pages (S1, S2; ideas 47, 48; pull request 24). Before that: the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
+- **Done:** Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request NN). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
 - **Half-done:** nothing.
-- **Next:** Fast Lane batch C (text too faint: Space bar counts and done items, ideas 33 and 36).
+- **Next:** Fast Lane batch C2 (text on done items too faint, idea 36).
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | the order below; next is batch C (2026-12-07) |
+| **Working on** | the order below; next is batch C2 (2026-12-10) |
 | **Waiting on you** | Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
@@ -42,7 +42,7 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 1. Batch A, wrong saved data: currency, own tags [ideas 45, 42] — done, pull request 21
 2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43] — done, pull request 22
 3. Security review: OWASP Top 10:2025, secrets in files, personal data — done 2026-12-07, [report](archive/2026-12-07/security-review/report.md); S1 and S2 fixed (pull request 24), S3 waits on the owner, C1 is idea 50
-4. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36]
+4. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36] — split in two (5 code files): C1, counts [idea 33], pull request NN; C2, done items [idea 36]
 5. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18]
 6. Spec: link cards for keyboard and screen readers, one Tab stop, no buttons in buttons [ideas 31, 32]
 7. Spec: move cards and collections with the keyboard [idea 46]
@@ -61,6 +61,7 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-10 — Counts on the active Space chip, the Notes chip and the shown Open Tabs button use the normal text colour, so they read at 4.5:1 in all 12 themes; a test measures them (screen finding 7, Fast Lane, pull request NN)
 - 2026-12-07 — "Replace All" downloads a copy of the library first; Visual Previews captures only saved pages (security review S1 and S2, Fast Lane, pull request 24)
 - 2026-12-07 — Moved to project template 1.31: a review that skipped part of its job is marked partial and stays due; the screen review runs on the real build (pull request 23)
 - 2026-12-07 — Shift+1 and number pad arrows no longer switch Space; keyboard focus stays on a button that turns off and on (code review S3 and S5, Fast Lane, pull request 22)

@@ -32,3 +32,4 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-07 | fast lane | caught | Auto-Tag speed needs a new storage step, past 3 files; moved to its own batch (idea 44)
 - 2026-12-07 | template update | clean | 1.30 to 1.31
 - 2026-12-07 | review: security review | caught | 0 must, 3 should, 1 could; fixed S1 and S2; ideas 49 and 50
+- 2026-12-10 | fast lane | caught | batch C needs 5 code files, past 3; split into C1 (idea 33) and C2 (idea 36)

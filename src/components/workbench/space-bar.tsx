@@ -141,7 +141,12 @@ function DroppableSpacePill({
               aria-hidden="true"
             />
             <span className="max-w-[140px] truncate">{space.name}</span>
-            <span className="tabular-nums text-meta text-fg-muted">
+            <span
+              className={cn(
+                'tabular-nums text-meta',
+                isActive || isDropTarget ? 'text-fg' : 'text-fg-muted',
+              )}
+            >
               <RollingNumber value={colCount} motionMode={motionMode} />
             </span>
           </button>
@@ -383,7 +388,12 @@ export function SpaceBar({
                         aria-hidden="true"
                       />
                       <span>Notes</span>
-                      <span className="tabular-nums text-meta text-fg-muted">
+                      <span
+                        className={cn(
+                          'tabular-nums text-meta',
+                          isNotesActive ? 'text-fg' : 'text-fg-muted',
+                        )}
+                      >
                         <RollingNumber
                           value={notesCount}
                           motionMode={motionMode}
