@@ -1,3 +1,5 @@
+import { normalizeUrlForComparison } from '@/lib/utils/url';
+
 const SENSITIVE_PATH_PATTERNS: readonly RegExp[] = [
   /(^|\/)(login|log-in|signin|sign-in|logout|signout)(\/|$)/i,
   /(^|\/)(auth|oauth|oauth2|sso|saml|oidc)(\/|$)/i,
@@ -67,7 +69,22 @@ export interface CaptureTabCandidate {
   incognito?: boolean;
 }
 
-export function shouldCaptureTab(tab: CaptureTabCandidate): boolean {
-  if (tab.incognito === true) return false;
+/** Saved link URLs in the form the picture cache uses as keys. */
+export function savedUrlSet(urls: Iterable<string>): ReadonlySet<string> {
+  const set = new Set<string>();
+  for (const url of urls) if (url) set.add(normalizeUrlForComparison(url));
+  return set;
+}
+
+/**
+ * Pictures are only for saved links: a page the user only visited (a webmail
+ * inbox, a bank account) is never captured, and a card could not show it.
+ */
+export function shouldCaptureTab(
+  tab: CaptureTabCandidate,
+  savedUrls: ReadonlySet<string>,
+): boolean {
+  if (tab.incognito === true || !tab.url) return false;
+  if (!savedUrls.has(normalizeUrlForComparison(tab.url))) return false;
   return isPreviewableUrl(tab.url);
 }

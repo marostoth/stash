@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { selectLruEvictionKeys } from '@/lib/previews/cache';
 import {
   isPreviewableUrl,
+  savedUrlSet,
   shouldCaptureTab,
 } from '@/lib/previews/capture-guard';
 import {
@@ -9,7 +10,21 @@ import {
   resolveSafeHttpImageUrl,
 } from '@/lib/previews/og-parser';
 
+const SAVED = savedUrlSet(['https://github.com/wxt-dev/wxt']);
+
 describe('captureGuard', () => {
+  it('never captures a page that is not saved in Stash', () => {
+    expect(
+      shouldCaptureTab(
+        { url: 'https://mail.google.com/mail/u/0/#inbox', incognito: false },
+        SAVED,
+      ),
+    ).toBe(false);
+    expect(
+      shouldCaptureTab({ url: 'https://GitHub.com/wxt-dev/wxt' }, SAVED),
+    ).toBe(true);
+  });
+
   it('skips internal schemes, incognito tabs, auth/checkout paths, and password managers', () => {
     expect(isPreviewableUrl('chrome://extensions')).toBe(false);
     expect(isPreviewableUrl('chrome-extension://abc/newtab.html')).toBe(false);
@@ -18,10 +33,10 @@ describe('captureGuard', () => {
     expect(isPreviewableUrl('')).toBe(false);
 
     expect(
-      shouldCaptureTab({
-        url: 'https://github.com/wxt-dev/wxt',
-        incognito: true,
-      }),
+      shouldCaptureTab(
+        { url: 'https://github.com/wxt-dev/wxt', incognito: true },
+        SAVED,
+      ),
     ).toBe(false);
 
     expect(isPreviewableUrl('https://example.com/login')).toBe(false);
@@ -44,10 +59,10 @@ describe('captureGuard', () => {
 
   it('permits standard public web pages in normal windows', () => {
     expect(
-      shouldCaptureTab({
-        url: 'https://github.com/wxt-dev/wxt',
-        incognito: false,
-      }),
+      shouldCaptureTab(
+        { url: 'https://github.com/wxt-dev/wxt/', incognito: false },
+        SAVED,
+      ),
     ).toBe(true);
     expect(isPreviewableUrl('https://bambulab.com/en/a1')).toBe(true);
     expect(isPreviewableUrl('http://localhost:3000/dashboard')).toBe(true);

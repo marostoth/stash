@@ -6,7 +6,7 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-07.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Batch B: Shift+1 and number pad arrows (NumLock off) no longer switch Space, and keyboard focus stays on a button that turns off and on, such as Save Session, Detect Price and Auto-detect (ideas 41, 43; pull request 22). Batch A: own dollars and own tags (pull request 21). The open findings are sorted by impact ("Next, in order").
+- **Done:** Security fixes: "Replace All" downloads a copy of the library first, and Visual Previews captures only saved pages (S1, S2; ideas 47, 48; pull request 24). Before that: the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
 - **Half-done:** nothing.
 - **Next:** Fast Lane batch C (text too faint: Space bar counts and done items, ideas 33 and 36).
 
@@ -15,8 +15,8 @@ Last update: 2026-12-07.
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | the audit and review findings, in the order below; next is batch C (2026-12-07) |
-| **Waiting on you** | Tell us which version is live in the store (not checked). |
+| **Working on** | the order below; next is batch C (2026-12-07) |
+| **Waiting on you** | Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 
@@ -26,10 +26,10 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 
 | Review | Last run | Next due |
 | --- | --- | --- |
-| Security review | never | at the launch review, or when a spec adds sign-in, user data, payments or an outside service |
-| Code review | 2026-12-03 | at the next tidy-up |
+| Security review | 2026-12-07 | 2027-03-07 (every 3 months), at the launch review, or when a spec adds sign-in, user data, payments or an outside service |
+| Code review | partial 2026-12-03 | now: the parts it left out (repeated code, missing tests, every code rule), then at the next tidy-up |
 | UX audit | 2026-12-05 | at the next tidy-up |
-| Screen review | 2026-12-03 | after the next big screen change |
+| Screen review | partial 2026-12-03 | now: the parts it left out (axe scan, real Chrome, real screen reader), then after the next big screen change |
 | Speed check | never | after the next big screen change |
 | Check for updates | 2026-12-07 | 2027-01-07 (monthly) |
 | Launch review | never | when the owner says **go live** |
@@ -38,20 +38,22 @@ The spec check and fresh eyes run with each spec; the health check is "Last tidy
 | Template health | never | 2027-01-05 (monthly) |
 
 ## Next, in order
-The open audit and review findings, by impact (sorted 2026-12-07). "Batch" = one Fast Lane pull request.
+The open audit and review findings, by impact (sorted 2026-12-07; the owner changed the order the same day). "Batch" = one Fast Lane pull request.
 1. Batch A, wrong saved data: currency, own tags [ideas 45, 42] — done, pull request 21
 2. Batch B, keyboard slips: number pad and Shift+1 switch Space; focus lost after Detect Price [ideas 41, 43] — done, pull request 22
-3. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36]
-4. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18]
-5. Batch E, Auto-Tag All is slow: save all tags in one write [idea 44]
+3. Security review: OWASP Top 10:2025, secrets in files, personal data — done 2026-12-07, [report](archive/2026-12-07/security-review/report.md); S1 and S2 fixed (pull request 24), S3 waits on the owner, C1 is idea 50
+4. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36]
+5. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18]
 6. Spec: link cards for keyboard and screen readers, one Tab stop, no buttons in buttons [ideas 31, 32]
-7. Batch F, page structure: 24 px controls, headings in Details and the Side Panel [ideas 37, 38]
-8. Spec: plain words in Settings and on the Welcome screen [ideas 24, 40]
-9. Spec: search says when other Spaces have matches [idea 21]
-10. Spec: a "New note" button in the Notes Space [idea 16]
-11. Batch G, calmer cards: "more" cue on long notes; compact card with no picture after the owner's yes on the look [ideas 26, 20]
-12. Low: "Save my open tabs" on Welcome (spec) [idea 22]; plain Detect Price on non-shop pages (spec) [idea 25]; plain black (needs a new theme colour, the owner's yes) [idea 39]
-13. Store promo video [idea 3] — added 2026-11-30
+7. Spec: move cards and collections with the keyboard [idea 46]
+8. Batch E, Auto-Tag All is slow: save all tags in one write [idea 44]
+9. Batch F, page structure: 24 px controls, headings in Details and the Side Panel [ideas 37, 38]
+10. Spec: plain words in Settings and on the Welcome screen [ideas 24, 40]
+11. Spec: search says when other Spaces have matches [idea 21]
+12. Spec: a "New note" button in the Notes Space [idea 16]
+13. Batch G, calmer cards: "more" cue on long notes; compact card with no picture after the owner's yes on the look [ideas 26, 20]
+14. Low: "Save my open tabs" on Welcome (spec) [idea 22]; plain Detect Price on non-shop pages (spec) [idea 25]
+15. Store promo video [idea 3] — added 2026-11-30
 
 ## Still to check in Chrome
 - Warm Paper (light) and Gruvbox Warm (sharp corners) after the calm board change — added 2026-12-01
@@ -59,6 +61,7 @@ The open audit and review findings, by impact (sorted 2026-12-07). "Batch" = one
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-07 — "Replace All" downloads a copy of the library first; Visual Previews captures only saved pages (security review S1 and S2, Fast Lane, pull request 24)
 - 2026-12-07 — Moved to project template 1.31: a review that skipped part of its job is marked partial and stays due; the screen review runs on the real build (pull request 23)
 - 2026-12-07 — Shift+1 and number pad arrows no longer switch Space; keyboard focus stays on a button that turns off and on (code review S3 and S5, Fast Lane, pull request 22)
 - 2026-12-07 — "CA$50" and "A$50" keep their own dollar; own tags with dots, plus signs or accents match (code review S4 and C2, Fast Lane, pull request 21)
