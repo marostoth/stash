@@ -71,8 +71,6 @@ export function SidePanelLinkRow({
       className={cn(
         'group/row relative flex w-full min-w-0 items-center overflow-hidden rounded-control transition-[background-color,transform,opacity] duration-150 hover:bg-[var(--stash-card-hover)]',
         tactile && 'hover:-translate-y-[1px]',
-
-        isChecked && 'opacity-60 hover:opacity-90',
       )}
     >
       {isStarred && !isChecked && (

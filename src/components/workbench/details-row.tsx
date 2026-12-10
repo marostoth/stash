@@ -202,7 +202,6 @@ function DetailsRowView({
         'group relative grid min-h-[42px] items-center gap-3.5 border-b border-hairline px-3.5 py-1.5 text-ui transition-colors last:border-b-0 hover:bg-card-hover/80',
         gridTemplateClass,
         isSelected && 'bg-accent/[0.14] ring-1 ring-inset ring-accent/75',
-        isChecked && !isLocated && 'opacity-60 hover:opacity-90',
         isDragging && 'opacity-40',
         isDropTarget && 'bg-elevated ring-1 ring-inset ring-accent/45',
         isKeyboardFocused && 'bg-elevated ring-1 ring-inset ring-accent/55',
