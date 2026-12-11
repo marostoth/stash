@@ -26,7 +26,7 @@
   - Screen readers hear each move from a hidden live region (`aria-live="polite"`): "Moved to place 3 of 8 in Reading". Move up and Move down show no pop-up message, so many presses stay quiet on screen.
   - The drag library's keyboard grab mode is turned off (`KeyboardSensor` leaves `src/lib/dnd/workbench-sensors.ts`). Nobody tested it, it fights Space and Enter on cards, and it would be a second keyboard way to do the same thing. Mouse drag does not change.
   - Note cards on the board are not moved by these keys in this spec.
-- **Changed during the build (2026-12-11; the owner says yes or no at the walkthrough):**
+- **Changed during the build (2026-12-11; the owner said yes to all 5 the same day):**
   - "Move to" is one list with a heading per Space, as in the bulk bar, not a second menu that opens to the side. The kit has no side menu yet.
   - When Move up and Move down are off, the menu shows the reason as a line under them, not as a tooltip: a greyed-out menu item cannot show a tooltip, and a line also works with the keyboard. Alt+Up or Alt+Down says the same reason to screen readers.
   - The "Move" button sits furthest left in the hover row (left of Done), so Delete stays where it was.
