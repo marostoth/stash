@@ -1,12 +1,12 @@
 # Spec 003 — Move cards and collections with the keyboard, or with clicks
 
-- **Status:** `approved`
-- **Date:** 2026-12-11 (approved: 2026-12-11)
+- **Status:** `built`
+- **Date:** 2026-12-11 (approved: 2026-12-11, built: 2026-12-11)
 - **Area:** Collections and cards
 - **Follows decisions:** none
 - **Closes ideas:** 46
 - **Changes the rules of:** none (it adds one rule to `docs/ui.md`, see "Clashes")
-- **Planned size:** 2 sessions
+- **Planned size:** 2 sessions (actual: 1)
 
 ## Before approval
 - **Owner's answers:**
@@ -102,14 +102,14 @@ None. The moves use the storage functions that exist; no new saved fields, no `s
 - [x] Given the Keyboard Shortcuts panel data, then it lists M, Alt+↑ and Alt+↓.
 
 ## 6. Owner walkthrough (how you try it yourself)
-- [ ] Run `pnpm dev`. Open a new tab in Chrome. Press Tab until a card has the spotlight frame.
-- [ ] Press Alt+Down. The card moves one place later, and the frame stays on it. Press Alt+Up. It goes back.
-- [ ] Arrow to the first card of a collection. Press Alt+Up. Nothing happens.
-- [ ] Press M. The move menu opens. Press Down to "Move to", then Right. Pick a collection in another Space and press Enter. The card goes, the message says "Moved to … in …", and the frame is on the next card. Switch to that Space: the card is there.
-- [ ] Move a card to a collection that already has the same link. The message says "Already in …", and the card stays.
-- [ ] Type a word in the search box. Arrow to a card and press M. "Move up" and "Move down" are grey, and a line under them says why. Press Esc and clear the search.
-- [ ] Press Tab to a collection's Reorder button (the grip). Press Alt+Down. The whole collection moves one place.
-- [ ] With the mouse: point at a card, click the new "Move" button, then "Move down". Open a collection's "..." menu and click "Move up".
-- [ ] Press ? and find M and Alt+↑ / Alt+↓ in the "On a card" group.
-- [ ] Turn on Windows Narrator (Ctrl+Win+Enter). On a card, press Alt+Down. Narrator says "Moved to place … of … in …". Turn Narrator off with Ctrl+Win+Enter.
-- [ ] Drag a card and a collection with the mouse as usual: both work as before.
+- [x] Run `pnpm dev`. Open a new tab in Chrome. Press Tab until a card has the spotlight frame.
+- [x] Press Alt+Down. The card moves one place later, and the frame stays on it. Press Alt+Up. It goes back.
+- [x] Arrow to the first card of a collection. Press Alt+Up. Nothing happens.
+- [x] Press M. The move menu opens. Press Down to "Move to", then Right. Pick a collection in another Space and press Enter. The card goes, the message says "Moved to … in …", and the frame is on the next card. Switch to that Space: the card is there.
+- [x] Move a card to a collection that already has the same link. The message says "Already in …", and the card stays.
+- [x] Type a word in the search box. Arrow to a card and press M. "Move up" and "Move down" are grey, and a line under them says why. Press Esc and clear the search.
+- [x] Press Tab to a collection's Reorder button (the grip). Press Alt+Down. The whole collection moves one place.
+- [x] With the mouse: point at a card, click the new "Move" button, then "Move down". Open a collection's "..." menu and click "Move up".
+- [x] Press ? and find M and Alt+↑ / Alt+↓ in the "On a card" group.
+- [x] Turn on Windows Narrator (Ctrl+Win+Enter). On a card, press Alt+Down. Narrator says "Moved to place … of … in …". Turn Narrator off with Ctrl+Win+Enter.
+- [x] Drag a card and a collection with the mouse as usual: both work as before.
