@@ -113,7 +113,7 @@ export function TriageModal({
                 onClick={wf.handleApplyBulkOverride}
                 className="h-8 shrink-0 text-ui"
               >
-                Apply to All
+                Set every row
               </Button>
             </div>
           </div>
@@ -202,15 +202,24 @@ export function TriageModal({
               )}
               {wf.applying
                 ? 'Applying...'
-                : wf.moveCount > 0 && wf.deleteCount > 0
-                  ? `Accept All (${wf.moveCount} move · ${wf.deleteCount} del)`
-                  : wf.deleteCount > 0
-                    ? `Delete (${wf.deleteCount})`
-                    : `Accept All (${wf.assignedCount})`}
+                : acceptButtonLabel(wf.moveCount, wf.deleteCount)}
             </Button>
           </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
+}
+
+const links = (n: number) => `${n} ${n === 1 ? 'link' : 'links'}`;
+
+/** Says what the button will do, so it never reads like "Set every row". */
+export function acceptButtonLabel(
+  moveCount: number,
+  deleteCount: number,
+): string {
+  if (moveCount > 0 && deleteCount > 0)
+    return `Move ${moveCount}, delete ${deleteCount}`;
+  if (deleteCount > 0) return `Delete ${links(deleteCount)}`;
+  return `Move ${links(moveCount)}`;
 }

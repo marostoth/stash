@@ -15,7 +15,11 @@ import {
   TACTILE_SPRING,
 } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
-import type { MotionMode, StashSettings } from '@/lib/types/stash';
+import {
+  DEFAULT_SETTINGS,
+  type MotionMode,
+  type StashSettings,
+} from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
 import { spawnSlamForElement, vfxEngine } from '@/lib/vfx/engine';
 
@@ -23,12 +27,14 @@ interface EffectsPanelProps {
   settings: StashSettings;
 }
 
-const MOTION_OPTIONS: ReadonlyArray<{
+interface MotionOption {
   id: MotionMode;
   label: string;
   badge?: string;
   description: string;
-}> = [
+}
+
+export const MOTION_OPTIONS: ReadonlyArray<MotionOption> = [
   {
     id: 'arcade',
     label: 'Arcade',
@@ -50,11 +56,15 @@ const MOTION_OPTIONS: ReadonlyArray<{
   {
     id: 'off',
     label: 'Off',
-    badge: 'Default',
     description:
       'Instant, silent workspace — animations and sound effects disabled.',
   },
 ];
+
+/** The default comes from DEFAULT_SETTINGS, so the badge cannot drift from it. */
+export function motionBadge(opt: MotionOption): string | undefined {
+  return opt.id === DEFAULT_SETTINGS.motionMode ? 'Default' : opt.badge;
+}
 
 type DropLayerKey = 'fxDropDust' | 'fxDropFissures';
 
@@ -185,9 +195,9 @@ export function EffectsPanel({ settings }: EffectsPanelProps) {
                   >
                     {opt.label}
                   </span>
-                  {opt.badge ? (
+                  {motionBadge(opt) ? (
                     <span className="rounded-pill border border-accent/40 bg-accent/10 px-1.5 py-0.25 tabular-nums text-micro text-accent">
-                      {opt.badge}
+                      {motionBadge(opt)}
                     </span>
                   ) : null}
                 </div>
