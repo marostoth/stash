@@ -15,7 +15,7 @@ Last update: 2026-12-11.
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | [spec 003](../specs/003-keyboard-move.md), moving cards and collections with the keyboard or with clicks: draft, waits on your approval (2026-12-11) |
+| **Working on** | [spec 003](../specs/003-keyboard-move.md), moving cards and collections with the keyboard or with clicks: approved 2026-12-11, being built |
 | **Waiting on you** | Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
@@ -46,7 +46,7 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 4. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36] — split in two (5 code files): C1, counts [idea 33], pull request 25; C2, done items [idea 36], pull request 26
 5. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18] — done, pull request 28
 6. Spec: link cards for keyboard and screen readers, one Tab stop, no buttons in buttons [ideas 31, 32] — done, [spec 002](../specs/002-link-cards-keyboard.md), pull request 30
-7. Spec: move cards and collections with the keyboard [idea 46] — [spec 003](../specs/003-keyboard-move.md), draft
+7. Spec: move cards and collections with the keyboard [idea 46] — [spec 003](../specs/003-keyboard-move.md), approved
 8. Batch E, Auto-Tag All is slow: save all tags in one write [idea 44]
 9. Batch F, page structure: 24 px controls, headings in Details and the Side Panel [ideas 37, 38]
 10. Spec: plain words in Settings and on the Welcome screen [ideas 24, 40]

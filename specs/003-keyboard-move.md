@@ -1,7 +1,7 @@
 # Spec 003 — Move cards and collections with the keyboard, or with clicks
 
-- **Status:** `draft`
-- **Date:** 2026-12-11
+- **Status:** `approved`
+- **Date:** 2026-12-11 (approved: 2026-12-11)
 - **Area:** Collections and cards
 - **Follows decisions:** none
 - **Closes ideas:** 46
@@ -29,7 +29,7 @@
 - **Clashes:** No clashes with the core principles, `docs/product.md`, the decisions or `docs/retired.md`.
   It adds one rule to `docs/ui.md`, "Accessibility":
   "Every drag has a keyboard way (Alt+Up / Alt+Down, M for the move menu) and a click way (a menu), as WCAG 2.5.7 asks."
-  This needs the owner's yes. Usual practice: WCAG 2.2, rule 2.5.7 "Dragging Movements" (level AA) asks for a way without dragging
+  The owner said yes to this on 2026-12-11. Usual practice: WCAG 2.2, rule 2.5.7 "Dragging Movements" (level AA) asks for a way without dragging
   (https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html); its own example is a sortable list with up and down controls.
   Atlassian's drag and drop guide recommends a menu of moves behind a button, and warns against arrow keys as the main way
   (https://atlassian.design/components/pragmatic-drag-and-drop/accessibility-guidelines; that part of their site is now marked "Deprecated").
