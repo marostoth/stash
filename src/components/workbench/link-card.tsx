@@ -16,10 +16,13 @@ import {
   useNeighborJolt,
 } from '@/components/workbench/card-effects';
 import { LinkCardMotionShell } from '@/components/workbench/card-foil-wrapper';
+import { CardMoveMenu } from '@/components/workbench/card-move-menu';
 import { CardNotePopover } from '@/components/workbench/card-note-popover';
 import { DropSparks } from '@/components/workbench/drop-sparks';
 import { LINK_CARD_KEYSHORTCUTS } from '@/config/card-keys';
+import type { ReorderBlock } from '@/config/card-move';
 import { useCardFocus, useCardKeyDown } from '@/hooks/use-card-keys';
+import { useCardMove } from '@/hooks/use-card-move';
 import { useLinkCardActions } from '@/hooks/use-link-card-actions';
 import {
   isArcadeMotion,
@@ -59,6 +62,9 @@ interface LinkCardProps {
   hoverPreviews: boolean;
   viewMode?: CollectionViewMode;
   collectionTint?: string;
+  /** For the move menu and what screen readers hear after a move (spec 003). */
+  collectionName: string;
+  moveBlock: ReorderBlock | null;
 }
 
 export const LinkCard = memo(function LinkCard({
@@ -78,6 +84,8 @@ export const LinkCard = memo(function LinkCard({
   hoverPreviews,
   viewMode = 'compact',
   collectionTint,
+  collectionName,
+  moveBlock,
 }: LinkCardProps) {
   const { openEditLink, schedulePreview, dismissPreview } =
     useUiStore.getState();
@@ -98,6 +106,7 @@ export const LinkCard = memo(function LinkCard({
   const [cardHovered, setCardHovered] = useState(false);
   const [notePopoverOpen, setNotePopoverOpen] = useState(false);
   const [noteOpenSignal, setNoteOpenSignal] = useState(0);
+  const [moveMenuOpen, setMoveMenuOpen] = useState(false);
   const cardMeasureRef = useRef<HTMLDivElement | null>(null);
 
   // Track previously rendered tags so only newly arriving AI tags pop in
@@ -114,7 +123,7 @@ export const LinkCard = memo(function LinkCard({
     accept: ['link', 'open-tab'],
     group: link.collectionId,
     index,
-    disabled: dragDisabled || notePopoverOpen,
+    disabled: dragDisabled || notePopoverOpen || moveMenuOpen,
     data: {
       kind: 'link',
       link,
@@ -198,13 +207,19 @@ export const LinkCard = memo(function LinkCard({
 
   const drawerHover = useActionDrawerHover(dismissPreview);
   const cardFocus = useCardFocus(link.id);
-  const handleCardKeyDown = useCardKeyDown(link.id, {
-    star: () => void handleToggleStar(),
-    done: () => void handleToggleChecked(),
-    edit: () => openEditLink(link),
-    note: () => setNoteOpenSignal((n) => n + 1),
-    delete: () => void handleQuickDelete(),
-  });
+  const move = useCardMove(link.id, collectionName, moveBlock);
+  const handleCardKeyDown = useCardKeyDown(
+    link.id,
+    {
+      star: () => void handleToggleStar(),
+      done: () => void handleToggleChecked(),
+      edit: () => openEditLink(link),
+      note: () => setNoteOpenSignal((n) => n + 1),
+      delete: () => void handleQuickDelete(),
+      move: () => setMoveMenuOpen(true),
+    },
+    (direction) => void move.step(direction),
+  );
   const stateText = [isStarred && 'starred', isChecked && 'done']
     .filter(Boolean)
     .join(', ');
@@ -434,6 +449,20 @@ export const LinkCard = memo(function LinkCard({
             onToggleStar={() => void handleToggleStar()}
             onEdit={() => openEditLink(link)}
             onDelete={() => void handleQuickDelete()}
+            onMove={() => setMoveMenuOpen(true)}
+          />
+
+          <CardMoveMenu
+            linkId={link.id}
+            collectionId={link.collectionId}
+            open={moveMenuOpen}
+            onOpenChange={(open) => {
+              setMoveMenuOpen(open);
+              if (open) dismissPreview();
+            }}
+            block={moveBlock}
+            onStep={(direction) => void move.step(direction)}
+            onMoveTo={(id) => void move.moveTo(id)}
           />
 
           <CardNotePopover

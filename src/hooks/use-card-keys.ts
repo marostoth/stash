@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { CardAction } from '@/config/card-keys';
+import type { MoveDirection } from '@/config/card-move';
 import {
   CARD_FOCUS_ATTR,
   cardActionForKey,
@@ -8,6 +9,7 @@ import {
   focusCard,
   rovingTabIndex,
 } from '@/lib/ui/card-keys';
+import { moveStepForKey } from '@/lib/ui/card-move';
 import { useUiStore } from '@/store/ui-store';
 
 /** The search box gets focus when the last card on the board goes. */
@@ -39,8 +41,8 @@ export function useCardFocus(linkId: string) {
   };
 }
 
-/** Moves focus to the card after `linkId`, once `linkId` is deleted. */
-function moveFocusAfterDelete(next: string | null): void {
+/** Moves focus to the card after `linkId`, once `linkId` is deleted or moved away. */
+export function moveFocusAfterDelete(next: string | null): void {
   requestAnimationFrame(() => {
     const ui = useUiStore.getState();
     ui.setRovingLinkId(next);
@@ -50,13 +52,24 @@ function moveFocusAfterDelete(next: string | null): void {
   });
 }
 
-/** Key handler for a link card's focus element: S, D, E, N and Delete. */
+/**
+ * Key handler for a link card's focus element: S, D, E, N, M and Delete,
+ * and Alt+Up / Alt+Down to move the card one place (spec 003).
+ */
 export function useCardKeyDown(
   linkId: string,
   actions: Readonly<Record<CardAction, () => void>>,
+  onStep?: (direction: MoveDirection) => void,
 ) {
   return (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.target !== event.currentTarget) return;
+    const step = onStep ? moveStepForKey(event) : null;
+    if (step && onStep) {
+      event.preventDefault();
+      event.stopPropagation();
+      onStep(step);
+      return;
+    }
     const action = cardActionForKey(event, false);
     if (!action) return;
     event.preventDefault();

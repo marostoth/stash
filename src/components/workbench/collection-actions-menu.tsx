@@ -1,5 +1,7 @@
 import {
+  ArrowDown,
   ArrowRightLeft,
+  ArrowUp,
   ArrowUpRight,
   CheckSquare,
   ExternalLink,
@@ -17,6 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { MOVE_LABELS, type MoveDirection } from '@/config/card-move';
 import type { Space } from '@/lib/types/stash';
 
 interface CollectionActionsMenuProps {
@@ -29,6 +32,10 @@ interface CollectionActionsMenuProps {
   /** Visible way into multi-select (besides Alt/Shift+Click). */
   onSelectLinks: () => void;
   onEditCollection: () => void;
+  /** One place up or down in its Space, without a drag (spec 003). */
+  canMoveUp: boolean;
+  canMoveDown: boolean;
+  onMove: (direction: MoveDirection) => void;
   onMoveToSpace: (space: Space) => void;
   onDeleteCollection: () => void;
 }
@@ -42,6 +49,9 @@ export function CollectionActionsMenu({
   onOpenInNewWindow,
   onSelectLinks,
   onEditCollection,
+  canMoveUp,
+  canMoveDown,
+  onMove,
   onMoveToSpace,
   onDeleteCollection,
 }: CollectionActionsMenuProps) {
@@ -82,6 +92,18 @@ export function CollectionActionsMenu({
         <DropdownMenuItem onSelect={onEditCollection}>
           <Pencil className="h-3.5 w-3.5 text-fg-muted" />
           Edit collection
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem disabled={!canMoveUp} onSelect={() => onMove('up')}>
+          <ArrowUp className="h-3.5 w-3.5 text-fg-muted" />
+          {MOVE_LABELS.up}
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          disabled={!canMoveDown}
+          onSelect={() => onMove('down')}
+        >
+          <ArrowDown className="h-3.5 w-3.5 text-fg-muted" />
+          {MOVE_LABELS.down}
         </DropdownMenuItem>
         {otherSpaces.length > 0 && (
           <>

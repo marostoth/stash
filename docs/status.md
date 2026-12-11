@@ -6,16 +6,16 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-11.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Spec 002: link cards work with the keyboard and screen readers (ideas 31 and 32); the owner's walkthrough in Chrome passed (pull request 30, merged). Template 1.34 to 1.35: the monthly template health review also asks what the project must learn from outside itself, and what tells it (pull request 29, merged). Batch D: "Default" sits on Tactile, the real default; Auto-Categorize buttons say "Set every row" and "Move 3 links" (ideas 35 and 18, pull request 28, merged). Template 1.31 to 1.34: a Health check row in Reviews, the reader helper, and the docs check says when a newer template is out (pull request 27). Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
+- **Done:** Spec 003: move cards and collections with the keyboard or with clicks: Alt+Up / Alt+Down, M and a Move button for the move menu, Move up / down for collections (idea 46); the owner's walkthrough in Chrome passed (pull request 31, merged). Spec 002: link cards work with the keyboard and screen readers (ideas 31 and 32); the owner's walkthrough in Chrome passed (pull request 30, merged). Template 1.34 to 1.35: the monthly template health review also asks what the project must learn from outside itself, and what tells it (pull request 29, merged). Batch D: "Default" sits on Tactile, the real default; Auto-Categorize buttons say "Set every row" and "Move 3 links" (ideas 35 and 18, pull request 28, merged). Template 1.31 to 1.34: a Health check row in Reviews, the reader helper, and the docs check says when a newer template is out (pull request 27). Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
 - **Half-done:** nothing.
-- **Next:** the spec for moving cards and collections with the keyboard (idea 46).
+- **Next:** batch E, Auto-Tag All saves all tags in one write (idea 44).
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | the order below; next is the spec for moving cards with the keyboard (2026-12-11) |
+| **Working on** | the order below; next is batch E, Auto-Tag All in one write (2026-12-11) |
 | **Waiting on you** | Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
@@ -46,7 +46,7 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 4. Batch C, too faint to read: Space bar counts, done items [ideas 33, 36] — split in two (5 code files): C1, counts [idea 33], pull request 25; C2, done items [idea 36], pull request 26
 5. Batch D, wrong words: "Default" on motion Off; two "All" buttons [ideas 35, 18] — done, pull request 28
 6. Spec: link cards for keyboard and screen readers, one Tab stop, no buttons in buttons [ideas 31, 32] — done, [spec 002](../specs/002-link-cards-keyboard.md), pull request 30
-7. Spec: move cards and collections with the keyboard [idea 46]
+7. Spec: move cards and collections with the keyboard [idea 46] — done, [spec 003](../specs/003-keyboard-move.md), pull request 31
 8. Batch E, Auto-Tag All is slow: save all tags in one write [idea 44]
 9. Batch F, page structure: 24 px controls, headings in Details and the Side Panel [ideas 37, 38]
 10. Spec: plain words in Settings and on the Welcome screen [ideas 24, 40]
@@ -62,6 +62,7 @@ The open audit and review findings, by impact (sorted 2026-12-07; the owner chan
 - The hand checks in [TESTING.md](../TESTING.md) before the next store release — added 2026-11-30
 
 ## Done in this version
+- 2026-12-11 — Move cards and collections without a drag: Alt+Up / Alt+Down on a card or a collection's Reorder button, M or the new Move button for the move menu (up, down, or to another collection or Space), Move up / down in a collection's menu; screen readers hear each new place; the drag library's untested grab mode is off ([spec 003](../specs/003-keyboard-move.md), idea 46, pull request 31, merged)
 - 2026-12-11 — Link cards work with the keyboard and screen readers: one Tab stop for the board, arrows and Home / End move real focus, S, D, E, N and Delete act on the card; cards and open tab rows are list items, not buttons ([spec 002](../specs/002-link-cards-keyboard.md), ideas 31 and 32, pull request 30, merged)
 - 2026-12-11 — The "Default" badge in Motion Feel sits on Tactile, the real default; Auto-Categorize buttons say what they do: "Set every row" and "Move 3 links", not two "All" buttons; a test checks both (screen finding 9, UX audit Q5, Fast Lane, pull request 28)
 - 2026-12-10 — Moved to project template 1.34: the health check has its own Reviews row and is due every 3 months; a read-only reader helper; the docs check says when a newer template is out (pull request 27)

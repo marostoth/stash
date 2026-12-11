@@ -224,6 +224,7 @@ export function WorkbenchBoard({
                       wideBoard={wideBoard}
                       forceExpanded={isFiltering}
                       dragDisabled={isFiltering}
+                      isLastCollection={colIndex === groups.length - 1}
                       hasHiddenChecked={
                         hideCheckedInSpace &&
                         displayedLinks.length < collectionLinks.length

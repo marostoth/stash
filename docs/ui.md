@@ -73,6 +73,7 @@ One row per screen. A new screen gets a row in the spec that adds it.
 | Side Panel | save the page, browse the library | Stash icon in Chrome, Alt+Shift+S |
 | Settings | General, Shortcuts, Appearance, Effects, Sounds, AI & Rules, Library Tools, Backup & Import | gear button |
 | Quick Edit | edit one link | pencil on a card ([spec 001](../specs/001-card-actions-on-hover.md)) |
+| Move menu | move a card up, down, or to another collection or Space | M on a card, or the Move button on hover ([spec 003](../specs/003-keyboard-move.md)) |
 | Auto-Categorize | review where session links go | session header |
 | Smart Reorganize | suggest new collections | Settings → Library Tools |
 | Health Check | dead links and clutter | Settings → Library Tools |
@@ -85,6 +86,7 @@ One row per screen. A new screen gets a row in the spec that adds it.
 ## Accessibility (the basics)
 - Everything works with the keyboard. There is one focus ring for all controls, set in `src/styles/globals.css`; components do not add their own.
 - One Tab stop for the board: Tab enters on the last card used (the first card at the start), arrow keys move between cards, letter keys run card actions (spec 002; the owner's yes, 2026-12-11).
+- Every drag has a keyboard way (Alt+Up / Alt+Down, M for the move menu) and a click way (a menu), as WCAG 2.5.7 asks (spec 003; the owner's yes, 2026-12-11).
 - Every input has a label; every icon-only button has a text label and a `<Tip>` tooltip.
 - Motion Off and the system's "reduce motion" setting are respected.
 - Colour is never the only signal (an error also has an icon or words).

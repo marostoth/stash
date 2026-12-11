@@ -130,11 +130,11 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
     id: 'card-keys',
     name: 'Card keys',
     summary:
-      'On the card that has focus, star, mark, edit, note or delete it with one key.',
+      'On the card that has focus, star, mark, edit, note, move or delete it with one key.',
     area: 'cards',
     keyboardNative: true,
     entryPoints: [
-      { kind: 'keyboard', where: 'S, D, E, N or Delete on a card' },
+      { kind: 'keyboard', where: 'S, D, E, N, M or Delete on a card' },
     ],
     shortcuts: [
       { id: 'card-star', group: 'card-keys', keys: ['S'], label: 'Star' },
@@ -146,6 +146,21 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
       },
       { id: 'card-edit', group: 'card-keys', keys: ['E'], label: 'Quick Edit' },
       { id: 'card-note', group: 'card-keys', keys: ['N'], label: 'Card note' },
+      { id: 'card-move', group: 'card-keys', keys: ['M'], label: 'Move menu' },
+      {
+        id: 'card-move-up',
+        group: 'card-keys',
+        keys: ['Alt', '↑'],
+        joiner: '+',
+        label: 'Move up (also a collection, on its Reorder button)',
+      },
+      {
+        id: 'card-move-down',
+        group: 'card-keys',
+        keys: ['Alt', '↓'],
+        joiner: '+',
+        label: 'Move down (also a collection, on its Reorder button)',
+      },
       {
         id: 'card-delete',
         group: 'card-keys',

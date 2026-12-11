@@ -37,3 +37,8 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-11 | template update | clean | 1.34 to 1.35
 - 2026-12-11 | look before you build | caught | the arrow spotlight and the skipped drag Tab stop already existed; spec 002 extends them
 - 2026-12-11 | rule yes | caught | docs/ui.md: one Tab stop per card became one for the board, after the owner's yes
+- 2026-12-11 | look before you build | caught | the storage moves and the bulk bar's "Move to..." already existed; spec 003 reuses them
+- 2026-12-11 | rule yes | caught | docs/ui.md: every drag has a keyboard way and a click way, after the owner's yes
+- 2026-12-11 | lint | caught | a src/lib test used screen code, and a second getCollections; both fixed
+- 2026-12-11 | add-on check | clean | @dnd-kit/dom 0.5.3: MIT, 2026-10-31, same maintainer, already installed
+- 2026-12-11 | idea parked | caught | Alt+Left on a card blocks Chrome Back: idea 51

@@ -1,6 +1,11 @@
-import { KeyboardSensor, PointerSensor } from '@dnd-kit/react';
+import { Accessibility } from '@dnd-kit/dom';
+import { PointerSensor } from '@dnd-kit/react';
+import { DRAG_HANDLE_HINT } from '@/config/card-move';
 
-/** Pointer + keyboard sensors shared by the New Tab workbench drag-and-drop. */
+/**
+ * The pointer sensor for the New Tab workbench drag-and-drop. No keyboard
+ * sensor: the keyboard moves cards with Alt+Up / Alt+Down and M (spec 003).
+ */
 export const WORKBENCH_SENSORS = [
   PointerSensor.configure({
     activationConstraints: (event, source) => {
@@ -30,5 +35,20 @@ export const WORKBENCH_SENSORS = [
       return false;
     },
   }),
-  KeyboardSensor,
 ];
+
+type PluginList = readonly unknown[];
+
+/**
+ * The drag library's default plugins, with a true screen reader hint on
+ * drag handles: no "press the space bar", as the grab mode is off (spec 003).
+ */
+export function workbenchPlugins<T extends PluginList>(defaults: T): T {
+  return defaults.map((plugin) =>
+    plugin === Accessibility
+      ? Accessibility.configure({
+          screenReaderInstructions: { draggable: DRAG_HANDLE_HINT },
+        })
+      : plugin,
+  ) as unknown as T;
+}
