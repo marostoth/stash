@@ -72,3 +72,6 @@ When a term is retired, remove it here and add it to `docs/retired.md`.
 | ADOS (Life OS) | Another app of the owner. Not Trace. |
 | Tab stop | A place the Tab key lands on. Fewer stops means fewer key presses to get past a part of the screen. |
 | Roving focus | One Tab stop for a whole group (the board); arrow keys move focus inside it. The W3C name is "roving tabindex". |
+| Move menu | The menu on a card (the M key, or the "Move" hover button) with Move up, Move down and Move to a collection or Space ([spec 003](../specs/003-keyboard-move.md)). |
+| Live region | A hidden part of the page that a screen reader reads out loud when its text changes (`aria-live`). |
+| WCAG | The Web Content Accessibility Guidelines: the W3C's list of rules that make web pages usable for disabled people. "AA" is the level most laws ask for. |
