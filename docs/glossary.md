@@ -70,3 +70,5 @@ When a term is retired, remove it here and add it to `docs/retired.md`.
 | Web preview | The New Tab page as a normal website with fake data, for testing. |
 | Trace | Another app of the owner. Stash may send data to it later. Not ADOS. |
 | ADOS (Life OS) | Another app of the owner. Not Trace. |
+| Tab stop | A place the Tab key lands on. Fewer stops means fewer key presses to get past a part of the screen. |
+| Roving focus | One Tab stop for a whole group (the board); arrow keys move focus inside it. The W3C name is "roving tabindex". |

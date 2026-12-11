@@ -7,16 +7,16 @@ Last update: 2026-12-11.
 
 ## Handoff (rewritten at the end of every session; read first)
 - **Done:** Template 1.34 to 1.35: the monthly template health review also asks what the project must learn from outside itself, and what tells it (pull request 29, merged). Batch D: "Default" sits on Tactile, the real default; Auto-Categorize buttons say "Set every row" and "Move 3 links" (ideas 35 and 18, pull request 28, merged). Template 1.31 to 1.34: a Health check row in Reviews, the reader helper, and the docs check says when a newer template is out (pull request 27). Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
-- **Half-done:** nothing.
-- **Next:** the spec for link cards with the keyboard and screen readers (ideas 31 and 32).
+- **Half-done:** spec 002, link cards with the keyboard and screen readers (ideas 31 and 32), written as a draft on branch `spec/002-link-cards-keyboard`; it waits for the owner's **approve** (session 1 of 2).
+- **Next:** the owner reads [spec 002](../specs/002-link-cards-keyboard.md) and says **approve**; then write its tests first, then the code.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | the order below; next is the link cards spec (2026-12-11) |
-| **Waiting on you** | Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
+| **Working on** | spec 002, link cards with the keyboard, draft (2026-12-11) |
+| **Waiting on you** | Read spec 002 and say **approve** (2026-12-11). Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |
 
