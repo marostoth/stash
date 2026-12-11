@@ -1,5 +1,6 @@
 import { LinkCard } from '@/components/workbench/link-card';
 import { NoteCard } from '@/components/workbench/note-card';
+import type { ReorderBlock } from '@/config/card-move';
 import {
   type CardDensity,
   type CollectionViewMode,
@@ -25,6 +26,8 @@ interface CollectionGridItemProps {
   hoverPreviews: boolean;
   viewMode: CollectionViewMode;
   collectionTint?: string;
+  collectionName: string;
+  moveBlock: ReorderBlock | null;
 }
 
 /**
@@ -49,6 +52,8 @@ export function CollectionGridItem({
   hoverPreviews,
   viewMode,
   collectionTint,
+  collectionName,
+  moveBlock,
 }: CollectionGridItemProps) {
   if (isNoteItem(link)) {
     return (
@@ -88,6 +93,8 @@ export function CollectionGridItem({
       hoverPreviews={hoverPreviews}
       viewMode={viewMode}
       collectionTint={collectionTint}
+      collectionName={collectionName}
+      moveBlock={moveBlock}
     />
   );
 }

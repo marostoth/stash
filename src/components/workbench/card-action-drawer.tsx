@@ -1,8 +1,9 @@
-import { Check, Pencil, Star, Trash2 } from 'lucide-react';
+import { ArrowUpDown, Check, Pencil, Star, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type * as React from 'react';
 import { useCallback, useRef, useState } from 'react';
 import { Tip } from '@/components/ui/tooltip';
+import { MOVE_LABELS } from '@/config/card-move';
 import { INSTANT_TRANSITION, isTactileMotion } from '@/lib/motion/presets';
 import type { MotionMode } from '@/lib/types/stash';
 import { cn } from '@/lib/utils/cn';
@@ -102,6 +103,8 @@ interface CardActionDrawerProps {
   onToggleStar: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  /** Opens the move menu (spec 003). */
+  onMove: () => void;
 }
 
 /**
@@ -120,6 +123,7 @@ export function CardActionDrawer({
   onToggleStar,
   onEdit,
   onDelete,
+  onMove,
 }: CardActionDrawerProps) {
   const {
     expanded,
@@ -145,6 +149,12 @@ export function CardActionDrawer({
       : { duration: 0.14, delay: 0.05, ease: CLOSE_EASE }
     : fallbackTransition;
 
+  const moveTransition = tactile
+    ? expanded
+      ? { duration: 0.2, delay: 0.14, ease: OPEN_EASE }
+      : { duration: 0.14, delay: 0.02, ease: CLOSE_EASE }
+    : fallbackTransition;
+
   const deleteTransition = tactile
     ? expanded
       ? { duration: 0.19, delay: 0.22, ease: OPEN_EASE }
@@ -168,6 +178,37 @@ export function CardActionDrawer({
         expanded && 'opacity-100',
       )}
     >
+      {/* Stage 1c: Move — slides furthest left, from underneath Done (spec 003) */}
+      <Tip label={MOVE_LABELS.button}>
+        <motion.button
+          type="button"
+          initial={false}
+          animate={
+            expanded
+              ? { x: -SLOT_STEP_PX * 3, opacity: 1, scale: 1 }
+              : { x: 0, opacity: 0, scale: 0.86 }
+          }
+          transition={moveTransition}
+          // Keyboard users press M on the card instead.
+          tabIndex={-1}
+          onPointerEnter={onEnterButton}
+          onPointerLeave={onLeaveButton}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            onCollapse();
+            onMove();
+          }}
+          aria-label={`Move ${linkTitle}`}
+          className={cn(
+            'absolute right-0 top-0 z-[5] inline-flex h-7 w-7 items-center justify-center rounded-l-control border border-border/85 bg-panel/95 text-fg-muted shadow-md transition-colors hover:bg-card hover:text-fg cursor-pointer will-change-transform',
+            hiddenButtonClass,
+          )}
+        >
+          <ArrowUpDown className="h-3.5 w-3.5" />
+        </motion.button>
+      </Tip>
+
       {/* Stage 1b: Done — slides furthest left from underneath Edit */}
       <Tip label={checked ? 'Unmark done / bought' : 'Mark as done / bought'}>
         <motion.button
@@ -194,7 +235,7 @@ export function CardActionDrawer({
               : `Mark ${linkTitle} as done / bought`
           }
           className={cn(
-            'absolute right-0 top-0 z-10 inline-flex h-7 w-7 items-center justify-center rounded-l-control border border-border/85 bg-panel/95 shadow-md transition-colors hover:bg-card cursor-pointer will-change-transform',
+            'absolute right-0 top-0 z-10 inline-flex h-7 w-7 items-center justify-center border border-border/85 bg-panel/95 shadow-md transition-colors hover:bg-card cursor-pointer will-change-transform',
             checked ? 'text-accent' : 'text-fg-muted hover:text-accent',
             hiddenButtonClass,
           )}

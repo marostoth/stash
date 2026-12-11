@@ -1,6 +1,9 @@
 import type { DragEndEvent, DragOverEvent } from '@dnd-kit/react';
 
-export { WORKBENCH_SENSORS } from '@/lib/dnd/workbench-sensors';
+export {
+  WORKBENCH_SENSORS,
+  workbenchPlugins,
+} from '@/lib/dnd/workbench-sensors';
 
 import { isSortable } from '@dnd-kit/react/sortable';
 import { useCallback } from 'react';

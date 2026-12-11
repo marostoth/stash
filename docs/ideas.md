@@ -71,3 +71,4 @@ Every owner idea gets one of these, told to the owner in one or two lines (`cons
 | 48 | 2026-12-07 | Security review S2: Visual Previews captured every opened page, not only saved links | done | [security review](archive/2026-12-07/security-review/report.md), pull request 24 |
 | 49 | 2026-12-07 | Security review S3: turn on GitHub secret scanning and push protection (a GitHub setting only the owner can change) | planned | "Waiting on you" in [status](status.md) |
 | 50 | 2026-12-07 | Security review C1: pin the CI add-on actions to commit hashes | later | [security review](archive/2026-12-07/security-review/report.md) |
+| 51 | 2026-12-11 | Alt+Left and Alt+Right on a card with focus move the focus like plain arrows, so Chrome's Back and Forward do not run there (spec 002's arrow keys do not check Alt). Found while building spec 003 | later | Fast Lane candidate |

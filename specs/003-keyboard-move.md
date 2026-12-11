@@ -26,6 +26,12 @@
   - Screen readers hear each move from a hidden live region (`aria-live="polite"`): "Moved to place 3 of 8 in Reading". Move up and Move down show no pop-up message, so many presses stay quiet on screen.
   - The drag library's keyboard grab mode is turned off (`KeyboardSensor` leaves `src/lib/dnd/workbench-sensors.ts`). Nobody tested it, it fights Space and Enter on cards, and it would be a second keyboard way to do the same thing. Mouse drag does not change.
   - Note cards on the board are not moved by these keys in this spec.
+- **Changed during the build (2026-12-11; the owner says yes or no at the walkthrough):**
+  - "Move to" is one list with a heading per Space, as in the bulk bar, not a second menu that opens to the side. The kit has no side menu yet.
+  - When Move up and Move down are off, the menu shows the reason as a line under them, not as a tooltip: a greyed-out menu item cannot show a tooltip, and a line also works with the keyboard. Alt+Up or Alt+Down says the same reason to screen readers.
+  - The "Move" button sits furthest left in the hover row (left of Done), so Delete stays where it was.
+  - The drag library told screen readers "press the space bar to pick up" on every drag handle. That is false once its grab mode is off, so the hint now names Alt+Up, Alt+Down and M. This needs the library's own sub-package `@dnd-kit/dom` in `package.json`. It was already installed (`@dnd-kit/react` uses it); same version 0.5.3 (2026-10-31), MIT, same maintainer.
+  - Turning off the grab mode also turns it off in the Details view and the Open Tabs list. Nobody had tested it there either.
 - **Clashes:** No clashes with the core principles, `docs/product.md`, the decisions or `docs/retired.md`.
   It adds one rule to `docs/ui.md`, "Accessibility":
   "Every drag has a keyboard way (Alt+Up / Alt+Down, M for the move menu) and a click way (a menu), as WCAG 2.5.7 asks."
@@ -60,40 +66,40 @@ None. The moves use the storage functions that exist; no new saved fields, no `s
 
 ## 4b. Screens
 - **Board** (row in `docs/ui.md`).
-- **Card hover buttons:** a new "Move" button (icon `ArrowUpDown` from Lucide, the kit's icon set), before Delete, with the tooltip "Move".
+- **Card hover buttons:** a new "Move" button (icon `ArrowUpDown` from Lucide, the kit's icon set), furthest left (left of Done), with the tooltip "Move".
   It opens the move menu (kit `DropdownMenu`):
   ```text
   [ Move up            Alt+↑ ]
   [ Move down          Alt+↓ ]
   [ ─────────────────────── ]
-  [ Move to            ›    ]  →  [ Work            ]
-                                  [   Reading       ]
-                                  [   Shopping      ]
-                                  [ Home            ]
-                                  [   Recipes       ]
+  [ MOVE TO                 ]
+  [ Work                    ]
+  [   Shopping              ]
+  [ Home                    ]
+  [   Recipes               ]
   ```
 - **Collection "..." menu:** "Move up" and "Move down" above "Move to Space".
 - **Keyboard Shortcuts panel** ("?"): the "On a card" group gets M Move menu, Alt+↑ / Alt+↓ Move up / down. A new line under collections: Alt+↑ / Alt+↓ on the Reorder button.
 - Each card link adds M, Alt+ArrowUp and Alt+ArrowDown to its `aria-keyshortcuts`.
 - Exact words:
-  - Greyed out, tooltip: "Clear the search to reorder" (search or filter on), "This collection sorts itself" (`sortMode`), "Show done items to reorder" (done items hidden).
+  - Greyed out, with a line under Move down: "Clear the search to reorder" (search or filter on), "This collection sorts itself" (`sortMode`), "Show done items to reorder" (done items hidden).
   - Message after "Move to": "Moved to Reading"; another Space: "Moved to Reading in Work"; duplicate: "Already in Reading".
   - Live region after Move up or down: "Moved to place 3 of 8 in Reading"; for a collection: "Moved Reading to place 2 of 5".
 - No empty, loading or error state is new. A failed save shows the error message the storage already gives.
 
 ## 5. Acceptance checks (automated tests; for core logic, written before the code)
-- [ ] Given a collection with cards A, B, C and focus on B, when Alt+Up is pressed, then the order is B, A, C and focus stays on B; Alt+Down from there gives A, B, C.
-- [ ] Given focus on the first card of a collection, when Alt+Up is pressed, then nothing moves; the same for Alt+Down on the last card.
-- [ ] Given a search is on, or the collection has a `sortMode`, or done items are hidden, when Alt+Up or Alt+Down is pressed, then nothing moves.
-- [ ] Given a card has focus, when M is pressed with no Ctrl, Alt or Cmd, then the move menu opens for that card; Alt+Up with Ctrl or Cmd also held does nothing.
-- [ ] Given focus is in a text box, when M or Alt+Up is pressed, then no card moves and no menu opens.
-- [ ] Given the move menu for a card in "Reading", then "Move to" lists every collection, grouped by Space, without "Reading".
-- [ ] Given a card is moved to a collection in another Space, then it is saved in that collection, the message says "Moved to [collection] in [Space]", and focus goes to the next card (the rules of spec 002 after Delete).
-- [ ] Given the target collection already has the same URL, when the card is moved there, then the card stays where it was and the message says "Already in [collection]".
-- [ ] Given collections X, Y, Z in a Space and focus on Y's Reorder button, when Alt+Up is pressed, then the order is Y, X, Z and focus stays on Y's Reorder button.
-- [ ] Given a card is moved up, then the live region says "Moved to place N of M in [collection]" with the right numbers.
-- [ ] Given `src/lib/dnd/workbench-sensors.ts`, then it holds no `KeyboardSensor` (a source scan).
-- [ ] Given the Keyboard Shortcuts panel data, then it lists M, Alt+↑ and Alt+↓.
+- [x] Given a collection with cards A, B, C and focus on B, when Alt+Up is pressed, then the order is B, A, C and focus stays on B; Alt+Down from there gives A, B, C.
+- [x] Given focus on the first card of a collection, when Alt+Up is pressed, then nothing moves; the same for Alt+Down on the last card.
+- [x] Given a search is on, or the collection has a `sortMode`, or done items are hidden, when Alt+Up or Alt+Down is pressed, then nothing moves.
+- [x] Given a card has focus, when M is pressed with no Ctrl, Alt or Cmd, then the move menu opens for that card; Alt+Up with Ctrl or Cmd also held does nothing.
+- [x] Given focus is in a text box, when M or Alt+Up is pressed, then no card moves and no menu opens.
+- [x] Given the move menu for a card in "Reading", then "Move to" lists every collection, grouped by Space, without "Reading".
+- [x] Given a card is moved to a collection in another Space, then it is saved in that collection, the message says "Moved to [collection] in [Space]", and focus goes to the next card (the rules of spec 002 after Delete).
+- [x] Given the target collection already has the same URL, when the card is moved there, then the card stays where it was and the message says "Already in [collection]".
+- [x] Given collections X, Y, Z in a Space and focus on Y's Reorder button, when Alt+Up is pressed, then the order is Y, X, Z and focus stays on Y's Reorder button.
+- [x] Given a card is moved up, then the live region says "Moved to place N of M in [collection]" with the right numbers.
+- [x] Given `src/lib/dnd/workbench-sensors.ts`, then it holds no `KeyboardSensor` (a source scan).
+- [x] Given the Keyboard Shortcuts panel data, then it lists M, Alt+↑ and Alt+↓.
 
 ## 6. Owner walkthrough (how you try it yourself)
 - [ ] Run `pnpm dev`. Open a new tab in Chrome. Press Tab until a card has the spotlight frame.
@@ -101,7 +107,7 @@ None. The moves use the storage functions that exist; no new saved fields, no `s
 - [ ] Arrow to the first card of a collection. Press Alt+Up. Nothing happens.
 - [ ] Press M. The move menu opens. Press Down to "Move to", then Right. Pick a collection in another Space and press Enter. The card goes, the message says "Moved to … in …", and the frame is on the next card. Switch to that Space: the card is there.
 - [ ] Move a card to a collection that already has the same link. The message says "Already in …", and the card stays.
-- [ ] Type a word in the search box. Arrow to a card and press M. "Move up" and "Move down" are grey; point at one to see why. Press Esc and clear the search.
+- [ ] Type a word in the search box. Arrow to a card and press M. "Move up" and "Move down" are grey, and a line under them says why. Press Esc and clear the search.
 - [ ] Press Tab to a collection's Reorder button (the grip). Press Alt+Down. The whole collection moves one place.
 - [ ] With the mouse: point at a card, click the new "Move" button, then "Move down". Open a collection's "..." menu and click "Move up".
 - [ ] Press ? and find M and Alt+↑ / Alt+↓ in the "On a card" group.

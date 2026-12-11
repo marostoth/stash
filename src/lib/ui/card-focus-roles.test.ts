@@ -55,9 +55,9 @@ describe('one Tab stop per board', () => {
     expect(dragHostTag(text, 'setOuterSlotRef')).toContain('{...cardFocus}');
   });
 
-  it('the four drawer buttons always skip Tab', () => {
+  it('the five drawer buttons always skip Tab (Move: spec 003)', () => {
     const drawer = read('card-action-drawer.tsx');
-    expect(drawer.match(/tabIndex=\{-1\}/g)?.length).toBe(4);
+    expect(drawer.match(/tabIndex=\{-1\}/g)?.length).toBe(5);
     expect(drawer).not.toMatch(/tabIndex=\{expanded/);
   });
 

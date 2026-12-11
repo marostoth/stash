@@ -32,6 +32,7 @@ import { wakeCollection } from '@/components/workbench/collection-wake';
 import { deleteCollectionWithUndo } from '@/components/workbench/delete-collection-toast';
 import { SmoothCollapse } from '@/components/workbench/smooth-collapse';
 import { useAutoTagSweep } from '@/hooks/use-auto-tag-sweep';
+import { useCollectionMove } from '@/hooks/use-collection-move';
 import { useProgressiveReveal } from '@/hooks/use-progressive-reveal';
 import { DEAL_IN_MAX_CARDS, isTactileMotion } from '@/lib/motion/presets';
 import { stashRepo } from '@/lib/storage/repo';
@@ -46,6 +47,7 @@ import {
   type Space,
   TAB_GROUP_COLOR_SWATCH,
 } from '@/lib/types/stash';
+import { reorderBlock } from '@/lib/ui/card-move';
 import { cn } from '@/lib/utils/cn';
 import {
   formatCurrencySummaries,
@@ -69,6 +71,8 @@ interface CollectionSectionProps {
   wideBoard?: boolean;
   forceExpanded: boolean;
   dragDisabled: boolean;
+  /** The last collection of its Space: Move down is off (spec 003). */
+  isLastCollection?: boolean;
   hasHiddenChecked?: boolean;
   motionMode: MotionMode;
   fxDeskJolt?: boolean;
@@ -91,6 +95,7 @@ export const CollectionSection = memo(function CollectionSection({
   wideBoard = false,
   forceExpanded,
   dragDisabled,
+  isLastCollection = false,
   hasHiddenChecked = false,
   motionMode,
   fxDeskJolt = true,
@@ -155,6 +160,12 @@ export const CollectionSection = memo(function CollectionSection({
   const isCollapsed = collection.collapsed && !forceExpanded;
   const isAutoSorted =
     collection.sortMode !== undefined && collection.sortMode !== 'manual';
+  const moveBlock = reorderBlock({
+    filtering: dragDisabled,
+    sorted: isAutoSorted,
+    hiddenDone: hasHiddenChecked,
+  });
+  const collectionMove = useCollectionMove(collection.id, collection.name);
   const colorHex =
     collection.tintColor ?? TAB_GROUP_COLOR_SWATCH[collection.color];
   const viewMode = collection.viewMode ?? 'compact';
@@ -255,6 +266,8 @@ export const CollectionSection = memo(function CollectionSection({
                     ref={handleRef}
                     type="button"
                     aria-label={`Reorder ${collection.name}`}
+                    aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+                    onKeyDown={collectionMove.onHandleKeyDown}
                     className="inline-flex h-6 w-5 shrink-0 items-center justify-center rounded-inner text-fg-muted/60 transition-colors hover:bg-card hover:text-fg cursor-grab active:cursor-grabbing"
                   >
                     <GripVertical className="h-3.5 w-3.5" />
@@ -353,6 +366,9 @@ export const CollectionSection = memo(function CollectionSection({
                   onOpenInNewWindow={() => void handleOpenInNewWindow()}
                   onSelectLinks={handleSelectLinks}
                   onEditCollection={() => openEditCollection(collection)}
+                  canMoveUp={!dragDisabled && index > 0}
+                  canMoveDown={!dragDisabled && !isLastCollection}
+                  onMove={(direction) => void collectionMove.step(direction)}
                   onMoveToSpace={(targetSpace) =>
                     void handleMoveToSpace(targetSpace)
                   }
@@ -450,6 +466,8 @@ export const CollectionSection = memo(function CollectionSection({
                       hoverPreviews={hoverPreviews}
                       viewMode={viewMode}
                       collectionTint={collection.tintColor}
+                      collectionName={collection.name}
+                      moveBlock={moveBlock}
                     />
                   ))}
                   {dragInsertIndex === -1 && (

@@ -7,15 +7,15 @@ Last update: 2026-12-11.
 
 ## Handoff (rewritten at the end of every session; read first)
 - **Done:** Spec 002: link cards work with the keyboard and screen readers (ideas 31 and 32); the owner's walkthrough in Chrome passed (pull request 30, merged). Template 1.34 to 1.35: the monthly template health review also asks what the project must learn from outside itself, and what tells it (pull request 29, merged). Batch D: "Default" sits on Tactile, the real default; Auto-Categorize buttons say "Set every row" and "Move 3 links" (ideas 35 and 18, pull request 28, merged). Template 1.31 to 1.34: a Health check row in Reviews, the reader helper, and the docs check says when a newer template is out (pull request 27). Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
-- **Half-done:** spec 003 (moving cards and collections with the keyboard or with clicks, idea 46) is written as a draft on branch `spec/003-keyboard-move`; session 1 of 2. It waits on the owner's approval, and on a yes to its new rule in `docs/ui.md`.
-- **Next:** get the owner's approval of spec 003 and of its `docs/ui.md` rule; then write the tests from its acceptance checks, then the code.
+- **Half-done:** spec 003 (moving cards and collections with the keyboard or with clicks, idea 46) is approved and built on branch `spec/003-keyboard-move`; session 1 of 2. All checks pass. It waits on the owner's walkthrough in Chrome, and a yes or no to the 5 changes made during the build (the spec's "Changed during the build").
+- **Next:** the owner runs the walkthrough in spec 003, section 6; on a pass, set it `built`, close the loop in `docs/status.md`, and open the pull request on **approve**.
 
 ## Now
 
 | | |
 | --- | --- |
 | **Version** | 1.35.0 in `package.json` (plus Milestone L and two fixes). The last tagged release is v1.30.0 (2026-11-30). |
-| **Working on** | [spec 003](../specs/003-keyboard-move.md), moving cards and collections with the keyboard or with clicks: approved 2026-12-11, being built |
+| **Working on** | [spec 003](../specs/003-keyboard-move.md), moving cards and collections with the keyboard or with clicks: approved and built 2026-12-11; waits on your walkthrough in Chrome |
 | **Waiting on you** | Turn on Secret Protection (secret scanning and push protection) in the repository's GitHub settings, security finding S3 (2026-12-07). If Visual Previews was ever on: press "Clear Cache" in its settings once, to drop pictures of pages you never saved. Tell us which version is live in the store (not checked). |
 | **Last real-world check** | none yet, after spec 000 (the docs check counts specs built after it) |
 | **Last tidy-up** | 2026-12-03 |

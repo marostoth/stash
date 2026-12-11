@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Toaster } from 'sonner';
 import { OnboardingLayer } from '@/components/onboarding/onboarding-layer';
+import { LiveAnnouncer } from '@/components/ui/live-announcer';
 import { VfxCanvas } from '@/components/vfx-canvas';
 import { BackgroundJobsTray } from '@/components/workbench/background-jobs-tray';
 import { BoardFilterControls } from '@/components/workbench/board-filter-controls';
@@ -21,7 +22,11 @@ import { useRovingCardFallback } from '@/hooks/use-card-keys';
 import { useContainerShake } from '@/hooks/use-container-shake';
 import { useNotesSpaceController } from '@/hooks/use-notes-space-controller';
 import { useStashData } from '@/hooks/use-stash-data';
-import { useWorkbenchDnd, WORKBENCH_SENSORS } from '@/hooks/use-workbench-dnd';
+import {
+  useWorkbenchDnd,
+  WORKBENCH_SENSORS,
+  workbenchPlugins,
+} from '@/hooks/use-workbench-dnd';
 import {
   useOmniboxSearchHydration,
   useWorkbenchShortcuts,
@@ -291,6 +296,7 @@ export function Workbench() {
     >
       <DragDropProvider
         sensors={WORKBENCH_SENSORS}
+        plugins={workbenchPlugins}
         onDragStart={handleDragStart}
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
@@ -442,6 +448,7 @@ export function Workbench() {
             dropDust={settings.fxDropDust ?? true}
             dropFissures={settings.fxDropFissures ?? true}
           />
+          <LiveAnnouncer />
           <Toaster
             position="bottom-right"
             offset={{

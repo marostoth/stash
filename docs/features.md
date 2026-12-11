@@ -43,11 +43,11 @@ Last update: 2026-12-03.
 | Sort a collection (manual, A–Z, newest, opened, price) | order | `src/lib/utils/collection-sort.ts` | — |
 | Collection icon, tint and cover view | look, appearance, auto-icon | `src/components/CollectionAppearancePopover.tsx` | — |
 | Link cards and Quick Edit (pencil; right-click gives Chrome's menu) | bookmarks, edit link | `src/components/workbench/quick-edit-modal.tsx` | [001](../specs/001-card-actions-on-hover.md) |
-| Card actions: star, edit, done, delete, shown on card hover; S, D, E, N and Delete on the card that has focus | card drawer, hover actions, card keys | `src/components/workbench/card-action-drawer.tsx`, `src/hooks/use-card-keys.ts` | [001](../specs/001-card-actions-on-hover.md), [002](../specs/002-link-cards-keyboard.md) |
+| Card actions: star, edit, done, move, delete, shown on card hover; S, D, E, N, M and Delete on the card that has focus | card drawer, hover actions, card keys | `src/components/workbench/card-action-drawer.tsx`, `src/hooks/use-card-keys.ts` | [001](../specs/001-card-actions-on-hover.md), [002](../specs/002-link-cards-keyboard.md), [003](../specs/003-keyboard-move.md) |
 | Done / bought, and Hide done | checked, tick off | `src/lib/utils/checked-filter.ts` | — |
 | Same address only once in a collection ✓ | Duplicate URL Guard | `src/lib/utils/link-duplicates.ts` | — |
 | Select many links | multi-select, bulk bar | `src/components/workbench/bulk-action-bar.tsx` | — |
-| Drag to organise | drag and drop, reorder, move | `src/hooks/use-workbench-dnd.ts` | — |
+| Drag to organise, or move without a drag: Alt+Up / Alt+Down on a card or a collection's Reorder button, the move menu (M or the Move button), Move up / down in a collection's menu | drag and drop, reorder, move, keyboard move, move menu | `src/hooks/use-workbench-dnd.ts`, `src/lib/ui/card-move-actions.ts` | [003](../specs/003-keyboard-move.md) |
 | Hover preview | peek, Space key | `src/components/workbench/link-preview-popover.tsx` | — |
 | Visual Previews: page pictures (opt-in) | thumbnails, screenshots, cover | `src/lib/previews/worker-capture.ts` | — |
 | Delete with Undo, and Recently Deleted for 7 days ✓ | trash, restore, bin | `src/lib/storage/trash-ops.ts` | — |

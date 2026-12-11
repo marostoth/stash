@@ -73,6 +73,7 @@ One row per screen. A new screen gets a row in the spec that adds it.
 | Side Panel | save the page, browse the library | Stash icon in Chrome, Alt+Shift+S |
 | Settings | General, Shortcuts, Appearance, Effects, Sounds, AI & Rules, Library Tools, Backup & Import | gear button |
 | Quick Edit | edit one link | pencil on a card ([spec 001](../specs/001-card-actions-on-hover.md)) |
+| Move menu | move a card up, down, or to another collection or Space | M on a card, or the Move button on hover ([spec 003](../specs/003-keyboard-move.md)) |
 | Auto-Categorize | review where session links go | session header |
 | Smart Reorganize | suggest new collections | Settings → Library Tools |
 | Health Check | dead links and clutter | Settings → Library Tools |
