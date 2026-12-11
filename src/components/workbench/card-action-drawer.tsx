@@ -179,7 +179,7 @@ export function CardActionDrawer({
               : { x: 0, opacity: 0, scale: 0.88 }
           }
           transition={doneTransition}
-          tabIndex={expanded ? 0 : -1}
+          tabIndex={-1}
           onPointerEnter={onEnterButton}
           onPointerLeave={onLeaveButton}
           onClick={(event) => {
@@ -216,7 +216,7 @@ export function CardActionDrawer({
               : { x: 0, opacity: 0, scale: 0.9 }
           }
           transition={editTransition}
-          tabIndex={expanded ? 0 : -1}
+          tabIndex={-1}
           onPointerEnter={onEnterButton}
           onPointerLeave={onLeaveButton}
           onClick={(event) => {
@@ -245,7 +245,7 @@ export function CardActionDrawer({
               : { y: 0, opacity: 0, scale: 0.88 }
           }
           transition={deleteTransition}
-          tabIndex={expanded ? 0 : -1}
+          tabIndex={-1}
           onPointerEnter={onEnterButton}
           onPointerLeave={onLeaveButton}
           onClick={(event) => {
@@ -268,6 +268,8 @@ export function CardActionDrawer({
       <Tip label={starred ? 'Remove star' : 'Star link'}>
         <button
           type="button"
+          // Keyboard users press S on the card instead (spec 002).
+          tabIndex={-1}
           onPointerEnter={onEnterButton}
           onPointerLeave={onLeaveButton}
           onClick={(event) => {

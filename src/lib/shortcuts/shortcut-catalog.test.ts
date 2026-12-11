@@ -42,7 +42,7 @@ describe('formatShortcutTokens', () => {
 
 describe('SHORTCUT_GROUPS catalog integrity', () => {
   it('contains well-formed groups with non-empty labels and keys', () => {
-    expect(SHORTCUT_GROUPS.length).toBe(3);
+    expect(SHORTCUT_GROUPS.length).toBe(4);
 
     const seenIds = new Set<string>();
     for (const group of SHORTCUT_GROUPS) {

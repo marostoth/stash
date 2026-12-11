@@ -249,20 +249,22 @@ export function OpenTabsSidebar({
                     {settings.includePinnedInSessions ? 'included' : 'skipped'}
                   </span>
                 </div>
-                {pinnedTabs.map((tab, idx) => (
-                  <OpenTabRow
-                    key={tab.id}
-                    tab={tab}
-                    index={idx}
-                    dimmed={!settings.includePinnedInSessions}
-                    sweeping={
-                      sessionSweeping && settings.includePinnedInSessions
-                    }
-                    hoverPreviews={settings.hoverPreviews}
-                    collections={collections}
-                    onQuickStashTab={onQuickStashTab}
-                  />
-                ))}
+                <ul aria-label="Pinned tabs" className="space-y-1">
+                  {pinnedTabs.map((tab, idx) => (
+                    <OpenTabRow
+                      key={tab.id}
+                      tab={tab}
+                      index={idx}
+                      dimmed={!settings.includePinnedInSessions}
+                      sweeping={
+                        sessionSweeping && settings.includePinnedInSessions
+                      }
+                      hoverPreviews={settings.hoverPreviews}
+                      collections={collections}
+                      onQuickStashTab={onQuickStashTab}
+                    />
+                  ))}
+                </ul>
               </div>
             )}
 
@@ -273,22 +275,24 @@ export function OpenTabsSidebar({
                     Tabs ({regularTabs.length})
                   </div>
                 )}
-                {regularTabs.map((tab, idx) => (
-                  <OpenTabRow
-                    key={tab.id}
-                    tab={tab}
-                    index={
-                      settings.includePinnedInSessions
-                        ? pinnedTabs.length + idx
-                        : idx
-                    }
-                    dimmed={false}
-                    sweeping={sessionSweeping}
-                    hoverPreviews={settings.hoverPreviews}
-                    collections={collections}
-                    onQuickStashTab={onQuickStashTab}
-                  />
-                ))}
+                <ul aria-label="Open tabs" className="space-y-1">
+                  {regularTabs.map((tab, idx) => (
+                    <OpenTabRow
+                      key={tab.id}
+                      tab={tab}
+                      index={
+                        settings.includePinnedInSessions
+                          ? pinnedTabs.length + idx
+                          : idx
+                      }
+                      dimmed={false}
+                      sweeping={sessionSweeping}
+                      hoverPreviews={settings.hoverPreviews}
+                      collections={collections}
+                      onQuickStashTab={onQuickStashTab}
+                    />
+                  ))}
+                </ul>
               </div>
             )}
           </>

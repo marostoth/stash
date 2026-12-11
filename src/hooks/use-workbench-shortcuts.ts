@@ -4,6 +4,7 @@ import { NOTES_SPACE_ID } from '@/lib/notes/notes-space';
 import { spaceIndexFromKey } from '@/lib/shortcuts/shortcut-catalog';
 import { stashRepo } from '@/lib/storage/repo';
 import { isNoteItem, type LinkItem, type Space } from '@/lib/types/stash';
+import { focusCard, focusedCardId, nextCardIndex } from '@/lib/ui/card-keys';
 import {
   isKeyEventHandledElsewhere,
   isStashPopoverOpen,
@@ -94,7 +95,8 @@ interface UseWorkbenchShortcutsOptions {
  * Global keyboard shortcuts for the Stash New Tab workbench:
  * - Ctrl/Cmd+K or `/`: focus live search
  * - 1–9: switch Space by Space bar position (Notes pill last), with slide
- * - ArrowDown / ArrowUp / ArrowLeft / ArrowRight: glide keyboard spotlight across visible links
+ * - ArrowDown / ArrowUp / ArrowLeft / ArrowRight: move focus and the spotlight across visible cards
+ * - Home / End (on a card): first / last card
  * - Enter: open the highlighted link card immediately
  * - Space: immediately open hovered link preview
  * - ?: toggle Keyboard Shortcuts panel
@@ -206,41 +208,47 @@ export function useWorkbenchShortcuts({
           !editableTarget &&
           ui.keyboardFocusedLinkId !== null;
 
-        const moveForward =
-          (canCycleVertical && event.key === 'ArrowDown') ||
-          (canCycleHorizontal && event.key === 'ArrowRight');
-        const moveBackward =
-          (canCycleVertical && event.key === 'ArrowUp') ||
-          (canCycleHorizontal && event.key === 'ArrowLeft');
+        // A card with keyboard focus leads; else the spotlight (spec 002).
+        const cardId = focusedCardId();
+        const currentId = cardId ?? ui.keyboardFocusedLinkId;
+        const isVertical = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+        const isHorizontal =
+          event.key === 'ArrowRight' || event.key === 'ArrowLeft';
+        const isHomeEnd =
+          cardId !== null && (event.key === 'Home' || event.key === 'End');
+        const canMove =
+          isHomeEnd ||
+          (isVertical && (canCycleVertical || cardId !== null)) ||
+          (isHorizontal && (canCycleHorizontal || cardId !== null));
 
-        if (moveForward || moveBackward) {
-          event.preventDefault();
-          const currentIdx = ui.keyboardFocusedLinkId
-            ? visibleLinks.findIndex((l) => l.id === ui.keyboardFocusedLinkId)
+        if (canMove) {
+          const currentIdx = currentId
+            ? visibleLinks.findIndex((l) => l.id === currentId)
             : -1;
-          const nextIdx = moveForward
-            ? currentIdx < 0
-              ? 0
-              : (currentIdx + 1) % visibleLinks.length
-            : currentIdx <= 0
-              ? visibleLinks.length - 1
-              : currentIdx - 1;
-          const nextLink = visibleLinks[nextIdx];
+          const nextIdx = nextCardIndex(
+            currentIdx,
+            visibleLinks.length,
+            event.key,
+          );
+          const nextLink = nextIdx === null ? undefined : visibleLinks[nextIdx];
           if (nextLink) {
+            event.preventDefault();
             ui.setKeyboardFocusedLinkId(nextLink.id);
+            if (!searchFocused && focusCard(nextLink.id)) {
+              ui.setRovingLinkId(nextLink.id);
+            }
             scrollLinkCardIntoView(nextLink.id);
           }
           return;
         }
 
+        const enterId = cardId ?? ui.keyboardFocusedLinkId;
         if (
           event.key === 'Enter' &&
-          ui.keyboardFocusedLinkId &&
+          enterId &&
           (searchFocused || !editableTarget)
         ) {
-          const targetLink = visibleLinks.find(
-            (l) => l.id === ui.keyboardFocusedLinkId,
-          );
+          const targetLink = visibleLinks.find((l) => l.id === enterId);
           if (targetLink) {
             event.preventDefault();
             ui.dismissPreview();

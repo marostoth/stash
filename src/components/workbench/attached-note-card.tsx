@@ -38,7 +38,7 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
   soundEffects,
   onLocate,
 }: AttachedNoteCardProps) {
-  const cardRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLLIElement | null>(null);
   const bodyClipRef = useRef<HTMLDivElement | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [inlineEditing, setInlineEditing] = useState(false);
@@ -193,7 +193,7 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
   const isCompact = density === 'compact';
 
   return (
-    <div
+    <li
       ref={cardRef}
       onPointerEnter={handleCardPointerEnter}
       onPointerLeave={handleCardPointerLeave}
@@ -336,6 +336,6 @@ export const AttachedNoteCard = memo(function AttachedNoteCard({
         }}
         onToggleChecklist={handleToggleChecklist}
       />
-    </div>
+    </li>
   );
 });

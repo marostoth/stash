@@ -1,7 +1,7 @@
 # Spec 002 — Link cards work with the keyboard and screen readers
 
-- **Status:** `draft`
-- **Date:** 2026-12-11 (approved: —, built: —)
+- **Status:** `approved`
+- **Date:** 2026-12-11 (approved: 2026-12-11, built: —)
 - **Area:** Collections and cards
 - **Follows decisions:** none
 - **Closes ideas:** 31, 32

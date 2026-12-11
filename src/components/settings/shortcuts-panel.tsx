@@ -1,4 +1,11 @@
-import { Command, ExternalLink, Globe, Layers, Search } from 'lucide-react';
+import {
+  Command,
+  ExternalLink,
+  Globe,
+  Keyboard,
+  Layers,
+  Search,
+} from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { SettingsSectionCard } from '@/components/settings/settings-section-card';
 import { Button } from '@/components/ui/button';
@@ -19,6 +26,7 @@ interface ShortcutsPanelProps {
 
 const GROUP_ICON: Record<ShortcutGroup['id'], ReactNode> = {
   'board-search': <Search className="h-4 w-4" />,
+  'card-keys': <Keyboard className="h-4 w-4" />,
   'cards-previews': <Layers className="h-4 w-4" />,
   'chrome-native': <Globe className="h-4 w-4" />,
 };

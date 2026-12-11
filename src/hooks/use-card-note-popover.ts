@@ -32,6 +32,8 @@ interface UseCardNotePopoverOptions {
   soundEffects: boolean;
   motionMode: MotionMode;
   onPopoverOpenChange?: (open: boolean) => void;
+  /** Goes up by one each time N is pressed on the card (spec 002). */
+  keyboardOpenSignal?: number;
 }
 
 /**
@@ -44,6 +46,7 @@ export function useCardNotePopover({
   soundEffects,
   motionMode,
   onPopoverOpenChange,
+  keyboardOpenSignal = 0,
 }: UseCardNotePopoverOptions) {
   const cardNoteText = link.cardNote ?? '';
   const hasCardNote = cardNoteText.trim().length > 0;
@@ -58,6 +61,8 @@ export function useCardNotePopover({
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  // The card that opened the note from the keyboard; focus goes back on close.
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const hoverOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerInTriggerRef = useRef(false);
@@ -144,6 +149,23 @@ export function useCardNotePopover({
     setCoords({ top, left, placement: openAbove ? 'above' : 'below' });
   }, []);
 
+  /** Back to the card, unless the user already moved focus somewhere else. */
+  const restoreKeyboardFocus = useCallback(() => {
+    const opener = returnFocusRef.current;
+    returnFocusRef.current = null;
+    if (!opener) return;
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (
+        !active ||
+        active === document.body ||
+        popoverRef.current?.contains(active)
+      ) {
+        opener.focus({ preventScroll: true });
+      }
+    });
+  }, []);
+
   const persistAndClose = useCallback(
     async (valueToSave: string) => {
       clearHoverTimers();
@@ -153,6 +175,7 @@ export function useCardNotePopover({
       setPinnedOpen(false);
       setOpen(false);
       onPopoverOpenChange?.(false);
+      restoreKeyboardFocus();
       const wasDirty = dirtyRef.current;
       dirtyRef.current = false;
       if (!wasDirty) return;
@@ -165,7 +188,14 @@ export function useCardNotePopover({
       }
       await stashRepo.updateLink(link.id, { cardNote: trimmed });
     },
-    [cardNoteText, clearHoverTimers, link, onPopoverOpenChange, soundEffects],
+    [
+      cardNoteText,
+      clearHoverTimers,
+      link,
+      onPopoverOpenChange,
+      restoreKeyboardFocus,
+      soundEffects,
+    ],
   );
 
   const scheduleHoverClose = useCallback(() => {
@@ -328,6 +358,25 @@ export function useCardNotePopover({
     setOpen(true);
     onPopoverOpenChange?.(true);
   };
+
+  // N on the card opens the note to edit, as a click on the note button does.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs only when N is pressed
+  useEffect(() => {
+    if (keyboardOpenSignal === 0 || openRef.current) return;
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    clearHoverTimers();
+    computeCoords();
+    setSkipEnterAnim(false);
+    dirtyRef.current = false;
+    setDraft(cardNoteText);
+    setTab('edit');
+    setPinnedOpen(true);
+    setOpen(true);
+    onPopoverOpenChange?.(true);
+  }, [keyboardOpenSignal]);
 
   const handleToggleTab = () => {
     setTab((prev) => {

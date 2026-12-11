@@ -63,7 +63,13 @@ export const OpenTabRow = memo(function OpenTabRow({
   return (
     /* Outer wrapper strictly owns @dnd-kit/react ref & transforms — never apply Motion transforms here */
     // One Tab stop per row (the tab button); skip dnd-kit's own tabindex=0.
-    <div ref={ref} tabIndex={-1}>
+    // A list item, so dnd-kit adds no role=button around the buttons (spec 002).
+    <li
+      ref={ref}
+      tabIndex={-1}
+      // biome-ignore lint/a11y/noRedundantRoles: without it dnd-kit sets role=button
+      role="listitem"
+    >
       <motion.div
         animate={
           sweeping
@@ -222,6 +228,6 @@ export const OpenTabRow = memo(function OpenTabRow({
           </Tip>
         </div>
       </motion.div>
-    </div>
+    </li>
   );
 });
