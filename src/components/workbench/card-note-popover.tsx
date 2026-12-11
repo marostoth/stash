@@ -22,6 +22,8 @@ interface CardNotePopoverProps {
   soundEffects: boolean;
   motionMode: MotionMode;
   onPopoverOpenChange?: (open: boolean) => void;
+  /** Goes up by one each time N is pressed on the card (spec 002). */
+  keyboardOpenSignal?: number;
 }
 
 /**
@@ -39,6 +41,7 @@ export function CardNotePopover({
   soundEffects,
   motionMode,
   onPopoverOpenChange,
+  keyboardOpenSignal,
 }: CardNotePopoverProps) {
   const {
     hasCardNote,
@@ -70,6 +73,7 @@ export function CardNotePopover({
     soundEffects,
     motionMode,
     onPopoverOpenChange,
+    keyboardOpenSignal,
   });
 
   const { copied, copyText } = useCopyNoteText(soundEffects, motionMode);
@@ -86,6 +90,8 @@ export function CardNotePopover({
         <button
           ref={triggerRef}
           type="button"
+          // Keyboard users press N on the card instead (spec 002).
+          tabIndex={-1}
           data-dnd-no-drag="true"
           aria-label={
             hasCardNote

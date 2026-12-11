@@ -48,6 +48,7 @@ export interface FeatureEntryPoint {
 
 export type ShortcutGroupId =
   | 'board-search'
+  | 'card-keys'
   | 'cards-previews'
   | 'chrome-native';
 
@@ -115,13 +116,48 @@ export const FEATURE_CATALOG: readonly FeatureCatalogEntry[] = [
         group: 'board-search',
         keys: ['↑', '↓', '←', '→'],
         joiner: '/',
-        label: 'Glide keyboard spotlight across visible links',
+        label: 'Move between visible cards',
       },
       {
         id: 'open-selected',
         group: 'board-search',
         keys: ['Enter'],
         label: 'Open spotlighted link',
+      },
+    ],
+  },
+  {
+    id: 'card-keys',
+    name: 'Card keys',
+    summary:
+      'On the card that has focus, star, mark, edit, note or delete it with one key.',
+    area: 'cards',
+    keyboardNative: true,
+    entryPoints: [
+      { kind: 'keyboard', where: 'S, D, E, N or Delete on a card' },
+    ],
+    shortcuts: [
+      { id: 'card-star', group: 'card-keys', keys: ['S'], label: 'Star' },
+      {
+        id: 'card-done',
+        group: 'card-keys',
+        keys: ['D'],
+        label: 'Done / bought',
+      },
+      { id: 'card-edit', group: 'card-keys', keys: ['E'], label: 'Quick Edit' },
+      { id: 'card-note', group: 'card-keys', keys: ['N'], label: 'Card note' },
+      {
+        id: 'card-delete',
+        group: 'card-keys',
+        keys: ['Delete'],
+        label: 'Delete (Undo available)',
+      },
+      {
+        id: 'card-first-last',
+        group: 'card-keys',
+        keys: ['Home', 'End'],
+        joiner: '/',
+        label: 'First / last card',
       },
     ],
   },

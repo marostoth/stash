@@ -18,6 +18,8 @@ import {
 import { LinkCardMotionShell } from '@/components/workbench/card-foil-wrapper';
 import { CardNotePopover } from '@/components/workbench/card-note-popover';
 import { DropSparks } from '@/components/workbench/drop-sparks';
+import { LINK_CARD_KEYSHORTCUTS } from '@/config/card-keys';
+import { useCardFocus, useCardKeyDown } from '@/hooks/use-card-keys';
 import { useLinkCardActions } from '@/hooks/use-link-card-actions';
 import {
   isArcadeMotion,
@@ -95,6 +97,7 @@ export const LinkCard = memo(function LinkCard({
   const [vaporizing, setVaporizing] = useState(false);
   const [cardHovered, setCardHovered] = useState(false);
   const [notePopoverOpen, setNotePopoverOpen] = useState(false);
+  const [noteOpenSignal, setNoteOpenSignal] = useState(0);
   const cardMeasureRef = useRef<HTMLDivElement | null>(null);
 
   // Track previously rendered tags so only newly arriving AI tags pop in
@@ -194,17 +197,30 @@ export const LinkCard = memo(function LinkCard({
     });
 
   const drawerHover = useActionDrawerHover(dismissPreview);
+  const cardFocus = useCardFocus(link.id);
+  const handleCardKeyDown = useCardKeyDown(link.id, {
+    star: () => void handleToggleStar(),
+    done: () => void handleToggleChecked(),
+    edit: () => openEditLink(link),
+    note: () => setNoteOpenSignal((n) => n + 1),
+    delete: () => void handleQuickDelete(),
+  });
+  const stateText = [isStarred && 'starred', isChecked && 'done']
+    .filter(Boolean)
+    .join(', ');
   const wakeDelayMs = Math.min(index, 14) * 62;
 
   return (
     /* Direct CSS grid child — strictly owns @dnd-kit/react ref & transforms (never wrap in another div!) */
-    <div
+    <li
       ref={ref}
       data-link-id={link.id}
       data-tour="card-actions"
-      // dnd-kit adds tabindex=0 for keyboard dragging; one Tab stop per card
-      // (the link) is enough. Arrow keys still move between cards.
+      // dnd-kit adds tabindex=0 and role=button unless set: the board has one
+      // roving Tab stop (the link), and a list item holds no buttons (spec 002).
       tabIndex={-1}
+      // biome-ignore lint/a11y/noRedundantRoles: without it dnd-kit sets role=button
+      role="listitem"
       className="relative h-full"
     >
       {showInsertBefore && (
@@ -316,6 +332,9 @@ export const LinkCard = memo(function LinkCard({
             draggable={false}
             target={openInNewTab ? '_blank' : '_self'}
             rel={openInNewTab ? 'noopener noreferrer' : undefined}
+            {...cardFocus}
+            onKeyDown={handleCardKeyDown}
+            aria-keyshortcuts={LINK_CARD_KEYSHORTCUTS}
             onClick={handleOpen}
             onPointerEnter={handleBodyPointerEnter}
             onPointerLeave={dismissPreview}
@@ -379,6 +398,9 @@ export const LinkCard = memo(function LinkCard({
                   </div>
                   <div className="mt-0.5 truncate tabular-nums text-meta text-fg-muted">
                     <HighlightText text={domain} query={searchQuery} />
+                    {stateText && (
+                      <span className="sr-only">, {stateText}</span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -416,6 +438,7 @@ export const LinkCard = memo(function LinkCard({
 
           <CardNotePopover
             link={link}
+            keyboardOpenSignal={noteOpenSignal}
             cardHovered={cardHovered && !isDragging}
             soundEffects={soundEffects}
             motionMode={motionMode}
@@ -426,6 +449,6 @@ export const LinkCard = memo(function LinkCard({
           />
         </LinkCardMotionShell>
       </div>
-    </div>
+    </li>
   );
 });

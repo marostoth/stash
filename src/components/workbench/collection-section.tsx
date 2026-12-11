@@ -419,7 +419,8 @@ export const CollectionSection = memo(function CollectionSection({
           <SmoothCollapse open={!isCollapsed} motionMode={motionMode}>
             <div className="-mx-0.5 px-0.5 py-1">
               {links.length > 0 ? (
-                <div
+                <ul
+                  aria-label={collection.name}
                   className={resolveCollectionGridClass(
                     density,
                     viewMode,
@@ -454,7 +455,7 @@ export const CollectionSection = memo(function CollectionSection({
                   {dragInsertIndex === -1 && (
                     <DropSlotPlaceholder density={density} />
                   )}
-                </div>
+                </ul>
               ) : (
                 <EmptyCollectionDropButton
                   collectionName={collection.name}

@@ -59,6 +59,8 @@ interface UiStoreState extends CardCuesSlice {
   selectedTags: string[];
   searchAllSpaces: boolean;
   keyboardFocusedLinkId: string | null;
+  /** The one card that takes Tab on the board: the last card used (spec 002). */
+  rovingLinkId: string | null;
   collectionModal: CollectionModalState;
   linkModal: LinkModalState;
   settingsOpen: boolean;
@@ -82,6 +84,7 @@ interface UiStoreState extends CardCuesSlice {
   setSearchAllSpaces: (allSpaces: boolean) => void;
   toggleSearchAllSpaces: () => void;
   setKeyboardFocusedLinkId: (linkId: string | null) => void;
+  setRovingLinkId: (linkId: string | null) => void;
   openCreateCollection: () => void;
   openEditCollection: (collection: Collection) => void;
   closeCollectionModal: () => void;
@@ -128,6 +131,7 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
   selectedTags: [],
   searchAllSpaces: false,
   keyboardFocusedLinkId: null,
+  rovingLinkId: null,
   collectionModal: null,
   linkModal: null,
   settingsOpen: false,
@@ -196,6 +200,7 @@ export const useUiStore = create<UiStoreState>((set, get) => ({
       keyboardFocusedLinkId: null,
     })),
   setKeyboardFocusedLinkId: (linkId) => set({ keyboardFocusedLinkId: linkId }),
+  setRovingLinkId: (linkId) => set({ rovingLinkId: linkId }),
 
   openCreateCollection: () => {
     clearPreviewTimer();

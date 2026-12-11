@@ -14,6 +14,7 @@ import {
 } from '@/components/workbench/card-effects';
 import { DropSparks } from '@/components/workbench/drop-sparks';
 import { NoteCardOverlay } from '@/components/workbench/note-card-overlay';
+import { useCardFocus } from '@/hooks/use-card-keys';
 import { useNoteCardHover } from '@/hooks/use-note-card-hover';
 import { playDelete, playTagPop, playUncheck } from '@/lib/audio/foley';
 import {
@@ -92,7 +93,7 @@ export const NoteCard = memo(function NoteCard({
 
   const [vaporizing, setVaporizing] = useState(false);
   const [inlineEditing, setInlineEditing] = useState(false);
-  const outerElRef = useRef<HTMLDivElement | null>(null);
+  const outerElRef = useRef<HTMLLIElement | null>(null);
   const cardMeasureRef = useRef<HTMLDivElement | null>(null);
   const seenTagsRef = useRef<Set<string>>(new Set(link.tags));
 
@@ -140,7 +141,7 @@ export const NoteCard = memo(function NoteCard({
   }, [handleRef, hover.overlayPresent]);
 
   const setOuterSlotRef = useCallback(
-    (el: HTMLDivElement | null) => {
+    (el: HTMLLIElement | null) => {
       outerElRef.current = el;
       ref(el);
     },
@@ -251,6 +252,7 @@ export const NoteCard = memo(function NoteCard({
     });
 
   const displayTitle = link.title.trim() || 'Note';
+  const cardFocus = useCardFocus(link.id);
   const hasBody = link.note.trim().length > 0;
   // Deep preview (Notes Space) copies the attached card-note layout: a header
   // strip plus a padded body, so both card kinds look the same in one grid.
@@ -263,8 +265,14 @@ export const NoteCard = memo(function NoteCard({
         : 'p-3.5';
 
   return (
-    <div
+    <li
       ref={setOuterSlotRef}
+      // The board's roving Tab stop and a list item, so the drag library adds
+      // neither tabindex=0 nor role=button (spec 002). Enter opens the note.
+      aria-label={displayTitle}
+      // biome-ignore lint/a11y/noRedundantRoles: without it dnd-kit sets role=button
+      role="listitem"
+      {...cardFocus}
       data-link-id={link.id}
       data-dnd-card-surface="true"
       data-vfx-occluder="true"
@@ -461,6 +469,6 @@ export const NoteCard = memo(function NoteCard({
         }}
         onToggleChecklist={handleToggleChecklist}
       />
-    </div>
+    </li>
   );
 });

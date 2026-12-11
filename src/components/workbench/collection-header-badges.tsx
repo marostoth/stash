@@ -156,12 +156,13 @@ export function DropSlotPlaceholder({ density }: { density: CardDensity }) {
       : density === 'compact'
         ? 'min-h-[82px]'
         : 'min-h-[104px]';
+  // An <li>: it sits inside the card list while a card is dragged.
   return (
-    <div
+    <li
       aria-hidden="true"
       className={`flex items-center justify-center rounded-card border border-dashed border-accent/45 bg-panel/65 tabular-nums text-meta text-fg-muted shadow-inner ${heightClass}`}
     >
       Drop here
-    </div>
+    </li>
   );
 }

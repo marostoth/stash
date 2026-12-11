@@ -102,6 +102,7 @@ export function TopBar({
             />
             <input
               ref={searchInputRef}
+              data-board-search
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

@@ -50,6 +50,11 @@ const SHORTCUT_GROUP_HEADINGS: readonly Omit<ShortcutGroup, 'items'>[] = [
       'Navigate, filter, and launch saved links without leaving the keyboard.',
   },
   {
+    id: 'card-keys',
+    title: 'On a card',
+    subtitle: 'Tab to the board, move with the arrows, then press a key.',
+  },
+  {
     id: 'cards-previews',
     title: 'Cards, Selection & Editing',
     subtitle:

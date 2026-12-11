@@ -84,7 +84,7 @@ One row per screen. A new screen gets a row in the spec that adds it.
 
 ## Accessibility (the basics)
 - Everything works with the keyboard. There is one focus ring for all controls, set in `src/styles/globals.css`; components do not add their own.
-- One Tab stop per card. Arrow keys move between cards.
+- One Tab stop for the board: Tab enters on the last card used (the first card at the start), arrow keys move between cards, letter keys run card actions (spec 002; the owner's yes, 2026-12-11).
 - Every input has a label; every icon-only button has a text label and a `<Tip>` tooltip.
 - Motion Off and the system's "reduce motion" setting are respected.
 - Colour is never the only signal (an error also has an icon or words).

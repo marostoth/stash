@@ -187,7 +187,7 @@ export function NotesSpaceView({
                     ))}
                   </div>
                 ) : (
-                  <div className={cn('mt-3 grid gap-3', gridClass)}>
+                  <ul className={cn('mt-3 grid gap-3', gridClass)}>
                     {items.map((entry, idx) =>
                       entry.kind === 'standalone' ? (
                         <NoteCard
@@ -213,7 +213,7 @@ export function NotesSpaceView({
                         />
                       ),
                     )}
-                  </div>
+                  </ul>
                 )}
               </SmoothCollapse>
             </div>

@@ -35,3 +35,5 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-10 | fast lane | caught | batch C needs 5 code files, past 3; split into C1 (idea 33) and C2 (idea 36)
 - 2026-12-10 | template update | clean | 1.31 to 1.34
 - 2026-12-11 | template update | clean | 1.34 to 1.35
+- 2026-12-11 | look before you build | caught | the arrow spotlight and the skipped drag Tab stop already existed; spec 002 extends them
+- 2026-12-11 | rule yes | caught | docs/ui.md: one Tab stop per card became one for the board, after the owner's yes

@@ -17,6 +17,7 @@ import { WallpaperLayer } from '@/components/workbench/wallpaper-layer';
 import { WorkbenchBoard } from '@/components/workbench/workbench-board';
 import { WORKBENCH_TOASTER_STYLE } from '@/components/workbench/workbench-empty-states';
 import { WorkbenchModals } from '@/components/workbench/workbench-modals';
+import { useRovingCardFallback } from '@/hooks/use-card-keys';
 import { useContainerShake } from '@/hooks/use-container-shake';
 import { useNotesSpaceController } from '@/hooks/use-notes-space-controller';
 import { useStashData } from '@/hooks/use-stash-data';
@@ -249,6 +250,7 @@ export function Workbench() {
     pruneMissingSelection(new Set(links.map((l) => l.id)));
   }, [links, pruneMissingSelection, setOrderedVisibleIds, visibleLinkIds]);
 
+  useRovingCardFallback();
   useWorkbenchShortcuts({
     searchInputRef,
     hoverPreviews: settings.hoverPreviews,

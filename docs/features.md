@@ -31,7 +31,7 @@ Last update: 2026-12-03.
 | Grid and Details views, collapse all | table, list view | `src/components/workbench/details-view.tsx` | — |
 | Card size and board width | density, micro, compact, comfortable | `src/components/settings/general-panel.tsx` | — |
 | Quick Launch strip (off by default) | dock, pins, Quick Links | `src/components/workbench/quick-launch-bar.tsx` | — |
-| Keyboard use: arrows, Enter, Esc, 1–9, ? | shortcuts, spotlight | `src/hooks/use-workbench-shortcuts.ts` | — |
+| Keyboard use: one Tab stop for the board, arrows, Home / End, Enter, Esc, 1–9, ? | shortcuts, spotlight, roving focus | `src/hooks/use-workbench-shortcuts.ts` | [002](../specs/002-link-cards-keyboard.md) |
 | Guided tour, one-time tips, What's New ✓ | onboarding, help | `src/lib/onboarding/tour-steps.ts` | — |
 | Welcome screen for an empty library ✓ | first run, starter collections | `src/components/workbench/empty-state.tsx` | — |
 
@@ -43,7 +43,7 @@ Last update: 2026-12-03.
 | Sort a collection (manual, A–Z, newest, opened, price) | order | `src/lib/utils/collection-sort.ts` | — |
 | Collection icon, tint and cover view | look, appearance, auto-icon | `src/components/CollectionAppearancePopover.tsx` | — |
 | Link cards and Quick Edit (pencil; right-click gives Chrome's menu) | bookmarks, edit link | `src/components/workbench/quick-edit-modal.tsx` | [001](../specs/001-card-actions-on-hover.md) |
-| Card actions: star, edit, done, delete, shown on card hover | card drawer, hover actions | `src/components/workbench/card-action-drawer.tsx` | [001](../specs/001-card-actions-on-hover.md) |
+| Card actions: star, edit, done, delete, shown on card hover; S, D, E, N and Delete on the card that has focus | card drawer, hover actions, card keys | `src/components/workbench/card-action-drawer.tsx`, `src/hooks/use-card-keys.ts` | [001](../specs/001-card-actions-on-hover.md), [002](../specs/002-link-cards-keyboard.md) |
 | Done / bought, and Hide done | checked, tick off | `src/lib/utils/checked-filter.ts` | — |
 | Same address only once in a collection ✓ | Duplicate URL Guard | `src/lib/utils/link-duplicates.ts` | — |
 | Select many links | multi-select, bulk bar | `src/components/workbench/bulk-action-bar.tsx` | — |
