@@ -6,9 +6,9 @@ Finished items move to `docs/archive/YYYY-MM-DD/status.md` at each tidy-up.
 Last update: 2026-12-11.
 
 ## Handoff (rewritten at the end of every session; read first)
-- **Done:** Batch D: "Default" sits on Tactile, the real default; Auto-Categorize buttons say "Set every row" and "Move 3 links" (ideas 35 and 18, pull request 28, merged). Template 1.31 to 1.34: a Health check row in Reviews, the reader helper, and the docs check says when a newer template is out (pull request 27). Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
+- **Done:** Template 1.34 to 1.35: the monthly template health review also asks what the project must learn from outside itself, and what tells it (pull request 29, merged). Batch D: "Default" sits on Tactile, the real default; Auto-Categorize buttons say "Set every row" and "Move 3 links" (ideas 35 and 18, pull request 28, merged). Template 1.31 to 1.34: a Health check row in Reviews, the reader helper, and the docs check says when a newer template is out (pull request 27). Batch C2: done items no longer fade, so their text reads at 4.5:1 (idea 36, pull request 26). Batch C1: the counts on the active Space chip, the Notes chip and the shown Open Tabs button read clearly in every theme (idea 33, pull request 25). Before that: security fixes S1 and S2 (pull request 24), the security review ([report](archive/2026-12-07/security-review/report.md)), the owner's new order, batch B (pull request 22), template 1.31 (pull request 23), batch A (pull request 21).
 - **Half-done:** nothing.
-- **Next:** update to template 1.35 (the docs check says it is out), then the spec for link cards with the keyboard and screen readers (ideas 31 and 32).
+- **Next:** the spec for link cards with the keyboard and screen readers (ideas 31 and 32).
 
 ## Now
 

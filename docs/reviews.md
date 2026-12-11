@@ -141,7 +141,9 @@ results and guardrail names are at the top of that file.
      people learn to ignore protects nobody (the same SRE chapter: "every page should be
      actionable"). Suggest a softer rule, a better moment, or a check in its place.
    - **Gaps:** mistakes that no guardrail caught (the Pitfalls in `AGENTS.md`, fix commits, notes
-     in the handoff), each a candidate for a new guardrail.
+     in the handoff), each a candidate for a new guardrail. Ask also: what must this project learn
+     from outside itself (a newer template version, a new model, a warning about an add-on), and
+     what tells it? "Nothing, someone must remember" is a gap.
    - **Not checked:** how it feels to work this way, and anything that acted but was not logged.
 4. **Proposals**, one line each: keep, change, cut or add, with why. It changes nothing. A shared
    rule changes in the template, with the owner's yes, and reaches projects by an update; a rule
