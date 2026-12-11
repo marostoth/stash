@@ -1,12 +1,12 @@
 # Spec 002 — Link cards work with the keyboard and screen readers
 
-- **Status:** `approved`
-- **Date:** 2026-12-11 (approved: 2026-12-11, built: —)
+- **Status:** `built`
+- **Date:** 2026-12-11 (approved: 2026-12-11, built: 2026-12-11)
 - **Area:** Collections and cards
 - **Follows decisions:** none
 - **Closes ideas:** 31, 32
 - **Changes the rules of:** none (it changes one rule in `docs/ui.md`, see "Clashes")
-- **Planned size:** 2 sessions
+- **Planned size:** 2 sessions (actual: 1)
 
 ## Before approval
 - **Owner's answers:**
@@ -55,25 +55,25 @@ None. The "last card used" lives only in memory, not in storage.
 - After **E** or **N** closes (Esc or save), focus goes back to the card.
 
 ## 5. Acceptance checks (automated tests; written before the code)
-- [ ] Given 5 visible cards and focus on card 2, when ArrowRight or ArrowDown is pressed, then card 3 is the focus target; ArrowLeft or ArrowUp gives card 1.
-- [ ] Given focus on the last card, when ArrowRight is pressed, then the first card is the target (wrap, as today); Home gives the first, End the last.
-- [ ] Given a link card has focus, when S, D, E, N or Delete is pressed with no Ctrl, Alt or Cmd, then the matching action runs on that card and no other.
-- [ ] Given focus is in a text box, or Ctrl, Alt or Cmd is held, when a letter key is pressed, then no card action runs.
-- [ ] Given a note card has focus, when S, D, E or N is pressed, then nothing runs.
-- [ ] Given 5 visible cards and card 2 is deleted from the keyboard, then focus goes to the new card 2; deleting the last card gives the one before; deleting the only card gives the search box.
-- [ ] Given the board, then exactly one card link has `tabIndex` 0 and every other card link, star, drawer and note button has -1.
-- [ ] Given the card and open tab row source, then every drag wrapper sets its own `role`, so the drag library adds no `role="button"` (a source scan, like `shape-focus.test.ts`).
-- [ ] Given the Keyboard Shortcuts panel data, then it lists S, D, E, N, Delete, Home and End.
+- [x] Given 5 visible cards and focus on card 2, when ArrowRight or ArrowDown is pressed, then card 3 is the focus target; ArrowLeft or ArrowUp gives card 1.
+- [x] Given focus on the last card, when ArrowRight is pressed, then the first card is the target (wrap, as today); Home gives the first, End the last.
+- [x] Given a link card has focus, when S, D, E, N or Delete is pressed with no Ctrl, Alt or Cmd, then the matching action runs on that card and no other.
+- [x] Given focus is in a text box, or Ctrl, Alt or Cmd is held, when a letter key is pressed, then no card action runs.
+- [x] Given a note card has focus, when S, D, E or N is pressed, then nothing runs.
+- [x] Given 5 visible cards and card 2 is deleted from the keyboard, then focus goes to the new card 2; deleting the last card gives the one before; deleting the only card gives the search box.
+- [x] Given the board, then exactly one card link has `tabIndex` 0 and every other card link, star, drawer and note button has -1.
+- [x] Given the card and open tab row source, then every drag wrapper sets its own `role`, so the drag library adds no `role="button"` (a source scan, like `shape-focus.test.ts`).
+- [x] Given the Keyboard Shortcuts panel data, then it lists S, D, E, N, Delete, Home and End.
 
 ## 6. Owner walkthrough (how you try it yourself)
-- [ ] Run `pnpm dev`. Open a new tab in Chrome. Click the search box.
-- [ ] Press Tab until focus reaches the board. One more Tab must leave the board (to the next control after it), not go to the next card.
-- [ ] Press Shift+Tab to go back. Focus must land on the same card as before.
-- [ ] Press the arrow keys. The spotlight frame moves from card to card. Press Home, then End.
-- [ ] On a card, press S. The star turns on. Press S again: it turns off. Press D: the card shows as done.
-- [ ] Press E. Quick Edit opens. Press Esc. Focus is back on the same card.
-- [ ] Press N. The note opens. Press Esc. Focus is back on the card.
-- [ ] Press Delete. The card goes, the Undo message shows, and focus is on the next card. Press Undo.
-- [ ] Press ? and find the "On a card" group.
-- [ ] Turn on Windows Narrator (Ctrl+Win+Enter). Arrow between cards. It reads the title, the site, "starred" or "done", and never "button" around a link. Open the Open Tabs list and press Tab through it: Narrator never says "button" around a row. Turn Narrator off with Ctrl+Win+Enter.
-- [ ] Point and click with the mouse as usual: the star, drawer and note button work as before.
+- [x] Run `pnpm dev`. Open a new tab in Chrome. Click the search box.
+- [x] Press Tab until focus reaches the board. One more Tab must leave the board (to the next control after it), not go to the next card.
+- [x] Press Shift+Tab to go back. Focus must land on the same card as before.
+- [x] Press the arrow keys. The spotlight frame moves from card to card. Press Home, then End.
+- [x] On a card, press S. The star turns on. Press S again: it turns off. Press D: the card shows as done.
+- [x] Press E. Quick Edit opens. Press Esc. Focus is back on the same card.
+- [x] Press N. The note opens. Press Esc. Focus is back on the card.
+- [x] Press Delete. The card goes, the Undo message shows, and focus is on the next card. Press Undo.
+- [x] Press ? and find the "On a card" group.
+- [x] Turn on Windows Narrator (Ctrl+Win+Enter). Arrow between cards. It reads the title, the site, "starred" or "done", and never "button" around a link. Open the Open Tabs list and press Tab through it: Narrator never says "button" around a row. Turn Narrator off with Ctrl+Win+Enter.
+- [x] Point and click with the mouse as usual: the star, drawer and note button work as before.
