@@ -34,3 +34,4 @@ move to `docs/archive/YYYY-MM-DD/guardrail-log.md` at each tidy-up.
 - 2026-12-07 | review: security review | caught | 0 must, 3 should, 1 could; fixed S1 and S2; ideas 49 and 50
 - 2026-12-10 | fast lane | caught | batch C needs 5 code files, past 3; split into C1 (idea 33) and C2 (idea 36)
 - 2026-12-10 | template update | clean | 1.31 to 1.34
+- 2026-12-11 | template update | clean | 1.34 to 1.35
